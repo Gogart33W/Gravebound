@@ -180,17 +180,17 @@ public partial class EquipmentVisuals : Node
                 break;
 
             case ItemType.BodyArmor:
-                if (!TryAttachSkinnedVisual(item.WorldVisual, spawnedList))
+                if (!TryAttachSkinnedVisual(item.WorldVisual, 0.032f, spawnedList))
                     AttachSingleVisual(_slotBodyArmor, item.WorldVisual, type, spawnedList);
                 break;
 
             case ItemType.Gloves:
-                if (!TryAttachSkinnedVisual(item.WorldVisual, spawnedList))
+                if (!TryAttachSkinnedVisual(item.WorldVisual, 0.022f, spawnedList))
                     AttachLimbPair(_slotGlovesLeft, _slotGlovesRight, item.WorldVisual, spawnedList);
                 break;
 
             case ItemType.Boots:
-                if (!TryAttachSkinnedVisual(item.WorldVisual, spawnedList))
+                if (!TryAttachSkinnedVisual(item.WorldVisual, 0.024f, spawnedList))
                     AttachLimbPair(_slotBootsLeft, _slotBootsRight, item.WorldVisual, spawnedList);
                 break;
         }
@@ -202,7 +202,7 @@ public partial class EquipmentVisuals : Node
         }
     }
 
-    private bool TryAttachSkinnedVisual(PackedScene visualScene, List<Node3D> spawnedList)
+    private bool TryAttachSkinnedVisual(PackedScene visualScene, float growAmount, List<Node3D> spawnedList)
     {
         if (_heroSkeleton == null) return false;
 
@@ -236,12 +236,12 @@ public partial class EquipmentVisuals : Node
                 int surfCount = attached.Mesh.GetSurfaceCount();
                 for (int i = 0; i < surfCount; i++)
                 {
-                    var baseMat = attached.GetActiveMaterial(i) as StandardMaterial3D;
+                    var baseMat = attached.GetActiveMaterial(i) as BaseMaterial3D;
                     if (baseMat != null)
                     {
-                        var matCopy = (StandardMaterial3D)baseMat.Duplicate();
+                        var matCopy = (BaseMaterial3D)baseMat.Duplicate();
                         matCopy.Grow = true;
-                        matCopy.GrowAmount = 0.012f;
+                        matCopy.GrowAmount = growAmount;
                         if (tintOverride.HasValue)
                         {
                             matCopy.AlbedoColor = tintOverride.Value;

@@ -609,7 +609,10 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _itemTarget = null;
         _isSingleAttack = false;
         _currentTarget = destination;
-        _navAgent.TargetPosition = destination;
+        if (!_isNavigating || _navAgent.TargetPosition.DistanceSquaredTo(destination) > 0.12f)
+        {
+            _navAgent.TargetPosition = destination;
+        }
         _isNavigating = true;
         _animator?.StopOneShot();
     }

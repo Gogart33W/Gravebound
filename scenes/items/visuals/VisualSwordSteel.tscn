@@ -5,4 +5,4 @@
 [node name="VisualSwordSteel" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
-transform = Transform3D(0.18, 0, 0, 0, 0, -0.18, 0, 0.18, 0, 0, 0.04, 0.02)
+transform = Transform3D(0.171, 0.056, 0, 0, 0, -0.18, -0.056, 0.171, 0, 0, 0.01, -0.02)

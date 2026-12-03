@@ -72,7 +72,7 @@ public partial class IsoCamera : Node3D
 
         float zoomFactor = Mathf.Clamp((Distance - MinZoom) / (MaxZoom - MinZoom), 0.0f, 1.0f);
         float currentTargetHeight = Mathf.Lerp(MinTargetHeight, MaxTargetHeight, zoomFactor);
-        return Target.GlobalPosition + new Vector3(0.0f, currentTargetHeight, 0.0f);
+        return Target.GetGlobalTransformInterpolated().Origin + new Vector3(0.0f, currentTargetHeight, 0.0f);
     }
 
     private void ApplyOrientation()

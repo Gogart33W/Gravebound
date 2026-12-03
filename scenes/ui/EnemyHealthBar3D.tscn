@@ -81,7 +81,8 @@ vertical_alignment = 1
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
 billboard = 1
+fixed_size = true
 double_sided = true
 no_depth_test = true
 render_priority = 10
-pixel_size = 0.005
+pixel_size = 0.0012
