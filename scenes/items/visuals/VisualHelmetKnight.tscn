@@ -5,4 +5,4 @@
 [node name="VisualHelmetKnight" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
-transform = Transform3D(0.17, 0, 0, 0, 0.1663, 0.0353, 0, -0.0353, 0.1663, 0, 0.08, -0.01)
+transform = Transform3D(0.185, 0, 0, 0, 0.181, 0.0384, 0, -0.0384, 0.181, 0, 0.10, -0.01)

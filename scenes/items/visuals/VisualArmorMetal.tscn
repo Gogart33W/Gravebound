@@ -1,8 +1,12 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/equipment/armor/armor_metal.fbx" id="1_model"]
+[ext_resource type="PackedScene" path="res://assets/models/equipment/modular_outfits/Male_Ranger_Body.gltf" id="1_body"]
+[ext_resource type="PackedScene" path="res://assets/models/equipment/modular_outfits/Male_Ranger_Acc_Pauldron.gltf" id="2_pauldron"]
 
 [node name="VisualArmorMetal" type="Node3D"]
+metadata/armor_tint = Color(0.75, 0.78, 0.84, 1)
+metadata/armor_metallic = 0.85
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
-transform = Transform3D(0.28834, -0.03129, 0.17744, 0, 0.33483, 0.05904, -0.18017, -0.05007, 0.28396, 0, -0.04, 0.02)
+[node name="Body" parent="." instance=ExtResource("1_body")]
+
+[node name="Pauldron" parent="." instance=ExtResource("2_pauldron")]

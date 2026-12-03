@@ -27,6 +27,8 @@ public partial class EquipmentVisuals : Node
     [Export] public Vector3 BodyArmorPositionOffset { get; set; } = Vector3.Zero;
     [Export] public Vector3 BodyArmorRotationDegrees { get; set; } = Vector3.Zero;
 
+    [Export] public NodePath HeroSkeletonPath { get; set; } = new NodePath("../CharacterModel/Armature/Skeleton3D");
+
     private BoneAttachment3D? _slotMainHand;
     private BoneAttachment3D? _slotOffHand;
     private BoneAttachment3D? _slotHead;
@@ -35,6 +37,7 @@ public partial class EquipmentVisuals : Node
     private BoneAttachment3D? _slotGlovesRight;
     private BoneAttachment3D? _slotBootsLeft;
     private BoneAttachment3D? _slotBootsRight;
+    private Skeleton3D? _heroSkeleton;
 
     private EquipmentComponent? _equipment;
     private readonly Dictionary<ItemType, List<Node3D>> _spawnedVisuals = new();
@@ -49,6 +52,7 @@ public partial class EquipmentVisuals : Node
         _slotGlovesRight = GetNodeOrNull<BoneAttachment3D>(GlovesRightSlotPath);
         _slotBootsLeft = GetNodeOrNull<BoneAttachment3D>(BootsLeftSlotPath);
         _slotBootsRight = GetNodeOrNull<BoneAttachment3D>(BootsRightSlotPath);
+        _heroSkeleton = GetNodeOrNull<Skeleton3D>(HeroSkeletonPath);
 
         EnsureBoneSlot(_slotMainHand);
         EnsureBoneSlot(_slotOffHand);
@@ -176,15 +180,18 @@ public partial class EquipmentVisuals : Node
                 break;
 
             case ItemType.BodyArmor:
-                AttachSingleVisual(_slotBodyArmor, item.WorldVisual, type, spawnedList);
+                if (!TryAttachSkinnedVisual(item.WorldVisual, spawnedList))
+                    AttachSingleVisual(_slotBodyArmor, item.WorldVisual, type, spawnedList);
                 break;
 
             case ItemType.Gloves:
-                AttachLimbPair(_slotGlovesLeft, _slotGlovesRight, item.WorldVisual, spawnedList);
+                if (!TryAttachSkinnedVisual(item.WorldVisual, spawnedList))
+                    AttachLimbPair(_slotGlovesLeft, _slotGlovesRight, item.WorldVisual, spawnedList);
                 break;
 
             case ItemType.Boots:
-                AttachLimbPair(_slotBootsLeft, _slotBootsRight, item.WorldVisual, spawnedList);
+                if (!TryAttachSkinnedVisual(item.WorldVisual, spawnedList))
+                    AttachLimbPair(_slotBootsLeft, _slotBootsRight, item.WorldVisual, spawnedList);
                 break;
         }
 
@@ -192,6 +199,80 @@ public partial class EquipmentVisuals : Node
         {
             _spawnedVisuals[type] = spawnedList;
             GD.Print($"[EquipmentVisuals] Attached visual '{item.ItemName}' ({spawnedList.Count} instances) to slot {type}");
+        }
+    }
+
+    private bool TryAttachSkinnedVisual(PackedScene visualScene, List<Node3D> spawnedList)
+    {
+        if (_heroSkeleton == null) return false;
+
+        var tempRoot = visualScene.Instantiate<Node3D>();
+        if (tempRoot == null) return false;
+
+        var skinnedMeshes = new List<MeshInstance3D>();
+        CollectSkinnedMeshes(tempRoot, skinnedMeshes);
+
+        if (skinnedMeshes.Count == 0)
+        {
+            tempRoot.QueueFree();
+            return false;
+        }
+
+        Color? tintOverride = tempRoot.HasMeta("armor_tint") ? tempRoot.GetMeta("armor_tint").AsColor() : null;
+        float? metallicOverride = tempRoot.HasMeta("armor_metallic") ? (float)tempRoot.GetMeta("armor_metallic").AsDouble() : null;
+
+        foreach (var srcMesh in skinnedMeshes)
+        {
+            var attached = new MeshInstance3D
+            {
+                Name = srcMesh.Name,
+                Mesh = srcMesh.Mesh,
+                Skin = srcMesh.Skin,
+                MaterialOverride = srcMesh.MaterialOverride
+            };
+
+            if (attached.MaterialOverride == null && attached.Mesh != null)
+            {
+                int surfCount = attached.Mesh.GetSurfaceCount();
+                for (int i = 0; i < surfCount; i++)
+                {
+                    var baseMat = attached.GetActiveMaterial(i) as StandardMaterial3D;
+                    if (baseMat != null)
+                    {
+                        var matCopy = (StandardMaterial3D)baseMat.Duplicate();
+                        matCopy.Grow = true;
+                        matCopy.GrowAmount = 0.012f;
+                        if (tintOverride.HasValue)
+                        {
+                            matCopy.AlbedoColor = tintOverride.Value;
+                        }
+                        if (metallicOverride.HasValue)
+                        {
+                            matCopy.Metallic = metallicOverride.Value;
+                        }
+                        attached.SetSurfaceOverrideMaterial(i, matCopy);
+                    }
+                }
+            }
+
+            _heroSkeleton.AddChild(attached);
+            attached.Skeleton = new NodePath("..");
+            spawnedList.Add(attached);
+        }
+
+        tempRoot.QueueFree();
+        return true;
+    }
+
+    private static void CollectSkinnedMeshes(Node node, List<MeshInstance3D> results)
+    {
+        if (node is MeshInstance3D meshInst && meshInst.Mesh != null && meshInst.Skin != null)
+        {
+            results.Add(meshInst);
+        }
+        foreach (Node child in node.GetChildren())
+        {
+            CollectSkinnedMeshes(child, results);
         }
     }
 

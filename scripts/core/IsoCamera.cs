@@ -54,12 +54,15 @@ public partial class IsoCamera : Node3D
 
     public override void _Process(double delta)
     {
-        Distance = Mathf.MoveToward(Distance, _targetDistance, (float)(ZoomSpeed * 10.0f * delta));
+        float dt = (float)delta;
+        float zoomAlpha = 1.0f - Mathf.Exp(-14.0f * dt);
+        Distance = Mathf.Lerp(Distance, _targetDistance, zoomAlpha);
         ApplyOrientation();
 
         if (Target != null && IsInstanceValid(Target))
         {
-            GlobalPosition = GlobalPosition.Lerp(GetTargetPosition(), (float)(FollowSpeed * delta));
+            float followAlpha = 1.0f - Mathf.Exp(-FollowSpeed * dt);
+            GlobalPosition = GlobalPosition.Lerp(GetTargetPosition(), followAlpha);
         }
     }
 

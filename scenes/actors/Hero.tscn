@@ -85,7 +85,7 @@ root_node = NodePath("../CharacterModel")
 [node name="HeroAnimator" type="Node" parent="."]
 script = ExtResource("3_animator")
 IdleAnim = &"Idle_Shield"
-RunAnim = &"Walk"
+RunAnim = &"Jog_Fwd"
 AttackAnim = &"Sword_Regular_A"
 AnimationSource = ExtResource("4_animations")
 LocomotionSource = ExtResource("5_locomotion")

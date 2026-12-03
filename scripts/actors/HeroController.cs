@@ -45,6 +45,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private float _cooldownQTimer;
     private float _cooldownWTimer;
     private bool _isHoldingLmb;
+    private float _holdRepathTimer;
     private bool _isSingleAttack;
 
     // Dash state
@@ -246,10 +247,19 @@ public partial class HeroController : CharacterBody3D, IDamageable
             }
         }
 
-        // If holding LMB without an enemy or item target, follow cursor on ground continuously
+        // If holding LMB without an enemy or item target, follow cursor on ground (throttled to avoid 60Hz raycast/repath stutter)
         if (_isHoldingLmb && _attackTarget == null && _itemTarget == null)
         {
-            SetTargetFromMouse(isClick: false);
+            _holdRepathTimer -= dt;
+            if (_holdRepathTimer <= 0.0f)
+            {
+                _holdRepathTimer = 0.06f;
+                SetTargetFromMouse(isClick: false);
+            }
+        }
+        else
+        {
+            _holdRepathTimer = 0.0f;
         }
 
         if (!_isNavigating && _attackTarget == null && _itemTarget == null)
