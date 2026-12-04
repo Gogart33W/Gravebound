@@ -488,10 +488,15 @@ public partial class InventoryUI : CanvasLayer
         else
         {
             SetOpen(true);
-            if (_statsScroll != null)
-            {
-                _statsScroll.ScrollVertical = _statsScroll.GetVScrollBar()?.MaxValue is double max ? (int)max : 0;
-            }
+            CallDeferred(MethodName.ScrollStatsToBottom);
+        }
+    }
+
+    private void ScrollStatsToBottom()
+    {
+        if (_statsScroll != null && IsInstanceValid(_statsScroll))
+        {
+            _statsScroll.ScrollVertical = _statsScroll.GetVScrollBar()?.MaxValue is double max ? (int)max : 0;
         }
     }
 

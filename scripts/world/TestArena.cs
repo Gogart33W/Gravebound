@@ -158,6 +158,11 @@ public partial class TestArena : Node3D
                         worldItem.Initialize(sampleItem);
                     }
                 }
+                if (wi is Area3D wiArea)
+                {
+                    wiArea.Monitoring = false;
+                    wiArea.Monitorable = false;
+                }
                 if (wi.IsInGroup("WorldItems"))
                 {
                     wi.RemoveFromGroup("WorldItems");
@@ -226,6 +231,15 @@ public partial class TestArena : Node3D
 
         var inst = packed.Instantiate<Node3D>();
         _prewarmRoot.AddChild(inst);
+        if (scenePath == FlameProjectilePath || inst is Area3D)
+        {
+            inst.SetPhysicsProcess(false);
+            if (inst is Area3D area)
+            {
+                area.Monitoring = false;
+                area.Monitorable = false;
+            }
+        }
 
         var particles = inst.GetNodeOrNull<GpuParticles3D>(particlesNodeName);
         if (particles != null)

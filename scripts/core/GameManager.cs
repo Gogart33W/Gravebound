@@ -661,7 +661,11 @@ public partial class GameManager : Node
         if (!string.IsNullOrEmpty(bossId))
         {
             DefeatedBosses.Add(bossId);
-            if (bossId == "horn" && OwnedChaliceShards < 1)
+            if (string.Equals(bossId, "mor_gul", StringComparison.OrdinalIgnoreCase))
+            {
+                DefeatedBosses.Add("morgul");
+            }
+            if (string.Equals(bossId, "horn", StringComparison.OrdinalIgnoreCase) && OwnedChaliceShards < 1)
             {
                 OwnedChaliceShards = 1;
             }
@@ -669,6 +673,24 @@ public partial class GameManager : Node
 
         QuestManager.Instance?.OnBossDefeated(bossId);
         SaveSystem.Instance?.SaveGame();
+    }
+
+    public bool IsBossDefeated(string bossId)
+    {
+        if (string.IsNullOrEmpty(bossId))
+        {
+            return false;
+        }
+        if (DefeatedBosses.Contains(bossId))
+        {
+            return true;
+        }
+        if (string.Equals(bossId, "mor_gul", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(bossId, "morgul", StringComparison.OrdinalIgnoreCase))
+        {
+            return DefeatedBosses.Contains("mor_gul") || DefeatedBosses.Contains("morgul");
+        }
+        return false;
     }
 
     private void OnLoreCollected(string loreId)

@@ -144,6 +144,8 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
     private float _chaseRepathTimer;
     private float? _pendingFacingAngle;
+    private float _stunTimer;
+    private Vector3 _knockbackVelocity;
 
     public override void _Ready()
     {
@@ -558,6 +560,22 @@ public partial class HeroController : CharacterBody3D, IDamageable
                 Velocity = new Vector3(0.0f, Velocity.Y, 0.0f);
             }
             return;
+        }
+
+        // Handle stun / knockback (e.g., BossHorn Shield Bash)
+        if (_stunTimer > 0.0f)
+        {
+            _stunTimer = Mathf.Max(0.0f, _stunTimer - dt);
+            _knockbackVelocity = _knockbackVelocity.MoveToward(Vector3.Zero, 24.0f * dt);
+            Velocity = new Vector3(_knockbackVelocity.X, Velocity.Y, _knockbackVelocity.Z);
+            ApplyGravity(delta);
+            MoveAndSlide();
+            return;
+        }
+
+        if (_knockbackVelocity.LengthSquared() > 0.01f)
+        {
+            _knockbackVelocity = _knockbackVelocity.MoveToward(Vector3.Zero, 28.0f * dt);
         }
 
         // Handle cast lock (e.g. executing stationary melee cleave)
@@ -1452,6 +1470,27 @@ public partial class HeroController : CharacterBody3D, IDamageable
         Core.AudioManager.Instance?.PlaySfx("sfx_levelup");
     }
 
+    public void ApplyStunAndKnockback(float stunSeconds, Vector3 knockbackVelocity)
+    {
+        if (IsDead || (_healthComponent != null && _healthComponent.IsInvulnerable))
+        {
+            return;
+        }
+
+        if (stunSeconds > 0.0f)
+        {
+            _stunTimer = Mathf.Max(_stunTimer, stunSeconds);
+            _isNavigating = false;
+            _isHoldingLmb = false;
+        }
+
+        knockbackVelocity.Y = 0.0f;
+        if (knockbackVelocity.LengthSquared() > 0.01f)
+        {
+            _knockbackVelocity = knockbackVelocity;
+        }
+    }
+
     public void TakeDamage(float amount)
     {
         TakeDamage(amount, DamageType.Physical);
@@ -1485,6 +1524,8 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _isDashing = false;
         _dashTimeRemaining = 0.0f;
         _castLockTimer = 0.0f;
+        _stunTimer = 0.0f;
+        _knockbackVelocity = Vector3.Zero;
         _warcryTimer = 0.0f;
         _statsComponent?.SetTemporaryBuffs(0.0f, 0.0f);
         _pendingFacingAngle = null;
@@ -1512,6 +1553,8 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _dashTimeRemaining = 0.0f;
         _invulnerableTimeRemaining = 0.0f;
         _castLockTimer = 0.0f;
+        _stunTimer = 0.0f;
+        _knockbackVelocity = Vector3.Zero;
         _cooldownRmbTimer = 0.0f;
         _cooldownQTimer = 0.0f;
         _cooldownWTimer = 0.0f;

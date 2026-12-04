@@ -56,6 +56,20 @@ public partial class DebugCombatUI : CanvasLayer
     private ProgressBar _targetHealthBar = null!;
     private Label _targetHealthLabel = null!;
 
+    // Boss HUD Bar
+    private PanelContainer? _bossPanel;
+    private Label? _bossNameLabel;
+    private Label? _bossTitleLabel;
+    private Label? _bossPhaseLabel;
+    private ProgressBar? _bossHealthBar;
+    private Label? _bossHealthLabel;
+
+    public bool IsBossBarVisible => _bossPanel != null && _bossPanel.Visible;
+    public string BossBarNameText => _bossNameLabel?.Text ?? "";
+    public string BossBarPhaseText => _bossPhaseLabel?.Text ?? "";
+    public double BossBarValue => _bossHealthBar?.Value ?? 0.0;
+    public double BossBarMax => _bossHealthBar?.MaxValue ?? 0.0;
+
     // Pause Overlay
     private Control _pauseOverlay = null!;
     private Label _pauseSubtitle = null!;
@@ -322,6 +336,149 @@ public partial class DebugCombatUI : CanvasLayer
             _musicSlider = AddVolumeSliderRow(settingsVBox, "Music Vol", audio?.MusicVolume ?? 0.70f, OnMusicVolumeChanged);
             _sfxSlider = AddVolumeSliderRow(settingsVBox, "SFX Vol", audio?.SfxVolume ?? 0.85f, OnSfxVolumeChanged);
         }
+
+        BuildBossHudPanel();
+    }
+
+    private void BuildBossHudPanel()
+    {
+        var rootCtrl = GetNodeOrNull<Control>("Control");
+        if (rootCtrl == null)
+        {
+            return;
+        }
+
+        var panelStyle = new StyleBoxFlat
+        {
+            BgColor = new Color(0.055f, 0.050f, 0.068f, 0.94f),
+            BorderWidthLeft = 2,
+            BorderWidthTop = 2,
+            BorderWidthRight = 2,
+            BorderWidthBottom = 2,
+            BorderColor = new Color(0.78f, 0.58f, 0.25f, 0.95f),
+            CornerRadiusTopLeft = 6,
+            CornerRadiusTopRight = 6,
+            CornerRadiusBottomLeft = 6,
+            CornerRadiusBottomRight = 6,
+            ContentMarginLeft = 14.0f,
+            ContentMarginRight = 14.0f,
+            ContentMarginTop = 8.0f,
+            ContentMarginBottom = 10.0f
+        };
+
+        _bossPanel = new PanelContainer
+        {
+            Name = "BossPanel",
+            Visible = false,
+            AnchorLeft = 0.5f,
+            AnchorRight = 0.5f,
+            OffsetLeft = -270.0f,
+            OffsetRight = 270.0f,
+            OffsetTop = 12.0f,
+            OffsetBottom = 94.0f,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bossPanel.AddThemeStyleboxOverride("panel", panelStyle);
+
+        var vbox = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        vbox.AddThemeConstantOverride("separation", 5);
+        _bossPanel.AddChild(vbox);
+
+        var headerRow = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        headerRow.AddThemeConstantOverride("separation", 10);
+        vbox.AddChild(headerRow);
+
+        var titleBox = new HBoxContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        titleBox.AddThemeConstantOverride("separation", 8);
+        headerRow.AddChild(titleBox);
+
+        _bossNameLabel = new Label
+        {
+            Name = "BossNameLabel",
+            Text = "HORN",
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bossNameLabel.AddThemeFontSizeOverride("font_size", 17);
+        _bossNameLabel.AddThemeColorOverride("font_color", new Color(0.96f, 0.82f, 0.46f, 1.0f));
+        titleBox.AddChild(_bossNameLabel);
+
+        _bossTitleLabel = new Label
+        {
+            Name = "BossTitleLabel",
+            Text = "Keeper of Graves",
+            VerticalAlignment = VerticalAlignment.Bottom,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bossTitleLabel.AddThemeFontSizeOverride("font_size", 12);
+        _bossTitleLabel.AddThemeColorOverride("font_color", new Color(0.78f, 0.75f, 0.72f, 0.92f));
+        titleBox.AddChild(_bossTitleLabel);
+
+        _bossPhaseLabel = new Label
+        {
+            Name = "BossPhaseLabel",
+            Text = "PHASE I",
+            HorizontalAlignment = HorizontalAlignment.Right,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bossPhaseLabel.AddThemeFontSizeOverride("font_size", 12);
+        _bossPhaseLabel.AddThemeColorOverride("font_color", new Color(0.95f, 0.78f, 0.36f, 1.0f));
+        headerRow.AddChild(_bossPhaseLabel);
+
+        var barBg = new StyleBoxFlat
+        {
+            BgColor = new Color(0.10f, 0.04f, 0.05f, 0.95f),
+            BorderWidthLeft = 1,
+            BorderWidthTop = 1,
+            BorderWidthRight = 1,
+            BorderWidthBottom = 1,
+            BorderColor = new Color(0.55f, 0.40f, 0.22f, 0.90f),
+            CornerRadiusTopLeft = 4,
+            CornerRadiusTopRight = 4,
+            CornerRadiusBottomLeft = 4,
+            CornerRadiusBottomRight = 4
+        };
+
+        var barFill = new StyleBoxFlat
+        {
+            BgColor = new Color(0.78f, 0.14f, 0.16f, 1.0f),
+            CornerRadiusTopLeft = 3,
+            CornerRadiusTopRight = 3,
+            CornerRadiusBottomLeft = 3,
+            CornerRadiusBottomRight = 3
+        };
+
+        _bossHealthBar = new ProgressBar
+        {
+            Name = "BossHealthBar",
+            CustomMinimumSize = new Vector2(0, 22),
+            ShowPercentage = false,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bossHealthBar.AddThemeStyleboxOverride("background", barBg);
+        _bossHealthBar.AddThemeStyleboxOverride("fill", barFill);
+        vbox.AddChild(_bossHealthBar);
+
+        _bossHealthLabel = new Label
+        {
+            Name = "BossHealthLabel",
+            Text = "950 / 950",
+            AnchorRight = 1.0f,
+            AnchorBottom = 1.0f,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bossHealthLabel.AddThemeFontSizeOverride("font_size", 12);
+        _bossHealthLabel.AddThemeColorOverride("font_color", new Color(0.96f, 0.94f, 0.90f, 1.0f));
+        _bossHealthLabel.AddThemeColorOverride("font_outline_color", Colors.Black);
+        _bossHealthLabel.AddThemeConstantOverride("outline_size", 2);
+        _bossHealthBar.AddChild(_bossHealthLabel);
+
+        rootCtrl.AddChild(_bossPanel);
     }
 
     private static (Button Btn, ColorRect CdFill, Label StateLabel) CreateSkillSlotButton(
@@ -898,6 +1055,7 @@ public partial class DebugCombatUI : CanvasLayer
         }
 
         SyncLootLabelDisplay();
+        ProcessBossFrame();
 
         if (_hero == null)
         {
@@ -1129,12 +1287,68 @@ public partial class DebugCombatUI : CanvasLayer
         UpdateTargetPanelDisplay(health!);
     }
 
+    private void ProcessBossFrame()
+    {
+        if (_bossPanel == null || _bossHealthBar == null || _bossNameLabel == null ||
+            _bossTitleLabel == null || _bossPhaseLabel == null || _bossHealthLabel == null)
+        {
+            return;
+        }
+
+        BossController? activeBoss = null;
+        HealthComponent? bossHealth = null;
+
+        foreach (Node node in GetTree().GetNodesInGroup("Bosses"))
+        {
+            if (node is BossController boss && IsInstanceValid(boss) && boss.IsEngaged)
+            {
+                var hp = boss.GetParent()?.GetNodeOrNull<HealthComponent>("HealthComponent");
+                if (hp != null && !hp.IsDead)
+                {
+                    activeBoss = boss;
+                    bossHealth = hp;
+                    break;
+                }
+            }
+        }
+
+        if (activeBoss == null || bossHealth == null)
+        {
+            _bossPanel.Visible = false;
+            return;
+        }
+
+        _bossPanel.Visible = true;
+        _bossNameLabel.Text = activeBoss.BossDisplayName.ToUpperInvariant();
+        _bossTitleLabel.Text = activeBoss.BossTitle;
+
+        bool phase2 = activeBoss.CurrentPhase >= 2;
+        _bossPhaseLabel.Text = phase2 ? "PHASE II" : "PHASE I";
+        _bossPhaseLabel.AddThemeColorOverride(
+            "font_color",
+            phase2 ? new Color(1.0f, 0.36f, 0.22f, 1.0f) : new Color(0.95f, 0.78f, 0.36f, 1.0f));
+
+        _bossHealthBar.MaxValue = bossHealth.MaxHealth;
+        _bossHealthBar.Value = bossHealth.CurrentHealth;
+        _bossHealthLabel.Text = $"{Mathf.CeilToInt(bossHealth.CurrentHealth)} / {Mathf.CeilToInt(bossHealth.MaxHealth)} HP";
+    }
+
     private void UpdateTargetPanelDisplay(HealthComponent health)
     {
         if (_hero == null || _currentTarget == null)
         {
             return;
         }
+
+        bool bossBarVisible = _bossPanel != null && _bossPanel.Visible;
+        if (bossBarVisible && _currentTarget.GetNodeOrNull<BossController>("BossController") != null)
+        {
+            _targetPanel.Visible = false;
+            return;
+        }
+
+        _targetPanel.OffsetTop = bossBarVisible ? 104.0f : 14.0f;
+        _targetPanel.OffsetBottom = bossBarVisible ? 172.0f : 82.0f;
 
         _targetPanel.Visible = true;
         _targetHealthBar.MaxValue = health.MaxHealth;
@@ -1144,7 +1358,9 @@ public partial class DebugCombatUI : CanvasLayer
         int hitsLeft = Mathf.CeilToInt(health.CurrentHealth / heroDmg);
         string hitWord = hitsLeft == 1 ? "hit" : "hits";
 
-        _targetNameLabel.Text = _currentTarget is DummyEnemy ? "Training Dummy" : _currentTarget.Name.ToString();
+        _targetNameLabel.Text = _currentTarget is DummyEnemy dummy
+            ? dummy.GetEffectiveDisplayName()
+            : _currentTarget.Name.ToString();
         _targetHealthLabel.Text = $"{Mathf.CeilToInt(health.CurrentHealth)} / {Mathf.CeilToInt(health.MaxHealth)} HP  ({hitsLeft} {hitWord})";
     }
 

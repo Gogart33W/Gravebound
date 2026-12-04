@@ -1,0 +1,88 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/DummyEnemy.cs" id="1_dummy"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.cs" id="2_health"]
+[ext_resource type="Resource" path="res://data/loot/catacombs_loot.tres" id="3_loot"]
+[ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Mage.glb" id="6_model"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Staff.gltf" id="7_staff"]
+[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="8_ai"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mage"]
+radius = 0.44
+height = 1.9
+
+[node name="NecromancerMage" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_dummy")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант-Маг"
+XpReward = 75
+GoldDropMin = 15
+GoldDropMax = 28
+Armor = 6.0
+DropTable = ExtResource("3_loot")
+WorldItemScene = ExtResource("4_world_item")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+EyeGlowColor = Color(0.75, 0.25, 1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_mage")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.55
+target_desired_distance = 0.5
+
+[node name="CharacterModel" parent="." instance=ExtResource("6_model")]
+transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 0, 0, 0)
+
+[node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.r"
+bone_idx = 13
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+
+[node name="Staff" parent="Slot_MainHand" instance=ExtResource("7_staff")]
+
+[node name="StaffLight" type="OmniLight3D" parent="Slot_MainHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+light_color = Color(0.68, 0.24, 1, 1)
+light_energy = 1.4
+omni_range = 3.2
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 130.0
+
+[node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+EnemyName = "Некромант-Маг"
+
+[node name="EnemyAI" type="Node" parent="."]
+script = ExtResource("8_ai")
+AggroRange = 12.5
+LeashRange = 20.0
+AttackRange = 11.5
+MoveSpeed = 2.9
+AttackDamage = 19.0
+AttackCooldown = 2.0
+IsRanged = true
+PreferredRange = 9.0
+KiteDistance = 4.0
+ProjectileSpeed = 11.0
+ProjectileDamageType = 1
+ProjectileColor = Color(0.65, 0.22, 1, 1)
+ProjectileIsArrow = false
+IdleAnim = "Idle"
+WalkAnim = "Walking_A"
+AttackAnim = "Spellcast_Shoot"
+HitAnim = "Hit_A"
+DeathAnim = "Death_A"

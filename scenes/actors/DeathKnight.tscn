@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/DummyEnemy.cs" id="1_dummy"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.cs" id="2_health"]
+[ext_resource type="Resource" path="res://data/loot/necropolis_loot.tres" id="3_loot"]
+[ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="6_char_model"]
+[ext_resource type="PackedScene" path="res://assets/models/equipment/helmets/helmet_skull.fbx" id="7_helmet"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualClaymore.tscn" id="8_claymore"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualShieldCeltic.tscn" id="9_shield"]
+[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="10_ai"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dk"]
+radius = 0.50
+height = 1.98
+
+[node name="DeathKnight" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_dummy")
+ResetsOnDeath = false
+EnemyTypeId = "death_knight"
+DisplayName = "Лицар Смерті"
+XpReward = 150
+GoldDropMin = 30
+GoldDropMax = 55
+Armor = 32.0
+CanHitStagger = false
+DropTable = ExtResource("3_loot")
+WorldItemScene = ExtResource("4_world_item")
+IdleAnimName = "Idle_Shield"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "Sword_Regular_A"
+HitAnimName = "Hit_Chest"
+DeathAnimName = "Death01"
+ArmorTint = Color(0.18, 0.14, 0.24, 1)
+EyeGlowColor = Color(1, 0.3, 0.08, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0)
+shape = SubResource("CapsuleShape3D_dk")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.55
+
+[node name="CharacterModel" parent="." instance=ExtResource("6_char_model")]
+transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, 0, 0, 0)
+
+[node name="Slot_Head" type="BoneAttachment3D" parent="."]
+bone_name = "Head"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Helmet" parent="Slot_Head" instance=ExtResource("7_helmet")]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0, 0.13, 0.012)
+
+[node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
+bone_name = "hand_r"
+bone_idx = 34
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Claymore" parent="Slot_MainHand" instance=ExtResource("8_claymore")]
+
+[node name="Slot_OffHand" type="BoneAttachment3D" parent="."]
+bone_name = "hand_l"
+bone_idx = 10
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Shield" parent="Slot_OffHand" instance=ExtResource("9_shield")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CharacterModel")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 360.0
+
+[node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+EnemyName = "Лицар Смерті"
+
+[node name="EnemyAI" type="Node" parent="."]
+script = ExtResource("10_ai")
+AggroRange = 11.0
+LeashRange = 20.0
+AttackRange = 2.3
+MoveSpeed = 3.3
+AttackDamage = 34.0
+AttackCooldown = 1.45
+IdleAnim = "Idle_Shield"
+WalkAnim = "Jog_Fwd"
+AttackAnim = "Sword_Regular_A"
+HitAnim = "Hit_Chest"
+DeathAnim = "Death01"

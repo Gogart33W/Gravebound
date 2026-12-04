@@ -1,0 +1,103 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/DummyEnemy.cs" id="1_dummy"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.cs" id="2_health"]
+[ext_resource type="Resource" path="res://data/loot/boss_horn_loot.tres" id="3_loot"]
+[ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="6_char_model"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualHelmetGreathelm.tscn" id="7_helmet"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualClaymore.tscn" id="8_claymore"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualShieldHeater.tscn" id="9_shield"]
+[ext_resource type="Script" path="res://scripts/actors/BossController.cs" id="10_boss"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_horn"]
+radius = 0.60
+height = 2.45
+
+[node name="BossHorn" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_dummy")
+ResetsOnDeath = false
+EnemyTypeId = "horn"
+DisplayName = "Хорн, Хранитель Могил"
+IsBoss = true
+XpReward = 450
+GoldDropMin = 120
+GoldDropMax = 180
+Armor = 24.0
+CanHitStagger = false
+DropTable = ExtResource("3_loot")
+WorldItemScene = ExtResource("4_world_item")
+IdleAnimName = "Idle_Shield"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "Sword_Regular_A"
+HitAnimName = "Hit_Chest"
+DeathAnimName = "Death01"
+ArmorTint = Color(0.64, 0.48, 0.18, 1)
+EyeGlowColor = Color(1, 0.56, 0.12, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+shape = SubResource("CapsuleShape3D_horn")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.7
+target_desired_distance = 0.65
+
+[node name="CharacterModel" parent="." instance=ExtResource("6_char_model")]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, 0, 0, 0)
+
+[node name="Slot_Head" type="BoneAttachment3D" parent="."]
+bone_name = "Head"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Helmet" parent="Slot_Head" instance=ExtResource("7_helmet")]
+
+[node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
+bone_name = "hand_r"
+bone_idx = 34
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Claymore" parent="Slot_MainHand" instance=ExtResource("8_claymore")]
+
+[node name="Slot_OffHand" type="BoneAttachment3D" parent="."]
+bone_name = "hand_l"
+bone_idx = 10
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Shield" parent="Slot_OffHand" instance=ExtResource("9_shield")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CharacterModel")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 950.0
+
+[node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
+EnemyName = "Хорн, Хранитель Могил"
+
+[node name="BossController" type="Node" parent="."]
+script = ExtResource("10_boss")
+BossId = "horn"
+BossDisplayName = "Horn"
+BossTitle = "Keeper of Graves"
+Archetype = 0
+Phase2HpThreshold = 0.5
+AggroRange = 13.5
+ArenaRadius = 13.0
+MoveSpeedPhase1 = 3.2
+MoveSpeedPhase2 = 4.2
+AttackRange = 2.5
+AttackDamage = 28.0
+AttackCooldownPhase1 = 1.6
+AttackCooldownPhase2 = 1.15
+AddScenePath = "res://scenes/actors/SkeletonWarrior.tscn"
+AddSummonCount = 2

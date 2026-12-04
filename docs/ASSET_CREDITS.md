@@ -15,3 +15,9 @@
 | Dark Forest Theme | cynicmusic | https://opengameart.org/content/dark-forest-theme | CC0 | The Ashgraves music (`assets/audio/music/mus_ashgraves.ogg`) |
 | Dungeon Ambience | yd | https://opengameart.org/content/dungeon-ambience | CC0 | The Lost Catacombs music (`assets/audio/music/mus_catacombs.ogg`) |
 | Dark Cavern Ambient | Paul Wortmann | https://opengameart.org/content/dark-cavern-ambient | CC0 | The Obsidian Necropolis music (`assets/audio/music/mus_necropolis.ogg`) |
+| KayKit - Character Pack: Skeletons (1.0) | Kay Lousberg (KayKit) | https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0 | CC0 | Skeleton Warrior/Mage/Rogue/Minion models, weapons, shields, crossbow, arrow, staff & animations (`assets/models/enemies/`) |
+| KayKit - Dungeon Remastered (1.0) | Kay Lousberg (KayKit) | https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0 | CC0 | Dungeon walls, pillars, arches, torches, chests, banners & spike traps (`assets/models/environment/dungeon/`) |
+| Graveyard Kit (5.0) | Kenney | https://kenney.nl/assets/graveyard-kit | CC0 | Tombstones, crypts, iron fences, obelisk pillars, altars, braziers & dead trees (`assets/models/environment/graveyard/`) |
+| Castle Kit (2.0) | Kenney | https://kenney.nl/assets/castle-kit | CC0 | Fortress walls, gates, towers, bridges & stone stairs (`assets/models/environment/castle/`) |
+| Fantasy Town Kit (2.0) | Kenney | https://kenney.nl/assets/fantasy-town-kit | CC0 | Town walls, roofs, market stalls, carts, lanterns & fountains (`assets/models/environment/town/`) |
+

@@ -1,0 +1,91 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/DummyEnemy.cs" id="1_dummy"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.cs" id="2_health"]
+[ext_resource type="Resource" path="res://data/loot/ashgraves_loot.tres" id="3_loot"]
+[ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Rogue.glb" id="6_model"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Crossbow.gltf" id="7_crossbow"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Quiver.gltf" id="8_quiver"]
+[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="9_ai"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_archer"]
+radius = 0.42
+height = 1.8
+
+[node name="SkeletonArcher" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_dummy")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 40
+GoldDropMin = 6
+GoldDropMax = 15
+Armor = 2.0
+DropTable = ExtResource("3_loot")
+WorldItemScene = ExtResource("4_world_item")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "1H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_archer")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.55
+target_desired_distance = 0.5
+
+[node name="CharacterModel" parent="." instance=ExtResource("6_model")]
+transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, 0, 0, 0)
+
+[node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.r"
+bone_idx = 13
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+
+[node name="Crossbow" parent="Slot_MainHand" instance=ExtResource("7_crossbow")]
+
+[node name="Slot_Chest" type="BoneAttachment3D" parent="."]
+bone_name = "chest"
+bone_idx = 3
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+
+[node name="Quiver" parent="Slot_Chest" instance=ExtResource("8_quiver")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.18)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 75.0
+
+[node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+EnemyName = "Скелет-Лучник"
+
+[node name="EnemyAI" type="Node" parent="."]
+script = ExtResource("9_ai")
+AggroRange = 12.0
+LeashRange = 20.0
+AttackRange = 10.5
+MoveSpeed = 3.1
+AttackDamage = 10.0
+AttackCooldown = 1.75
+IsRanged = true
+PreferredRange = 8.5
+KiteDistance = 3.5
+ProjectileSpeed = 14.0
+ProjectileDamageType = 0
+ProjectileColor = Color(0.95, 0.88, 0.65, 1)
+ProjectileIsArrow = true
+IdleAnim = "Idle"
+WalkAnim = "Walking_A"
+AttackAnim = "1H_Ranged_Shoot"
+HitAnim = "Hit_A"
+DeathAnim = "Death_A"
