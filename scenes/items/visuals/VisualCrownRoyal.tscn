@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://assets/models/equipment/helmets/crown_royal.fbx" id="1_model"]
 
 [node name="VisualCrownRoyal" type="Node3D"]
+metadata/surf_0_roughness = 0.65
+metadata/surf_1_metallic = 0.94
+metadata/surf_1_roughness = 0.24
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
-transform = Transform3D(0.24, 0, 0, 0, 0.2348, 0.0499, 0, -0.0499, 0.2348, 0, 0.12, -0.01)
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 0.0, 0.168, 0.015)

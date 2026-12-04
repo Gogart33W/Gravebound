@@ -11,6 +11,7 @@ public partial class ItemData : Resource
     [Export] public ItemType Type { get; set; } = ItemType.MainHand;
     [Export] public Texture2D? Icon { get; set; }
     [Export] public PackedScene? WorldVisual { get; set; }
+    [Export] public PackedScene? GroundVisual { get; set; }
     [Export] public Godot.Collections.Dictionary<string, float> StatModifiers { get; set; } = new();
     [Export] public string Description { get; set; } = "";
 }

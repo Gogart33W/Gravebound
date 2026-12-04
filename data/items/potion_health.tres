@@ -12,6 +12,7 @@ Rarity = 0
 Type = 10
 Icon = ExtResource("3_icon")
 WorldVisual = ExtResource("2_visual")
+GroundVisual = ExtResource("2_visual")
 StatModifiers = {
 "heal_amount": 50.0
 }

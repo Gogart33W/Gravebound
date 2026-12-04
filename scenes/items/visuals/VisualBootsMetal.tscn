@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/equipment/modular_outfits/Male_Ranger_Feet_Boots.gltf" id="1_boots"]
 
 [node name="VisualBootsMetal" type="Node3D"]
-metadata/armor_tint = Color(0.75, 0.78, 0.84, 1)
-metadata/armor_metallic = 0.85
+metadata/armor_tint = Color(0.74, 0.78, 0.84, 1)
+metadata/armor_metallic = 0.88
+metadata/armor_roughness_scale = 0.55
 
 [node name="Boots" parent="." instance=ExtResource("1_boots")]

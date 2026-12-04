@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" path="res://assets/models/equipment/helmets/helmet_greathelm.glb" id="1_model"]
 
 [node name="VisualHelmetGreathelm" type="Node3D"]
+metadata/hide_eyebrows = true
+metadata/hide_hair = true
+metadata/surf_0_metallic = 0.88
+metadata/surf_0_roughness = 0.30
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
-transform = Transform3D(0.185, 0, 0, 0, 0.181, 0.0384, 0, -0.0384, 0.181, 0, 0.10, -0.01)
+transform = Transform3D(0.184, 0, 0, 0, 0.184, 0, 0, 0, 0.184, 0.0, 0.130, 0.014)

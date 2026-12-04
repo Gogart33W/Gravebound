@@ -3,6 +3,18 @@
 [ext_resource type="PackedScene" path="res://assets/models/equipment/shields/shield_round.fbx" id="1_model"]
 
 [node name="VisualShieldRound" type="Node3D"]
+metadata/surf_0_albedo = Color(0.45, 0.31, 0.21, 1)
+metadata/surf_0_metallic = 0.0
+metadata/surf_0_roughness = 0.88
+metadata/surf_1_albedo = Color(0.48, 0.51, 0.56, 1)
+metadata/surf_1_metallic = 0.82
+metadata/surf_1_roughness = 0.42
+metadata/surf_2_albedo = Color(0.45, 0.31, 0.21, 1)
+metadata/surf_2_metallic = 0.0
+metadata/surf_2_roughness = 0.88
+metadata/surf_3_albedo = Color(0.48, 0.51, 0.56, 1)
+metadata/surf_3_metallic = 0.82
+metadata/surf_3_roughness = 0.42
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
-transform = Transform3D(0, 0, -0.28, -0.28, 0, 0, 0, 0.28, 0, -0.08, 0.02, 0)
+transform = Transform3D(0.0, 0.0, -0.235, -0.235, 0.0, 0.0, 0.0, 0.235, 0.0, -0.048, -0.125, 0.0)

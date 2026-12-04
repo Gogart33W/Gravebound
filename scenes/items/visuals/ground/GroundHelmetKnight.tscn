@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/equipment/helmets/helmet_knight.glb" id="1_model"]
+
+[node name="GroundHelmetKnight" type="Node3D"]
+metadata/surf_0_metallic = 0.88
+metadata/surf_0_roughness = 0.28
+metadata/surf_1_metallic = 0.85
+metadata/surf_1_roughness = 0.34
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0.20, 0.0, 0.0, 0.0, 0.20, 0.0, 0.0, 0.0, 0.20, 0.0, 0.16, 0.0)

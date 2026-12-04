@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/actors/HeroController.cs" id="1_controller"]
 [ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="2_character_model"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/items/InventoryComponent.cs" id="8_inventory"]
 [ext_resource type="Script" path="res://scripts/items/EquipmentComponent.cs" id="9_equipment"]
 [ext_resource type="Script" path="res://scripts/items/EquipmentVisuals.cs" id="10_visuals"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_arpg_anims.glb" id="11_arpg_anims"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hero"]
 radius = 0.4
@@ -25,8 +26,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("CapsuleShape3D_hero")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
-path_desired_distance = 0.6
-target_desired_distance = 0.6
+path_desired_distance = 0.25
+target_desired_distance = 0.15
 
 [node name="CharacterModel" parent="." instance=ExtResource("2_character_model")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
@@ -89,6 +90,7 @@ RunAnim = &"Jog_Fwd"
 AttackAnim = &"Sword_Regular_A"
 AnimationSource = ExtResource("4_animations")
 LocomotionSource = ExtResource("5_locomotion")
+ArpgOverrideSource = ExtResource("11_arpg_anims")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("6_health")

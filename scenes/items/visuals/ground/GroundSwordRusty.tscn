@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/equipment/weapons/sword_steel.fbx" id="1_model"]
+
+[node name="GroundSwordRusty" type="Node3D"]
+metadata/surf_0_albedo = Color(0.44, 0.30, 0.22, 1)
+metadata/surf_0_metallic = 0.55
+metadata/surf_0_roughness = 0.76
+metadata/surf_1_roughness = 0.90
+metadata/surf_2_roughness = 0.90
+metadata/surf_3_albedo = Color(0.50, 0.36, 0.27, 1)
+metadata/surf_3_metallic = 0.55
+metadata/surf_3_roughness = 0.76
+metadata/surf_4_albedo = Color(0.28, 0.24, 0.22, 1)
+metadata/surf_4_metallic = 0.65
+metadata/surf_4_roughness = 0.72
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0.18, 0.0, 0.0, 0.0, 0.0, -0.18, 0.0, 0.18, 0.0, 0.0, 0.03, -0.25)

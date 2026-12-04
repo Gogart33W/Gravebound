@@ -3,6 +3,16 @@
 [ext_resource type="PackedScene" path="res://assets/models/equipment/weapons/sword_steel.fbx" id="1_model"]
 
 [node name="VisualSwordSteel" type="Node3D"]
+metadata/surf_0_metallic = 0.90
+metadata/surf_0_roughness = 0.28
+metadata/surf_1_metallic = 0.0
+metadata/surf_1_roughness = 0.80
+metadata/surf_2_metallic = 0.0
+metadata/surf_2_roughness = 0.80
+metadata/surf_3_metallic = 0.90
+metadata/surf_3_roughness = 0.28
+metadata/surf_4_metallic = 0.90
+metadata/surf_4_roughness = 0.28
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
-transform = Transform3D(0.171, 0.056, 0, 0, 0, -0.18, -0.056, 0.171, 0, 0, 0.01, -0.02)
+transform = Transform3D(0.0, -0.0028, 0.19, 0.1843, 0.0462, 0.0007, -0.0462, 0.1843, 0.0027, -0.018, 0.088, 0.008)

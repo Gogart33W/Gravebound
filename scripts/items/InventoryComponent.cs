@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Godot;
 
 namespace Gravebound.Items;
@@ -5,6 +7,109 @@ namespace Gravebound.Items;
 [GlobalClass]
 public partial class InventoryComponent : Node
 {
+    public sealed class InventoryState<T> where T : class
+    {
+        private readonly List<T?> _slots = new();
+        private int _capacity;
+
+        public int Capacity
+        {
+            get => _capacity;
+            set
+            {
+                _capacity = Math.Max(0, value);
+                EnsureSlots();
+            }
+        }
+
+        public InventoryState(int capacity = 40)
+        {
+            _capacity = Math.Max(0, capacity);
+            EnsureSlots();
+        }
+
+        public void EnsureSlots()
+        {
+            while (_slots.Count < _capacity)
+            {
+                _slots.Add(null);
+            }
+        }
+
+        public T? GetItem(int slot)
+        {
+            EnsureSlots();
+            if (slot >= 0 && slot < _slots.Count)
+            {
+                return _slots[slot];
+            }
+            return null;
+        }
+
+        public int FindFirstEmptySlot()
+        {
+            EnsureSlots();
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                if (_slots[i] == null)
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        public int TryAddItem(T? item)
+        {
+            if (item == null)
+            {
+                return -1;
+            }
+
+            int slot = FindFirstEmptySlot();
+            if (slot == -1)
+            {
+                return -1;
+            }
+
+            _slots[slot] = item;
+            return slot;
+        }
+
+        public bool SetItem(int slot, T? item)
+        {
+            EnsureSlots();
+            if (slot < 0 || slot >= _slots.Count)
+            {
+                return false;
+            }
+
+            _slots[slot] = item;
+            return true;
+        }
+
+        public T? RemoveItem(int slot)
+        {
+            EnsureSlots();
+            if (slot >= 0 && slot < _slots.Count && _slots[slot] != null)
+            {
+                var removed = _slots[slot];
+                _slots[slot] = null;
+                return removed;
+            }
+            return null;
+        }
+
+        public IReadOnlyList<T?> Slots
+        {
+            get
+            {
+                EnsureSlots();
+                return _slots;
+            }
+        }
+    }
+
     [Signal]
     public delegate void ItemAddedEventHandler(ItemData item, int slot);
 
@@ -14,9 +119,19 @@ public partial class InventoryComponent : Node
     [Signal]
     public delegate void InventoryUpdatedEventHandler();
 
-    [Export] public int Capacity { get; set; } = 40;
-
+    private readonly InventoryState<ItemData> _state = new(40);
     private readonly Godot.Collections.Array<ItemData?> _slots = new();
+
+    [Export]
+    public int Capacity
+    {
+        get => _state.Capacity;
+        set
+        {
+            _state.Capacity = value;
+            SyncGodotSlots();
+        }
+    }
 
     public override void _Ready()
     {
@@ -25,33 +140,31 @@ public partial class InventoryComponent : Node
 
     public void EnsureSlots()
     {
-        while (_slots.Count < Capacity)
+        _state.EnsureSlots();
+        SyncGodotSlots();
+    }
+
+    private void SyncGodotSlots()
+    {
+        var stateSlots = _state.Slots;
+        while (_slots.Count < stateSlots.Count)
         {
             _slots.Add(null);
+        }
+        for (int i = 0; i < stateSlots.Count; i++)
+        {
+            _slots[i] = stateSlots[i];
         }
     }
 
     public ItemData? GetItem(int slot)
     {
-        EnsureSlots();
-        if (slot >= 0 && slot < _slots.Count)
-        {
-            return _slots[slot];
-        }
-        return null;
+        return _state.GetItem(slot);
     }
 
     public int FindFirstEmptySlot()
     {
-        EnsureSlots();
-        for (int i = 0; i < _slots.Count; i++)
-        {
-            if (_slots[i] == null)
-            {
-                return i;
-            }
-        }
-        return -1;
+        return _state.FindFirstEmptySlot();
     }
 
     public bool TryAddItem(ItemData? item)
@@ -61,14 +174,14 @@ public partial class InventoryComponent : Node
             return false;
         }
 
-        int slot = FindFirstEmptySlot();
+        int slot = _state.TryAddItem(item);
         if (slot == -1)
         {
             GD.Print($"[InventoryComponent] Inventory is full! Could not add {item.ItemName}");
             return false;
         }
 
-        _slots[slot] = item;
+        SyncGodotSlots();
         EmitSignal(SignalName.ItemAdded, item, slot);
         EmitSignal(SignalName.InventoryUpdated);
         GD.Print($"[InventoryComponent] Added {item.ItemName} to slot {slot}");
@@ -77,13 +190,12 @@ public partial class InventoryComponent : Node
 
     public bool SetItem(int slot, ItemData? item)
     {
-        EnsureSlots();
-        if (slot < 0 || slot >= _slots.Count)
+        if (!_state.SetItem(slot, item))
         {
             return false;
         }
 
-        _slots[slot] = item;
+        SyncGodotSlots();
         if (item != null)
         {
             EmitSignal(SignalName.ItemAdded, item, slot);
@@ -98,14 +210,13 @@ public partial class InventoryComponent : Node
 
     public void RemoveItem(int slot)
     {
-        EnsureSlots();
-        if (slot >= 0 && slot < _slots.Count && _slots[slot] != null)
+        var item = _state.RemoveItem(slot);
+        if (item != null)
         {
-            var item = _slots[slot];
-            _slots[slot] = null;
+            SyncGodotSlots();
             EmitSignal(SignalName.ItemRemoved, slot);
             EmitSignal(SignalName.InventoryUpdated);
-            GD.Print($"[InventoryComponent] Removed {item?.ItemName} from slot {slot}");
+            GD.Print($"[InventoryComponent] Removed {item.ItemName} from slot {slot}");
         }
     }
 

@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/items/ItemData.cs" id="1_item_data"]
 [ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualSwordObsidian.tscn" id="2_visual"]
 [ext_resource type="Texture2D" path="res://assets/textures/items/icon_sword_obsidian.svg" id="3_icon"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/ground/GroundSwordObsidian.tscn" id="4_ground"]
 
 [resource]
 script = ExtResource("1_item_data")
@@ -12,6 +13,7 @@ Rarity = 2
 Type = 0
 Icon = ExtResource("3_icon")
 WorldVisual = ExtResource("2_visual")
+GroundVisual = ExtResource("4_ground")
 StatModifiers = {
 "attack_power": 18.0,
 "max_health": 25.0

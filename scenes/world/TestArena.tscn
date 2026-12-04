@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=44 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/TestArena.cs" id="1_arena_script"]
 [ext_resource type="PackedScene" path="res://scenes/actors/Hero.tscn" id="2_hero_scene"]
@@ -6,68 +6,160 @@
 [ext_resource type="PackedScene" path="res://scenes/actors/DummyEnemy.tscn" id="4_dummy_scene"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DebugCombatUI.tscn" id="5_debug_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="6_inventory_ui"]
+[ext_resource type="Material" path="res://assets/materials/mat_arena_floor.tres" id="7_mat_floor"]
+[ext_resource type="Material" path="res://assets/materials/mat_arena_stone.tres" id="8_mat_stone"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/BrazierFlame.tscn" id="9_brazier"]
+[ext_resource type="PackedScene" path="res://assets/models/equipment/helmets/helmet_skull.fbx" id="10_skull"]
+[ext_resource type="Material" path="res://assets/materials/mat_skull_bone.tres" id="11_mat_skull"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_arena"]
+vertices = PackedVector3Array(-2.5, 0.5, -20.25, 0.25, 0.5, -20.5, 0.25, 0.5, -29.5, -12.25, 0.5, -10.5, -7.75, 0.5, -10.5, -2.5, 0.5, -15.75, -29.5, 0.5, -29.5, -29.5, 0.5, -8, -12.5, 0.5, -8, 2.75, 0.5, -20.25, 2.75, 0.5, -16, 5, 0.5, -14, 11.5, 0.5, -14, 29.5, 0.5, -12, 29.5, 0.5, -29.5, 11.75, 0.5, -12, -1.5, 4.5, -19.5, -1.5, 4.5, -16.5, 1.5, 4.5, -16.5, 1.5, 4.5, -19.5, -1.25, 0.5, -19.25, -1.25, 0.5, -16.5, 1.5, 0.5, -16.5, 1.5, 0.5, -19.25, 4.5, 0.5, -13.75, 2.25, 0.5, -15.25, 4.75, 0.5, -9.75, -2.25, 0.5, -15.25, -7.25, 0.5, -5.75, -4, 0.5, 7, 10, 0.5, 8.25, 10, 0.5, 2.75, -7.25, 0.5, -10.25, -3.75, 0.5, 8.5, -8.75, 0.5, -5.25, -8.5, 0.5, 7, 10.75, 0.5, 2.5, 10.5, 0.5, -9.75, 5.5, 3.5, -13, 5.5, 3.5, -11, 10.5, 3.5, -11, 10.5, 3.5, -13, 5.75, 0.5, -12.75, 5.75, 0.5, -11, 10.5, 0.5, -11, 10.5, 0.5, -12.75, 14, 0.5, 2.5, 11.75, 0.5, -10.25, 14.25, 0.5, 4.25, 29.5, 0.5, 4, -11.5, 3.5, -9.5, -11.5, 3.5, -6.5, -8.5, 3.5, -6.5, -8.5, 3.5, -9.5, -11.25, 0.5, -9.25, -11.25, 0.5, -6.5, -8.5, 0.5, -6.5, -8.5, 0.5, -9.25, -10, 0.5, 7.25, -12.25, 0.5, -5.25, -10, 0.5, 9.25, -29.5, 0.5, 9.25, 11, 3.5, 3.5, 11, 3.5, 8.5, 13, 3.5, 8.5, 13, 3.5, 3.5, 11.25, 0.5, 3.75, 11.25, 0.5, 8.5, 13, 0.5, 8.5, 13, 0.5, 3.75, 14.25, 0.5, 7.75, 29.5, 0.5, 8, 14.25, 0.5, 9.25, 13.75, 0.5, 9.75, 12, 0.5, 29.5, 29.5, 0.5, 29.5, 12, 0.5, 9.75, -9, 3.5, 8, -9, 3.5, 12, -5, 3.5, 12, -5, 3.5, 8, -8.75, 0.5, 8.25, -8.75, 0.5, 12, -5, 0.5, 12, -5, 0.5, 8.25, 10.25, 0.5, 9.75, -3.75, 0.5, 12.75, -4.25, 0.5, 13.25, -5.75, 0.5, 13.25, -5.5, 0.5, 29.5, -29.5, 0.5, 11, -10, 0.5, 11, -8.5, 0.5, 29.5, -8.25, 0.5, 13.25, -10, 0.5, 13, -29.5, 0.5, 29.5)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 5), PackedInt32Array(5, 3, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 7), PackedInt32Array(2, 7, 6), PackedInt32Array(3, 8, 7), PackedInt32Array(10, 9, 11), PackedInt32Array(11, 9, 12), PackedInt32Array(9, 1, 2), PackedInt32Array(9, 2, 12), PackedInt32Array(12, 2, 13), PackedInt32Array(13, 2, 14), PackedInt32Array(13, 15, 12), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 17), PackedInt32Array(23, 22, 20), PackedInt32Array(20, 22, 21), PackedInt32Array(24, 25, 11), PackedInt32Array(11, 25, 10), PackedInt32Array(27, 26, 28), PackedInt32Array(28, 26, 29), PackedInt32Array(29, 26, 31), PackedInt32Array(29, 31, 30), PackedInt32Array(24, 26, 25), PackedInt32Array(25, 26, 27), PackedInt32Array(27, 32, 5), PackedInt32Array(5, 32, 4), PackedInt32Array(30, 33, 29), PackedInt32Array(34, 28, 35), PackedInt32Array(35, 28, 29), PackedInt32Array(28, 32, 27), PackedInt32Array(36, 31, 37), PackedInt32Array(37, 31, 26), PackedInt32Array(41, 40, 38), PackedInt32Array(38, 40, 39), PackedInt32Array(45, 44, 42), PackedInt32Array(42, 44, 43), PackedInt32Array(37, 47, 36), PackedInt32Array(36, 47, 46), PackedInt32Array(49, 48, 46), PackedInt32Array(47, 15, 46), PackedInt32Array(46, 15, 13), PackedInt32Array(46, 13, 49), PackedInt32Array(53, 52, 50), PackedInt32Array(50, 52, 51), PackedInt32Array(57, 56, 54), PackedInt32Array(54, 56, 55), PackedInt32Array(35, 58, 34), PackedInt32Array(34, 58, 59), PackedInt32Array(7, 8, 59), PackedInt32Array(58, 60, 59), PackedInt32Array(59, 60, 61), PackedInt32Array(59, 61, 7), PackedInt32Array(65, 64, 62), PackedInt32Array(62, 64, 63), PackedInt32Array(69, 68, 66), PackedInt32Array(66, 68, 67), PackedInt32Array(48, 49, 70), PackedInt32Array(70, 49, 71), PackedInt32Array(72, 70, 71), PackedInt32Array(72, 71, 73), PackedInt32Array(73, 71, 75), PackedInt32Array(73, 75, 74), PackedInt32Array(74, 76, 73), PackedInt32Array(80, 79, 77), PackedInt32Array(77, 79, 78), PackedInt32Array(84, 83, 81), PackedInt32Array(81, 83, 82), PackedInt32Array(30, 85, 33), PackedInt32Array(33, 85, 86), PackedInt32Array(89, 88, 87), PackedInt32Array(86, 85, 87), PackedInt32Array(87, 85, 76), PackedInt32Array(87, 76, 89), PackedInt32Array(89, 76, 74), PackedInt32Array(61, 60, 90), PackedInt32Array(90, 60, 91), PackedInt32Array(93, 92, 94), PackedInt32Array(94, 92, 95), PackedInt32Array(94, 95, 90), PackedInt32Array(90, 91, 94), PackedInt32Array(93, 88, 92), PackedInt32Array(92, 88, 89)]
 geometry_parsed_geometry_type = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(60, 1, 60)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
-albedo_color = Color(0.18, 0.18, 0.2, 1)
-roughness = 0.85
-
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
-material = SubResource("StandardMaterial3D_floor")
+material = ExtResource("7_mat_floor")
 size = Vector3(60, 1, 60)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obstacle"]
-albedo_color = Color(0.32, 0.3, 0.28, 1)
-roughness = 0.9
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_obs1"]
 size = Vector3(4, 3, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_obs1"]
-material = SubResource("StandardMaterial3D_obstacle")
+material = ExtResource("8_mat_stone")
 size = Vector3(4, 3, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plinth_4x4"]
+material = ExtResource("8_mat_stone")
+size = Vector3(4.35, 0.35, 4.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cap_4x4"]
+material = ExtResource("8_mat_stone")
+size = Vector3(4.25, 0.25, 4.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_obs2"]
 size = Vector3(6, 3, 3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_obs2"]
-material = SubResource("StandardMaterial3D_obstacle")
+material = ExtResource("8_mat_stone")
 size = Vector3(6, 3, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plinth_6x3"]
+material = ExtResource("8_mat_stone")
+size = Vector3(6.35, 0.35, 3.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cap_6x3"]
+material = ExtResource("8_mat_stone")
+size = Vector3(6.25, 0.25, 3.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_obs3"]
 size = Vector3(5, 3, 5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_obs3"]
-material = SubResource("StandardMaterial3D_obstacle")
+material = ExtResource("8_mat_stone")
 size = Vector3(5, 3, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plinth_5x5"]
+material = ExtResource("8_mat_stone")
+size = Vector3(5.35, 0.35, 5.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cap_5x5"]
+material = ExtResource("8_mat_stone")
+size = Vector3(5.25, 0.25, 5.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_obs4"]
 size = Vector3(3, 3, 6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_obs4"]
-material = SubResource("StandardMaterial3D_obstacle")
+material = ExtResource("8_mat_stone")
 size = Vector3(3, 3, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plinth_3x6"]
+material = ExtResource("8_mat_stone")
+size = Vector3(3.35, 0.35, 6.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cap_3x6"]
+material = ExtResource("8_mat_stone")
+size = Vector3(3.25, 0.25, 6.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_obs5"]
 size = Vector3(4, 4, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_obs5"]
-material = SubResource("StandardMaterial3D_obstacle")
+material = ExtResource("8_mat_stone")
 size = Vector3(4, 4, 4)
 
+[sub_resource type="BoxMesh" id="BoxMesh_altar_step"]
+material = ExtResource("8_mat_stone")
+size = Vector3(5.1, 0.2, 5.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_altar_plinth"]
+material = ExtResource("8_mat_stone")
+size = Vector3(4.45, 0.4, 4.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_altar_cap"]
+material = ExtResource("8_mat_stone")
+size = Vector3(4.35, 0.3, 4.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_long_tall"]
+material = ExtResource("8_mat_stone")
+size = Vector3(48, 3.2, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_side_tall"]
+material = ExtResource("8_mat_stone")
+size = Vector3(1.4, 3.2, 48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_long_low"]
+material = ExtResource("8_mat_stone")
+size = Vector3(48, 1.15, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_side_low"]
+material = ExtResource("8_mat_stone")
+size = Vector3(1.2, 1.15, 48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bastion_pillar"]
+material = ExtResource("8_mat_stone")
+size = Vector3(2.2, 4.8, 2.2)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
+sky_top_color = Color(0.08, 0.11, 0.18, 1)
+sky_horizon_color = Color(0.19, 0.22, 0.31, 1)
+ground_bottom_color = Color(0.04, 0.04, 0.05, 1)
+ground_horizon_color = Color(0.12, 0.13, 0.18, 1)
+sun_angle_max = 18.0
+sun_curve = 0.08
+energy_multiplier = 1.25
+
+[sub_resource type="Sky" id="Sky_arena"]
+sky_material = SubResource("ProceduralSkyMaterial_arena")
+
 [sub_resource type="Environment" id="Environment_dark"]
-background_mode = 1
-background_color = Color(0.08, 0.08, 0.1, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.2, 0.2, 0.24, 1)
+background_mode = 2
+sky = SubResource("Sky_arena")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.55
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.08
+tonemap_white = 4.0
+ssao_enabled = true
+ssao_radius = 0.75
+ssao_intensity = 1.0
+ssao_power = 1.5
+ssao_detail = 0.25
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.55
+glow_strength = 0.85
+glow_bloom = 0.08
+glow_blend_mode = 1
+glow_hdr_threshold = 1.05
 fog_enabled = true
-fog_light_color = Color(0.12, 0.12, 0.15, 1)
-fog_density = 0.015
+fog_light_color = Color(0.1, 0.12, 0.17, 1)
+fog_light_energy = 0.7
+fog_density = 0.011
 
 [node name="TestArena" type="Node3D"]
 script = ExtResource("1_arena_script")
@@ -97,6 +189,17 @@ shape = SubResource("BoxShape3D_obs1")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle1"]
 mesh = SubResource("BoxMesh_obs1")
 
+[node name="Plinth" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
+mesh = SubResource("BoxMesh_plinth_4x4")
+
+[node name="Cap" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_cap_4x4")
+
+[node name="Brazier" parent="NavigationRegion3D/Obstacle1" instance=ExtResource("9_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.625, 1.3)
+
 [node name="Obstacle2" type="StaticBody3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -12)
 collision_layer = 1
@@ -107,6 +210,17 @@ shape = SubResource("BoxShape3D_obs2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle2"]
 mesh = SubResource("BoxMesh_obs2")
+
+[node name="Plinth" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
+mesh = SubResource("BoxMesh_plinth_6x3")
+
+[node name="Cap" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_cap_6x3")
+
+[node name="Brazier" parent="NavigationRegion3D/Obstacle2" instance=ExtResource("9_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.625, 0.9)
 
 [node name="Obstacle3" type="StaticBody3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, 10)
@@ -119,6 +233,17 @@ shape = SubResource("BoxShape3D_obs3")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle3"]
 mesh = SubResource("BoxMesh_obs3")
 
+[node name="Plinth" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
+mesh = SubResource("BoxMesh_plinth_5x5")
+
+[node name="Cap" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_cap_5x5")
+
+[node name="Brazier" parent="NavigationRegion3D/Obstacle3" instance=ExtResource("9_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.625, -1.8)
+
 [node name="Obstacle4" type="StaticBody3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.5, 6)
 collision_layer = 1
@@ -129,6 +254,17 @@ shape = SubResource("BoxShape3D_obs4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle4"]
 mesh = SubResource("BoxMesh_obs4")
+
+[node name="Plinth" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
+mesh = SubResource("BoxMesh_plinth_3x6")
+
+[node name="Cap" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_cap_3x6")
+
+[node name="Brazier" parent="NavigationRegion3D/Obstacle4" instance=ExtResource("9_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.625, -2.2)
 
 [node name="Obstacle5" type="StaticBody3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -18)
@@ -141,10 +277,120 @@ shape = SubResource("BoxShape3D_obs5")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle5"]
 mesh = SubResource("BoxMesh_obs5")
 
+[node name="StepBase" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9, 0)
+mesh = SubResource("BoxMesh_altar_step")
+
+[node name="Plinth" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, 0)
+mesh = SubResource("BoxMesh_altar_plinth")
+
+[node name="Cap" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("BoxMesh_altar_cap")
+
+[node name="SkullReliefLeft" parent="NavigationRegion3D/Obstacle5" instance=ExtResource("10_skull")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -1.05, 0.45, 2.02)
+
+[node name="Skull2" parent="NavigationRegion3D/Obstacle5/SkullReliefLeft" index="0"]
+material_override = ExtResource("11_mat_skull")
+
+[node name="SkullReliefRight" parent="NavigationRegion3D/Obstacle5" instance=ExtResource("10_skull")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.05, 0.45, 2.02)
+
+[node name="Skull2" parent="NavigationRegion3D/Obstacle5/SkullReliefRight" index="0"]
+material_override = ExtResource("11_mat_skull")
+
+[node name="PerimeterRuins" type="Node3D" parent="."]
+
+[node name="WallNorth" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -24)
+mesh = SubResource("BoxMesh_wall_long_tall")
+
+[node name="WallWest" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1.6, 0)
+mesh = SubResource("BoxMesh_wall_side_tall")
+
+[node name="WallSouth" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 24)
+mesh = SubResource("BoxMesh_wall_long_low")
+
+[node name="WallEast" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.575, 0)
+mesh = SubResource("BoxMesh_wall_side_low")
+
+[node name="BastionNW" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.4, -24)
+mesh = SubResource("BoxMesh_bastion_pillar")
+
+[node name="BastionNE" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.4, -24)
+mesh = SubResource("BoxMesh_bastion_pillar")
+
+[node name="BastionSW" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.4, 24)
+mesh = SubResource("BoxMesh_bastion_pillar")
+
+[node name="BastionN1" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.4, -24)
+mesh = SubResource("BoxMesh_bastion_pillar")
+
+[node name="BastionN2" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.4, -24)
+mesh = SubResource("BoxMesh_bastion_pillar")
+
+[node name="BastionW1" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.4, -12)
+mesh = SubResource("BoxMesh_bastion_pillar")
+
+[node name="BastionW2" type="MeshInstance3D" parent="PerimeterRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.4, 12)
+mesh = SubResource("BoxMesh_bastion_pillar")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 15, 0)
-light_color = Color(0.9, 0.88, 0.85, 1)
+transform = Transform3D(0.848048, -0.393807, 0.354585, 0, 0.669131, 0.743145, -0.529919, -0.630223, 0.567455, 0, 18, 0)
+light_color = Color(0.95, 0.9, 0.84, 1)
+light_energy = 1.35
 shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.8
+shadow_blur = 1.2
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 45.0
+
+[node name="RimDirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.766044, 0.301771, -0.567548, 0, 0.882948, 0.469472, 0.642788, 0.359636, -0.676377, 0, 16, 0)
+light_color = Color(0.45, 0.64, 0.96, 1)
+light_energy = 0.55
+
+[node name="BrazierLight1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 3.7, -6.7)
+light_color = Color(1, 0.56, 0.22, 1)
+light_energy = 3.2
+omni_range = 8.5
+omni_attenuation = 1.35
+
+[node name="BrazierLight2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 3.7, -11.1)
+light_color = Color(1, 0.56, 0.22, 1)
+light_energy = 3.2
+omni_range = 8.5
+omni_attenuation = 1.35
+
+[node name="BrazierLight3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 3.7, 8.2)
+light_color = Color(1, 0.56, 0.22, 1)
+light_energy = 3.2
+omni_range = 8.5
+omni_attenuation = 1.35
+
+[node name="BrazierLight4" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 3.7, 3.8)
+light_color = Color(1, 0.56, 0.22, 1)
+light_energy = 3.2
+omni_range = 8.5
+omni_attenuation = 1.35
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_dark")
@@ -171,4 +417,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
 [node name="DebugCombatUI" parent="." instance=ExtResource("5_debug_ui")]
 
 [node name="InventoryUI" parent="." instance=ExtResource("6_inventory_ui")]
-
