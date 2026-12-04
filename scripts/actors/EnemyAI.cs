@@ -94,6 +94,7 @@ public partial class EnemyAI : Node
                 if (distToHero <= AggroRange)
                 {
                     CurrentState = State.Chase;
+                    _repathTimer = 0.0f;
                 }
                 break;
 
@@ -123,6 +124,11 @@ public partial class EnemyAI : Node
 
                 Vector3 dir = nextPos - _body.GlobalPosition;
                 dir.Y = 0.0f;
+                if (dir.LengthSquared() < 0.04f)
+                {
+                    dir = _hero.GlobalPosition - _body.GlobalPosition;
+                    dir.Y = 0.0f;
+                }
                 if (dir.LengthSquared() > 0.001f)
                 {
                     dir = dir.Normalized();

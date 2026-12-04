@@ -444,6 +444,21 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         {
             cache[IdleClip] = idle;
         }
+        var walk = ExtractClipFromSource(AnimationsGltfPath, "Zombie_Walk_Fwd", isFbx: false, loop: true);
+        if (walk != null)
+        {
+            cache["Zombie_Walk_Fwd"] = walk;
+        }
+        var attack = ExtractClipFromSource(AnimationsGltfPath, "Punch_Jab", isFbx: false, loop: false);
+        if (attack != null)
+        {
+            cache["Punch_Jab"] = attack;
+        }
+        var death = ExtractClipFromSource(AnimationsGltfPath, "Death01", isFbx: false, loop: false);
+        if (death != null)
+        {
+            cache["Death01"] = death;
+        }
         var hit = ExtractClipFromSource(LocomotionFbxPath, "Rig|Hit_Chest", isFbx: true, loop: false);
         if (hit != null)
         {
