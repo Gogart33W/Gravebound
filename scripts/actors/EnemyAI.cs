@@ -201,7 +201,10 @@ public partial class EnemyAI : Node
                     _repathTimer = 0.0f;
                     break;
                 }
-                if (distToHero <= AttackRange)
+                float enterAttackRange = IsRanged && PreferredRange > 0.0f
+                    ? Mathf.Min(AttackRange, PreferredRange)
+                    : AttackRange;
+                if (distToHero <= enterAttackRange)
                 {
                     CurrentState = State.Attack;
                     MoveWithGravity(Vector3.Zero, dt);

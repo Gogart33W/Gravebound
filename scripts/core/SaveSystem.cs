@@ -78,9 +78,30 @@ public partial class SaveSystem : Node
         }
     }
 
-    public bool HasSaveFile(string path = DefaultSavePath)
+    public bool HasSaveFile() => HasSaveFile(DefaultSavePath);
+
+    public bool HasSaveFile(string path)
     {
         return FileAccess.FileExists(path);
+    }
+
+    public bool DeleteSaveFile() => DeleteSaveFile(DefaultSavePath);
+
+    public bool DeleteSaveFile(string path)
+    {
+        if (!FileAccess.FileExists(path))
+        {
+            return false;
+        }
+
+        string absPath = ProjectSettings.GlobalizePath(path);
+        Error err = DirAccess.RemoveAbsolute(absPath);
+        if (err != Error.Ok)
+        {
+            GD.PushWarning($"[SaveSystem] Failed to delete save file {absPath}: {err}");
+            return false;
+        }
+        return true;
     }
 
     public string SerializeToJson()
@@ -121,9 +142,11 @@ public partial class SaveSystem : Node
             data.CollectedLore = new List<string>(gm.CollectedLore);
             data.CollectedWorldPickups = new List<string>(gm.CollectedWorldPickups);
 
-            data.CurrentZonePath = !string.IsNullOrEmpty(GetTree()?.CurrentScene?.SceneFilePath)
-                ? GetTree()!.CurrentScene!.SceneFilePath
-                : gm.CurrentZonePath;
+            string liveScenePath = GetTree()?.CurrentScene?.SceneFilePath ?? "";
+            bool isWorldScene = !string.IsNullOrEmpty(liveScenePath) && liveScenePath.Contains("/world/");
+            data.CurrentZonePath = isWorldScene
+                ? liveScenePath
+                : (!string.IsNullOrEmpty(gm.CurrentZonePath) ? gm.CurrentZonePath : "res://scenes/world/HubOakhaven.tscn");
             data.CurrentZoneId = gm.CurrentZoneId;
         }
 
@@ -269,7 +292,7 @@ public partial class SaveSystem : Node
 
         if (willChangeScene)
         {
-            GetTree().ChangeSceneToFile(data.CurrentZonePath);
+            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, data.CurrentZonePath!);
         }
         else
         {

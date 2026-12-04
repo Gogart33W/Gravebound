@@ -21,6 +21,7 @@ public partial class MerchantNPC : Area3D, IInteractable
     [Export] public Godot.Collections.Array<string> WarePaths { get; set; } = new();
     [Export] public Texture2D? Portrait { get; set; }
     [Export] public string PortraitPath { get; set; } = "";
+    [Export] public string NpcVisualPreset { get; set; } = "";
     [Export] public float InteractRange { get; set; } = 2.6f;
 
     public string InteractPrompt => HasShop ? $"{NpcName} — Торгівля / Квести" : $"{NpcName} — Розмова";
@@ -84,6 +85,8 @@ public partial class MerchantNPC : Area3D, IInteractable
             }
         }
 
+        SetupNpcVisuals();
+
         BodyEntered += OnBodyEntered;
         BodyExited += OnBodyExited;
 
@@ -102,6 +105,269 @@ public partial class MerchantNPC : Area3D, IInteractable
         {
             QuestManager.Instance.QuestsUpdated -= UpdateQuestMarker;
         }
+    }
+
+    private string ResolveVisualPreset()
+    {
+        if (!string.IsNullOrWhiteSpace(NpcVisualPreset))
+        {
+            return NpcVisualPreset.ToLowerInvariant();
+        }
+        string n = $"{Name} {NpcName}".ToLowerInvariant();
+        if (n.Contains("olgerd") || n.Contains("ольгерд")) return "olgerd";
+        if (n.Contains("brann") || n.Contains("бранн")) return "brann";
+        if (n.Contains("selena") || n.Contains("селена")) return "selena";
+        return "";
+    }
+
+    private void SetupNpcVisuals()
+    {
+        string preset = ResolveVisualPreset();
+        if (string.IsNullOrEmpty(preset))
+        {
+            return;
+        }
+
+        var model = GetNodeOrNull<Node3D>("Model");
+        var skel = model?.GetNodeOrNull<Skeleton3D>("Armature/Skeleton3D");
+        if (model == null || skel == null)
+        {
+            return;
+        }
+
+        // Hide bare body surfaces [1,2,3,5,6] keeping only [0:head_neck, 4:hands]
+        var bodyMesh = skel.GetNodeOrNull<MeshInstance3D>("SuperHero_Male");
+        if (bodyMesh?.Mesh != null && bodyMesh.Mesh.GetSurfaceCount() >= 5)
+        {
+            var subset = new ArrayMesh();
+            foreach (int idx in new[] { 0, 4 })
+            {
+                int targetIdx = subset.GetSurfaceCount();
+                subset.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, bodyMesh.Mesh.SurfaceGetArrays(idx));
+                var origMat = bodyMesh.Mesh.SurfaceGetMaterial(idx);
+                if (origMat != null)
+                {
+                    subset.SurfaceSetMaterial(targetIdx, origMat);
+                }
+            }
+            bodyMesh.Mesh = subset;
+        }
+
+        var hair = skel.GetNodeOrNull<MeshInstance3D>("WarriorHair");
+        var eyebrows = skel.GetNodeOrNull<MeshInstance3D>("Eyebrows");
+
+        Color primaryTint;
+        Color accentTint;
+        bool useHood;
+        bool usePauldrons;
+        bool useBracers;
+        float metallic;
+        float roughness;
+        string propPath;
+        Color propLightColor;
+
+        switch (preset)
+        {
+            case "olgerd":
+                primaryTint = new Color(0.14f, 0.20f, 0.42f);
+                accentTint = new Color(0.58f, 0.46f, 0.20f);
+                useHood = true;
+                usePauldrons = false;
+                useBracers = false;
+                metallic = 0.08f;
+                roughness = 0.88f;
+                propPath = "res://assets/models/enemies/Skeleton_Staff.gltf";
+                propLightColor = new Color(1.0f, 0.78f, 0.32f);
+                model.Scale = new Vector3(0.98f, 1.02f, 0.98f);
+                break;
+
+            case "brann":
+                primaryTint = new Color(0.32f, 0.18f, 0.12f);
+                accentTint = new Color(0.52f, 0.54f, 0.58f);
+                useHood = false;
+                usePauldrons = true;
+                useBracers = true;
+                metallic = 0.68f;
+                roughness = 0.58f;
+                propPath = "res://assets/models/enemies/Skeleton_Axe.gltf";
+                propLightColor = new Color(1.0f, 0.48f, 0.16f);
+                model.Scale = new Vector3(1.10f, 1.00f, 1.10f);
+                if (hair != null)
+                {
+                    hair.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.28f, 0.16f, 0.10f), Roughness = 0.85f };
+                }
+                break;
+
+            default: // selena
+                primaryTint = new Color(0.12f, 0.36f, 0.26f);
+                accentTint = new Color(0.24f, 0.52f, 0.34f);
+                useHood = true;
+                usePauldrons = false;
+                useBracers = true;
+                metallic = 0.10f;
+                roughness = 0.85f;
+                propPath = "res://scenes/items/visuals/VisualPotion.tscn";
+                propLightColor = new Color(0.32f, 0.95f, 0.56f);
+                model.Scale = new Vector3(0.92f, 0.96f, 0.92f);
+                break;
+        }
+
+        if (useHood)
+        {
+            if (hair != null) hair.Visible = false;
+            if (eyebrows != null) eyebrows.Visible = false;
+        }
+
+        var parts = new List<(string Path, Color Tint, float Met, float Rough)>
+        {
+            ("res://assets/models/equipment/modular_outfits/Male_Ranger_Body.gltf", primaryTint, metallic * 0.5f, roughness),
+            ("res://assets/models/equipment/modular_outfits/Male_Ranger_Arms.gltf", primaryTint, 0.06f, 0.90f),
+            ("res://assets/models/equipment/modular_outfits/Male_Ranger_Legs.gltf", primaryTint * 0.85f, 0.06f, 0.90f),
+            ("res://assets/models/equipment/modular_outfits/Male_Ranger_Feet_Boots.gltf", new Color(0.16f, 0.13f, 0.11f), 0.12f, 0.85f),
+        };
+        if (useHood)
+        {
+            parts.Add(("res://assets/models/equipment/modular_outfits/Male_Ranger_Head_Hood.gltf", accentTint, 0.08f, 0.88f));
+        }
+        if (usePauldrons)
+        {
+            parts.Add(("res://assets/models/equipment/modular_outfits/Male_Ranger_Acc_Pauldron.gltf", accentTint, 0.80f, 0.48f));
+        }
+        if (useBracers)
+        {
+            parts.Add(("res://assets/models/equipment/modular_outfits/Male_Ranger_Arms_Bracer.gltf", accentTint, 0.65f, 0.55f));
+        }
+
+        foreach (var (partPath, tint, met, rough) in parts)
+        {
+            AttachModularNpcPart(skel, partPath, tint, met, rough);
+        }
+
+        int handIdx = skel.FindBone("hand_r");
+        if (handIdx >= 0 && ResourceLoader.Exists(propPath))
+        {
+            var handSlot = new BoneAttachment3D
+            {
+                Name = "NpcPropHand",
+                BoneName = "hand_r",
+                BoneIdx = handIdx
+            };
+            AddChild(handSlot);
+            handSlot.UseExternalSkeleton = true;
+            handSlot.ExternalSkeleton = handSlot.GetPathTo(skel);
+
+            var propPacked = GD.Load<PackedScene>(propPath);
+            if (propPacked != null)
+            {
+                var prop = propPacked.Instantiate<Node3D>();
+                if (preset == "olgerd")
+                {
+                    prop.Scale = new Vector3(0.78f, 0.78f, 0.78f);
+                    prop.RotationDegrees = new Vector3(0.0f, 0.0f, 90.0f);
+                }
+                else if (preset == "brann")
+                {
+                    prop.Scale = new Vector3(0.85f, 0.85f, 0.85f);
+                    prop.RotationDegrees = new Vector3(0.0f, 0.0f, 90.0f);
+                }
+                else
+                {
+                    prop.Scale = new Vector3(1.45f, 1.45f, 1.45f);
+                }
+                handSlot.AddChild(prop);
+
+                var propLight = new OmniLight3D
+                {
+                    Position = new Vector3(0.0f, 0.35f, 0.0f),
+                    LightColor = propLightColor,
+                    LightEnergy = 1.2f,
+                    OmniRange = 3.2f
+                };
+                handSlot.AddChild(propLight);
+            }
+        }
+
+        PlayNpcIdleAnimation(model, preset == "olgerd" ? "Idle_Lantern" : "Idle_Shield");
+    }
+
+    private static void AttachModularNpcPart(Skeleton3D skel, string path, Color tint, float met, float rough)
+    {
+        if (!ResourceLoader.Exists(path)) return;
+        var packed = GD.Load<PackedScene>(path);
+        if (packed == null) return;
+
+        var temp = packed.Instantiate<Node3D>();
+        var stack = new Stack<Node>();
+        stack.Push(temp);
+        while (stack.Count > 0)
+        {
+            var cur = stack.Pop();
+            foreach (Node ch in cur.GetChildren()) stack.Push(ch);
+            if (cur is MeshInstance3D src && src.Mesh != null && src.Skin != null)
+            {
+                var inst = new MeshInstance3D
+                {
+                    Name = $"{src.Name}_Npc",
+                    Mesh = src.Mesh,
+                    Skin = src.Skin
+                };
+                if (!src.Name.ToString().Contains("Belt", StringComparison.OrdinalIgnoreCase))
+                {
+                    for (int s = 0; s < src.Mesh.GetSurfaceCount(); s++)
+                    {
+                        if (src.GetActiveMaterial(s) is BaseMaterial3D baseMat)
+                        {
+                            inst.SetSurfaceOverrideMaterial(
+                                s,
+                                EquipmentVisuals.GetOrCreateArmorShaderMaterial(baseMat, tint, met, rough, 1.45f, 0.08f));
+                        }
+                    }
+                }
+                skel.AddChild(inst);
+                inst.Skeleton = new NodePath("..");
+            }
+        }
+        temp.Free();
+    }
+
+    private static void PlayNpcIdleAnimation(Node3D model, string clipName)
+    {
+        const string animSourcePath = "res://assets/models/hero/hero_animations.glb";
+        if (!ResourceLoader.Exists(animSourcePath)) return;
+        var packed = GD.Load<PackedScene>(animSourcePath);
+        if (packed == null) return;
+
+        var animInst = packed.Instantiate();
+        var srcPlayer = animInst.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+        Animation? found = null;
+        if (srcPlayer != null)
+        {
+            foreach (StringName libName in srcPlayer.GetAnimationLibraryList())
+            {
+                var lib = srcPlayer.GetAnimationLibrary(libName);
+                if (lib.HasAnimation(clipName))
+                {
+                    found = (Animation)lib.GetAnimation(clipName).Duplicate();
+                    break;
+                }
+            }
+        }
+        animInst.Free();
+
+        if (found == null) return;
+        for (int t = 0; t < found.GetTrackCount(); t++)
+        {
+            string tp = HeroAnimator.ClipHelper.RetargetTrackPath(found.TrackGetPath(t).ToString(), out bool isRig);
+            if (isRig) found.TrackSetPath(t, new NodePath(tp));
+        }
+        found.LoopMode = Animation.LoopModeEnum.Linear;
+
+        var player = new AnimationPlayer { Name = "NpcAnimPlayer" };
+        model.AddChild(player);
+        var targetLib = new AnimationLibrary();
+        targetLib.AddAnimation(clipName, found);
+        player.AddAnimationLibrary("", targetLib);
+        player.Play(clipName);
     }
 
     private void BuildEffectiveQuestIds()

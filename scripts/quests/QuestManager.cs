@@ -292,6 +292,7 @@ public partial class QuestManager : Node
 
     public bool IsQuestUnlocked(string id) => _quests.TryGetValue(id, out var q) && q.IsUnlocked;
     public bool IsQuestAccepted(string id) => _quests.TryGetValue(id, out var q) && q.IsAccepted;
+    public bool IsQuestStarted(string id) => IsQuestAccepted(id);
     public bool IsQuestCompleted(string id) => _quests.TryGetValue(id, out var q) && q.IsCompleted;
     public bool IsQuestReadyToTurnIn(string id) => _quests.TryGetValue(id, out var q) && q.IsReadyToTurnIn;
     public int GetQuestObjectiveProgress(string questId, string objectiveKey)

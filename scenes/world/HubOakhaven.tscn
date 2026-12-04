@@ -1,106 +1,145 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=53 format=3]
 
-[ext_resource type="Script" path="res://scripts/world/TestArena.cs" id="1_arena_script"]
-[ext_resource type="PackedScene" path="res://scenes/actors/Hero.tscn" id="2_hero_scene"]
-[ext_resource type="Script" path="res://scripts/core/IsoCamera.cs" id="3_camera_script"]
-[ext_resource type="PackedScene" path="res://scenes/ui/DebugCombatUI.tscn" id="4_debug_ui"]
-[ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="5_inventory_ui"]
+[ext_resource type="Script" path="res://scripts/world/TestArena.cs" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/actors/Hero.tscn" id="2_hero"]
+[ext_resource type="Script" path="res://scripts/core/IsoCamera.cs" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugCombatUI.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="5_inv"]
 [ext_resource type="Script" path="res://scripts/npc/MerchantNPC.cs" id="6_npc"]
 [ext_resource type="Script" path="res://scripts/world/ZonePortal.cs" id="7_portal"]
 [ext_resource type="Script" path="res://scripts/world/StashChest.cs" id="8_stash"]
 [ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="9_npc_model"]
-[ext_resource type="Material" path="res://assets/materials/mat_arena_floor.tres" id="10_mat_floor"]
-[ext_resource type="Material" path="res://assets/materials/mat_arena_stone.tres" id="11_mat_stone"]
+[ext_resource type="Shader" path="res://assets/shaders/stone_arena_floor.gdshader" id="10_floor_shader"]
+[ext_resource type="NoiseTexture2D" path="res://assets/materials/noise_arena_detail.tres" id="11_noise"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/BrazierFlame.tscn" id="12_brazier"]
-[ext_resource type="Texture2D" path="res://assets/ui/portraits/portrait_olgerd.svg" id="13_portrait_olgerd"]
-[ext_resource type="Texture2D" path="res://assets/ui/portraits/portrait_brann.svg" id="14_portrait_brann"]
-[ext_resource type="Texture2D" path="res://assets/ui/portraits/portrait_selena.svg" id="15_portrait_selena"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/portrait_olgerd.svg" id="13_p_olgerd"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/portrait_brann.svg" id="14_p_brann"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/portrait_selena.svg" id="15_p_selena"]
+[ext_resource type="PackedScene" path="res://scenes/world/RunicObelisk.tscn" id="16_obelisk"]
+[ext_resource type="PackedScene" path="res://scenes/world/LorePedestal.tscn" id="17_lore"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/wall.glb" id="18_c_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/wall-corner.glb" id="19_c_corner"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/wall-doorway.glb" id="20_c_door"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-base.glb" id="21_t_base"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-mid.glb" id="22_t_mid"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-top.glb" id="23_t_top"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/stall-red.glb" id="24_stall_red"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/stall-green.glb" id="25_stall_green"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/wall.glb" id="26_t_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/wall-window-stone.glb" id="27_t_win"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-gable.glb" id="28_t_roof"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-high-gable.glb" id="29_t_hroof"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/cart.glb" id="30_cart"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/fountain-round.glb" id="31_fountain"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/lantern.glb" id="32_lantern"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/chest_gold.glb" id="33_chest"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_hub"]
 geometry_parsed_geometry_type = 1
+agent_height = 1.75
+agent_radius = 0.5
+agent_max_climb = 0.5
+
+[sub_resource type="ShaderMaterial" id="Mat_hub_floor"]
+render_priority = 0
+shader = ExtResource("10_floor_shader")
+shader_parameter/stone_dark = Color(0.14, 0.13, 0.12, 1)
+shader_parameter/stone_light = Color(0.25, 0.23, 0.21, 1)
+shader_parameter/mortar_color = Color(0.06, 0.055, 0.05, 1)
+shader_parameter/moss_color = Color(0.11, 0.15, 0.08, 1)
+shader_parameter/rune_color = Color(0.95, 0.62, 0.2, 1)
+shader_parameter/tile_size = 1.6
+shader_parameter/arena_center = Vector2(0, -1)
+shader_parameter/ring_radius = 5.4
+shader_parameter/noise_tex = ExtResource("11_noise")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
-size = Vector3(36, 1, 36)
+size = Vector3(54, 1, 54)
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
-material = ExtResource("10_mat_floor")
-size = Vector3(36, 1, 36)
+material = SubResource("Mat_hub_floor")
+size = Vector3(54, 1, 54)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
-size = Vector3(36, 3.5, 1.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_wall_ns"]
-material = ExtResource("11_mat_stone")
-size = Vector3(36, 3.5, 1.5)
+size = Vector3(54, 4.5, 2.0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
-size = Vector3(1.5, 3.5, 36)
+size = Vector3(2.0, 4.5, 54)
 
-[sub_resource type="BoxMesh" id="BoxMesh_wall_ew"]
-material = ExtResource("11_mat_stone")
-size = Vector3(1.5, 3.5, 36)
+[sub_resource type="BoxShape3D" id="BoxShape3D_stall"]
+size = Vector3(4.2, 3.0, 4.2)
 
-[sub_resource type="StandardMaterial3D" id="Mat_fire"]
-shading_mode = 0
-albedo_color = Color(1.0, 0.58, 0.14, 1)
-
-[sub_resource type="CylinderMesh" id="Mesh_fire"]
-material = SubResource("Mat_fire")
-top_radius = 0.25
-bottom_radius = 0.65
-height = 0.6
+[sub_resource type="CylinderShape3D" id="Shape_fountain"]
+height = 2.0
+radius = 2.4
 
 [sub_resource type="CylinderShape3D" id="Shape_interact"]
 height = 2.4
 radius = 2.2
 
-[sub_resource type="StandardMaterial3D" id="Mat_portal"]
+[sub_resource type="StandardMaterial3D" id="Mat_portal_ash"]
 shading_mode = 0
-albedo_color = Color(0.25, 0.85, 1.0, 0.9)
+albedo_color = Color(0.35, 0.88, 1.0, 0.92)
 
-[sub_resource type="TorusMesh" id="Mesh_portal"]
-material = SubResource("Mat_portal")
+[sub_resource type="TorusMesh" id="Mesh_portal_ash"]
+material = SubResource("Mat_portal_ash")
 inner_radius = 1.1
 outer_radius = 1.4
 
-[sub_resource type="StandardMaterial3D" id="Mat_chest_wood"]
-albedo_color = Color(0.32, 0.20, 0.12, 1)
-roughness = 0.78
+[sub_resource type="StandardMaterial3D" id="Mat_portal_cat"]
+shading_mode = 0
+albedo_color = Color(0.30, 0.56, 1.0, 0.92)
 
-[sub_resource type="StandardMaterial3D" id="Mat_chest_band"]
-albedo_color = Color(0.72, 0.58, 0.28, 1)
-metallic = 0.75
-roughness = 0.35
+[sub_resource type="TorusMesh" id="Mesh_portal_cat"]
+material = SubResource("Mat_portal_cat")
+inner_radius = 1.1
+outer_radius = 1.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_chest_base"]
-material = SubResource("Mat_chest_wood")
-size = Vector3(1.2, 0.75, 0.8)
+[sub_resource type="StandardMaterial3D" id="Mat_portal_necro"]
+shading_mode = 0
+albedo_color = Color(1.0, 0.36, 0.16, 0.92)
 
-[sub_resource type="BoxMesh" id="BoxMesh_chest_band"]
-material = ExtResource("11_mat_stone")
-size = Vector3(1.26, 0.18, 0.84)
+[sub_resource type="TorusMesh" id="Mesh_portal_necro"]
+material = SubResource("Mat_portal_necro")
+inner_radius = 1.1
+outer_radius = 1.4
 
-[sub_resource type="Environment" id="Environment_hub"]
-background_mode = 1
-background_color = Color(0.05, 0.04, 0.03, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.32, 0.25, 0.2, 1)
-ambient_light_energy = 0.9
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_hub"]
+sky_top_color = Color(0.11, 0.13, 0.19, 1)
+sky_horizon_color = Color(0.28, 0.22, 0.18, 1)
+ground_bottom_color = Color(0.05, 0.04, 0.03, 1)
+ground_horizon_color = Color(0.16, 0.13, 0.11, 1)
+energy_multiplier = 1.25
+
+[sub_resource type="Sky" id="Sky_hub"]
+sky_material = SubResource("SkyMat_hub")
+
+[sub_resource type="Environment" id="Env_hub"]
+background_mode = 2
+sky = SubResource("Sky_hub")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.6
 tonemap_mode = 3
+tonemap_exposure = 1.08
 glow_enabled = true
+glow_intensity = 0.55
+fog_enabled = true
+fog_light_color = Color(0.18, 0.14, 0.12, 1)
+fog_light_energy = 0.65
+fog_density = 0.007
 
 [node name="HubOakhaven" type="Node3D"]
-script = ExtResource("1_arena_script")
+script = ExtResource("1_arena")
 ZoneId = "hub_oakhaven"
 ZoneDisplayName = "Oakhaven Bastion"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_hub")
+environment = SubResource("Env_hub")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
-light_color = Color(0.95, 0.85, 0.72, 1)
-light_energy = 0.85
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 22, 0)
+light_color = Color(1.0, 0.88, 0.72, 1)
+light_energy = 0.95
 shadow_enabled = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
@@ -118,75 +157,233 @@ shape = SubResource("BoxShape3D_floor")
 mesh = SubResource("BoxMesh_floor")
 
 [node name="WallNorth" type="StaticBody3D" parent="NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -17.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -26)
 collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallNorth"]
 shape = SubResource("BoxShape3D_wall_ns")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/WallNorth"]
-mesh = SubResource("BoxMesh_wall_ns")
-
 [node name="WallSouth" type="StaticBody3D" parent="NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 17.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 26)
 collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallSouth"]
 shape = SubResource("BoxShape3D_wall_ns")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/WallSouth"]
-mesh = SubResource("BoxMesh_wall_ns")
-
 [node name="WallEast" type="StaticBody3D" parent="NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.25, 1.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 2.25, 0)
 collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallEast"]
 shape = SubResource("BoxShape3D_wall_ew")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/WallEast"]
-mesh = SubResource("BoxMesh_wall_ew")
-
 [node name="WallWest" type="StaticBody3D" parent="NavigationRegion3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.25, 1.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 2.25, 0)
 collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallWest"]
 shape = SubResource("BoxShape3D_wall_ew")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/WallWest"]
-mesh = SubResource("BoxMesh_wall_ew")
+[node name="CenterFountain" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+collision_layer = 1
+collision_mask = 0
 
-[node name="Campfire" type="Node3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CenterFountain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("Shape_fountain")
 
-[node name="Flame" type="MeshInstance3D" parent="Campfire"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-mesh = SubResource("Mesh_fire")
+[node name="FountainMesh" parent="NavigationRegion3D/CenterFountain" instance=ExtResource("31_fountain")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
 
-[node name="Light" type="OmniLight3D" parent="Campfire"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
-light_color = Color(1.0, 0.58, 0.18, 1)
-light_energy = 3.5
-omni_range = 14.0
+[node name="ForgeBuilding" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="BrazierNW" parent="." instance=ExtResource("12_brazier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.4, -10)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/ForgeBuilding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_stall")
 
-[node name="BrazierNE" parent="." instance=ExtResource("12_brazier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.4, -10)
+[node name="Stall" parent="NavigationRegion3D/ForgeBuilding" instance=ExtResource("24_stall_red")]
+transform = Transform3D(0, 0, 3.2, 0, 3.2, 0, -3.2, 0, 0, 1.2, 0, 0)
 
-[node name="BrazierSW" parent="." instance=ExtResource("12_brazier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.4, 10)
+[node name="Cart" parent="NavigationRegion3D/ForgeBuilding" instance=ExtResource("30_cart")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -0.5, 0, -3.5)
 
-[node name="BrazierSE" parent="." instance=ExtResource("12_brazier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.4, 10)
+[node name="AlchemyBuilding" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/AlchemyBuilding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_stall")
+
+[node name="Stall" parent="NavigationRegion3D/AlchemyBuilding" instance=ExtResource("25_stall_green")]
+transform = Transform3D(0, 0, -3.2, 0, 3.2, 0, 3.2, 0, 0, -1.2, 0, 0)
+
+[node name="BastionArchitecture" type="Node3D" parent="."]
+[node name="CastleWallNS_1" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -21, 0, -24.8)
+[node name="CastleWallNS_2" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -21, 0, 24.8)
+[node name="CastleWallNS_3" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -17, 0, -24.8)
+[node name="CastleWallNS_4" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -17, 0, 24.8)
+[node name="CastleWallNS_5" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -13, 0, -24.8)
+[node name="CastleWallNS_6" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -13, 0, 24.8)
+[node name="CastleWallNS_7" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -9, 0, -24.8)
+[node name="CastleWallNS_8" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -9, 0, 24.8)
+[node name="CastleWallNS_9" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -5, 0, -24.8)
+[node name="CastleWallNS_10" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -5, 0, 24.8)
+[node name="CastleWallNS_11" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -1, 0, -24.8)
+[node name="CastleWallNS_12" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, -1, 0, 24.8)
+[node name="CastleWallNS_13" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 3, 0, -24.8)
+[node name="CastleWallNS_14" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 3, 0, 24.8)
+[node name="CastleWallNS_15" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 7, 0, -24.8)
+[node name="CastleWallNS_16" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 7, 0, 24.8)
+[node name="CastleWallNS_17" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 11, 0, -24.8)
+[node name="CastleWallNS_18" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 11, 0, 24.8)
+[node name="CastleWallNS_19" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 15, 0, -24.8)
+[node name="CastleWallNS_20" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 15, 0, 24.8)
+[node name="CastleWallNS_21" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 19, 0, -24.8)
+[node name="CastleWallNS_22" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 3.6, 0, 0, 0, 3.0, 19, 0, 24.8)
+[node name="CastleWallEW_23" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, -21)
+[node name="CastleWallEW_24" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, -21)
+[node name="CastleWallEW_25" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, -17)
+[node name="CastleWallEW_26" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, -17)
+[node name="CastleWallEW_27" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, -13)
+[node name="CastleWallEW_28" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, -13)
+[node name="CastleWallEW_29" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, -9)
+[node name="CastleWallEW_30" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, -9)
+[node name="CastleWallEW_31" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, -5)
+[node name="CastleWallEW_32" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, -5)
+[node name="CastleWallEW_33" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, -1)
+[node name="CastleWallEW_34" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, -1)
+[node name="CastleWallEW_35" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, 3)
+[node name="CastleWallEW_36" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, 3)
+[node name="CastleWallEW_37" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, 7)
+[node name="CastleWallEW_38" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, 7)
+[node name="CastleWallEW_39" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, 11)
+[node name="CastleWallEW_40" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, 11)
+[node name="CastleWallEW_41" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, 15)
+[node name="CastleWallEW_42" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, 15)
+[node name="CastleWallEW_43" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, -24.8, 0, 19)
+[node name="CastleWallEW_44" parent="BastionArchitecture" instance=ExtResource("18_c_wall")]
+transform = Transform3D(0, 0, 4.0, 0, 3.6, 0, -3.0, 0, 0, 24.8, 0, 19)
+[node name="TowerBase_0" parent="BastionArchitecture" instance=ExtResource("21_t_base")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, -24.5, 0, -24.5)
+[node name="TowerMid_0" parent="BastionArchitecture" instance=ExtResource("22_t_mid")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, -24.5, 3.6, -24.5)
+[node name="TowerTop_0" parent="BastionArchitecture" instance=ExtResource("23_t_top")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, -24.5, 7.2, -24.5)
+[node name="TowerBase_1" parent="BastionArchitecture" instance=ExtResource("21_t_base")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, 24.5, 0, -24.5)
+[node name="TowerMid_1" parent="BastionArchitecture" instance=ExtResource("22_t_mid")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, 24.5, 3.6, -24.5)
+[node name="TowerTop_1" parent="BastionArchitecture" instance=ExtResource("23_t_top")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, 24.5, 7.2, -24.5)
+[node name="TowerBase_2" parent="BastionArchitecture" instance=ExtResource("21_t_base")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, -24.5, 0, 24.5)
+[node name="TowerMid_2" parent="BastionArchitecture" instance=ExtResource("22_t_mid")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, -24.5, 3.6, 24.5)
+[node name="TowerTop_2" parent="BastionArchitecture" instance=ExtResource("23_t_top")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, -24.5, 7.2, 24.5)
+[node name="TowerBase_3" parent="BastionArchitecture" instance=ExtResource("21_t_base")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, 24.5, 0, 24.5)
+[node name="TowerMid_3" parent="BastionArchitecture" instance=ExtResource("22_t_mid")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, 24.5, 3.6, 24.5)
+[node name="TowerTop_3" parent="BastionArchitecture" instance=ExtResource("23_t_top")]
+transform = Transform3D(3.8, 0, 0, 0, 3.6, 0, 0, 0, 3.8, 24.5, 7.2, 24.5)
+
+[node name="OlgerdArch" parent="BastionArchitecture" instance=ExtResource("20_c_door")]
+transform = Transform3D(0, 0, 4.4, 0, 3.8, 0, -3.8, 0, 0, 0, 0, -14.5)
+
+[node name="HouseNW" parent="BastionArchitecture" instance=ExtResource("27_t_win")]
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, -18, 0, -15)
+
+[node name="HouseNWRoof" parent="BastionArchitecture" instance=ExtResource("28_t_roof")]
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, -18, 3.2, -15)
+
+[node name="HouseNE" parent="BastionArchitecture" instance=ExtResource("27_t_win")]
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, 18, 0, -15)
+
+[node name="HouseNERoof" parent="BastionArchitecture" instance=ExtResource("29_t_hroof")]
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, 18, 3.2, -15)
+
+[node name="SacredFireLight" type="OmniLight3D" parent="BastionArchitecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -1)
+light_color = Color(1, 0.65, 0.25, 1)
+light_energy = 3.2
+omni_range = 16.0
+[node name="Brazier_0" parent="BastionArchitecture" instance=ExtResource("12_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -5.0)
+[node name="Brazier_1" parent="BastionArchitecture" instance=ExtResource("12_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -5.0)
+[node name="Brazier_2" parent="BastionArchitecture" instance=ExtResource("12_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 4.0)
+[node name="Brazier_3" parent="BastionArchitecture" instance=ExtResource("12_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 4.0)
+[node name="Brazier_4" parent="BastionArchitecture" instance=ExtResource("12_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -2.5)
+[node name="Brazier_5" parent="BastionArchitecture" instance=ExtResource("12_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 2.5)
+[node name="Lantern_0" parent="BastionArchitecture" instance=ExtResource("32_lantern")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -6, 0, 9)
+[node name="Lantern_1" parent="BastionArchitecture" instance=ExtResource("32_lantern")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 6, 0, 9)
+[node name="Lantern_2" parent="BastionArchitecture" instance=ExtResource("32_lantern")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -14, 0, 9)
+[node name="Lantern_3" parent="BastionArchitecture" instance=ExtResource("32_lantern")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 14, 0, 9)
 
 [node name="ElderOlgerd" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("6_npc")
@@ -195,8 +392,9 @@ NpcRole = "Хранитель Літописів"
 Greeting = "«Тримайся Ефірного Вогню, Могилонароджений. Я бережу хроніки Ордену та шлях до Чаші.»"
 QuestIds = PackedStringArray("quest_wake", "quest_obelisks", "quest_shard1", "quest_final")
 HasShop = false
-Portrait = ExtResource("13_portrait_olgerd")
+Portrait = ExtResource("13_p_olgerd")
 PortraitPath = "res://assets/ui/portraits/portrait_olgerd.svg"
+NpcVisualPreset = "olgerd"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ElderOlgerd"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
@@ -205,7 +403,7 @@ shape = SubResource("Shape_interact")
 [node name="Model" parent="ElderOlgerd" instance=ExtResource("9_npc_model")]
 
 [node name="Label3D" type="Label3D" parent="ElderOlgerd"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 billboard = 1
 fixed_size = true
 pixel_size = 0.0014
@@ -215,7 +413,7 @@ font_size = 18
 outline_size = 6
 
 [node name="BlacksmithBrann" type="Area3D" parent="."]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 0)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.5, 0, 0)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("6_npc")
@@ -224,9 +422,10 @@ NpcRole = "Зброяр"
 Greeting = "«Сталь не бреше. Принеси гідний метал — або купуй те, що викувано на совість.»"
 QuestIds = PackedStringArray("quest_steel")
 HasShop = true
-WarePaths = Array[String](["res://data/items/sword_rusty.tres", "res://data/items/shield_wooden.tres", "res://data/items/armor_steel.tres", "res://data/items/helmet_knight.tres"])
-Portrait = ExtResource("14_portrait_brann")
+WarePaths = Array[String](["res://data/items/sword_rusty.tres", "res://data/items/shield_wooden.tres", "res://data/items/armor_steel.tres", "res://data/items/helmet_knight.tres", "res://data/items/amulet_iron.tres"])
+Portrait = ExtResource("14_p_brann")
 PortraitPath = "res://assets/ui/portraits/portrait_brann.svg"
+NpcVisualPreset = "brann"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BlacksmithBrann"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
@@ -235,7 +434,7 @@ shape = SubResource("Shape_interact")
 [node name="Model" parent="BlacksmithBrann" instance=ExtResource("9_npc_model")]
 
 [node name="Label3D" type="Label3D" parent="BlacksmithBrann"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 billboard = 1
 fixed_size = true
 pixel_size = 0.0014
@@ -245,18 +444,19 @@ font_size = 18
 outline_size = 6
 
 [node name="AlchemistSelena" type="Area3D" parent="."]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0, 0)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 0, 0)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("6_npc")
 NpcName = "Алхімік Селена"
 NpcRole = "Зіллярка"
-Greeting = "«Мертвий Попіл отруює все живе. Мої настоянки та талісмани втримають тебе на ногах.»"
+Greeting = "«Мертвий Попіл отруює все живе. Мої настоянки та персні втримають тебе на ногах.»"
 QuestIds = PackedStringArray("quest_ashbloom")
 HasShop = true
-WarePaths = Array[String](["res://data/items/potion_health.tres", "res://data/items/potion_greater_elixir.tres", "res://data/items/gloves_steel.tres", "res://data/items/boots_steel.tres"])
-Portrait = ExtResource("15_portrait_selena")
+WarePaths = Array[String](["res://data/items/potion_health.tres", "res://data/items/potion_mana.tres", "res://data/items/potion_greater_elixir.tres", "res://data/items/ring_iron.tres", "res://data/items/gloves_steel.tres", "res://data/items/boots_steel.tres"])
+Portrait = ExtResource("15_p_selena")
 PortraitPath = "res://assets/ui/portraits/portrait_selena.svg"
+NpcVisualPreset = "selena"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AlchemistSelena"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
@@ -265,7 +465,7 @@ shape = SubResource("Shape_interact")
 [node name="Model" parent="AlchemistSelena" instance=ExtResource("9_npc_model")]
 
 [node name="Label3D" type="Label3D" parent="AlchemistSelena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 billboard = 1
 fixed_size = true
 pixel_size = 0.0014
@@ -275,7 +475,7 @@ font_size = 18
 outline_size = 6
 
 [node name="StashChest" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -8)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("8_stash")
@@ -284,17 +484,11 @@ script = ExtResource("8_stash")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("Shape_interact")
 
-[node name="ChestBase" type="MeshInstance3D" parent="StashChest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
-mesh = SubResource("BoxMesh_chest_base")
-
-[node name="ChestBand" type="MeshInstance3D" parent="StashChest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
-mesh = SubResource("BoxMesh_chest_band")
-surface_material_override/0 = SubResource("Mat_chest_band")
+[node name="ChestModel" parent="StashChest" instance=ExtResource("33_chest")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0.12, 0)
 
 [node name="Label3D" type="Label3D" parent="StashChest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 billboard = 1
 fixed_size = true
 pixel_size = 0.0014
@@ -303,46 +497,126 @@ text = "📦 Скриня Схрону\n[ЛКМ / F: Відкрити]"
 font_size = 18
 outline_size = 6
 
-[node name="SpawnFromArena" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.2)
+[node name="obelisk_oakhaven" parent="." instance=ExtResource("16_obelisk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -8)
+ObeliskId = "obelisk_oakhaven"
+RegionId = "oakhaven"
+DisplayName = "Обеліск Оукхейвена"
 
-[node name="PortalToArena" type="Area3D" parent="."]
+[node name="LorePedestal_2" parent="." instance=ExtResource("17_lore")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 7.5)
+LoreId = "lore_2"
+DisplayTitle = "Обітниця Ордену"
+
+[node name="HeroSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="SpawnFromArena" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="SpawnFromOakhaven" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="SpawnFromAshgraves" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 13)
+
+[node name="SpawnFromCatacombs" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+
+[node name="SpawnFromNecropolis" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 13)
+
+[node name="PortalToAshgraves" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 16)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("7_portal")
-TargetScenePath = "res://scenes/world/TestArena.tscn"
-PortalName = "Попелясті Пустки (Арена)"
-TargetSpawnMarker = "SpawnFromOakhaven"
+TargetScenePath = "res://scenes/world/Ashgraves.tscn"
+PortalName = "Попелясті Могили (Захід)"
+TargetSpawnMarker = "SpawnFromHub"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalToArena"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalToAshgraves"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("Shape_interact")
 
-[node name="RingMesh" type="MeshInstance3D" parent="PortalToArena"]
+[node name="RingMesh" type="MeshInstance3D" parent="PortalToAshgraves"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-mesh = SubResource("Mesh_portal")
+mesh = SubResource("Mesh_portal_ash")
 
-[node name="Label3D" type="Label3D" parent="PortalToArena"]
+[node name="Label3D" type="Label3D" parent="PortalToAshgraves"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
 billboard = 1
 fixed_size = true
 pixel_size = 0.0014
 no_depth_test = true
-text = "✦ Попелясті Пустки (Арена) ✦\n[ЛКМ / F: Перейти]"
+text = "✦ Попелясті Могили (Захід) ✦\n[ЛКМ / F: Перейти]"
 font_size = 18
 outline_size = 6
 
-[node name="Hero" parent="." instance=ExtResource("2_hero_scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+[node name="PortalToCatacombs" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("7_portal")
+TargetScenePath = "res://scenes/world/LostCatacombs.tscn"
+PortalName = "Загублені Катакомби (Південь)"
+TargetSpawnMarker = "SpawnFromHub"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalToCatacombs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_interact")
+
+[node name="RingMesh" type="MeshInstance3D" parent="PortalToCatacombs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_portal_cat")
+
+[node name="Label3D" type="Label3D" parent="PortalToCatacombs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.0014
+no_depth_test = true
+text = "✦ Загублені Катакомби (Південь) ✦\n[ЛКМ / F: Перейти]"
+font_size = 18
+outline_size = 6
+
+[node name="PortalToNecropolis" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 16)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("7_portal")
+TargetScenePath = "res://scenes/world/ObsidianNecropolis.tscn"
+PortalName = "Обсидіановий Некрополь (Фінал)"
+TargetSpawnMarker = "SpawnFromHub"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalToNecropolis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_interact")
+
+[node name="RingMesh" type="MeshInstance3D" parent="PortalToNecropolis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_portal_necro")
+
+[node name="Label3D" type="Label3D" parent="PortalToNecropolis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.0014
+no_depth_test = true
+text = "✦ Обсидіановий Некрополь (Фінал) ✦\n[ЛКМ / F: Перейти]"
+font_size = 18
+outline_size = 6
+
+[node name="Hero" parent="." instance=ExtResource("2_hero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
 
 [node name="IsoCameraRig" type="Node3D" parent="." node_paths=PackedStringArray("Target")]
-script = ExtResource("3_camera_script")
+script = ExtResource("3_cam")
 Target = NodePath("../Hero")
 
 [node name="Camera3D" type="Camera3D" parent="IsoCameraRig"]
 current = true
 
-[node name="DebugCombatUI" parent="." instance=ExtResource("4_debug_ui")]
+[node name="DebugCombatUI" parent="." instance=ExtResource("4_hud")]
 
-[node name="InventoryUI" parent="." instance=ExtResource("5_inventory_ui")]
+[node name="InventoryUI" parent="." instance=ExtResource("5_inv")]
