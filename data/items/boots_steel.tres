@@ -19,4 +19,5 @@ StatModifiers = {
 "max_health": 35.0,
 "move_speed": 0.5
 }
+GoldValue = 45
 Description = "Articulated leg armor protecting shins down to the steel-capped toes."

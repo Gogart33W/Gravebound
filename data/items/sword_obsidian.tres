@@ -18,4 +18,5 @@ StatModifiers = {
 "attack_power": 18.0,
 "max_health": 25.0
 }
+GoldValue = 140
 Description = "Forged from volcanic glass, its edge never dulls."

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bgSelena" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1b302a"/>
+      <stop offset="100%" stop-color="#0d1113"/>
+    </radialGradient>
+    <linearGradient id="cloakSelena" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22443c"/>
+      <stop offset="100%" stop-color="#11211d"/>
+    </linearGradient>
+    <linearGradient id="jadeRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#69f0ae"/>
+      <stop offset="100%" stop-color="#2e7d62"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="8" fill="url(#bgSelena)"/>
+  <!-- Cloak & hood -->
+  <path d="M18 124 C22 92 40 80 64 80 C88 80 106 92 110 124 Z" fill="url(#cloakSelena)" stroke="url(#jadeRim)" stroke-width="2"/>
+  <path d="M34 86 C30 50 40 20 64 18 C88 20 98 50 94 86 C86 72 76 68 64 68 C52 68 42 72 34 86 Z" fill="#1b342e" stroke="#45826f" stroke-width="2"/>
+  <!-- Face -->
+  <ellipse cx="64" cy="54" rx="17" ry="20" fill="#dfc0a8"/>
+  <!-- Hair -->
+  <path d="M46 48 C48 34 62 32 68 38 C75 34 82 40 82 52 C78 44 54 42 46 48 Z" fill="#2c242b"/>
+  <path d="M48 46 C52 38 58 38 62 42" fill="none" stroke="#b0bec5" stroke-width="2" stroke-linecap="round"/>
+  <!-- Eyes & expression -->
+  <circle cx="57" cy="53" r="2.2" fill="#1c3b2e"/>
+  <circle cx="71" cy="53" r="2.2" fill="#1c3b2e"/>
+  <path d="M59 64 Q64 67 69 64" fill="none" stroke="#9e6d63" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Glowing alchemist vial at collar -->
+  <circle cx="64" cy="102" r="7" fill="#69f0ae" opacity="0.85" stroke="#b9f6ca" stroke-width="1.5"/>
+  <rect x="61.5" y="92" width="5" height="4" fill="#b0bec5"/>
+  <rect x="2" y="2" width="124" height="124" rx="7" fill="none" stroke="url(#jadeRim)" stroke-width="2.5"/>
+</svg>

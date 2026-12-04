@@ -19,4 +19,5 @@ StatModifiers = {
 "attack_power": 6.0,
 "max_health": 25.0
 }
+GoldValue = 45
 Description = "Fluted forearm plates that guard against slicing blades and jarring impacts."

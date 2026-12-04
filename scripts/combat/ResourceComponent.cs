@@ -72,6 +72,11 @@ public partial class ResourceComponent : Node
             CurrentResource = MaxResource;
         }
 
+        public void SetCurrentResource(float value)
+        {
+            CurrentResource = float.IsFinite(value) ? Math.Clamp(value, 0.0f, MaxResource) : MaxResource;
+        }
+
         private static float SanitizeNonNegative(float value)
         {
             return float.IsNaN(value) ? 0.0f : MathF.Max(0.0f, value);
@@ -135,6 +140,12 @@ public partial class ResourceComponent : Node
     public void ResetResource()
     {
         _state.ResetResource();
+        EmitSignal(SignalName.ResourceChanged, _state.CurrentResource, _state.MaxResource);
+    }
+
+    public void SetCurrentResource(float value)
+    {
+        _state.SetCurrentResource(value);
         EmitSignal(SignalName.ResourceChanged, _state.CurrentResource, _state.MaxResource);
     }
 }

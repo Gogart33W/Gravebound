@@ -14,6 +14,14 @@ config/name="Gravebound"
 run/main_scene="res://scenes/world/TestArena.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 
+[autoload]
+
+EventBus="*res://scripts/core/EventBus.cs"
+GameManager="*res://scripts/core/GameManager.cs"
+QuestManager="*res://scripts/quests/QuestManager.cs"
+SaveSystem="*res://scripts/core/SaveSystem.cs"
+AudioManager="*res://scripts/core/AudioManager.cs"
+
 [display]
 
 window/size/viewport_width=1600

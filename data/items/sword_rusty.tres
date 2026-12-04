@@ -17,4 +17,5 @@ GroundVisual = ExtResource("4_ground")
 StatModifiers = {
 "attack_power": 5.0
 }
+GoldValue = 20
 Description = "A notched iron blade, dulled by age and crypt dust."

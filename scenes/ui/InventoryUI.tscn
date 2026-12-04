@@ -326,11 +326,16 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_sub_card")
 
-[node name="StatsVBox" type="VBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel"]
+[node name="StatsScroll" type="ScrollContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel"]
 layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="StatsVBox" type="VBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="HeroClassLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="HeroClassLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.922, 0.78, 0.439, 1)
 theme_override_fonts/font = ExtResource("5_serif_bold")
@@ -338,14 +343,14 @@ theme_override_font_sizes/font_size = 15
 text = "Gravebound Warden"
 horizontal_alignment = 1
 
-[node name="HSeparator1" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="HSeparator1" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 
-[node name="HealthRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="HealthRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HealthIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/HealthRow"]
+[node name="HealthIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/HealthRow"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_vertical = 4
@@ -354,7 +359,7 @@ texture = ExtResource("11_ic_heart")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StatHealth" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/HealthRow"]
+[node name="StatHealth" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/HealthRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.45, 0.46, 1)
@@ -362,11 +367,11 @@ theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 12
 text = "Health: 100 / 100"
 
-[node name="ManaRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="ManaRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ManaIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/ManaRow"]
+[node name="ManaIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/ManaRow"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_vertical = 4
@@ -375,7 +380,7 @@ texture = ExtResource("12_ic_mana")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StatMana" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/ManaRow"]
+[node name="StatMana" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/ManaRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.41, 0.67, 1, 1)
@@ -383,11 +388,11 @@ theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 12
 text = "Mana: 100 / 100"
 
-[node name="DamageRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="DamageRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="DamageIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/DamageRow"]
+[node name="DamageIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/DamageRow"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_vertical = 4
@@ -396,7 +401,7 @@ texture = ExtResource("9_ic_sword")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StatDamage" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/DamageRow"]
+[node name="StatDamage" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/DamageRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.65, 0.35, 1)
@@ -404,11 +409,11 @@ theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 12
 text = "Attack Power: 25"
 
-[node name="ArmorRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="ArmorRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ArmorIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/ArmorRow"]
+[node name="ArmorIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/ArmorRow"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_vertical = 4
@@ -417,7 +422,7 @@ texture = ExtResource("13_ic_shield")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StatArmor" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/ArmorRow"]
+[node name="StatArmor" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/ArmorRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.71, 0.76, 0.85, 1)
@@ -425,11 +430,11 @@ theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 12
 text = "Armor: 0 (0% Mit.)"
 
-[node name="SpeedRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="SpeedRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="SpeedIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/SpeedRow"]
+[node name="SpeedIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/SpeedRow"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_vertical = 4
@@ -438,7 +443,7 @@ texture = ExtResource("14_ic_boots")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StatSpeed" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/SpeedRow"]
+[node name="StatSpeed" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox/SpeedRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.451, 0.922, 0.549, 1)
@@ -446,62 +451,62 @@ theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 12
 text = "Move Speed: 5.0 m/s"
 
-[node name="HSeparator2" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="HSeparator2" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 
-[node name="GearHeader" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="GearHeader" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.64, 0.36, 1)
 theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 11
 text = "GEAR BONUSES"
 
-[node name="BonusAttackLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="BonusAttackLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.83, 0.8, 1)
 theme_override_font_sizes/font_size = 12
 text = "+0 Attack Power"
 
-[node name="BonusHealthLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="BonusHealthLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.83, 0.8, 1)
 theme_override_font_sizes/font_size = 12
 text = "+0 Max Health"
 
-[node name="BonusArmorLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="BonusArmorLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.83, 0.8, 1)
 theme_override_font_sizes/font_size = 12
 text = "+0 Armor"
 
-[node name="BonusSpeedLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="BonusSpeedLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.83, 0.8, 1)
 theme_override_font_sizes/font_size = 12
 text = "+0.0 Move Speed"
 
-[node name="HSeparator3" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="HSeparator3" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 
-[node name="CombatHeader" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="CombatHeader" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.64, 0.36, 1)
 theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 11
 text = "COMBAT PROFILE"
 
-[node name="AttackRateLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="AttackRateLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
 theme_override_font_sizes/font_size = 12
 text = "Attack Rate: 1.25 /s"
 
-[node name="MeleeRangeLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="MeleeRangeLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsScroll/StatsVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)

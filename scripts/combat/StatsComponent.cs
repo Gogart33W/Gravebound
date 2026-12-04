@@ -114,4 +114,18 @@ public partial class StatsComponent : Node
         if (TotalArmor <= 0.0f) return rawDamage;
         return Mathf.Max(1.0f, rawDamage * (100.0f / (100.0f + TotalArmor)));
     }
+
+    public void SetState(int level, int currentXp, int attributePoints, int strength, int dexterity, int intelligence, int vitality)
+    {
+        Level = Mathf.Clamp(level, 1, MaxLevel);
+        CurrentXp = Level >= MaxLevel ? 0 : Mathf.Max(0, currentXp);
+        AttributePoints = Mathf.Max(0, attributePoints);
+        Strength = Mathf.Max(1, strength);
+        Dexterity = Mathf.Max(1, dexterity);
+        Intelligence = Mathf.Max(1, intelligence);
+        Vitality = Mathf.Max(1, vitality);
+
+        EmitSignal(SignalName.XpChanged, CurrentXp, XpToNextLevel, Level);
+        EmitSignal(SignalName.StatsChanged);
+    }
 }

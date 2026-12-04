@@ -18,4 +18,5 @@ StatModifiers = {
 "armor": 18.0,
 "max_health": 50.0
 }
+GoldValue = 85
 Description = "A close-visored war helm bearing the crest of a fallen order."
