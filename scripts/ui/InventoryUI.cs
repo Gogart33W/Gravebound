@@ -68,7 +68,7 @@ public partial class InventoryUI : CanvasLayer
 
     private void BuildAttributesSection()
     {
-        var statsParent = _statHealth?.GetParent();
+        var statsParent = _statHealth?.GetParent()?.GetParent();
         if (statsParent == null) return;
 
         var sep = new HSeparator();
