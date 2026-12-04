@@ -695,9 +695,15 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         SpawnEnemyDeathVfx();
         SpawnLoot();
 
-        var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
-        hero?.Stats?.AddXp(35);
-        Quests.QuestManager.Instance?.AdvanceQuest("quest_ashgraves_clear", 1);
+        if (!ResetsOnDeath)
+        {
+            if (IsInsideTree())
+            {
+                var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+                hero?.Stats?.AddXp(35);
+            }
+            Quests.QuestManager.Instance?.AdvanceQuest("quest_ashgraves_clear", 1);
+        }
 
         if (ResetsOnDeath)
         {
@@ -714,6 +720,24 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
                 var timer = GetTree().CreateTimer(Mathf.Max(0.05f, ResetDelay));
                 timer.Timeout += OnRespawnTimeout;
             }
+        }
+        else if (GetNodeOrNull<EnemyAI>("EnemyAI") != null && IsInsideTree())
+        {
+            SetPhysicsProcess(false);
+            var collider = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+            if (collider != null)
+            {
+                collider.SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
+            }
+
+            var timer = GetTree().CreateTimer(1.4f);
+            timer.Timeout += () =>
+            {
+                if (IsInstanceValid(this))
+                {
+                    QueueFree();
+                }
+            };
         }
         else
         {
