@@ -63,6 +63,10 @@ public partial class WorldMapUI : CanvasLayer
 
         if (@event.IsActionPressed("toggle_map") || IsKeyJustPressed(@event, Key.M) || IsKeyJustPressed(@event, Key.Tab))
         {
+            if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+            {
+                return;
+            }
             Toggle();
             GetViewport().SetInputAsHandled();
         }
@@ -216,6 +220,18 @@ public partial class WorldMapUI : CanvasLayer
 
     public void Open()
     {
+        if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+        {
+            return;
+        }
+
+        QuestJournalUI.Instance?.Close();
+        var invUi = GetTree()?.Root.FindChild("InventoryUI", true, false) as InventoryUI;
+        if (invUi != null && invUi.IsOpen)
+        {
+            invUi.SetOpen(false);
+        }
+
         RefreshPins();
         _modalRoot.Visible = true;
     }

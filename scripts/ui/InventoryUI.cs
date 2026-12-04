@@ -27,7 +27,8 @@ public partial class InventoryUI : CanvasLayer
     private ItemSlotUI _slotMainHand = null!;
     private ItemSlotUI _slotOffHand = null!;
     private ItemSlotUI _slotAmulet = null!;
-    private ItemSlotUI _slotRing = null!;
+    private ItemSlotUI _slotRing1 = null!;
+    private ItemSlotUI? _slotRing2;
 
     // Stats & Feedback Labels
     private Label _statHealth = null!;
@@ -42,6 +43,11 @@ public partial class InventoryUI : CanvasLayer
     private Label _attackRateLabel = null!;
     private Label _meleeRangeLabel = null!;
     private Label _feedbackLabel = null!;
+
+    private Label? _resFireLabel;
+    private Label? _resColdLabel;
+    private Label? _resPoisonLabel;
+    private ScrollContainer? _statsScroll;
 
     private ItemTooltipUI _tooltip = null!;
     private Button _closeButton = null!;
@@ -72,6 +78,20 @@ public partial class InventoryUI : CanvasLayer
         var statsParent = _statHealth?.GetParent()?.GetParent();
         if (statsParent == null) return;
 
+        _statsScroll = statsParent.GetParent<ScrollContainer>();
+
+        var resSep = new HSeparator();
+        statsParent.AddChild(resSep);
+
+        var resHeader = new Label { Text = "RESISTANCES (MAX 75%)" };
+        resHeader.AddThemeFontSizeOverride("font_size", 11);
+        resHeader.AddThemeColorOverride("font_color", new Color(0.78f, 0.64f, 0.36f, 1.0f));
+        statsParent.AddChild(resHeader);
+
+        _resFireLabel = AddResistanceRow(statsParent, "Fire Resist: 0%", new Color(0.98f, 0.55f, 0.32f, 1.0f));
+        _resColdLabel = AddResistanceRow(statsParent, "Cold Resist: 0%", new Color(0.48f, 0.80f, 1.0f, 1.0f));
+        _resPoisonLabel = AddResistanceRow(statsParent, "Poison Resist: 0%", new Color(0.55f, 0.90f, 0.48f, 1.0f));
+
         var sep = new HSeparator();
         statsParent.AddChild(sep);
 
@@ -81,8 +101,17 @@ public partial class InventoryUI : CanvasLayer
 
         (_strLabel, _strBtn) = AddAttributeRow(statsParent, "Сила (STR)", "str");
         (_dexLabel, _dexBtn) = AddAttributeRow(statsParent, "Спритність (DEX)", "dex");
-        (_intLabel, _intBtn) = AddAttributeRow(statsParent, "Інтелект (INT)", "int");
+        (_intLabel, _intBtn) = AddAttributeRow(statsParent, "Воля (WILL)", "will");
         (_vitLabel, _vitBtn) = AddAttributeRow(statsParent, "Живучість (VIT)", "vit");
+    }
+
+    private static Label AddResistanceRow(Node parent, string initialText, Color color)
+    {
+        var lbl = new Label { Text = initialText };
+        lbl.AddThemeFontSizeOverride("font_size", 12);
+        lbl.AddThemeColorOverride("font_color", color);
+        parent.AddChild(lbl);
+        return lbl;
     }
 
     private (Label, Button) AddAttributeRow(Node parent, string labelText, string attrKey)
@@ -105,6 +134,7 @@ public partial class InventoryUI : CanvasLayer
         {
             if (_hero?.Stats != null && _hero.Stats.TrySpendAttributePoint(attrKey))
             {
+                Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
                 UpdateStatsDisplay();
             }
         };
@@ -129,7 +159,7 @@ public partial class InventoryUI : CanvasLayer
         bool canSpend = stats.AttributePoints > 0;
         if (_strLabel != null) _strLabel.Text = $"Сила (STR): {stats.Strength}";
         if (_dexLabel != null) _dexLabel.Text = $"Спритність (DEX): {stats.Dexterity}";
-        if (_intLabel != null) _intLabel.Text = $"Інтелект (INT): {stats.Intelligence}";
+        if (_intLabel != null) _intLabel.Text = $"Воля (WILL): {stats.Will}";
         if (_vitLabel != null) _vitLabel.Text = $"Живучість (VIT): {stats.Vitality}";
 
         if (_strBtn != null) _strBtn.Disabled = !canSpend;
@@ -160,7 +190,8 @@ public partial class InventoryUI : CanvasLayer
         _slotMainHand = GetNode<ItemSlotUI>("%SlotMainHand");
         _slotOffHand = GetNode<ItemSlotUI>("%SlotOffHand");
         _slotAmulet = GetNode<ItemSlotUI>("%SlotAmulet");
-        _slotRing = GetNode<ItemSlotUI>("%SlotRing");
+        _slotRing1 = GetNodeOrNull<ItemSlotUI>("%SlotRing1") ?? GetNode<ItemSlotUI>("%SlotRing");
+        _slotRing2 = GetNodeOrNull<ItemSlotUI>("%SlotRing2");
 
         // Stats Labels
         _statHealth = GetNode<Label>("%StatHealth");
@@ -184,7 +215,11 @@ public partial class InventoryUI : CanvasLayer
         SetupEquipmentSlot(_slotMainHand, ItemType.MainHand);
         SetupEquipmentSlot(_slotOffHand, ItemType.OffHand);
         SetupEquipmentSlot(_slotAmulet, ItemType.Amulet);
-        SetupEquipmentSlot(_slotRing, ItemType.Ring);
+        SetupEquipmentSlot(_slotRing1, ItemType.Ring);
+        if (_slotRing2 != null)
+        {
+            SetupEquipmentSlot(_slotRing2, ItemType.Ring2);
+        }
 
         BuildInventoryGrid();
         BuildAttributesSection();
@@ -207,7 +242,8 @@ public partial class InventoryUI : CanvasLayer
         DisconnectEquipmentSlot(_slotMainHand);
         DisconnectEquipmentSlot(_slotOffHand);
         DisconnectEquipmentSlot(_slotAmulet);
-        DisconnectEquipmentSlot(_slotRing);
+        DisconnectEquipmentSlot(_slotRing1);
+        DisconnectEquipmentSlot(_slotRing2);
 
         DisconnectInventorySlots();
         DisconnectHeroSignals();
@@ -416,7 +452,22 @@ public partial class InventoryUI : CanvasLayer
             (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo &&
              (keyEvent.Keycode == Key.I || keyEvent.PhysicalKeycode == Key.I)))
         {
+            if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+            {
+                return;
+            }
             Toggle();
+            GetViewport().SetInputAsHandled();
+        }
+        else if (@event.IsActionPressed("toggle_stats") ||
+                 (@event is InputEventKey statsKey && statsKey.Pressed && !statsKey.Echo &&
+                  (statsKey.Keycode == Key.C || statsKey.PhysicalKeycode == Key.C)))
+        {
+            if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+            {
+                return;
+            }
+            ToggleStatsFocus();
             GetViewport().SetInputAsHandled();
         }
         else if (IsOpen && (@event.IsActionPressed("ui_cancel") ||
@@ -428,6 +479,22 @@ public partial class InventoryUI : CanvasLayer
         }
     }
 
+    public void ToggleStatsFocus()
+    {
+        if (IsOpen)
+        {
+            SetOpen(false);
+        }
+        else
+        {
+            SetOpen(true);
+            if (_statsScroll != null)
+            {
+                _statsScroll.ScrollVertical = _statsScroll.GetVScrollBar()?.MaxValue is double max ? (int)max : 0;
+            }
+        }
+    }
+
     public void Toggle()
     {
         SetOpen(!IsOpen);
@@ -435,6 +502,17 @@ public partial class InventoryUI : CanvasLayer
 
     public void SetOpen(bool open)
     {
+        if (open && (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true))
+        {
+            return;
+        }
+
+        if (open)
+        {
+            QuestJournalUI.Instance?.Close();
+            WorldMapUI.Instance?.Close();
+        }
+
         _rootControl.Visible = open;
         IsAnyModalOpen = open;
 
@@ -477,14 +555,15 @@ public partial class InventoryUI : CanvasLayer
 
         if (_equipment != null)
         {
-            _slotHelmet.SetItem(_equipment.GetEquipped(ItemType.Helmet));
-            _slotBodyArmor.SetItem(_equipment.GetEquipped(ItemType.BodyArmor));
-            _slotGloves.SetItem(_equipment.GetEquipped(ItemType.Gloves));
-            _slotBoots.SetItem(_equipment.GetEquipped(ItemType.Boots));
-            _slotMainHand.SetItem(_equipment.GetEquipped(ItemType.MainHand));
-            _slotOffHand.SetItem(_equipment.GetEquipped(ItemType.OffHand));
-            _slotAmulet.SetItem(_equipment.GetEquipped(ItemType.Amulet));
-            _slotRing.SetItem(_equipment.GetEquipped(ItemType.Ring));
+            _slotHelmet.SetItem(_equipment.GetEquipped(EquipmentSlot.Helmet));
+            _slotBodyArmor.SetItem(_equipment.GetEquipped(EquipmentSlot.BodyArmor));
+            _slotGloves.SetItem(_equipment.GetEquipped(EquipmentSlot.Gloves));
+            _slotBoots.SetItem(_equipment.GetEquipped(EquipmentSlot.Boots));
+            _slotMainHand.SetItem(_equipment.GetEquipped(EquipmentSlot.MainHand));
+            _slotOffHand.SetItem(_equipment.GetEquipped(EquipmentSlot.OffHand));
+            _slotAmulet.SetItem(_equipment.GetEquipped(EquipmentSlot.Amulet));
+            _slotRing1.SetItem(_equipment.GetEquipped(EquipmentSlot.Ring1));
+            _slotRing2?.SetItem(_equipment.GetEquipped(EquipmentSlot.Ring2));
         }
 
         UpdateStatsDisplay();
@@ -530,6 +609,19 @@ public partial class InventoryUI : CanvasLayer
         if (_statSpeed != null)
         {
             _statSpeed.Text = $"Move Speed: {_hero.MoveSpeed:0.0} m/s";
+        }
+
+        if (_resFireLabel != null)
+        {
+            _resFireLabel.Text = $"Fire Resist: {_hero.FireResistance:0}%";
+        }
+        if (_resColdLabel != null)
+        {
+            _resColdLabel.Text = $"Cold Resist: {_hero.ColdResistance:0}%";
+        }
+        if (_resPoisonLabel != null)
+        {
+            _resPoisonLabel.Text = $"Poison Resist: {_hero.PoisonResistance:0}%";
         }
 
         float bonusHealth = _equipment?.GetTotalStatModifier("max_health") ?? 0.0f;
@@ -611,6 +703,10 @@ public partial class InventoryUI : CanvasLayer
                            (item.StatModifiers.TryGetValue("heal_amount", out healAmount) ||
                             item.StatModifiers.TryGetValue("health_restore", out healAmount));
 
+            float manaAmount = 0.0f;
+            bool hasMana = item.StatModifiers != null &&
+                           item.StatModifiers.TryGetValue("mana_restore", out manaAmount);
+
             if (hasHeal && healAmount > 0.0f)
             {
                 if (_hero?.HealthComp == null)
@@ -634,12 +730,36 @@ public partial class InventoryUI : CanvasLayer
 
                 float restored = _hero.HealthComp.CurrentHealth - prevHealth;
                 _inventory.RemoveItem(slotIndex);
+                Core.AudioManager.Instance?.PlaySfx("sfx_potion");
                 ShowFeedback($"Restored {restored:0} Health.", isWarning: false);
                 GD.Print($"[InventoryUI] Consumed {item.ItemName} (+{restored:0} HP)");
                 return;
             }
 
+            if (hasMana && manaAmount > 0.0f)
+            {
+                if (_hero?.ResourceComp == null)
+                {
+                    ShowFeedback("Cannot restore mana right now.", isWarning: true);
+                    return;
+                }
+                if (_hero.ResourceComp.CurrentResource >= _hero.ResourceComp.MaxResource - 0.01f)
+                {
+                    ShowFeedback("Mana is already full.", isWarning: true);
+                    return;
+                }
+
+                float prevMana = _hero.ResourceComp.CurrentResource;
+                _hero.ResourceComp.Restore(manaAmount);
+                float restored = _hero.ResourceComp.CurrentResource - prevMana;
+                _inventory.RemoveItem(slotIndex);
+                Core.AudioManager.Instance?.PlaySfx("sfx_potion");
+                ShowFeedback($"Restored {restored:0} Mana.", isWarning: false);
+                return;
+            }
+
             _inventory.RemoveItem(slotIndex);
+            Core.AudioManager.Instance?.PlaySfx("sfx_potion");
             ShowFeedback($"Used {item.ItemName}.", isWarning: false);
             return;
         }
@@ -664,8 +784,8 @@ public partial class InventoryUI : CanvasLayer
             return;
         }
 
-        var type = (ItemType)slotType;
-        var equippedItem = _equipment.GetEquipped(type);
+        var slot = (EquipmentSlot)slotType;
+        var equippedItem = _equipment.GetEquipped(slot);
         if (equippedItem == null)
         {
             return;
@@ -673,7 +793,8 @@ public partial class InventoryUI : CanvasLayer
 
         if (_inventory.TryAddItem(equippedItem))
         {
-            _equipment.Unequip(type);
+            _equipment.Unequip(slot);
+            Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         }
         else
         {

@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/FlameProjectile.cs" id="1_proj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_proj"]
+radius = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_core"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.22, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_core"]
+material = SubResource("Mat_core")
+radius = 0.24
+height = 0.48
+
+[sub_resource type="Gradient" id="Gradient_flame"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.94, 0.62, 1, 1, 0.42, 0.1, 0.9, 0.65, 0.1, 0.04, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_flame"]
+gradient = SubResource("Gradient_flame")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_trail"]
+emission_shape = 1
+emission_sphere_radius = 0.18
+direction = Vector3(0, 0.3, 0)
+spread = 65.0
+initial_velocity_min = 0.8
+initial_velocity_max = 2.4
+gravity = Vector3(0, 1.5, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_flame")
+
+[sub_resource type="StandardMaterial3D" id="Mat_particle"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_ember"]
+material = SubResource("Mat_particle")
+size = Vector2(0.18, 0.18)
+
+[node name="FlameProjectile" type="Area3D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_proj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_proj")
+
+[node name="CoreMesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_core")
+
+[node name="FlameLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.5, 0.15, 1)
+light_energy = 1.8
+omni_range = 3.0
+
+[node name="EmberParticles" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 20
+lifetime = 0.35
+process_material = SubResource("ParticleProcessMaterial_trail")
+draw_pass_1 = SubResource("QuadMesh_ember")

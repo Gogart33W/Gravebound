@@ -138,6 +138,10 @@ public partial class AudioManager : Node
         {
             return;
         }
+        if (stream is AudioStreamOggVorbis ogg)
+        {
+            ogg.Loop = true;
+        }
 
         _currentMusicPath = path;
         float targetDb = LinearToAdjustedDb(_musicVolume * _masterVolume, -18.0f);

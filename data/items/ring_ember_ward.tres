@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/ItemData.cs" id="1_item_data"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualPouch.tscn" id="2_visual"]
+[ext_resource type="Texture2D" path="res://assets/textures/items/icon_ring_ember.svg" id="3_icon"]
+
+[resource]
+script = ExtResource("1_item_data")
+Id = "ring_ember_ward"
+ItemName = "Ember Ward Ring"
+Rarity = 2
+Type = 7
+Icon = ExtResource("3_icon")
+WorldVisual = ExtResource("2_visual")
+GroundVisual = ExtResource("2_visual")
+StatModifiers = {
+"cold_resist": 15.0,
+"fire_resist": 15.0,
+"max_health": 25.0
+}
+GoldValue = 125
+Description = "Warm to the touch, protecting its bearer from ash and frost alike."

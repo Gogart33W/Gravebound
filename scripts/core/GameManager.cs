@@ -299,7 +299,10 @@ public partial class GameManager : Node
                 var item = ResolveItemById(kvp.Value);
                 if (item != null)
                 {
-                    hero.Equipment.Equip(item);
+                    if (!hero.Equipment.EquipToSlot(kvp.Key, item))
+                    {
+                        hero.Equipment.Equip(item);
+                    }
                 }
             }
         }

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/LootTable.cs" id="1_loot_table"]
+[ext_resource type="Script" path="res://scripts/items/LootEntry.cs" id="2_loot_entry"]
+[ext_resource type="Resource" path="res://data/items/shield_aegis_oakhaven.tres" id="3_aegis"]
+[ext_resource type="Resource" path="res://data/items/boots_catacomb_strider.tres" id="4_striders"]
+[ext_resource type="Resource" path="res://data/items/ring_ember_ward.tres" id="5_ring"]
+[ext_resource type="Resource" path="res://data/items/armor_steel.tres" id="6_armor"]
+[ext_resource type="Resource" path="res://data/items/potion_greater_elixir.tres" id="7_elixir"]
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("3_aegis")
+Weight = 32.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e2"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("4_striders")
+Weight = 24.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e3"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("5_ring")
+Weight = 18.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e4"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("6_armor")
+Weight = 14.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e5"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("7_elixir")
+Weight = 22.0
+DropChance = 1.0
+
+[resource]
+script = ExtResource("1_loot_table")
+Entries = [SubResource("Resource_e1"), SubResource("Resource_e2"), SubResource("Resource_e3"), SubResource("Resource_e4"), SubResource("Resource_e5")]
+MinDrops = 2
+MaxDrops = 3
+DropChance = 1.0

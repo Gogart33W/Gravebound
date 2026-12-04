@@ -152,7 +152,7 @@ public partial class ItemTooltipUI : PanelContainer
             ItemType.Gloves => "Gloves",
             ItemType.Boots => "Boots",
             ItemType.Amulet => "Amulet",
-            ItemType.Ring => "Ring",
+            ItemType.Ring or ItemType.Ring2 => "Ring",
             ItemType.Consumable => "Consumable",
             _ => type.ToString()
         };
@@ -166,8 +166,14 @@ public partial class ItemTooltipUI : PanelContainer
             "attack_power" => $"{prefix}{value:0} Attack Power",
             "armor" => $"{prefix}{value:0} Armor",
             "max_health" => $"{prefix}{value:0} Max Health",
+            "max_mana" => $"{prefix}{value:0} Max Mana",
             "move_speed" => $"{prefix}{value:0.##} Move Speed",
+            "fire_resist" => $"{prefix}{value:0}% Fire Resist",
+            "cold_resist" => $"{prefix}{value:0}% Cold Resist",
+            "poison_resist" => $"{prefix}{value:0}% Poison Resist",
+            "all_resist" => $"{prefix}{value:0}% All Resistances",
             "heal_amount" or "health_restore" => $"Restores {value:0} Health",
+            "mana_restore" => $"Restores {value:0} Mana",
             _ => $"{prefix}{value:0.##} {key.Replace("_", " ").Capitalize()}"
         };
     }

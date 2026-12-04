@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/LootTable.cs" id="1_loot_table"]
+[ext_resource type="Script" path="res://scripts/items/LootEntry.cs" id="2_loot_entry"]
+[ext_resource type="Resource" path="res://data/items/sword_soulcleaver.tres" id="3_soulcleaver"]
+[ext_resource type="Resource" path="res://data/items/armor_ashwarden.tres" id="4_ashwarden"]
+[ext_resource type="Resource" path="res://data/items/amulet_ether_heart.tres" id="5_ether_heart"]
+[ext_resource type="Resource" path="res://data/items/helmet_skull.tres" id="6_crown"]
+[ext_resource type="Resource" path="res://data/items/potion_greater_elixir.tres" id="7_elixir"]
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("3_soulcleaver")
+Weight = 28.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e2"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("4_ashwarden")
+Weight = 24.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e3"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("5_ether_heart")
+Weight = 24.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e4"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("6_crown")
+Weight = 14.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e5"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("7_elixir")
+Weight = 16.0
+DropChance = 1.0
+
+[resource]
+script = ExtResource("1_loot_table")
+Entries = [SubResource("Resource_e1"), SubResource("Resource_e2"), SubResource("Resource_e3"), SubResource("Resource_e4"), SubResource("Resource_e5")]
+MinDrops = 2
+MaxDrops = 4
+DropChance = 1.0

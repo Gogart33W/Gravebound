@@ -46,15 +46,31 @@ public partial class HeroController : CharacterBody3D, IDamageable
     [Export] public float AttackDamage { get; set; } = 25.0f;
     [Export] public uint CombatRaycastMask { get; set; } = 13u; // Layer 1 (Ground=1) | Layer 3 (Enemies=4) | Layer 4 (Items=8)
 
+    [Export] public SkillBase? SkillRmb { get; set; }
     [Export] public SkillBase? SkillQ { get; set; }
     [Export] public SkillBase? SkillW { get; set; }
+    [Export] public SkillBase? SkillE { get; set; }
 
+    public float CooldownRmb => _cooldownRmbTimer;
     public float CooldownQ => _cooldownQTimer;
     public float CooldownW => _cooldownWTimer;
+    public float CooldownE => _cooldownETimer;
+    public float MaxCooldownRmb => SkillRmb?.Cooldown ?? 0.0f;
     public float MaxCooldownQ => SkillQ?.Cooldown ?? 0.0f;
     public float MaxCooldownW => SkillW?.Cooldown ?? 0.0f;
+    public float MaxCooldownE => SkillE?.Cooldown ?? 0.0f;
+    public float PotionCooldown => _potionCooldownTimer;
+    public float MaxPotionCooldown => 1.0f;
+    public bool IsWarcryActive => _warcryTimer > 0.0f;
+    public float WarcryTimeRemaining => _warcryTimer;
     public bool IsNavigating => _isNavigating;
     public bool IsDashing => _isDashing;
+
+    public bool IsSkillUnlocked(SkillBase? skill)
+    {
+        int level = _statsComponent?.Level ?? 1;
+        return skill != null && skill.IsUnlockedForLevel(level);
+    }
 
     public HealthComponent? HealthComp => _healthComponent;
     public ResourceComponent? ResourceComp => _resourceComponent;
@@ -82,8 +98,13 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private WorldItem? _itemTarget;
     private Node3D? _interactTarget;
     private float _attackCooldownTimer;
+    private float _cooldownRmbTimer;
     private float _cooldownQTimer;
     private float _cooldownWTimer;
+    private float _cooldownETimer;
+    private float _potionCooldownTimer;
+    private float _warcryTimer;
+    private float _footstepTimer;
     private bool _isHoldingLmb;
     private float _holdRepathTimer;
     private bool _isSingleAttack;
@@ -94,6 +115,10 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private float _dashSpeed;
     private float _dashTimeRemaining;
     private float _invulnerableTimeRemaining;
+    private float _dashImpactDamage;
+    private float _dashStunDuration;
+    private float _dashImpactRadius;
+    private readonly System.Collections.Generic.HashSet<Node3D> _dashHitTargets = new();
     private float _castLockTimer;
 
     private float _baseAttackDamage;
@@ -105,6 +130,15 @@ public partial class HeroController : CharacterBody3D, IDamageable
     public float TotalArmor => _statsComponent != null
         ? _statsComponent.TotalArmor
         : (_equipmentComponent?.GetTotalStatModifier("armor") ?? 0.0f);
+    public float FireResistance => _statsComponent != null
+        ? _statsComponent.FireResistance
+        : Mathf.Clamp((_equipmentComponent?.GetTotalStatModifier("fire_resist") ?? 0.0f) + (_equipmentComponent?.GetTotalStatModifier("all_resist") ?? 0.0f), 0.0f, CombatMath.MaxResistancePercent);
+    public float ColdResistance => _statsComponent != null
+        ? _statsComponent.ColdResistance
+        : Mathf.Clamp((_equipmentComponent?.GetTotalStatModifier("cold_resist") ?? 0.0f) + (_equipmentComponent?.GetTotalStatModifier("all_resist") ?? 0.0f), 0.0f, CombatMath.MaxResistancePercent);
+    public float PoisonResistance => _statsComponent != null
+        ? _statsComponent.PoisonResistance
+        : Mathf.Clamp((_equipmentComponent?.GetTotalStatModifier("poison_resist") ?? 0.0f) + (_equipmentComponent?.GetTotalStatModifier("all_resist") ?? 0.0f), 0.0f, CombatMath.MaxResistancePercent);
     public float MaxHealth => _healthComponent?.MaxHealth ?? _baseMaxHealth;
     public bool IsDead => _healthComponent?.IsDead ?? false;
 
@@ -145,8 +179,10 @@ public partial class HeroController : CharacterBody3D, IDamageable
             _healthComponent.Died += OnHeroDied;
         }
 
-        SkillQ ??= new Skill_MeleeCleave();
-        SkillW ??= new Skill_Dash();
+        SkillRmb ??= new Skill_WhirlwindCleave();
+        SkillQ ??= new Skill_Dash();
+        SkillW ??= new Skill_FlameStrike();
+        SkillE ??= new Skill_OrdersCry();
 
         // NavMesh surface sits ~0.48m above Floor Y=0; keep NavigationAgent3D thresholds above 0.48m
         // so 3D waypoint/target completion never stalls on Y offset, while horizontal GroundStopDistance=0.15m governs arrival.
@@ -190,6 +226,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         if (item != null)
         {
             Core.EventBus.Instance?.EmitItemEquipped(item.Id);
+            Core.AudioManager.Instance?.PlaySfx("sfx_equip");
         }
     }
 
@@ -347,29 +384,60 @@ public partial class HeroController : CharacterBody3D, IDamageable
             return;
         }
 
-        if (@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Left)
+        if (@event is InputEventMouseButton mouseButton)
         {
-            if (mouseButton.Pressed)
+            if (mouseButton.ButtonIndex == MouseButton.Left)
             {
-                _isHoldingLmb = true;
-                SetTargetFromMouse(isClick: true);
+                if (mouseButton.Pressed)
+                {
+                    _isHoldingLmb = true;
+                    SetTargetFromMouse(isClick: true);
+                }
+                else
+                {
+                    _isHoldingLmb = false;
+                }
+                return;
             }
-            else
+
+            if (mouseButton.ButtonIndex == MouseButton.Right && mouseButton.Pressed)
             {
-                _isHoldingLmb = false;
+                CastSkillRmb();
+                return;
             }
-            return;
         }
 
-        // Skills trigger on action or physical key
-        if (@event.IsActionPressed("skill_q") || IsKeyJustPressed(@event, Key.Q))
+        if (@event.IsActionPressed("skill_rmb"))
+        {
+            CastSkillRmb();
+        }
+        else if (@event.IsActionPressed("skill_q") || IsKeyJustPressed(@event, Key.Q))
         {
             CastSkillQ();
         }
-        else if (@event.IsActionPressed("skill_w") || @event.IsActionPressed("skill_space") ||
-                 IsKeyJustPressed(@event, Key.W) || IsKeyJustPressed(@event, Key.Space))
+        else if (@event.IsActionPressed("skill_w") || IsKeyJustPressed(@event, Key.W))
         {
             CastSkillW();
+        }
+        else if (@event.IsActionPressed("skill_e") || IsKeyJustPressed(@event, Key.E))
+        {
+            CastSkillE();
+        }
+        else if (@event.IsActionPressed("quickbar_1") || IsKeyJustPressed(@event, Key.Key1))
+        {
+            UseQuickbarSlot(0);
+        }
+        else if (@event.IsActionPressed("quickbar_2") || IsKeyJustPressed(@event, Key.Key2))
+        {
+            UseQuickbarSlot(1);
+        }
+        else if (@event.IsActionPressed("quickbar_3") || IsKeyJustPressed(@event, Key.Key3))
+        {
+            UseQuickbarSlot(2);
+        }
+        else if (@event.IsActionPressed("quickbar_4") || IsKeyJustPressed(@event, Key.Key4))
+        {
+            UseQuickbarSlot(3);
         }
         else if (@event.IsActionPressed("toggle_loot") || IsKeyJustPressed(@event, Key.X))
         {
@@ -398,17 +466,42 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
         if (_attackCooldownTimer > 0.0f)
         {
-            _attackCooldownTimer -= dt;
+            _attackCooldownTimer = Mathf.Max(0.0f, _attackCooldownTimer - dt);
+        }
+
+        if (_cooldownRmbTimer > 0.0f)
+        {
+            _cooldownRmbTimer = Mathf.Max(0.0f, _cooldownRmbTimer - dt);
         }
 
         if (_cooldownQTimer > 0.0f)
         {
-            _cooldownQTimer -= dt;
+            _cooldownQTimer = Mathf.Max(0.0f, _cooldownQTimer - dt);
         }
 
         if (_cooldownWTimer > 0.0f)
         {
-            _cooldownWTimer -= dt;
+            _cooldownWTimer = Mathf.Max(0.0f, _cooldownWTimer - dt);
+        }
+
+        if (_cooldownETimer > 0.0f)
+        {
+            _cooldownETimer = Mathf.Max(0.0f, _cooldownETimer - dt);
+        }
+
+        if (_potionCooldownTimer > 0.0f)
+        {
+            _potionCooldownTimer = Mathf.Max(0.0f, _potionCooldownTimer - dt);
+        }
+
+        if (_warcryTimer > 0.0f)
+        {
+            _warcryTimer -= dt;
+            if (_warcryTimer <= 0.0f)
+            {
+                _warcryTimer = 0.0f;
+                _statsComponent?.SetTemporaryBuffs(0.0f, 0.0f);
+            }
         }
 
         // Handle invulnerability timer from dash
@@ -457,6 +550,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
             Velocity = new Vector3(_dashDirection.X * _dashSpeed, Velocity.Y, _dashDirection.Z * _dashSpeed);
             ApplyGravity(delta);
             MoveAndSlide();
+            CheckDashImpacts();
 
             if (_dashTimeRemaining <= 0.0f)
             {
@@ -596,6 +690,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
                         if (pickedItem != null)
                         {
                             Core.EventBus.Instance?.EmitItemPickedUp(pickedItem.Id);
+                            Core.AudioManager.Instance?.PlaySfx("sfx_pickup");
                             GD.Print($"Picked up {pickedItem.ItemName}");
                         }
                     }
@@ -610,6 +705,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
                     if (pickedItem != null)
                     {
                         Core.EventBus.Instance?.EmitItemPickedUp(pickedItem.Id);
+                        Core.AudioManager.Instance?.PlaySfx("sfx_pickup");
                         GD.Print($"Picked up {pickedItem.ItemName}");
                     }
                 }
@@ -644,14 +740,17 @@ public partial class HeroController : CharacterBody3D, IDamageable
                 {
                     _attackCooldownTimer = AttackCooldown;
                     _animator?.PlayAttack();
+                    Core.AudioManager.Instance?.PlaySfx("sfx_swing");
 
                     if (_attackTarget is IDamageable damageable)
                     {
                         damageable.TakeDamage(AttackDamage);
+                        Core.AudioManager.Instance?.PlaySfx("sfx_hit");
                     }
                     else if (_attackTarget.GetNodeOrNull<HealthComponent>("HealthComponent") is HealthComponent hp)
                     {
                         hp.TakeDamage(AttackDamage);
+                        Core.AudioManager.Instance?.PlaySfx("sfx_hit");
                     }
 
                     // If single click attack, complete and release target
@@ -746,6 +845,25 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
         ApplyGravity(delta);
         MoveAndSlide();
+        UpdateFootstepAudio(dt);
+    }
+
+    private void UpdateFootstepAudio(float dt)
+    {
+        float speed = new Vector2(Velocity.X, Velocity.Z).Length();
+        if (speed > 1.2f && IsOnFloor() && !_isDashing)
+        {
+            _footstepTimer -= dt;
+            if (_footstepTimer <= 0.0f)
+            {
+                _footstepTimer = 0.36f;
+                Core.AudioManager.Instance?.PlaySfx("sfx_footstep", -16.0f);
+            }
+        }
+        else
+        {
+            _footstepTimer = 0.08f;
+        }
     }
 
     private void SmoothDampHorizontalVelocity(Vector3 desiredHorizontal, float rate, float dt)
@@ -774,30 +892,29 @@ public partial class HeroController : CharacterBody3D, IDamageable
         }
     }
 
-    public void CastSkillQ()
-    {
-        TryCastSkill(SkillQ, ref _cooldownQTimer, null);
-    }
+    public bool CastSkillRmb() => TryCastSkill(SkillRmb, ref _cooldownRmbTimer, null);
+    public bool CastSkillRmbAt(Vector3 targetPos) => TryCastSkill(SkillRmb, ref _cooldownRmbTimer, targetPos);
 
-    public void CastSkillQAt(Vector3 targetPos)
-    {
-        TryCastSkill(SkillQ, ref _cooldownQTimer, targetPos);
-    }
+    public bool CastSkillQ() => TryCastSkill(SkillQ, ref _cooldownQTimer, null);
+    public bool CastSkillQAt(Vector3 targetPos) => TryCastSkill(SkillQ, ref _cooldownQTimer, targetPos);
 
-    public void CastSkillW()
-    {
-        TryCastSkill(SkillW, ref _cooldownWTimer, null);
-    }
+    public bool CastSkillW() => TryCastSkill(SkillW, ref _cooldownWTimer, null);
+    public bool CastSkillWAt(Vector3 targetPos) => TryCastSkill(SkillW, ref _cooldownWTimer, targetPos);
 
-    public void CastSkillWAt(Vector3 targetPos)
-    {
-        TryCastSkill(SkillW, ref _cooldownWTimer, targetPos);
-    }
+    public bool CastSkillE() => TryCastSkill(SkillE, ref _cooldownETimer, null);
+    public bool CastSkillEAt(Vector3 targetPos) => TryCastSkill(SkillE, ref _cooldownETimer, targetPos);
 
     private bool TryCastSkill(SkillBase? skill, ref float cooldownTimer, Vector3? targetOverride = null)
     {
         if (IsDead || skill == null || cooldownTimer > 0.0f || _isDashing || _castLockTimer > 0.0f)
         {
+            return false;
+        }
+
+        int heroLevel = _statsComponent?.Level ?? 1;
+        if (!skill.IsUnlockedForLevel(heroLevel))
+        {
+            GD.Print($"[HeroController] {skill.SkillName} requires Level {skill.RequiredLevel} (current Lv.{heroLevel}).");
             return false;
         }
 
@@ -820,7 +937,11 @@ public partial class HeroController : CharacterBody3D, IDamageable
             cooldownTimer = skill.Cooldown;
             _isNavigating = false;
             Velocity = new Vector3(0.0f, Velocity.Y, 0.0f);
-            if (skill is not Skill_Dash)
+            if (skill is Skill_FlameStrike)
+            {
+                _castLockTimer = 0.24f;
+            }
+            else if (skill is not Skill_Dash && skill is not Skill_OrdersCry)
             {
                 _castLockTimer = 0.45f;
             }
@@ -830,13 +951,24 @@ public partial class HeroController : CharacterBody3D, IDamageable
         return false;
     }
 
-    public void StartDash(Vector3 direction, float speed, float duration, float invulnerableDuration)
+    public void StartDash(
+        Vector3 direction,
+        float speed,
+        float duration,
+        float invulnerableDuration,
+        float impactDamage = 0.0f,
+        float stunDuration = 0.0f,
+        float impactRadius = 1.35f)
     {
         _isDashing = true;
         _dashDirection = direction.Normalized();
         _dashSpeed = speed;
         _dashTimeRemaining = duration;
         _invulnerableTimeRemaining = invulnerableDuration;
+        _dashImpactDamage = impactDamage;
+        _dashStunDuration = stunDuration;
+        _dashImpactRadius = impactRadius;
+        _dashHitTargets.Clear();
         RequestFacingDirection(_dashDirection);
 
         _attackTarget = null;
@@ -849,6 +981,201 @@ public partial class HeroController : CharacterBody3D, IDamageable
         {
             _healthComponent.IsInvulnerable = true;
         }
+
+        CheckDashImpacts();
+    }
+
+    private void CheckDashImpacts()
+    {
+        if (!IsInsideTree() || (_dashImpactDamage <= 0.0f && _dashStunDuration <= 0.0f))
+        {
+            return;
+        }
+
+        var enemies = GetTree().GetNodesInGroup("Enemies");
+        foreach (Node node in enemies)
+        {
+            if (node is not Node3D enemy || !IsInstanceValid(enemy) || enemy == this || !_dashHitTargets.Add(enemy))
+            {
+                continue;
+            }
+
+            if (enemy is DummyEnemy d && (d.IsDead || !d.Visible))
+            {
+                continue;
+            }
+
+            float flatDist = new Vector2(enemy.GlobalPosition.X - GlobalPosition.X, enemy.GlobalPosition.Z - GlobalPosition.Z).Length();
+            if (flatDist <= _dashImpactRadius)
+            {
+                if (_dashImpactDamage > 0.0f)
+                {
+                    IDamageable? dmg = enemy as IDamageable ?? enemy.GetNodeOrNull<HealthComponent>("HealthComponent") as IDamageable;
+                    dmg?.TakeDamage(_dashImpactDamage);
+                }
+
+                if (_dashStunDuration > 0.0f)
+                {
+                    if (enemy is DummyEnemy dummy)
+                    {
+                        dummy.ApplyStun(_dashStunDuration);
+                    }
+                    else
+                    {
+                        enemy.GetNodeOrNull<EnemyAI>("EnemyAI")?.ApplyStun(_dashStunDuration);
+                    }
+                }
+
+                Core.AudioManager.Instance?.PlaySfx("sfx_hit");
+            }
+            else
+            {
+                _dashHitTargets.Remove(enemy);
+            }
+        }
+    }
+
+    public void ApplyWarcryBuff(float armorBonus, float moveSpeedPercentBonus, float duration)
+    {
+        _warcryTimer = Mathf.Max(_warcryTimer, duration);
+        _statsComponent?.SetTemporaryBuffs(armorBonus, moveSpeedPercentBonus);
+        UpdateEquipmentStats();
+    }
+
+    public string GetQuickbarItemId(int slotIndex)
+    {
+        if (slotIndex == 0) return "potion_health";
+        if (slotIndex == 1) return "potion_greater_elixir";
+
+        if (_inventoryComponent == null)
+        {
+            return slotIndex == 2 ? "potion_mana" : "";
+        }
+
+        var extras = new System.Collections.Generic.List<string>();
+        foreach (var item in _inventoryComponent.GetSlots())
+        {
+            if (item == null || item.Type != ItemType.Consumable || item.IsQuestItem)
+            {
+                continue;
+            }
+
+            string id = item.Id;
+            if (string.IsNullOrEmpty(id) || id == "potion_health" || id == "potion_greater_elixir")
+            {
+                continue;
+            }
+
+            if (!extras.Contains(id))
+            {
+                extras.Add(id);
+            }
+        }
+
+        int extraIdx = slotIndex - 2;
+        if (extraIdx >= 0 && extraIdx < extras.Count)
+        {
+            return extras[extraIdx];
+        }
+
+        return slotIndex == 2 ? "potion_mana" : "";
+    }
+
+    public int GetQuickbarSlotCount(int slotIndex)
+    {
+        if (_inventoryComponent == null) return 0;
+        string itemId = GetQuickbarItemId(slotIndex);
+        return string.IsNullOrEmpty(itemId) ? 0 : _inventoryComponent.CountItemById(itemId);
+    }
+
+    public bool UseQuickbarSlot(int slotIndex)
+    {
+        if (IsDead || _inventoryComponent == null || _potionCooldownTimer > 0.0f)
+        {
+            return false;
+        }
+
+        string targetId = GetQuickbarItemId(slotIndex);
+        if (string.IsNullOrEmpty(targetId))
+        {
+            return false;
+        }
+
+        int bagSlot = -1;
+        ItemData? foundItem = null;
+        var slots = _inventoryComponent.GetSlots();
+        for (int i = 0; i < slots.Count; i++)
+        {
+            var candidate = slots[i];
+            if (candidate != null && candidate.Id == targetId && candidate.Type == ItemType.Consumable && !candidate.IsQuestItem)
+            {
+                bagSlot = i;
+                foundItem = candidate;
+                break;
+            }
+        }
+
+        if (foundItem == null || bagSlot < 0)
+        {
+            return false;
+        }
+
+        if (!TryConsumeConsumable(bagSlot, foundItem))
+        {
+            return false;
+        }
+
+        _potionCooldownTimer = MaxPotionCooldown;
+        return true;
+    }
+
+    public bool TryConsumeConsumable(int bagSlotIndex, ItemData item)
+    {
+        if (IsDead || _inventoryComponent == null || item == null || item.Type != ItemType.Consumable || item.IsQuestItem)
+        {
+            return false;
+        }
+
+        float healAmount = 0.0f;
+        bool hasHeal = item.StatModifiers != null &&
+                       (item.StatModifiers.TryGetValue("heal_amount", out healAmount) ||
+                        item.StatModifiers.TryGetValue("health_restore", out healAmount));
+
+        float manaAmount = 0.0f;
+        bool hasMana = item.StatModifiers != null &&
+                       item.StatModifiers.TryGetValue("mana_restore", out manaAmount);
+
+        bool applied = false;
+
+        if (hasHeal && healAmount > 0.0f)
+        {
+            if (_healthComponent != null && _healthComponent.CurrentHealth < _healthComponent.MaxHealth - 0.01f)
+            {
+                if (_healthComponent.Heal(healAmount))
+                {
+                    applied = true;
+                }
+            }
+        }
+
+        if (hasMana && manaAmount > 0.0f)
+        {
+            if (_resourceComponent != null && _resourceComponent.CurrentResource < _resourceComponent.MaxResource - 0.01f)
+            {
+                _resourceComponent.Restore(manaAmount);
+                applied = true;
+            }
+        }
+
+        if ((hasHeal || hasMana) && !applied)
+        {
+            return false;
+        }
+
+        _inventoryComponent.RemoveItem(bagSlotIndex);
+        Core.AudioManager.Instance?.PlaySfx("sfx_potion");
+        GD.Print($"[HeroController] Consumed {item.ItemName} via quickbar/bag.");
+        return true;
     }
 
     public Vector3 GetMouseWorldPosition()
@@ -1122,16 +1449,28 @@ public partial class HeroController : CharacterBody3D, IDamageable
         UpdateEquipmentStats();
         _healthComponent?.Heal(99999.0f);
         _resourceComponent?.Restore(99999.0f);
+        Core.AudioManager.Instance?.PlaySfx("sfx_levelup");
     }
 
     public void TakeDamage(float amount)
+    {
+        TakeDamage(amount, DamageType.Physical);
+    }
+
+    public void TakeDamage(float amount, DamageType damageType)
     {
         if (IsDead || amount <= 0.0f)
         {
             return;
         }
 
-        float mitigated = CombatMath.CalculateArmorMitigatedDamage(amount, TotalArmor);
+        float mitigated = CombatMath.CalculateMitigatedDamage(
+            amount,
+            damageType,
+            TotalArmor,
+            FireResistance,
+            ColdResistance,
+            PoisonResistance);
         _healthComponent?.TakeDamage(mitigated);
     }
 
@@ -1146,6 +1485,8 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _isDashing = false;
         _dashTimeRemaining = 0.0f;
         _castLockTimer = 0.0f;
+        _warcryTimer = 0.0f;
+        _statsComponent?.SetTemporaryBuffs(0.0f, 0.0f);
         _pendingFacingAngle = null;
         if (_healthComponent != null)
         {
@@ -1171,8 +1512,13 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _dashTimeRemaining = 0.0f;
         _invulnerableTimeRemaining = 0.0f;
         _castLockTimer = 0.0f;
+        _cooldownRmbTimer = 0.0f;
         _cooldownQTimer = 0.0f;
         _cooldownWTimer = 0.0f;
+        _cooldownETimer = 0.0f;
+        _potionCooldownTimer = 0.0f;
+        _warcryTimer = 0.0f;
+        _statsComponent?.SetTemporaryBuffs(0.0f, 0.0f);
         _attackCooldownTimer = 0.0f;
         _pendingFacingAngle = null;
         _animator?.StopOneShot();

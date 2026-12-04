@@ -10,5 +10,6 @@ public enum ItemType
     Boots = 5,
     Amulet = 6,
     Ring = 7,
+    Ring2 = 8,
     Consumable = 10
 }

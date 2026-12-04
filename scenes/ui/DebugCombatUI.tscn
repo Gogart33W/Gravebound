@@ -11,8 +11,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/ic_shield.svg" id="9_ic_shield"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/ic_boots.svg" id="10_ic_boots"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/ic_skill_attack.svg" id="11_ic_attack"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_skill_cleave.svg" id="12_ic_cleave"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_skill_dash.svg" id="13_ic_dash"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_skill_dash.svg" id="12_ic_dash"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_skill_flame.svg" id="13_ic_flame"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mp_fill"]
 bg_color = Color(0.141, 0.459, 0.839, 1)
@@ -166,10 +166,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -285.0
-offset_top = -146.0
-offset_right = 285.0
-offset_bottom = -14.0
+offset_left = -410.0
+offset_top = -194.0
+offset_right = 410.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -294,11 +294,11 @@ vertical_alignment = 1
 
 [node name="SkillsHBox" type="HBoxContainer" parent="Control/Panel/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 alignment = 1
 
 [node name="SkillLmbCard" type="PanelContainer" parent="Control/Panel/VBox/SkillsHBox"]
-custom_minimum_size = Vector2(106, 44)
+custom_minimum_size = Vector2(96, 44)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_skill_card")
 
@@ -336,7 +336,7 @@ text = "[LMB]"
 [node name="SkillQBtn" type="Button" parent="Control/Panel/VBox/SkillsHBox"]
 unique_name_in_owner = true
 clip_contents = true
-custom_minimum_size = Vector2(142, 44)
+custom_minimum_size = Vector2(132, 44)
 layout_mode = 2
 focus_mode = 0
 
@@ -360,15 +360,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 8
+theme_override_constants/margin_left = 7
 theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
+theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 4
 
 [node name="HBox" type="HBoxContainer" parent="Control/Panel/VBox/SkillsHBox/SkillQBtn/Margin"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 6
 alignment = 1
 
 [node name="Icon" type="TextureRect" parent="Control/Panel/VBox/SkillsHBox/SkillQBtn/Margin/HBox"]
@@ -376,7 +376,7 @@ custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("12_ic_cleave")
+texture = ExtResource("12_ic_dash")
 expand_mode = 1
 stretch_mode = 5
 
@@ -395,8 +395,8 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("4_sans_bold")
-theme_override_font_sizes/font_size = 12
-text = "Cleave"
+theme_override_font_sizes/font_size = 11
+text = "Shield Dash"
 
 [node name="Key" type="Label" parent="Control/Panel/VBox/SkillsHBox/SkillQBtn/Margin/HBox/VBox/TopRow"]
 layout_mode = 2
@@ -408,15 +408,15 @@ text = "[Q]"
 [node name="SkillQStateLabel" type="Label" parent="Control/Panel/VBox/SkillsHBox/SkillQBtn/Margin/HBox/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.68, 0.3, 1)
+theme_override_colors/font_color = Color(0.45, 0.85, 1, 1)
 theme_override_fonts/font = ExtResource("4_sans_bold")
 theme_override_font_sizes/font_size = 10
-text = "25 MP • READY"
+text = "15 MP • READY"
 
 [node name="SkillWBtn" type="Button" parent="Control/Panel/VBox/SkillsHBox"]
 unique_name_in_owner = true
 clip_contents = true
-custom_minimum_size = Vector2(142, 44)
+custom_minimum_size = Vector2(134, 44)
 layout_mode = 2
 focus_mode = 0
 
@@ -440,15 +440,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 8
+theme_override_constants/margin_left = 7
 theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
+theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 4
 
 [node name="HBox" type="HBoxContainer" parent="Control/Panel/VBox/SkillsHBox/SkillWBtn/Margin"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 6
 alignment = 1
 
 [node name="Icon" type="TextureRect" parent="Control/Panel/VBox/SkillsHBox/SkillWBtn/Margin/HBox"]
@@ -456,7 +456,7 @@ custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("13_ic_dash")
+texture = ExtResource("13_ic_flame")
 expand_mode = 1
 stretch_mode = 5
 
@@ -475,8 +475,8 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("4_sans_bold")
-theme_override_font_sizes/font_size = 12
-text = "Dash"
+theme_override_font_sizes/font_size = 11
+text = "Flame Strike"
 
 [node name="Key" type="Label" parent="Control/Panel/VBox/SkillsHBox/SkillWBtn/Margin/HBox/VBox/TopRow"]
 layout_mode = 2
@@ -488,10 +488,10 @@ text = "[W]"
 [node name="SkillWStateLabel" type="Label" parent="Control/Panel/VBox/SkillsHBox/SkillWBtn/Margin/HBox/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.85, 1, 1)
+theme_override_colors/font_color = Color(1, 0.52, 0.25, 1)
 theme_override_fonts/font = ExtResource("4_sans_bold")
 theme_override_font_sizes/font_size = 10
-text = "15 MP • READY"
+text = "🔒 Lv 5"
 
 [node name="LootToggleBtn" type="Button" parent="Control/Panel/VBox/SkillsHBox"]
 unique_name_in_owner = true
@@ -668,31 +668,31 @@ text = "Q"
 [node name="DescQ" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/ControlsCard/VBox/ControlsGrid"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Whirlwind Cleave (25 MP)"
+text = "Shield Dash + Stun (15 MP)"
 
 [node name="KeyW" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/ControlsCard/VBox/ControlsGrid"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.922, 0.78, 0.439, 1)
 theme_override_fonts/font = ExtResource("4_sans_bold")
 theme_override_font_sizes/font_size = 12
-text = "W / Space"
+text = "W / E / RMB"
 
 [node name="DescW" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/ControlsCard/VBox/ControlsGrid"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Evasive Dash (15 MP)"
+text = "Flame (Lv5) / Cry (Lv8) / Whirlwind"
 
 [node name="KeyI" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/ControlsCard/VBox/ControlsGrid"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.922, 0.78, 0.439, 1)
 theme_override_fonts/font = ExtResource("4_sans_bold")
 theme_override_font_sizes/font_size = 12
-text = "I"
+text = "I / C / 1-4"
 
 [node name="DescI" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/ControlsCard/VBox/ControlsGrid"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Character & Inventory"
+text = "Inventory / Stats / Potions"
 
 [node name="KeyX" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/ControlsCard/VBox/ControlsGrid"]
 layout_mode = 2

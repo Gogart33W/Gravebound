@@ -82,4 +82,13 @@ public class CombatMathTests
         Assert.Equal(1.0f, CombatMath.ComputeZoomFactor(30.0f, 3.0f, 20.0f), 3);
         Assert.Equal(0.5f, CombatMath.ComputeZoomFactor(11.5f, 3.0f, 20.0f), 3);
     }
+
+    [Fact]
+    public void CalculateMitigatedDamage_ElementalResistances_CapAt75Percent()
+    {
+        Assert.Equal(75.0f, CombatMath.CalculateMitigatedDamage(100.0f, DamageType.Fire, armor: 50.0f, fireResist: 25.0f), 3);
+        Assert.Equal(25.0f, CombatMath.CalculateMitigatedDamage(100.0f, DamageType.Cold, armor: 0.0f, coldResist: 90.0f), 3);
+        Assert.Equal(100.0f, CombatMath.CalculateMitigatedDamage(100.0f, DamageType.Poison, armor: 0.0f, poisonResist: -20.0f), 3);
+        Assert.Equal(0.0f, CombatMath.CalculateResistanceMitigatedDamage(float.NaN, 50.0f), 3);
+    }
 }

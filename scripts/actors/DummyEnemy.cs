@@ -57,6 +57,8 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     [Export] public PackedScene? WorldItemScene { get; set; }
 
     public bool IsDead => _health?.IsDead ?? false;
+    public bool IsStunned => _stunTimer > 0.0f;
+    public bool IsBurning => _burnTimer > 0.0f;
 
     private HealthComponent _health = null!;
     private AnimationPlayer? _animPlayer;
@@ -64,6 +66,10 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     private readonly List<MeshInstance3D> _visualMeshes = new();
     private ShaderMaterial? _hitOverlayMat;
     private double _hitFlashTimer;
+    private float _stunTimer;
+    private float _burnTimer;
+    private float _burnDps;
+    private float _burnTickAccum;
 
     public override void _Ready()
     {
@@ -96,6 +102,37 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
     public override void _Process(double delta)
     {
+        float dt = (float)delta;
+
+        if (_stunTimer > 0.0f)
+        {
+            _stunTimer = Mathf.Max(0.0f, _stunTimer - dt);
+        }
+
+        if (!IsDead && _burnTimer > 0.0f)
+        {
+            _burnTimer -= dt;
+            _burnTickAccum += dt;
+            const float tickInterval = 0.25f;
+            while (_burnTickAccum >= tickInterval && !IsDead)
+            {
+                _burnTickAccum -= tickInterval;
+                float tickDmg = _burnDps * tickInterval;
+                if (tickDmg > 0.0f)
+                {
+                    _health.TakeDamage(tickDmg);
+                    TriggerHitFlash(0.35f);
+                }
+            }
+
+            if (_burnTimer <= 0.0f)
+            {
+                _burnTimer = 0.0f;
+                _burnDps = 0.0f;
+                _burnTickAccum = 0.0f;
+            }
+        }
+
         if (_hitFlashTimer > 0.0)
         {
             _hitFlashTimer -= delta;
@@ -112,6 +149,48 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         }
     }
 
+    public void ApplyStun(float seconds)
+    {
+        if (IsDead || seconds <= 0.0f)
+        {
+            return;
+        }
+
+        _stunTimer = Mathf.Max(_stunTimer, seconds);
+        GetNodeOrNull<EnemyAI>("EnemyAI")?.ApplyStun(seconds);
+        GD.Print($"[DummyEnemy] {Name} stunned for {seconds:0.0}s");
+    }
+
+    public void ApplyBurn(float dps, float duration)
+    {
+        if (IsDead || dps <= 0.0f || duration <= 0.0f)
+        {
+            return;
+        }
+
+        _burnDps = Mathf.Max(_burnDps, dps);
+        _burnTimer = Mathf.Max(_burnTimer, duration);
+        GD.Print($"[DummyEnemy] {Name} burning ({dps:0} dps for {duration:0.0}s)");
+    }
+
+    private void TriggerHitFlash(float initialStrength = 1.0f)
+    {
+        if (_hitOverlayMat == null)
+        {
+            return;
+        }
+
+        _hitFlashTimer = HitFlashDuration * Mathf.Clamp(initialStrength, 0.2f, 1.0f);
+        _hitOverlayMat.SetShaderParameter("flash_amount", initialStrength);
+        foreach (var mesh in _visualMeshes)
+        {
+            if (IsInstanceValid(mesh) && mesh.Visible)
+            {
+                mesh.MaterialOverlay = _hitOverlayMat;
+            }
+        }
+    }
+
     public void TakeDamage(float amount)
     {
         if (IsDead || amount <= 0.0f)
@@ -121,19 +200,9 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
         _health.TakeDamage(amount);
         GD.Print($"[DummyEnemy] Hit for {amount} damage! Current HP: {_health.CurrentHealth:0.0}/{_health.MaxHealth:0.0}");
+        Core.AudioManager.Instance?.PlaySfx("sfx_enemy_hit");
 
-        if (_hitOverlayMat != null)
-        {
-            _hitFlashTimer = HitFlashDuration;
-            _hitOverlayMat.SetShaderParameter("flash_amount", 1.0f);
-            foreach (var mesh in _visualMeshes)
-            {
-                if (IsInstanceValid(mesh) && mesh.Visible)
-                {
-                    mesh.MaterialOverlay = _hitOverlayMat;
-                }
-            }
-        }
+        TriggerHitFlash(1.0f);
 
         if (!IsDead && _animPlayer != null && _animPlayer.HasAnimation(HitClip))
         {
@@ -693,6 +762,11 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     private void OnDied()
     {
         GD.Print("[DummyEnemy] Target dummy destroyed!");
+        _stunTimer = 0.0f;
+        _burnTimer = 0.0f;
+        _burnDps = 0.0f;
+        _burnTickAccum = 0.0f;
+        Core.AudioManager.Instance?.PlaySfx("sfx_enemy_death");
         ClearHitFlashOverlay();
         SpawnEnemyDeathVfx();
         SpawnLoot();
@@ -755,6 +829,10 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         }
 
         _hitFlashTimer = 0.0;
+        _stunTimer = 0.0f;
+        _burnTimer = 0.0f;
+        _burnDps = 0.0f;
+        _burnTickAccum = 0.0f;
         ClearHitFlashOverlay();
 
         _health.ResetHealth();

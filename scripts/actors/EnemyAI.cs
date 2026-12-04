@@ -27,7 +27,19 @@ public partial class EnemyAI : Node
     private Vector3 _spawnPosition;
     private float _attackTimer;
     private float _repathTimer;
+    private float _stunTimer;
     private string _currentAnim = "";
+
+    public bool IsStunned => _stunTimer > 0.0f || (_body is DummyEnemy d && d.IsStunned);
+
+    public void ApplyStun(float seconds)
+    {
+        if (CurrentState == State.Dead || seconds <= 0.0f)
+        {
+            return;
+        }
+        _stunTimer = Mathf.Max(_stunTimer, seconds);
+    }
 
     public override void _Ready()
     {
@@ -56,6 +68,7 @@ public partial class EnemyAI : Node
     private void OnDied()
     {
         CurrentState = State.Dead;
+        _stunTimer = 0.0f;
         if (_body != null)
         {
             _body.Velocity = Vector3.Zero;
@@ -69,6 +82,20 @@ public partial class EnemyAI : Node
 
         float dt = (float)delta;
         if (_attackTimer > 0.0f) _attackTimer -= dt;
+
+        if (_stunTimer > 0.0f)
+        {
+            _stunTimer = Mathf.Max(0.0f, _stunTimer - dt);
+        }
+
+        if (IsStunned)
+        {
+            _body.Velocity = new Vector3(0.0f, _body.Velocity.Y, 0.0f);
+            ApplyGravity(dt);
+            _body.MoveAndSlide();
+            PlayAnim("Zombie_Idle");
+            return;
+        }
 
         if (_hero == null || !IsInstanceValid(_hero))
         {

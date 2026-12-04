@@ -19,14 +19,40 @@ public partial class EquipmentComponent : Node
             _getStat = getStat ?? throw new ArgumentNullException(nameof(getStat));
         }
 
+        public T? GetEquipped(EquipmentSlot slot)
+        {
+            return _equipped.TryGetValue((int)slot, out var item) ? item : null;
+        }
+
         public T? GetEquipped(ItemType slot)
         {
             return _equipped.TryGetValue((int)slot, out var item) ? item : null;
         }
 
+        public static bool IsItemCompatibleWithSlot(ItemType itemType, EquipmentSlot slot)
+        {
+            if (itemType == ItemType.Consumable)
+            {
+                return false;
+            }
+
+            if (slot == EquipmentSlot.Ring1 || slot == EquipmentSlot.Ring2)
+            {
+                return itemType == ItemType.Ring || itemType == ItemType.Ring2;
+            }
+
+            return (int)itemType == (int)slot;
+        }
+
         public bool Equip(T? item, out T? previousItem)
         {
+            return Equip(item, out previousItem, out _);
+        }
+
+        public bool Equip(T? item, out T? previousItem, out int equippedSlotKey)
+        {
             previousItem = null;
+            equippedSlotKey = -1;
             if (item == null)
             {
                 return false;
@@ -38,7 +64,52 @@ public partial class EquipmentComponent : Node
                 return false;
             }
 
-            int slotKey = (int)type;
+            int slotKey;
+            if (type == ItemType.Ring || type == ItemType.Ring2)
+            {
+                if (!_equipped.ContainsKey((int)EquipmentSlot.Ring1))
+                {
+                    slotKey = (int)EquipmentSlot.Ring1;
+                }
+                else if (!_equipped.ContainsKey((int)EquipmentSlot.Ring2))
+                {
+                    slotKey = (int)EquipmentSlot.Ring2;
+                }
+                else
+                {
+                    slotKey = (int)EquipmentSlot.Ring1;
+                }
+            }
+            else
+            {
+                slotKey = (int)type;
+            }
+
+            if (_equipped.TryGetValue(slotKey, out var oldItem))
+            {
+                previousItem = oldItem;
+            }
+
+            _equipped[slotKey] = item;
+            equippedSlotKey = slotKey;
+            return true;
+        }
+
+        public bool EquipToSlot(EquipmentSlot slot, T? item, out T? previousItem)
+        {
+            previousItem = null;
+            if (item == null)
+            {
+                return false;
+            }
+
+            ItemType type = _getType(item);
+            if (!IsItemCompatibleWithSlot(type, slot))
+            {
+                return false;
+            }
+
+            int slotKey = (int)slot;
             if (_equipped.TryGetValue(slotKey, out var oldItem))
             {
                 previousItem = oldItem;
@@ -48,7 +119,7 @@ public partial class EquipmentComponent : Node
             return true;
         }
 
-        public T? Unequip(ItemType slot)
+        public T? Unequip(EquipmentSlot slot)
         {
             int slotKey = (int)slot;
             if (_equipped.TryGetValue(slotKey, out var item))
@@ -57,6 +128,11 @@ public partial class EquipmentComponent : Node
                 return item;
             }
             return null;
+        }
+
+        public T? Unequip(ItemType slot)
+        {
+            return Unequip((EquipmentSlot)(int)slot);
         }
 
         public float GetTotalStatModifier(string statKey)
@@ -92,6 +168,11 @@ public partial class EquipmentComponent : Node
 
     private readonly Godot.Collections.Dictionary<int, ItemData> _equipped = new();
 
+    public ItemData? GetEquipped(EquipmentSlot slot)
+    {
+        return _state.GetEquipped(slot);
+    }
+
     public ItemData? GetEquipped(ItemType slot)
     {
         return _state.GetEquipped(slot);
@@ -105,13 +186,12 @@ public partial class EquipmentComponent : Node
             return false;
         }
 
-        if (!_state.Equip(item, out previousItem))
+        if (!_state.Equip(item, out previousItem, out int slotKey))
         {
             GD.Print($"[EquipmentComponent] Cannot equip consumable: {item.ItemName}");
             return false;
         }
 
-        int slotKey = (int)item.Type;
         if (previousItem != null)
         {
             EmitSignal(SignalName.ItemUnequipped, slotKey);
@@ -120,7 +200,7 @@ public partial class EquipmentComponent : Node
         _equipped[slotKey] = item;
         EmitSignal(SignalName.ItemEquipped, slotKey, item);
         EmitSignal(SignalName.EquipmentUpdated);
-        GD.Print($"[EquipmentComponent] Equipped {item.ItemName} in slot {item.Type}");
+        GD.Print($"[EquipmentComponent] Equipped {item.ItemName} in slot {(EquipmentSlot)slotKey}");
         return true;
     }
 
@@ -129,7 +209,37 @@ public partial class EquipmentComponent : Node
         return Equip(item, out _);
     }
 
-    public ItemData? Unequip(ItemType slot)
+    public bool EquipToSlot(int slotKey, ItemData? item, out ItemData? previousItem)
+    {
+        previousItem = null;
+        if (item == null || !Enum.IsDefined(typeof(EquipmentSlot), slotKey))
+        {
+            return false;
+        }
+
+        var slot = (EquipmentSlot)slotKey;
+        if (!_state.EquipToSlot(slot, item, out previousItem))
+        {
+            return false;
+        }
+
+        if (previousItem != null)
+        {
+            EmitSignal(SignalName.ItemUnequipped, slotKey);
+        }
+
+        _equipped[slotKey] = item;
+        EmitSignal(SignalName.ItemEquipped, slotKey, item);
+        EmitSignal(SignalName.EquipmentUpdated);
+        return true;
+    }
+
+    public bool EquipToSlot(int slotKey, ItemData? item)
+    {
+        return EquipToSlot(slotKey, item, out _);
+    }
+
+    public ItemData? Unequip(EquipmentSlot slot)
     {
         var item = _state.Unequip(slot);
         if (item != null)
@@ -144,6 +254,11 @@ public partial class EquipmentComponent : Node
         return null;
     }
 
+    public ItemData? Unequip(ItemType slot)
+    {
+        return Unequip((EquipmentSlot)(int)slot);
+    }
+
     public float GetTotalStatModifier(string statKey)
     {
         return _state.GetTotalStatModifier(statKey);
@@ -156,7 +271,7 @@ public partial class EquipmentComponent : Node
         var keys = new List<int>(_equipped.Keys);
         foreach (int slotKey in keys)
         {
-            _state.Unequip((ItemType)slotKey);
+            _state.Unequip((EquipmentSlot)slotKey);
             _equipped.Remove(slotKey);
             EmitSignal(SignalName.ItemUnequipped, slotKey);
         }

@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using Gravebound.Items;
 
@@ -7,6 +8,7 @@ namespace Gravebound.Combat;
 public partial class StatsComponent : Node
 {
     public const int MaxLevel = 20;
+    public const float MaxResistance = 75.0f;
 
     [Signal] public delegate void StatsChangedEventHandler();
     [Signal] public delegate void LevelUpEventHandler(int newLevel);
@@ -21,6 +23,8 @@ public partial class StatsComponent : Node
     [Export] public int Intelligence { get; private set; } = 10;
     [Export] public int Vitality { get; private set; } = 10;
 
+    public int Will => Intelligence;
+
     public int XpToNextLevel => Level >= MaxLevel ? 0 : 100 + (Level - 1) * 75;
 
     public float TotalAttackPower { get; private set; }
@@ -28,6 +32,19 @@ public partial class StatsComponent : Node
     public float TotalMaxMana { get; private set; }
     public float TotalArmor { get; private set; }
     public float TotalMoveSpeed { get; private set; }
+    public float FireResistance { get; private set; }
+    public float ColdResistance { get; private set; }
+    public float PoisonResistance { get; private set; }
+
+    public float BuffArmorBonus { get; private set; }
+    public float BuffMoveSpeedMultiplier { get; private set; }
+
+    public void SetTemporaryBuffs(float armorBonus, float moveSpeedMultiplierBonus)
+    {
+        BuffArmorBonus = MathF.Max(0.0f, armorBonus);
+        BuffMoveSpeedMultiplier = MathF.Max(0.0f, moveSpeedMultiplierBonus);
+        EmitSignal(SignalName.StatsChanged);
+    }
 
     public void AddXp(int amount)
     {
@@ -74,6 +91,7 @@ public partial class StatsComponent : Node
                 break;
             case "intelligence":
             case "int":
+            case "will":
                 Intelligence++;
                 break;
             case "vitality":
@@ -96,6 +114,10 @@ public partial class StatsComponent : Node
         float eqMp = equipment?.GetTotalStatModifier("max_mana") ?? 0.0f;
         float eqArmor = equipment?.GetTotalStatModifier("armor") ?? 0.0f;
         float eqSpeed = equipment?.GetTotalStatModifier("move_speed") ?? 0.0f;
+        float eqFireRes = equipment?.GetTotalStatModifier("fire_resist") ?? 0.0f;
+        float eqColdRes = equipment?.GetTotalStatModifier("cold_resist") ?? 0.0f;
+        float eqPoisonRes = equipment?.GetTotalStatModifier("poison_resist") ?? 0.0f;
+        float eqAllRes = equipment?.GetTotalStatModifier("all_resist") ?? 0.0f;
 
         int bonusStr = Strength - 10;
         int bonusDex = Dexterity - 10;
@@ -105,14 +127,35 @@ public partial class StatsComponent : Node
         TotalAttackPower = baseAtk + eqAtk + bonusStr * 2.0f;
         TotalMaxHealth = baseHp + eqHp + bonusVit * 10.0f + (Level - 1) * 12.0f;
         TotalMaxMana = baseMp + eqMp + bonusInt * 5.0f + (Level - 1) * 4.0f;
-        TotalArmor = eqArmor + bonusDex * 1.0f;
-        TotalMoveSpeed = baseSpeed + eqSpeed + bonusDex * 0.04f;
+        TotalArmor = eqArmor + bonusDex * 1.0f + BuffArmorBonus;
+        TotalMoveSpeed = (baseSpeed + eqSpeed + bonusDex * 0.04f) * (1.0f + BuffMoveSpeedMultiplier);
+
+        float willResistBonus = MathF.Max(0.0f, bonusInt) * 1.0f;
+        FireResistance = Math.Clamp(eqFireRes + eqAllRes + willResistBonus, 0.0f, MaxResistance);
+        ColdResistance = Math.Clamp(eqColdRes + eqAllRes + willResistBonus, 0.0f, MaxResistance);
+        PoisonResistance = Math.Clamp(eqPoisonRes + eqAllRes + willResistBonus, 0.0f, MaxResistance);
     }
 
-    public float MitigateDamage(float rawDamage)
+    public float GetResistance(DamageType damageType)
     {
-        if (TotalArmor <= 0.0f) return rawDamage;
-        return Mathf.Max(1.0f, rawDamage * (100.0f / (100.0f + TotalArmor)));
+        return damageType switch
+        {
+            DamageType.Fire => FireResistance,
+            DamageType.Cold => ColdResistance,
+            DamageType.Poison => PoisonResistance,
+            _ => 0.0f
+        };
+    }
+
+    public float MitigateDamage(float rawDamage, DamageType damageType = DamageType.Physical)
+    {
+        return CombatMath.CalculateMitigatedDamage(
+            rawDamage,
+            damageType,
+            TotalArmor,
+            FireResistance,
+            ColdResistance,
+            PoisonResistance);
     }
 
     public void SetState(int level, int currentXp, int attributePoints, int strength, int dexterity, int intelligence, int vitality)

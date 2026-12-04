@@ -201,6 +201,8 @@ public partial class SaveSystem : Node
             return false;
         }
 
+        bool willChangeScene = changeScene && !string.IsNullOrEmpty(data.CurrentZonePath) && ResourceLoader.Exists(data.CurrentZonePath);
+
         var gm = GameManager.Instance;
         if (gm != null)
         {
@@ -252,7 +254,7 @@ public partial class SaveSystem : Node
             gm.PendingSpawnPosition = new Vector3(data.HeroPosX, data.HeroPosY, data.HeroPosZ);
             gm.PendingSpawnMarker = "";
             gm.HasActiveHeroState = true;
-            gm.SuppressNextAutoSave = true;
+            gm.SuppressNextAutoSave = willChangeScene;
         }
 
         var qm = QuestManager.Instance;
@@ -265,7 +267,7 @@ public partial class SaveSystem : Node
             qm.EmitSignal(QuestManager.SignalName.QuestsUpdated);
         }
 
-        if (changeScene && !string.IsNullOrEmpty(data.CurrentZonePath) && ResourceLoader.Exists(data.CurrentZonePath))
+        if (willChangeScene)
         {
             GetTree().ChangeSceneToFile(data.CurrentZonePath);
         }

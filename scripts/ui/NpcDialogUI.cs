@@ -339,6 +339,15 @@ public partial class NpcDialogUI : CanvasLayer
         _feedbackLabel.Text = "";
         _tooltip?.HideTooltip();
 
+        QuestJournalUI.Instance?.Close();
+        WorldMapUI.Instance?.Close();
+        StashUI.Instance?.Close();
+        var invUi = GetTree()?.Root.FindChild("InventoryUI", true, false) as InventoryUI;
+        if (invUi != null && invUi.IsOpen)
+        {
+            invUi.SetOpen(false);
+        }
+
         QuestManager.Instance?.SyncRetroactiveProgress(_hero);
         RefreshUI();
         _modalRoot.Visible = true;
@@ -416,7 +425,7 @@ public partial class NpcDialogUI : CanvasLayer
         _questBox.Visible = true;
 
         QuestEntry? selected = visibleQuests.Find(x => x.Id == _activeQuestId);
-        if (selected == null || selected.IsCompleted)
+        if (selected == null)
         {
             selected = qm.GetPrimaryQuestForNpc(_questIds) ?? visibleQuests[0];
             _activeQuestId = selected.Id;
@@ -611,6 +620,8 @@ public partial class NpcDialogUI : CanvasLayer
             return false;
         }
         inv.TrySpendGold(price);
+        _tooltip?.HideTooltip();
+        AudioManager.Instance?.PlaySfx("sfx_ui_click");
         _feedbackLabel.Text = $"Куплено: {item.ItemName}";
         RefreshUI();
         return true;
@@ -625,6 +636,8 @@ public partial class NpcDialogUI : CanvasLayer
 
         inv.RemoveItem(slotIdx);
         inv.AddGold(sellPrice);
+        _tooltip?.HideTooltip();
+        AudioManager.Instance?.PlaySfx("sfx_ui_click");
         _feedbackLabel.Text = $"Продано {item.ItemName} за {sellPrice} золота!";
         RefreshUI();
         return true;

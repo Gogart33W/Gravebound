@@ -165,7 +165,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_sub_card")
 
 [node name="PaperdollVBox" type="VBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="HelmetRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox"]
@@ -198,13 +198,6 @@ layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 3
 
-[node name="SlotRing" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/UpperTorsoRow" instance=ExtResource("2_slot_ui")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-IsEquipmentSlot = true
-EquipmentSlotType = 7
-
 [node name="HandsRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
@@ -230,6 +223,25 @@ custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 1
+
+[node name="RingsRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SlotRing1" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/RingsRow" instance=ExtResource("2_slot_ui")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+IsEquipmentSlot = true
+EquipmentSlotType = 7
+
+[node name="SlotRing2" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/RingsRow" instance=ExtResource("2_slot_ui")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+IsEquipmentSlot = true
+EquipmentSlotType = 8
 
 [node name="BootsRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox"]
 layout_mode = 2
@@ -520,7 +532,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.62, 0.67, 0.9)
 theme_override_font_sizes/font_size = 11
-text = "[Right-Click] Equip / Use / Unequip   •   [I] Toggle Bag   •   [Esc] Close"
+text = "[Right-Click] Equip / Use / Unequip   •   [I / C] Toggle Bag & Stats   •   [Esc] Close"
 horizontal_alignment = 1
 
 [node name="ItemTooltipUI" parent="RootControl" instance=ExtResource("3_tooltip_ui")]

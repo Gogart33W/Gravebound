@@ -132,7 +132,8 @@ public partial class ItemSlotUI : PanelContainer
                     ItemType.Gloves => "GLOVES",
                     ItemType.Boots => "BOOTS",
                     ItemType.Amulet => "AMULET",
-                    ItemType.Ring => "RING",
+                    ItemType.Ring => "RING 1",
+                    ItemType.Ring2 => "RING 2",
                     _ => string.Empty
                 };
                 _placeholderLabel.Visible = !string.IsNullOrEmpty(_placeholderLabel.Text);
@@ -157,7 +158,7 @@ public partial class ItemSlotUI : PanelContainer
             ItemType.MainHand => "res://assets/ui/icons/ic_slot_weapon.svg",
             ItemType.OffHand => "res://assets/ui/icons/ic_slot_shield.svg",
             ItemType.Amulet => "res://assets/ui/icons/ic_slot_amulet.svg",
-            ItemType.Ring => "res://assets/ui/icons/ic_slot_ring.svg",
+            ItemType.Ring or ItemType.Ring2 => "res://assets/ui/icons/ic_slot_ring.svg",
             _ => null
         };
     }
