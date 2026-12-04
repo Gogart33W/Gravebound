@@ -437,7 +437,7 @@ public partial class InventoryUI : CanvasLayer
 
             if (_capacityLabel != null)
             {
-                _capacityLabel.Text = $"Capacity: {filledCount} / {_inventory.Capacity}";
+                _capacityLabel.Text = $"Золото: {_inventory.Gold} 💰  |  Рюкзак: {filledCount} / {_inventory.Capacity}";
             }
         }
 

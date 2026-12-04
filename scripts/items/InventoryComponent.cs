@@ -119,6 +119,12 @@ public partial class InventoryComponent : Node
     [Signal]
     public delegate void InventoryUpdatedEventHandler();
 
+    [Signal]
+    public delegate void GoldChangedEventHandler(int newGold);
+
+    [Export]
+    public int Gold { get; private set; } = 100;
+
     private readonly InventoryState<ItemData> _state = new(40);
     private readonly Godot.Collections.Array<ItemData?> _slots = new();
 
@@ -131,6 +137,21 @@ public partial class InventoryComponent : Node
             _state.Capacity = value;
             SyncGodotSlots();
         }
+    }
+
+    public void AddGold(int amount)
+    {
+        if (amount <= 0) return;
+        Gold += amount;
+        EmitSignal(SignalName.GoldChanged, Gold);
+    }
+
+    public bool TrySpendGold(int amount)
+    {
+        if (amount < 0 || Gold < amount) return false;
+        Gold -= amount;
+        EmitSignal(SignalName.GoldChanged, Gold);
+        return true;
     }
 
     public override void _Ready()

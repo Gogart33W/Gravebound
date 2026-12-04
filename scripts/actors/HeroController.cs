@@ -134,6 +134,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         if (_equipmentComponent != null)
         {
             _equipmentComponent.EquipmentUpdated += UpdateEquipmentStats;
+            _equipmentComponent.ItemEquipped += (_, _) => Quests.QuestManager.Instance?.AdvanceQuest("quest_first_gear", 1);
             UpdateEquipmentStats();
         }
 
@@ -312,7 +313,9 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (IsDead || IsModalUiOpen(GetTree()))
+        if (IsDead || IsModalUiOpen(GetTree()) ||
+            Gravebound.UI.NpcDialogUI.Instance?.IsOpen == true ||
+            Gravebound.UI.QuestJournalUI.Instance?.IsOpen == true)
         {
             _isHoldingLmb = false;
             return;

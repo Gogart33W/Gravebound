@@ -6,6 +6,10 @@
 [ext_resource type="PackedScene" path="res://scenes/actors/DummyEnemy.tscn" id="4_dummy_scene"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DebugCombatUI.tscn" id="5_debug_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="6_inventory_ui"]
+[ext_resource type="Script" path="res://scripts/quests/QuestManager.cs" id="7_quest_mgr"]
+[ext_resource type="Script" path="res://scripts/ui/NpcDialogUI.cs" id="8_npc_ui"]
+[ext_resource type="Script" path="res://scripts/ui/QuestJournalUI.cs" id="9_journal_ui"]
+[ext_resource type="Script" path="res://scripts/world/ZonePortal.cs" id="10_portal"]
 [ext_resource type="Material" path="res://assets/materials/mat_arena_floor.tres" id="7_mat_floor"]
 [ext_resource type="Material" path="res://assets/materials/mat_arena_stone.tres" id="8_mat_stone"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/BrazierFlame.tscn" id="9_brazier"]
@@ -160,6 +164,19 @@ fog_enabled = true
 fog_light_color = Color(0.1, 0.12, 0.17, 1)
 fog_light_energy = 0.7
 fog_density = 0.011
+
+[sub_resource type="CylinderShape3D" id="Shape_portal_arena"]
+height = 2.4
+radius = 2.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_portal_arena"]
+shading_mode = 0
+albedo_color = Color(0.25, 0.85, 1.0, 0.9)
+
+[sub_resource type="TorusMesh" id="Mesh_portal_arena"]
+material = SubResource("Mat_portal_arena")
+inner_radius = 1.1
+outer_radius = 1.4
 
 [node name="TestArena" type="Node3D"]
 script = ExtResource("1_arena_script")
@@ -417,3 +434,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
 [node name="DebugCombatUI" parent="." instance=ExtResource("5_debug_ui")]
 
 [node name="InventoryUI" parent="." instance=ExtResource("6_inventory_ui")]
+
+[node name="QuestManager" type="Node" parent="."]
+script = ExtResource("7_quest_mgr")
+
+[node name="NpcDialogUI" type="CanvasLayer" parent="."]
+script = ExtResource("8_npc_ui")
+
+[node name="QuestJournalUI" type="CanvasLayer" parent="."]
+script = ExtResource("9_journal_ui")
+
+[node name="PortalToOakhaven" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("10_portal")
+TargetScenePath = "res://scenes/world/HubOakhaven.tscn"
+PortalName = "Табір Оукхейвен (Хаб)"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalToOakhaven"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_portal_arena")
+
+[node name="RingMesh" type="MeshInstance3D" parent="PortalToOakhaven"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_portal_arena")
+
+[node name="Label3D" type="Label3D" parent="PortalToOakhaven"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.0014
+no_depth_test = true
+text = "✦ Табір Оукхейвен (Хаб) ✦\n[E: Перейти]"
+font_size = 18
+outline_size = 6

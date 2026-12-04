@@ -1,0 +1,228 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/TestArena.cs" id="1_arena_script"]
+[ext_resource type="PackedScene" path="res://scenes/actors/Hero.tscn" id="2_hero_scene"]
+[ext_resource type="Script" path="res://scripts/core/IsoCamera.cs" id="3_camera_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugCombatUI.tscn" id="4_debug_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="5_inventory_ui"]
+[ext_resource type="Script" path="res://scripts/quests/QuestManager.cs" id="6_quest_mgr"]
+[ext_resource type="Script" path="res://scripts/ui/NpcDialogUI.cs" id="7_npc_ui"]
+[ext_resource type="Script" path="res://scripts/ui/QuestJournalUI.cs" id="8_journal_ui"]
+[ext_resource type="Script" path="res://scripts/npc/MerchantNPC.cs" id="9_npc"]
+[ext_resource type="Script" path="res://scripts/world/ZonePortal.cs" id="10_portal"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="11_npc_model"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_hub"]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(36, 1, 36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hub_floor"]
+albedo_color = Color(0.16, 0.14, 0.12, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("Mat_hub_floor")
+size = Vector3(36, 1, 36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_fire"]
+shading_mode = 0
+albedo_color = Color(1.0, 0.58, 0.14, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_fire"]
+material = SubResource("Mat_fire")
+top_radius = 0.25
+bottom_radius = 0.65
+height = 0.6
+
+[sub_resource type="CylinderShape3D" id="Shape_interact"]
+height = 2.4
+radius = 2.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_portal"]
+shading_mode = 0
+albedo_color = Color(0.25, 0.85, 1.0, 0.9)
+
+[sub_resource type="TorusMesh" id="Mesh_portal"]
+material = SubResource("Mat_portal")
+inner_radius = 1.1
+outer_radius = 1.4
+
+[sub_resource type="Environment" id="Environment_hub"]
+background_mode = 1
+background_color = Color(0.05, 0.04, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.32, 0.25, 0.2, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 3
+glow_enabled = true
+
+[node name="HubOakhaven" type="Node3D"]
+script = ExtResource("1_arena_script")
+
+[node name="QuestManager" type="Node" parent="."]
+script = ExtResource("6_quest_mgr")
+
+[node name="NpcDialogUI" type="CanvasLayer" parent="."]
+script = ExtResource("7_npc_ui")
+
+[node name="QuestJournalUI" type="CanvasLayer" parent="."]
+script = ExtResource("8_journal_ui")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_hub")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
+light_color = Color(0.95, 0.85, 0.72, 1)
+light_energy = 0.85
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_hub")
+
+[node name="Floor" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Floor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Campfire" type="Node3D" parent="."]
+
+[node name="Flame" type="MeshInstance3D" parent="Campfire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Mesh_fire")
+
+[node name="Light" type="OmniLight3D" parent="Campfire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+light_color = Color(1.0, 0.58, 0.18, 1)
+light_energy = 3.5
+omni_range = 14.0
+
+[node name="ElderOlgerd" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("9_npc")
+NpcName = "Старійшина Ольгерд"
+NpcRole = "Хранитель Табору"
+Greeting = "«Вітаю в Оукхейвені, Могилонароджений. Попелясті Пустки кишать повсталою нежиттю — допоможи нам розчистити шлях!»"
+QuestId = "quest_ashgraves_clear"
+HasShop = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ElderOlgerd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_interact")
+
+[node name="Model" parent="ElderOlgerd" instance=ExtResource("11_npc_model")]
+
+[node name="Label3D" type="Label3D" parent="ElderOlgerd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.0014
+no_depth_test = true
+text = "Старійшина Ольгерд\n[E: Розмова]"
+font_size = 18
+outline_size = 6
+
+[node name="BlacksmithBrann" type="Area3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 0)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("9_npc")
+NpcName = "Коваль Бранн"
+NpcRole = "Зброяр"
+Greeting = "«Глянь на мою сталь! Надійна броня і гострий клинок врятують тебе в пустках.»"
+QuestId = "quest_first_gear"
+HasShop = true
+WarePaths = Array[String](["res://data/items/sword_rusty.tres", "res://data/items/shield_wooden.tres", "res://data/items/armor_steel.tres", "res://data/items/helmet_knight.tres"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlacksmithBrann"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_interact")
+
+[node name="Model" parent="BlacksmithBrann" instance=ExtResource("11_npc_model")]
+
+[node name="Label3D" type="Label3D" parent="BlacksmithBrann"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.0014
+no_depth_test = true
+text = "Коваль Бранн\n[E: Торгівля / Квест]"
+font_size = 18
+outline_size = 6
+
+[node name="AlchemistSelena" type="Area3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0, 0)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("9_npc")
+NpcName = "Алхімік Селена"
+NpcRole = "Зіллярка"
+Greeting = "«Бери цілющі зілля та захисні рукавиці перед виходом за браму.»"
+HasShop = true
+WarePaths = Array[String](["res://data/items/potion_health.tres", "res://data/items/gloves_steel.tres", "res://data/items/boots_steel.tres"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AlchemistSelena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_interact")
+
+[node name="Model" parent="AlchemistSelena" instance=ExtResource("11_npc_model")]
+
+[node name="Label3D" type="Label3D" parent="AlchemistSelena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.0014
+no_depth_test = true
+text = "Алхімік Селена\n[E: Торгівля]"
+font_size = 18
+outline_size = 6
+
+[node name="PortalToArena" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("10_portal")
+TargetScenePath = "res://scenes/world/TestArena.tscn"
+PortalName = "Попелясті Пустки (Арена)"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalToArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_interact")
+
+[node name="RingMesh" type="MeshInstance3D" parent="PortalToArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_portal")
+
+[node name="Label3D" type="Label3D" parent="PortalToArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.0014
+no_depth_test = true
+text = "✦ Попелясті Пустки (Арена) ✦\n[E: Перейти]"
+font_size = 18
+outline_size = 6
+
+[node name="Hero" parent="." instance=ExtResource("2_hero_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="IsoCameraRig" type="Node3D" parent="." node_paths=PackedStringArray("Target")]
+script = ExtResource("3_camera_script")
+Target = NodePath("../Hero")
+
+[node name="Camera3D" type="Camera3D" parent="IsoCameraRig"]
+current = true
+
+[node name="DebugCombatUI" parent="." instance=ExtResource("4_debug_ui")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("5_inventory_ui")]
