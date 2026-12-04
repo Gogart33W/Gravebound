@@ -64,7 +64,7 @@ public partial class TestArena : Node3D
 
             if (navRegion.NavigationMesh.GetPolygonCount() == 0)
             {
-                navRegion.BakeNavigationMesh(onThread: true);
+                navRegion.BakeNavigationMesh(onThread: false);
             }
         }
 
@@ -96,6 +96,20 @@ public partial class TestArena : Node3D
             _ => $"mus_{zoneId}"
         };
         Core.AudioManager.Instance?.PlayMusic(trackName);
+
+        if (zoneId == "ashgraves" && Quests.QuestManager.Instance != null)
+        {
+            var qm = Quests.QuestManager.Instance;
+            if (!qm.IsQuestStarted("quest_wake") && !qm.IsQuestCompleted("quest_wake"))
+            {
+                qm.AcceptQuest("quest_wake");
+                Core.AudioManager.Instance?.PlayVo("vo_olgerd_wake");
+                UI.DebugCombatUI.ShowGlobalBanner(
+                    "ПРОБУДЖЕННЯ В ПОПЕЛІ",
+                    "Ольгерд: «Якщо чуєш мене — ти ще належиш Ордену. Знищ 5 скелетів і йди на схід, до Оукхейвена.»",
+                    5.0f);
+            }
+        }
     }
 
     public override void _Process(double delta)

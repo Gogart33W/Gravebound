@@ -90,6 +90,34 @@ public partial class AudioManager : Node
 
     public override void _ExitTree()
     {
+        if (_musicTween != null && IsInstanceValid(_musicTween))
+        {
+            _musicTween.Kill();
+            _musicTween = null;
+        }
+        if (_musicA != null && IsInstanceValid(_musicA))
+        {
+            _musicA.Stop();
+            _musicA.Stream = null;
+        }
+        if (_musicB != null && IsInstanceValid(_musicB))
+        {
+            _musicB.Stop();
+            _musicB.Stream = null;
+        }
+        if (_voPlayer != null && IsInstanceValid(_voPlayer))
+        {
+            _voPlayer.Stop();
+            _voPlayer.Stream = null;
+        }
+        foreach (var p in _sfxPool)
+        {
+            if (IsInstanceValid(p))
+            {
+                p.Stop();
+                p.Stream = null;
+            }
+        }
         if (Instance == this)
         {
             Instance = null;

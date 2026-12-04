@@ -439,7 +439,7 @@ public partial class BossController : Node
                 _hero.TakeDamage(AttackDamage, DamageType.Physical);
                 AudioManager.Instance?.PlaySfx("sfx_swing", -13.0f);
             }
-            else
+            else if (!IsAttackAnimationPlaying("Sword_Regular_A", "Sword_Regular_B"))
             {
                 _dummy?.PlayAnimation(_dummy.IdleAnimName);
             }
@@ -493,10 +493,28 @@ public partial class BossController : Node
             _dummy?.PlayAnimation("OverhandThrow", force: true);
             FireMorGulSoulVolley();
         }
-        else
+        else if (!IsAttackAnimationPlaying("OverhandThrow"))
         {
             _dummy?.PlayAnimation(_dummy.IdleAnimName);
         }
+    }
+
+    private bool IsAttackAnimationPlaying(params string[] animNames)
+    {
+        var player = _dummy?.AnimPlayer;
+        if (player == null || !IsInstanceValid(player) || !player.IsPlaying())
+        {
+            return false;
+        }
+        string current = player.CurrentAnimation;
+        foreach (string name in animNames)
+        {
+            if (current == name)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void PerformMorGulTeleport()
@@ -846,6 +864,7 @@ public partial class BossController : Node
         CleanupHazards();
         CleanupSummonedAdds();
 
+        _dummy?.ClearStatusEffects();
         _health?.ResetHealth();
         _body.GlobalPosition = _spawnPosition;
         _body.Velocity = Vector3.Zero;

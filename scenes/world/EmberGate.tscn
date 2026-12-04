@@ -1,0 +1,67 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/EmberGate.cs" id="1_gate"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/gate.glb" id="2_arch"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/metal-gate.glb" id="3_metal_gate"]
+
+[sub_resource type="BoxShape3D" id="Shape_interact"]
+size = Vector3(5.2, 3.4, 3.0)
+
+[sub_resource type="BoxShape3D" id="Shape_barrier"]
+size = Vector3(4.8, 3.4, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_seal"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.34, 0.1, 0.56)
+emission_enabled = true
+emission = Color(1, 0.38, 0.08, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="BoxMesh" id="Mesh_seal"]
+material = SubResource("Mat_seal")
+size = Vector3(4.2, 3.1, 0.22)
+
+[node name="EmberGate" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_gate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("Shape_interact")
+
+[node name="GateBarrier" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BarrierCollision" type="CollisionShape3D" parent="GateBarrier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("Shape_barrier")
+
+[node name="GateArch" parent="." instance=ExtResource("2_arch")]
+transform = Transform3D(0, 0, 6.2, 0, 3.8, 0, -4.0, 0, 0, 0, 0, 0)
+
+[node name="MetalGate" parent="." instance=ExtResource("3_metal_gate")]
+transform = Transform3D(0, 0, 5.8, 0, 3.6, 0, -3.8, 0, 0, 0, 0, 0)
+
+[node name="SealBarrier" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_seal")
+
+[node name="SealLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(1, 0.38, 0.12, 1)
+light_energy = 3.2
+omni_range = 8.5
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.0015
+no_depth_test = true
+text = "🔥 Брама Попелу\n[Потрібен Уламок Чаші: 0/1]"
+font_size = 18
+outline_size = 6

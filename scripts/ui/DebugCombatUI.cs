@@ -64,17 +64,27 @@ public partial class DebugCombatUI : CanvasLayer
     private ProgressBar? _bossHealthBar;
     private Label? _bossHealthLabel;
 
+    public static DebugCombatUI? Instance { get; private set; }
+
     public bool IsBossBarVisible => _bossPanel != null && _bossPanel.Visible;
     public string BossBarNameText => _bossNameLabel?.Text ?? "";
     public string BossBarPhaseText => _bossPhaseLabel?.Text ?? "";
     public double BossBarValue => _bossHealthBar?.Value ?? 0.0;
     public double BossBarMax => _bossHealthBar?.MaxValue ?? 0.0;
 
+    // Banner & Death Respawn Overlay
+    private PanelContainer? _bannerPanel;
+    private Label? _bannerTitleLabel;
+    private Label? _bannerSubtitleLabel;
+    private double _bannerTimer;
+    private Control? _deathOverlay;
+
     // Pause Overlay
     private Control _pauseOverlay = null!;
     private Label _pauseSubtitle = null!;
     private Button _resumeButton = null!;
     private Button _saveButton = null!;
+    private Button _mainMenuButton = null!;
     private Button _quitButton = null!;
     private CheckButton _fullscreenCheck = null!;
     private CheckButton _labelsCheck = null!;
@@ -91,6 +101,7 @@ public partial class DebugCombatUI : CanvasLayer
     private HealthComponent? _targetHealth;
     private double _targetVisibleTimer;
     private double _saveBtnTimer;
+    private bool _playerDiedConnected;
 
     private bool? _cachedLootLabelsVisible;
     private SkillButtonCache _skillRmbCache;
@@ -105,6 +116,11 @@ public partial class DebugCombatUI : CanvasLayer
         public float AnchorTop;
         public string Text;
         public Color Color;
+    }
+
+    public override void _EnterTree()
+    {
+        Instance = this;
     }
 
     public override void _Ready()
@@ -158,6 +174,12 @@ public partial class DebugCombatUI : CanvasLayer
         _quitButton.Pressed += OnQuitButtonPressed;
         _fullscreenCheck.Toggled += OnFullscreenToggled;
         _labelsCheck.Toggled += OnLabelsToggled;
+
+        if (Core.EventBus.Instance != null)
+        {
+            Core.EventBus.Instance.PlayerDied += OnEventPlayerDied;
+            _playerDiedConnected = true;
+        }
 
         _targetPanel.Visible = false;
         SyncLootLabelDisplay();
@@ -326,6 +348,17 @@ public partial class DebugCombatUI : CanvasLayer
             pauseVBox.AddChild(_saveButton);
             int resumeIdx = _resumeButton.GetIndex();
             pauseVBox.MoveChild(_saveButton, resumeIdx + 1);
+
+            _mainMenuButton = new Button
+            {
+                Name = "MainMenuButton",
+                Text = "Main Menu",
+                CustomMinimumSize = new Vector2(0, 36)
+            };
+            _mainMenuButton.Pressed += OnMainMenuButtonPressed;
+            pauseVBox.AddChild(_mainMenuButton);
+            int quitIdx = _quitButton.GetIndex();
+            pauseVBox.MoveChild(_mainMenuButton, quitIdx);
         }
 
         var settingsVBox = _pauseOverlay.GetNodeOrNull<VBoxContainer>("CenterContainer/PausePanel/VBox/SettingsCard/VBox");
@@ -338,6 +371,132 @@ public partial class DebugCombatUI : CanvasLayer
         }
 
         BuildBossHudPanel();
+        BuildBannerAndDeathOverlay();
+    }
+
+    private void BuildBannerAndDeathOverlay()
+    {
+        var rootCtrl = GetNodeOrNull<Control>("Control");
+        if (rootCtrl == null) return;
+
+        var bannerStyle = new StyleBoxFlat
+        {
+            BgColor = new Color(0.06f, 0.055f, 0.08f, 0.92f),
+            BorderWidthLeft = 2,
+            BorderWidthTop = 2,
+            BorderWidthRight = 2,
+            BorderWidthBottom = 2,
+            BorderColor = new Color(0.86f, 0.68f, 0.30f, 0.95f),
+            CornerRadiusTopLeft = 6,
+            CornerRadiusTopRight = 6,
+            CornerRadiusBottomLeft = 6,
+            CornerRadiusBottomRight = 6,
+            ContentMarginLeft = 18.0f,
+            ContentMarginRight = 18.0f,
+            ContentMarginTop = 10.0f,
+            ContentMarginBottom = 10.0f
+        };
+
+        _bannerPanel = new PanelContainer
+        {
+            Name = "HudBannerPanel",
+            Visible = false,
+            AnchorLeft = 0.5f,
+            AnchorRight = 0.5f,
+            OffsetLeft = -310.0f,
+            OffsetRight = 310.0f,
+            OffsetTop = 106.0f,
+            OffsetBottom = 176.0f,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bannerPanel.AddThemeStyleboxOverride("panel", bannerStyle);
+
+        var bannerBox = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        bannerBox.AddThemeConstantOverride("separation", 3);
+        _bannerPanel.AddChild(bannerBox);
+
+        _bannerTitleLabel = new Label
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bannerTitleLabel.AddThemeFontSizeOverride("font_size", 16);
+        _bannerTitleLabel.AddThemeColorOverride("font_color", new Color(0.96f, 0.84f, 0.44f, 1.0f));
+        bannerBox.AddChild(_bannerTitleLabel);
+
+        _bannerSubtitleLabel = new Label
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _bannerSubtitleLabel.AddThemeFontSizeOverride("font_size", 12);
+        _bannerSubtitleLabel.AddThemeColorOverride("font_color", new Color(0.88f, 0.88f, 0.92f, 0.95f));
+        bannerBox.AddChild(_bannerSubtitleLabel);
+
+        rootCtrl.AddChild(_bannerPanel);
+
+        _deathOverlay = new Control
+        {
+            Name = "DeathOverlay",
+            Visible = false,
+            AnchorRight = 1.0f,
+            AnchorBottom = 1.0f,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        rootCtrl.AddChild(_deathOverlay);
+
+        var deathBg = new ColorRect
+        {
+            AnchorRight = 1.0f,
+            AnchorBottom = 1.0f,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Color = new Color(0.14f, 0.02f, 0.02f, 0.62f)
+        };
+        _deathOverlay.AddChild(deathBg);
+
+        var deathCenter = new CenterContainer
+        {
+            AnchorRight = 1.0f,
+            AnchorBottom = 1.0f,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _deathOverlay.AddChild(deathCenter);
+
+        var deathCard = new PanelContainer
+        {
+            CustomMinimumSize = new Vector2(460, 120),
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        deathCenter.AddChild(deathCard);
+
+        var deathVBox = new VBoxContainer
+        {
+            Alignment = BoxContainer.AlignmentMode.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        deathVBox.AddThemeConstantOverride("separation", 6);
+        deathCard.AddChild(deathVBox);
+
+        var deathTitle = new Label
+        {
+            Text = "ТИ ПОЛІГ — ДУША ПОВЕРТАЄТЬСЯ ДО ОБЕЛІСКА...",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        deathTitle.AddThemeFontSizeOverride("font_size", 18);
+        deathTitle.AddThemeColorOverride("font_color", new Color(0.95f, 0.36f, 0.28f, 1.0f));
+        deathVBox.AddChild(deathTitle);
+
+        var deathSub = new Label
+        {
+            Text = "Fallen — Respawning at Obelisk...",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        deathSub.AddThemeFontSizeOverride("font_size", 13);
+        deathSub.AddThemeColorOverride("font_color", new Color(0.86f, 0.84f, 0.82f, 0.92f));
+        deathVBox.AddChild(deathSub);
     }
 
     private void BuildBossHudPanel()
@@ -633,6 +792,11 @@ public partial class DebugCombatUI : CanvasLayer
             var stash = new StashUI { Name = "StashUI" };
             AddChild(stash);
         }
+        if (ObeliskUI.Instance == null || !IsInstanceValid(ObeliskUI.Instance) || ObeliskUI.Instance.IsQueuedForDeletion())
+        {
+            var obelisk = new ObeliskUI { Name = "ObeliskUI" };
+            AddChild(obelisk);
+        }
     }
 
     private void UpdatePauseSubtitle()
@@ -654,6 +818,12 @@ public partial class DebugCombatUI : CanvasLayer
     {
         DisconnectHeroConnections();
 
+        if (_playerDiedConnected && Core.EventBus.Instance != null && IsInstanceValid(Core.EventBus.Instance))
+        {
+            Core.EventBus.Instance.PlayerDied -= OnEventPlayerDied;
+        }
+        _playerDiedConnected = false;
+
         if (_inventoryButton != null) _inventoryButton.Pressed -= OnInventoryButtonPressed;
         if (_journalButton != null) _journalButton.Pressed -= OnJournalButtonPressed;
         if (_mapButton != null) _mapButton.Pressed -= OnMapButtonPressed;
@@ -665,6 +835,7 @@ public partial class DebugCombatUI : CanvasLayer
         if (_lootToggleBtn != null) _lootToggleBtn.Pressed -= OnLootToggleButtonPressed;
         if (_resumeButton != null) _resumeButton.Pressed -= OnResumeButtonPressed;
         if (_saveButton != null) _saveButton.Pressed -= OnSaveButtonPressed;
+        if (_mainMenuButton != null) _mainMenuButton.Pressed -= OnMainMenuButtonPressed;
         if (_quitButton != null) _quitButton.Pressed -= OnQuitButtonPressed;
         if (_fullscreenCheck != null) _fullscreenCheck.Toggled -= OnFullscreenToggled;
         if (_labelsCheck != null) _labelsCheck.Toggled -= OnLabelsToggled;
@@ -676,6 +847,11 @@ public partial class DebugCombatUI : CanvasLayer
         if (tree != null && _pauseOverlay != null && _pauseOverlay.Visible)
         {
             tree.Paused = false;
+        }
+
+        if (Instance == this)
+        {
+            Instance = null;
         }
     }
 
@@ -830,7 +1006,7 @@ public partial class DebugCombatUI : CanvasLayer
 
     private void OnInventoryButtonPressed()
     {
-        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true)
         {
             return;
         }
@@ -842,14 +1018,14 @@ public partial class DebugCombatUI : CanvasLayer
 
     private void OnJournalButtonPressed()
     {
-        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true) return;
+        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true) return;
         Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         QuestJournalUI.Instance?.Toggle();
     }
 
     private void OnMapButtonPressed()
     {
-        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true) return;
+        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true) return;
         Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         WorldMapUI.Instance?.Toggle();
     }
@@ -940,10 +1116,50 @@ public partial class DebugCombatUI : CanvasLayer
         SetPaused(false);
     }
 
+    private void OnMainMenuButtonPressed()
+    {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        SetPaused(false);
+        if (ResourceLoader.Exists("res://scenes/ui/MainMenu.tscn"))
+        {
+            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, "res://scenes/ui/MainMenu.tscn");
+        }
+    }
+
     private void OnQuitButtonPressed()
     {
         GetTree().Paused = false;
         GetTree().Quit();
+    }
+
+    public static void ShowGlobalBanner(string title, string subtitle = "", float duration = 3.5f)
+    {
+        if (Instance != null && IsInstanceValid(Instance))
+        {
+            Instance.ShowBanner(title, subtitle, duration);
+        }
+    }
+
+    public void ShowBanner(string title, string subtitle = "", float duration = 3.5f)
+    {
+        if (_bannerPanel == null || _bannerTitleLabel == null || _bannerSubtitleLabel == null)
+        {
+            return;
+        }
+
+        _bannerTitleLabel.Text = title;
+        _bannerSubtitleLabel.Text = subtitle;
+        _bannerSubtitleLabel.Visible = !string.IsNullOrWhiteSpace(subtitle);
+        _bannerPanel.Visible = true;
+        _bannerTimer = Mathf.Max(0.5f, duration);
+    }
+
+    private void OnEventPlayerDied()
+    {
+        if (_deathOverlay != null)
+        {
+            _deathOverlay.Visible = true;
+        }
     }
 
     private static void OnFullscreenToggled(bool enabled)
@@ -1021,6 +1237,11 @@ public partial class DebugCombatUI : CanvasLayer
             _healthLabel.Text = $"HP: {Mathf.CeilToInt(current)} / {Mathf.CeilToInt(max)}";
         }
 
+        if (_deathOverlay != null && current > 0.0f)
+        {
+            _deathOverlay.Visible = false;
+        }
+
         UpdateHeroStatsDisplay();
     }
 
@@ -1046,6 +1267,15 @@ public partial class DebugCombatUI : CanvasLayer
             if (_saveBtnTimer <= 0.0 && _saveButton != null)
             {
                 _saveButton.Text = "Save Game";
+            }
+        }
+
+        if (_bannerTimer > 0.0)
+        {
+            _bannerTimer -= delta;
+            if (_bannerTimer <= 0.0 && _bannerPanel != null)
+            {
+                _bannerPanel.Visible = false;
             }
         }
 

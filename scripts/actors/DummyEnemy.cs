@@ -195,6 +195,16 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         GD.Print($"[DummyEnemy] {Name} burning ({dps:0} dps for {duration:0.0}s)");
     }
 
+    public void ClearStatusEffects()
+    {
+        _stunTimer = 0.0f;
+        _burnTimer = 0.0f;
+        _burnDps = 0.0f;
+        _burnTickAccum = 0.0f;
+        _hitFlashTimer = 0.0;
+        ClearHitFlashOverlay();
+    }
+
     private void TriggerHitFlash(float initialStrength = 1.0f)
     {
         if (_hitOverlayMat == null)

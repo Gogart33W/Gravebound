@@ -11,10 +11,12 @@ public partial class WorldMapUI : CanvasLayer
     private sealed class ZonePinInfo
     {
         public string ZoneId { get; init; } = "";
+        public string ObeliskId { get; init; } = "";
+        public string ScenePath { get; init; } = "";
         public string Title { get; init; } = "";
         public Vector2 NormalizedPos { get; init; }
         public PanelContainer Badge { get; set; } = null!;
-        public Label Label { get; set; } = null!;
+        public Button Button { get; set; } = null!;
     }
 
     private Control _modalRoot = null!;
@@ -63,7 +65,7 @@ public partial class WorldMapUI : CanvasLayer
 
         if (@event.IsActionPressed("toggle_map") || IsKeyJustPressed(@event, Key.M) || IsKeyJustPressed(@event, Key.Tab))
         {
-            if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+            if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true)
             {
                 return;
             }
@@ -163,7 +165,7 @@ public partial class WorldMapUI : CanvasLayer
         {
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.Scale,
-            MouseFilter = Control.MouseFilterEnum.Ignore
+            MouseFilter = Control.MouseFilterEnum.Pass
         };
         if (ResourceLoader.Exists("res://assets/ui/Game_map.jpg"))
         {
@@ -171,13 +173,13 @@ public partial class WorldMapUI : CanvasLayer
         }
         aspect.AddChild(_mapRect);
 
-        CreatePin("ashgraves", "The Ashgraves", new Vector2(0.135f, 0.61f));
-        CreatePin("hub_oakhaven", "Oakhaven Bastion", new Vector2(0.655f, 0.51f));
-        CreatePin("lost_catacombs", "The Lost Catacombs", new Vector2(0.52f, 0.675f));
-        CreatePin("obsidian_necropolis", "The Obsidian Necropolis", new Vector2(0.79f, 0.19f));
+        CreatePin("ashgraves", "obelisk_ashgraves", "res://scenes/world/Ashgraves.tscn", "The Ashgraves", new Vector2(0.135f, 0.61f));
+        CreatePin("hub_oakhaven", "obelisk_oakhaven", "res://scenes/world/HubOakhaven.tscn", "Oakhaven Bastion", new Vector2(0.655f, 0.51f));
+        CreatePin("lost_catacombs", "obelisk_catacombs", "res://scenes/world/LostCatacombs.tscn", "The Lost Catacombs", new Vector2(0.52f, 0.675f));
+        CreatePin("obsidian_necropolis", "obelisk_necropolis", "res://scenes/world/ObsidianNecropolis.tscn", "The Obsidian Necropolis", new Vector2(0.79f, 0.19f));
     }
 
-    private void CreatePin(string zoneId, string title, Vector2 normalizedPos)
+    private void CreatePin(string zoneId, string obeliskId, string scenePath, string title, Vector2 normalizedPos)
     {
         var pin = new PanelContainer
         {
@@ -185,31 +187,55 @@ public partial class WorldMapUI : CanvasLayer
             AnchorRight = normalizedPos.X,
             AnchorTop = normalizedPos.Y,
             AnchorBottom = normalizedPos.Y,
-            OffsetLeft = -88.0f,
-            OffsetRight = 88.0f,
-            OffsetTop = -20.0f,
-            OffsetBottom = 20.0f,
-            MouseFilter = Control.MouseFilterEnum.Ignore
+            OffsetLeft = -96.0f,
+            OffsetRight = 96.0f,
+            OffsetTop = -24.0f,
+            OffsetBottom = 24.0f,
+            MouseFilter = Control.MouseFilterEnum.Pass
         };
 
-        var lbl = new Label
+        var btn = new Button
         {
             Text = title,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
+            Flat = true,
+            FocusMode = Control.FocusModeEnum.None,
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
-        lbl.AddThemeFontSizeOverride("font_size", 12);
-        pin.AddChild(lbl);
+        btn.AddThemeFontSizeOverride("font_size", 11);
+        pin.AddChild(btn);
 
-        _mapRect.AddChild(pin);
-        _pins.Add(new ZonePinInfo
+        var info = new ZonePinInfo
         {
             ZoneId = zoneId,
+            ObeliskId = obeliskId,
+            ScenePath = scenePath,
             Title = title,
             NormalizedPos = normalizedPos,
             Badge = pin,
-            Label = lbl
-        });
+            Button = btn
+        };
+        btn.Pressed += () => OnPinClicked(info);
+
+        _mapRect.AddChild(pin);
+        _pins.Add(info);
+    }
+
+    private void OnPinClicked(ZonePinInfo info)
+    {
+        var gm = GameManager.Instance;
+        if (gm == null) return;
+
+        bool isCurrent = string.Equals(gm.CurrentZoneId, info.ZoneId, System.StringComparison.OrdinalIgnoreCase);
+        bool canTravel = !isCurrent && gm.ActivatedObelisks.Contains(info.ObeliskId) && ResourceLoader.Exists(info.ScenePath);
+        if (!canTravel)
+        {
+            return;
+        }
+
+        AudioManager.Instance?.PlaySfx("sfx_obelisk");
+        Close();
+        gm.TransitionToZone(info.ScenePath, info.ObeliskId);
     }
 
     public void Toggle()
@@ -220,7 +246,7 @@ public partial class WorldMapUI : CanvasLayer
 
     public void Open()
     {
-        if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+        if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true)
         {
             return;
         }
@@ -252,15 +278,18 @@ public partial class WorldMapUI : CanvasLayer
         foreach (var pin in _pins)
         {
             bool isCurrent = string.Equals(currentZone, pin.ZoneId, System.StringComparison.OrdinalIgnoreCase);
-            bool obeliskActive = gm?.ActivatedRegions.Contains(pin.ZoneId) == true;
+            bool obeliskActive = gm?.ActivatedObelisks.Contains(pin.ObeliskId) == true;
             bool visited = gm?.VisitedZones.Contains(pin.ZoneId) == true;
 
-            string prefix = isCurrent ? "★ " : (obeliskActive ? "✦ " : (visited ? "• " : ""));
-            string suffix = isCurrent ? "\n[Ви тут]" : (obeliskActive ? "\n[Обеліск]" : "");
-            pin.Label.Text = $"{prefix}{pin.Title}{suffix}";
+            string prefix = isCurrent ? "★ " : (obeliskActive ? "✦ " : (visited ? "• " : "🔒 "));
+            string suffix = isCurrent
+                ? "\n[Ви тут]"
+                : (obeliskActive ? "\n[Обеліск • Клік]" : (visited ? "\n[Відвідано]" : "\n[Незвідано]"));
+            pin.Button.Text = $"{prefix}{pin.Title}{suffix}";
+            pin.Button.Disabled = isCurrent || !obeliskActive;
             pin.Badge.Modulate = isCurrent
                 ? new Color(1.0f, 0.88f, 0.35f)
-                : (obeliskActive ? new Color(0.55f, 0.95f, 0.72f) : new Color(0.85f, 0.85f, 0.9f));
+                : (obeliskActive ? new Color(0.50f, 0.96f, 0.72f) : (visited ? new Color(0.82f, 0.86f, 0.94f) : new Color(0.62f, 0.62f, 0.68f)));
         }
 
         string currentTitle = currentZone switch
@@ -272,6 +301,6 @@ public partial class WorldMapUI : CanvasLayer
             "test_arena" => "Training Arena",
             _ => string.IsNullOrEmpty(currentZone) ? "Valgard" : currentZone
         };
-        _statusLabel.Text = $"Поточна зона: {currentTitle}  |  Уламків Чаші: {gm?.OwnedChaliceShards ?? 0}/1";
+        _statusLabel.Text = $"Поточна зона: {currentTitle}  |  Обеліски: {gm?.ActivatedObelisks.Count ?? 0}/4  |  Уламків Чаші: {gm?.OwnedChaliceShards ?? 0}/1";
     }
 }

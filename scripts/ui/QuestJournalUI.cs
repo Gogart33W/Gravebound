@@ -69,7 +69,7 @@ public partial class QuestJournalUI : CanvasLayer
 
         if (@event.IsActionPressed("toggle_quest_log") || IsKeyJustPressed(@event, Key.L))
         {
-            if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+            if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true)
             {
                 return;
             }
