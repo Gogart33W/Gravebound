@@ -7,8 +7,11 @@ namespace Gravebound.UI;
 
 public partial class DebugCombatUI : CanvasLayer
 {
-    private static readonly Color SkillQReadyColor = new(1.0f, 0.68f, 0.30f, 1.0f);
-    private static readonly Color SkillWReadyColor = new(0.45f, 0.85f, 1.0f, 1.0f);
+    private static readonly Color SkillRmbReadyColor = new(1.0f, 0.68f, 0.30f, 1.0f);
+    private static readonly Color SkillQReadyColor = new(0.45f, 0.85f, 1.0f, 1.0f);
+    private static readonly Color SkillWReadyColor = new(1.0f, 0.52f, 0.25f, 1.0f);
+    private static readonly Color SkillEReadyColor = new(1.0f, 0.86f, 0.38f, 1.0f);
+    private static readonly Color SkillLockedColor = new(0.65f, 0.52f, 0.52f, 0.92f);
     private static readonly Color SkillCooldownColor = new(0.74f, 0.74f, 0.80f, 0.90f);
     private static readonly Color SkillNoManaColor = new(0.95f, 0.42f, 0.36f, 0.92f);
     private static readonly Color LabelsOnColor = new(0.451f, 0.922f, 0.549f, 1.0f);
@@ -26,14 +29,26 @@ public partial class DebugCombatUI : CanvasLayer
     private Button _journalButton = null!;
     private Button _mapButton = null!;
     private Button _menuButton = null!;
+    private Button _skillRmbBtn = null!;
     private Button _skillQBtn = null!;
     private Button _skillWBtn = null!;
+    private Button _skillEBtn = null!;
     private Button _lootToggleBtn = null!;
+    private ColorRect _skillRmbCooldownFill = null!;
     private ColorRect _skillQCooldownFill = null!;
     private ColorRect _skillWCooldownFill = null!;
+    private ColorRect _skillECooldownFill = null!;
+    private Label _skillRmbStateLabel = null!;
     private Label _skillQStateLabel = null!;
     private Label _skillWStateLabel = null!;
+    private Label _skillEStateLabel = null!;
     private Label _lootStateLabel = null!;
+
+    private readonly Button[] _quickButtons = new Button[4];
+    private readonly TextureRect[] _quickIcons = new TextureRect[4];
+    private readonly Label[] _quickCountLabels = new Label[4];
+    private readonly ColorRect[] _quickCooldownFills = new ColorRect[4];
+    private Texture2D? _defaultPotionIcon;
 
     // Target Frame
     private PanelContainer _targetPanel = null!;
@@ -64,8 +79,10 @@ public partial class DebugCombatUI : CanvasLayer
     private double _saveBtnTimer;
 
     private bool? _cachedLootLabelsVisible;
+    private SkillButtonCache _skillRmbCache;
     private SkillButtonCache _skillQCache;
     private SkillButtonCache _skillWCache;
+    private SkillButtonCache _skillECache;
 
     private struct SkillButtonCache
     {
@@ -118,8 +135,10 @@ public partial class DebugCombatUI : CanvasLayer
 
         _inventoryButton.Pressed += OnInventoryButtonPressed;
         _menuButton.Pressed += OnMenuButtonPressed;
+        _skillRmbBtn.Pressed += OnSkillRmbButtonPressed;
         _skillQBtn.Pressed += OnSkillQButtonPressed;
         _skillWBtn.Pressed += OnSkillWButtonPressed;
+        _skillEBtn.Pressed += OnSkillEButtonPressed;
         _lootToggleBtn.Pressed += OnLootToggleButtonPressed;
         _resumeButton.Pressed += OnResumeButtonPressed;
         _quitButton.Pressed += OnQuitButtonPressed;
@@ -160,6 +179,126 @@ public partial class DebugCombatUI : CanvasLayer
             topRightBar.MoveChild(_mapButton, 1);
         }
 
+        var skillsHBox = GetNodeOrNull<HBoxContainer>("Control/Panel/VBox/SkillsHBox");
+        if (skillsHBox != null)
+        {
+            (_skillRmbBtn, _skillRmbCooldownFill, _skillRmbStateLabel) = CreateSkillSlotButton(
+                "SkillRmbBtn",
+                "Whirlwind",
+                "[RMB]",
+                "20 MP • READY",
+                "res://assets/ui/icons/ic_skill_whirlwind.svg",
+                SkillRmbReadyColor);
+            skillsHBox.AddChild(_skillRmbBtn);
+            skillsHBox.MoveChild(_skillRmbBtn, 1);
+
+            (_skillEBtn, _skillECooldownFill, _skillEStateLabel) = CreateSkillSlotButton(
+                "SkillEBtn",
+                "Order's Cry",
+                "[E]",
+                "🔒 Lv 8",
+                "res://assets/ui/icons/ic_skill_cry.svg",
+                SkillLockedColor);
+            skillsHBox.AddChild(_skillEBtn);
+            skillsHBox.MoveChild(_skillEBtn, 4);
+        }
+
+        var panelVBox = GetNodeOrNull<VBoxContainer>("Control/Panel/VBox");
+        if (panelVBox != null)
+        {
+            if (ResourceLoader.Exists("res://assets/ui/icons/ic_potion.svg"))
+            {
+                _defaultPotionIcon = GD.Load<Texture2D>("res://assets/ui/icons/ic_potion.svg");
+            }
+
+            var quickbarHBox = new HBoxContainer
+            {
+                Name = "QuickbarHBox",
+                Alignment = BoxContainer.AlignmentMode.Center
+            };
+            quickbarHBox.AddThemeConstantOverride("separation", 8);
+
+            for (int i = 0; i < 4; i++)
+            {
+                int slotIdx = i;
+                var btn = new Button
+                {
+                    Name = $"QuickSlot{i + 1}Btn",
+                    CustomMinimumSize = new Vector2(118, 34),
+                    ClipContents = true,
+                    FocusMode = Control.FocusModeEnum.None
+                };
+                btn.Pressed += () => OnQuickbarButtonPressed(slotIdx);
+
+                var cdFill = new ColorRect
+                {
+                    Visible = false,
+                    AnchorRight = 1.0f,
+                    AnchorBottom = 1.0f,
+                    MouseFilter = Control.MouseFilterEnum.Ignore,
+                    Color = new Color(0.02f, 0.02f, 0.04f, 0.78f)
+                };
+                btn.AddChild(cdFill);
+
+                var margin = new MarginContainer
+                {
+                    AnchorRight = 1.0f,
+                    AnchorBottom = 1.0f,
+                    MouseFilter = Control.MouseFilterEnum.Ignore
+                };
+                margin.AddThemeConstantOverride("margin_left", 6);
+                margin.AddThemeConstantOverride("margin_right", 6);
+                margin.AddThemeConstantOverride("margin_top", 3);
+                margin.AddThemeConstantOverride("margin_bottom", 3);
+                btn.AddChild(margin);
+
+                var hbox = new HBoxContainer
+                {
+                    MouseFilter = Control.MouseFilterEnum.Ignore,
+                    Alignment = BoxContainer.AlignmentMode.Center
+                };
+                hbox.AddThemeConstantOverride("separation", 6);
+                margin.AddChild(hbox);
+
+                var keyLbl = new Label
+                {
+                    Text = $"[{i + 1}]",
+                    MouseFilter = Control.MouseFilterEnum.Ignore
+                };
+                keyLbl.AddThemeFontSizeOverride("font_size", 11);
+                keyLbl.AddThemeColorOverride("font_color", new Color(0.922f, 0.78f, 0.439f, 1.0f));
+                hbox.AddChild(keyLbl);
+
+                var iconRect = new TextureRect
+                {
+                    CustomMinimumSize = new Vector2(20, 20),
+                    ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                    MouseFilter = Control.MouseFilterEnum.Ignore,
+                    Texture = _defaultPotionIcon
+                };
+                hbox.AddChild(iconRect);
+
+                var countLbl = new Label
+                {
+                    Text = "x0",
+                    SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+                    HorizontalAlignment = HorizontalAlignment.Right,
+                    MouseFilter = Control.MouseFilterEnum.Ignore
+                };
+                countLbl.AddThemeFontSizeOverride("font_size", 11);
+                hbox.AddChild(countLbl);
+
+                quickbarHBox.AddChild(btn);
+                _quickButtons[i] = btn;
+                _quickIcons[i] = iconRect;
+                _quickCountLabels[i] = countLbl;
+                _quickCooldownFills[i] = cdFill;
+            }
+
+            panelVBox.AddChild(quickbarHBox);
+        }
+
         var pauseVBox = _pauseOverlay.GetNodeOrNull<VBoxContainer>("CenterContainer/PausePanel/VBox");
         if (pauseVBox != null)
         {
@@ -183,6 +322,108 @@ public partial class DebugCombatUI : CanvasLayer
             _musicSlider = AddVolumeSliderRow(settingsVBox, "Music Vol", audio?.MusicVolume ?? 0.70f, OnMusicVolumeChanged);
             _sfxSlider = AddVolumeSliderRow(settingsVBox, "SFX Vol", audio?.SfxVolume ?? 0.85f, OnSfxVolumeChanged);
         }
+    }
+
+    private static (Button Btn, ColorRect CdFill, Label StateLabel) CreateSkillSlotButton(
+        string nodeName,
+        string skillTitle,
+        string hotkeyText,
+        string initialState,
+        string iconPath,
+        Color stateColor)
+    {
+        var btn = new Button
+        {
+            Name = nodeName,
+            ClipContents = true,
+            CustomMinimumSize = new Vector2(132, 44),
+            FocusMode = Control.FocusModeEnum.None
+        };
+
+        var cdFill = new ColorRect
+        {
+            Visible = false,
+            AnchorRight = 1.0f,
+            AnchorBottom = 1.0f,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Color = new Color(0.02f, 0.02f, 0.04f, 0.78f)
+        };
+        btn.AddChild(cdFill);
+
+        var margin = new MarginContainer
+        {
+            AnchorRight = 1.0f,
+            AnchorBottom = 1.0f,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        margin.AddThemeConstantOverride("margin_left", 7);
+        margin.AddThemeConstantOverride("margin_top", 4);
+        margin.AddThemeConstantOverride("margin_right", 7);
+        margin.AddThemeConstantOverride("margin_bottom", 4);
+        btn.AddChild(margin);
+
+        var hbox = new HBoxContainer
+        {
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Alignment = BoxContainer.AlignmentMode.Center
+        };
+        hbox.AddThemeConstantOverride("separation", 6);
+        margin.AddChild(hbox);
+
+        var iconRect = new TextureRect
+        {
+            CustomMinimumSize = new Vector2(22, 22),
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
+        };
+        if (ResourceLoader.Exists(iconPath))
+        {
+            iconRect.Texture = GD.Load<Texture2D>(iconPath);
+        }
+        hbox.AddChild(iconRect);
+
+        var vbox = new VBoxContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Alignment = BoxContainer.AlignmentMode.Center
+        };
+        vbox.AddThemeConstantOverride("separation", 0);
+        hbox.AddChild(vbox);
+
+        var topRow = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        vbox.AddChild(topRow);
+
+        var nameLbl = new Label
+        {
+            Text = skillTitle,
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        nameLbl.AddThemeFontSizeOverride("font_size", 11);
+        topRow.AddChild(nameLbl);
+
+        var keyLbl = new Label
+        {
+            Text = hotkeyText,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        keyLbl.AddThemeColorOverride("font_color", new Color(0.922f, 0.78f, 0.439f, 1.0f));
+        keyLbl.AddThemeFontSizeOverride("font_size", 11);
+        topRow.AddChild(keyLbl);
+
+        var stateLbl = new Label
+        {
+            Text = initialState,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        stateLbl.AddThemeColorOverride("font_color", stateColor);
+        stateLbl.AddThemeFontSizeOverride("font_size", 10);
+        vbox.AddChild(stateLbl);
+
+        return (btn, cdFill, stateLbl);
     }
 
     private static HSlider AddVolumeSliderRow(VBoxContainer parent, string labelText, float initialValue, Range.ValueChangedEventHandler handler)
@@ -215,22 +456,22 @@ public partial class DebugCombatUI : CanvasLayer
 
     private void EnsureSharedModalUIs()
     {
-        if (QuestJournalUI.Instance == null)
+        if (QuestJournalUI.Instance == null || !IsInstanceValid(QuestJournalUI.Instance) || QuestJournalUI.Instance.IsQueuedForDeletion())
         {
             var journal = new QuestJournalUI { Name = "QuestJournalUI" };
             AddChild(journal);
         }
-        if (WorldMapUI.Instance == null)
+        if (WorldMapUI.Instance == null || !IsInstanceValid(WorldMapUI.Instance) || WorldMapUI.Instance.IsQueuedForDeletion())
         {
             var map = new WorldMapUI { Name = "WorldMapUI" };
             AddChild(map);
         }
-        if (NpcDialogUI.Instance == null)
+        if (NpcDialogUI.Instance == null || !IsInstanceValid(NpcDialogUI.Instance) || NpcDialogUI.Instance.IsQueuedForDeletion())
         {
             var dialog = new NpcDialogUI { Name = "NpcDialogUI" };
             AddChild(dialog);
         }
-        if (StashUI.Instance == null)
+        if (StashUI.Instance == null || !IsInstanceValid(StashUI.Instance) || StashUI.Instance.IsQueuedForDeletion())
         {
             var stash = new StashUI { Name = "StashUI" };
             AddChild(stash);
@@ -260,8 +501,10 @@ public partial class DebugCombatUI : CanvasLayer
         if (_journalButton != null) _journalButton.Pressed -= OnJournalButtonPressed;
         if (_mapButton != null) _mapButton.Pressed -= OnMapButtonPressed;
         if (_menuButton != null) _menuButton.Pressed -= OnMenuButtonPressed;
+        if (_skillRmbBtn != null) _skillRmbBtn.Pressed -= OnSkillRmbButtonPressed;
         if (_skillQBtn != null) _skillQBtn.Pressed -= OnSkillQButtonPressed;
         if (_skillWBtn != null) _skillWBtn.Pressed -= OnSkillWButtonPressed;
+        if (_skillEBtn != null) _skillEBtn.Pressed -= OnSkillEButtonPressed;
         if (_lootToggleBtn != null) _lootToggleBtn.Pressed -= OnLootToggleButtonPressed;
         if (_resumeButton != null) _resumeButton.Pressed -= OnResumeButtonPressed;
         if (_saveButton != null) _saveButton.Pressed -= OnSaveButtonPressed;
@@ -430,29 +673,33 @@ public partial class DebugCombatUI : CanvasLayer
 
     private void OnInventoryButtonPressed()
     {
-        if (GetTree().Paused)
+        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
         {
             return;
         }
 
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         var invUi = GetTree().Root.FindChild("InventoryUI", true, false) as InventoryUI;
         invUi?.Toggle();
     }
 
     private void OnJournalButtonPressed()
     {
-        if (GetTree().Paused) return;
+        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true) return;
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         QuestJournalUI.Instance?.Toggle();
     }
 
     private void OnMapButtonPressed()
     {
-        if (GetTree().Paused) return;
+        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true) return;
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         WorldMapUI.Instance?.Toggle();
     }
 
     private void OnSaveButtonPressed()
     {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         bool ok = Core.SaveSystem.Instance?.SaveGame() == true;
         if (_saveButton != null)
         {
@@ -481,7 +728,14 @@ public partial class DebugCombatUI : CanvasLayer
 
     private void OnMenuButtonPressed()
     {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         SetPaused(!_pauseOverlay.Visible);
+    }
+
+    private void OnSkillRmbButtonPressed()
+    {
+        if (GetTree().Paused || IsAnyOtherModalOpen()) return;
+        _hero?.CastSkillRmb();
     }
 
     private void OnSkillQButtonPressed()
@@ -504,14 +758,28 @@ public partial class DebugCombatUI : CanvasLayer
         _hero?.CastSkillW();
     }
 
+    private void OnSkillEButtonPressed()
+    {
+        if (GetTree().Paused || IsAnyOtherModalOpen()) return;
+        _hero?.CastSkillE();
+    }
+
+    private void OnQuickbarButtonPressed(int slotIndex)
+    {
+        if (GetTree().Paused || IsAnyOtherModalOpen()) return;
+        _hero?.UseQuickbarSlot(slotIndex);
+    }
+
     private void OnLootToggleButtonPressed()
     {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         WorldItem.ToggleLabels(GetTree());
         SyncLootLabelDisplay();
     }
 
     private void OnResumeButtonPressed()
     {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         SetPaused(false);
     }
 
@@ -642,8 +910,22 @@ public partial class DebugCombatUI : CanvasLayer
         }
 
         float currentMana = _hero.ResourceComp?.CurrentResource ?? 0.0f;
-        float costQ = _hero.SkillQ?.ResourceCost ?? 25.0f;
-        float costW = _hero.SkillW?.ResourceCost ?? 15.0f;
+        float costRmb = _hero.SkillRmb?.ResourceCost ?? 20.0f;
+        float costQ = _hero.SkillQ?.ResourceCost ?? 15.0f;
+        float costW = _hero.SkillW?.ResourceCost ?? 25.0f;
+        float costE = _hero.SkillE?.ResourceCost ?? 30.0f;
+
+        UpdateSkillButton(
+            _skillRmbCooldownFill,
+            _skillRmbStateLabel,
+            _hero.CooldownRmb,
+            _hero.MaxCooldownRmb,
+            currentMana >= costRmb,
+            costRmb,
+            _hero.IsSkillUnlocked(_hero.SkillRmb),
+            _hero.SkillRmb?.RequiredLevel ?? 1,
+            SkillRmbReadyColor,
+            ref _skillRmbCache);
 
         UpdateSkillButton(
             _skillQCooldownFill,
@@ -652,6 +934,8 @@ public partial class DebugCombatUI : CanvasLayer
             _hero.MaxCooldownQ,
             currentMana >= costQ,
             costQ,
+            _hero.IsSkillUnlocked(_hero.SkillQ),
+            _hero.SkillQ?.RequiredLevel ?? 1,
             SkillQReadyColor,
             ref _skillQCache);
 
@@ -662,10 +946,60 @@ public partial class DebugCombatUI : CanvasLayer
             _hero.MaxCooldownW,
             currentMana >= costW,
             costW,
+            _hero.IsSkillUnlocked(_hero.SkillW),
+            _hero.SkillW?.RequiredLevel ?? 5,
             SkillWReadyColor,
             ref _skillWCache);
 
+        UpdateSkillButton(
+            _skillECooldownFill,
+            _skillEStateLabel,
+            _hero.CooldownE,
+            _hero.MaxCooldownE,
+            currentMana >= costE,
+            costE,
+            _hero.IsSkillUnlocked(_hero.SkillE),
+            _hero.SkillE?.RequiredLevel ?? 8,
+            SkillEReadyColor,
+            ref _skillECache);
+
+        UpdateQuickbarSlots();
         ProcessTargetFrame(delta);
+    }
+
+    private void UpdateQuickbarSlots()
+    {
+        if (_hero == null) return;
+
+        float cd = _hero.PotionCooldown;
+        float maxCd = _hero.MaxPotionCooldown;
+        float cdRatio = (cd > 0.0f && maxCd > 0.001f) ? Mathf.Clamp(cd / maxCd, 0.0f, 1.0f) : 0.0f;
+
+        for (int i = 0; i < 4; i++)
+        {
+            if (_quickCountLabels[i] == null) continue;
+
+            int count = _hero.GetQuickbarSlotCount(i);
+            string itemId = _hero.GetQuickbarItemId(i);
+            var itemData = !string.IsNullOrEmpty(itemId) ? Core.GameManager.Instance?.ResolveItemById(itemId) : null;
+
+            if (_quickIcons[i] != null)
+            {
+                _quickIcons[i].Texture = itemData?.Icon ?? _defaultPotionIcon;
+                _quickIcons[i].Modulate = count > 0 ? Colors.White : new Color(0.5f, 0.5f, 0.55f, 0.55f);
+            }
+
+            _quickCountLabels[i].Text = cd > 0.0f && count > 0 ? $"{cd:F1}s" : $"x{count}";
+            _quickCountLabels[i].AddThemeColorOverride(
+                "font_color",
+                count > 0 ? new Color(0.95f, 0.92f, 0.80f, 1.0f) : new Color(0.55f, 0.55f, 0.60f, 0.8f));
+
+            if (_quickCooldownFills[i] != null)
+            {
+                _quickCooldownFills[i].Visible = cdRatio > 0.0f && count > 0;
+                _quickCooldownFills[i].AnchorTop = 1.0f - cdRatio;
+            }
+        }
     }
 
     private static void UpdateSkillButton(
@@ -675,15 +1009,29 @@ public partial class DebugCombatUI : CanvasLayer
         float maxCooldown,
         bool hasEnoughMana,
         float manaCost,
+        bool isUnlocked,
+        int requiredLevel,
         Color readyColor,
         ref SkillButtonCache cache)
     {
+        if (cooldownFill == null || stateLabel == null)
+        {
+            return;
+        }
+
         bool cdVisible;
         float anchorTop;
         string targetText;
         Color targetColor;
 
-        if (cooldown > 0.0f)
+        if (!isUnlocked)
+        {
+            cdVisible = true;
+            anchorTop = 0.0f;
+            targetText = $"🔒 Lv {requiredLevel}";
+            targetColor = SkillLockedColor;
+        }
+        else if (cooldown > 0.0f)
         {
             float ratio = maxCooldown > 0.001f ? Mathf.Clamp(cooldown / maxCooldown, 0.0f, 1.0f) : 0.0f;
             cdVisible = ratio > 0.0f;

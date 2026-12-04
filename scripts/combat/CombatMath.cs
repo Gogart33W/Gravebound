@@ -5,6 +5,8 @@ namespace Gravebound.Combat;
 
 public static class CombatMath
 {
+    public const float MaxResistancePercent = 75.0f;
+
     public static float CalculateArmorMitigatedDamage(float rawDamage, float armor)
     {
         if (float.IsNaN(rawDamage) || rawDamage <= 0.0f)
@@ -14,6 +16,36 @@ public static class CombatMath
 
         float clampedArmor = float.IsNaN(armor) ? 0.0f : MathF.Max(0.0f, armor);
         return rawDamage * (100.0f / (100.0f + clampedArmor));
+    }
+
+    public static float CalculateResistanceMitigatedDamage(float rawDamage, float resistancePercent)
+    {
+        if (float.IsNaN(rawDamage) || rawDamage <= 0.0f)
+        {
+            return 0.0f;
+        }
+
+        float clampedRes = float.IsNaN(resistancePercent)
+            ? 0.0f
+            : Math.Clamp(resistancePercent, 0.0f, MaxResistancePercent);
+        return rawDamage * (1.0f - (clampedRes / 100.0f));
+    }
+
+    public static float CalculateMitigatedDamage(
+        float rawDamage,
+        DamageType damageType,
+        float armor,
+        float fireResist = 0.0f,
+        float coldResist = 0.0f,
+        float poisonResist = 0.0f)
+    {
+        return damageType switch
+        {
+            DamageType.Fire => CalculateResistanceMitigatedDamage(rawDamage, fireResist),
+            DamageType.Cold => CalculateResistanceMitigatedDamage(rawDamage, coldResist),
+            DamageType.Poison => CalculateResistanceMitigatedDamage(rawDamage, poisonResist),
+            _ => CalculateArmorMitigatedDamage(rawDamage, armor)
+        };
     }
 
     public static bool IsWithinCleaveArc(

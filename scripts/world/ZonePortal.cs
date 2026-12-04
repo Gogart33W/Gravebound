@@ -88,6 +88,7 @@ public partial class ZonePortal : Area3D, IInteractable
     {
         if (_transitioning || string.IsNullOrEmpty(TargetScenePath)) return;
         _transitioning = true;
+        AudioManager.Instance?.PlaySfx("sfx_obelisk");
 
         if (GameManager.Instance != null)
         {

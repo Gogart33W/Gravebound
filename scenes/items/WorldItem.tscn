@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/items/WorldItem.cs" id="1_world_item"]
 [ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualPouch.tscn" id="2_visual_pouch"]
+[ext_resource type="Shader" path="res://assets/shaders/loot_pillar.gdshader" id="3_pillar_shader"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
 resource_local_to_scene = true
@@ -27,6 +28,20 @@ corner_radius_bottom_left = 4
 [sub_resource type="ViewportTexture" id="ViewportTexture_label"]
 viewport_path = NodePath("LabelViewport")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pillar"]
+render_priority = 4
+shader = ExtResource("3_pillar_shader")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+material = SubResource("ShaderMaterial_pillar")
+top_radius = 0.07
+bottom_radius = 0.24
+height = 2.4
+radial_segments = 16
+rings = 2
+cap_top = false
+cap_bottom = false
+
 [node name="WorldItem" type="Area3D"]
 collision_layer = 8
 collision_mask = 0
@@ -39,6 +54,12 @@ shape = SubResource("BoxShape3D_pickup")
 [node name="VisualContainer" type="Node3D" parent="."]
 
 [node name="DefaultMesh" parent="VisualContainer" instance=ExtResource("2_visual_pouch")]
+
+[node name="LootPillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_pillar")
 
 [node name="LabelViewport" type="SubViewport" parent="."]
 transparent_bg = true

@@ -127,6 +127,12 @@ public partial class Skill_MeleeCleave : SkillBase
             }
         }
 
+        Core.AudioManager.Instance?.PlaySfx("sfx_swing");
+        if (hitCount > 0)
+        {
+            Core.AudioManager.Instance?.PlaySfx("sfx_hit");
+        }
+
         GD.Print($"[Skill_MeleeCleave] Cast Spin Cleave! Enemies hit: {hitCount}");
         return true;
     }

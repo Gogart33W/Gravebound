@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/ItemData.cs" id="1_item_data"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualSwordGolden.tscn" id="2_visual"]
+[ext_resource type="Texture2D" path="res://assets/textures/items/icon_sword_soulcleaver.svg" id="3_icon"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/ground/GroundSwordObsidian.tscn" id="4_ground"]
+
+[resource]
+script = ExtResource("1_item_data")
+Id = "sword_soulcleaver"
+ItemName = "Soulcleaver"
+Rarity = 3
+Type = 0
+Icon = ExtResource("3_icon")
+WorldVisual = ExtResource("2_visual")
+GroundVisual = ExtResource("4_ground")
+StatModifiers = {
+"attack_power": 28.0,
+"fire_resist": 10.0,
+"max_mana": 30.0
+}
+GoldValue = 320
+Description = "A sun-forged relic blade that drinks the embers of fallen necromancers."

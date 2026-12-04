@@ -19,6 +19,7 @@ public partial class WorldItem : Area3D
     private Sprite3D? _labelSprite;
     private Label3D? _compatLabel3D;
     private OmniLight3D? _glowLight;
+    private MeshInstance3D? _lootPillar;
 
     public override void _EnterTree()
     {
@@ -46,6 +47,7 @@ public partial class WorldItem : Area3D
         _labelSprite ??= GetNodeOrNull<Sprite3D>("LabelSprite");
         _compatLabel3D ??= GetNodeOrNull<Label3D>("Label3D");
         _glowLight ??= GetNodeOrNull<OmniLight3D>("GlowLight");
+        _lootPillar ??= GetNodeOrNull<MeshInstance3D>("LootPillar");
 
         if (_labelSprite != null && _labelViewport != null)
         {
@@ -199,6 +201,39 @@ public partial class WorldItem : Area3D
                 _ => 0.75f
             };
         }
+
+        // Procedural rarity light pillar (hidden for Common, colored beam for Magic/Rare/Unique)
+        if (_lootPillar != null)
+        {
+            bool showPillar = data.Rarity != ItemRarity.Common;
+            _lootPillar.Visible = showPillar;
+            if (showPillar)
+            {
+                float heightScale = data.Rarity switch
+                {
+                    ItemRarity.Unique => 1.55f,
+                    ItemRarity.Rare => 1.15f,
+                    _ => 0.85f
+                };
+                float widthScale = data.Rarity switch
+                {
+                    ItemRarity.Unique => 1.25f,
+                    ItemRarity.Rare => 1.05f,
+                    _ => 0.85f
+                };
+                float intensity = data.Rarity switch
+                {
+                    ItemRarity.Unique => 2.40f,
+                    ItemRarity.Rare => 1.65f,
+                    _ => 1.15f
+                };
+
+                _lootPillar.Scale = new Vector3(widthScale, heightScale, widthScale);
+                _lootPillar.Position = new Vector3(0.0f, 1.2f * heightScale, 0.0f);
+                _lootPillar.SetInstanceShaderParameter("pillar_color", rarityColor);
+                _lootPillar.SetInstanceShaderParameter("intensity", intensity);
+            }
+        }
     }
 
     public ItemData? Collect()
@@ -212,6 +247,11 @@ public partial class WorldItem : Area3D
         Item = null;
         EmitSignal(SignalName.ItemPickedUp, collectedItem);
         GD.Print($"[WorldItem] Picked up: [{collectedItem.Rarity}] {collectedItem.ItemName}");
+
+        if (_lootPillar != null)
+        {
+            _lootPillar.Visible = false;
+        }
 
         var tween = CreateTween();
         tween.SetParallel(true);

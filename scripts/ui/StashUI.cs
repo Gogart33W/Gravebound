@@ -272,6 +272,15 @@ public partial class StashUI : CanvasLayer
             _heroInv.InventoryUpdated += RefreshUI;
         }
 
+        QuestJournalUI.Instance?.Close();
+        WorldMapUI.Instance?.Close();
+        NpcDialogUI.Instance?.Close();
+        var invUi = GetTree()?.Root.FindChild("InventoryUI", true, false) as InventoryUI;
+        if (invUi != null && invUi.IsOpen)
+        {
+            invUi.SetOpen(false);
+        }
+
         _feedbackLabel.Text = "";
         _tooltip?.HideTooltip();
         RefreshUI();

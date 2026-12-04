@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/LootTable.cs" id="1_loot_table"]
+[ext_resource type="Script" path="res://scripts/items/LootEntry.cs" id="2_loot_entry"]
+[ext_resource type="Resource" path="res://data/items/potion_health.tres" id="3_potion"]
+[ext_resource type="Resource" path="res://data/items/potion_mana.tres" id="4_mana"]
+[ext_resource type="Resource" path="res://data/items/armor_steel.tres" id="5_armor"]
+[ext_resource type="Resource" path="res://data/items/helmet_knight.tres" id="6_helm"]
+[ext_resource type="Resource" path="res://data/items/sword_obsidian.tres" id="7_sword"]
+[ext_resource type="Resource" path="res://data/items/amulet_silver_ward.tres" id="8_amulet"]
+[ext_resource type="Resource" path="res://data/items/ring_ember_ward.tres" id="9_ring"]
+[ext_resource type="Resource" path="res://data/items/boots_catacomb_strider.tres" id="10_boots_u"]
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("3_potion")
+Weight = 25.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e2"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("4_mana")
+Weight = 20.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e3"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("5_armor")
+Weight = 16.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e4"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("6_helm")
+Weight = 16.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e5"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("7_sword")
+Weight = 12.0
+DropChance = 0.9
+
+[sub_resource type="Resource" id="Resource_e6"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("8_amulet")
+Weight = 10.0
+DropChance = 0.85
+
+[sub_resource type="Resource" id="Resource_e7"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("9_ring")
+Weight = 10.0
+DropChance = 0.85
+
+[sub_resource type="Resource" id="Resource_e8"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("10_boots_u")
+Weight = 3.0
+DropChance = 0.65
+
+[resource]
+script = ExtResource("1_loot_table")
+Entries = [SubResource("Resource_e1"), SubResource("Resource_e2"), SubResource("Resource_e3"), SubResource("Resource_e4"), SubResource("Resource_e5"), SubResource("Resource_e6"), SubResource("Resource_e7"), SubResource("Resource_e8")]
+MinDrops = 1
+MaxDrops = 2
+DropChance = 0.85

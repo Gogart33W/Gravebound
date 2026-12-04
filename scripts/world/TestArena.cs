@@ -11,6 +11,8 @@ public partial class TestArena : Node3D
     private const string DashVfxPath = "res://scenes/vfx/DashTrailVFX.tscn";
     private const string HitImpactVfxPath = "res://scenes/vfx/HitImpactVFX.tscn";
     private const string EnemyDeathVfxPath = "res://scenes/vfx/EnemyDeathVFX.tscn";
+    private const string FlameProjectilePath = "res://scenes/vfx/FlameProjectile.tscn";
+    private const string OrderCryVfxPath = "res://scenes/vfx/OrderCryVFX.tscn";
     private const string WorldItemPath = "res://scenes/items/WorldItem.tscn";
     private const string ArmorShaderPath = "res://scenes/items/visuals/armor_metal_variant.gdshader";
     private const string HitFlashShaderPath = "res://assets/shaders/hit_flash_overlay.gdshader";
@@ -85,7 +87,15 @@ public partial class TestArena : Node3D
     {
         string zoneId = GetEffectiveZoneId();
         Core.EventBus.Instance?.EmitZoneEntered(zoneId);
-        Core.AudioManager.Instance?.PlayMusic($"mus_{zoneId}");
+        string trackName = zoneId switch
+        {
+            "hub_oakhaven" => "mus_hub",
+            "ashgraves" or "test_arena" => "mus_ashgraves",
+            "lost_catacombs" => "mus_catacombs",
+            "obsidian_necropolis" => "mus_necropolis",
+            _ => $"mus_{zoneId}"
+        };
+        Core.AudioManager.Instance?.PlayMusic(trackName);
     }
 
     public override void _Process(double delta)
@@ -126,6 +136,8 @@ public partial class TestArena : Node3D
         SpawnPrewarmVfx(DashVfxPath, "WakeParticles");
         SpawnPrewarmVfx(HitImpactVfxPath, "Sparks");
         SpawnPrewarmVfx(EnemyDeathVfxPath, "AshEmbers");
+        SpawnPrewarmVfx(FlameProjectilePath, "EmberParticles");
+        SpawnPrewarmVfx(OrderCryVfxPath, "AuraSparks");
 
         if (ResourceLoader.Exists(WorldItemPath))
         {
@@ -134,10 +146,13 @@ public partial class TestArena : Node3D
             {
                 var wi = wiPacked.Instantiate();
                 _prewarmRoot.AddChild(wi);
+                string sampleItemPath = ResourceLoader.Exists("res://data/items/ring_of_flame.tres")
+                    ? "res://data/items/ring_of_flame.tres"
+                    : "res://data/items/sword_rusty.tres";
                 if (wi is Gravebound.Items.WorldItem worldItem &&
-                    ResourceLoader.Exists("res://data/items/sword_rusty.tres"))
+                    ResourceLoader.Exists(sampleItemPath))
                 {
-                    var sampleItem = GD.Load<Gravebound.Items.ItemData>("res://data/items/sword_rusty.tres");
+                    var sampleItem = GD.Load<Gravebound.Items.ItemData>(sampleItemPath);
                     if (sampleItem != null)
                     {
                         worldItem.Initialize(sampleItem);

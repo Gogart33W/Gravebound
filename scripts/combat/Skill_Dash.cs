@@ -9,13 +9,17 @@ public partial class Skill_Dash : SkillBase
     [Export] public float DashSpeed { get; set; } = 15.0f;
     [Export] public float DashDuration { get; set; } = 0.38f;
     [Export] public float InvulnerableDuration { get; set; } = 0.40f;
+    [Export] public float ImpactDamage { get; set; } = 25.0f;
+    [Export] public float StunDuration { get; set; } = 1.5f;
+    [Export] public float ImpactRadius { get; set; } = 1.35f;
 
     private const string DashVfxPath = "res://scenes/vfx/DashTrailVFX.tscn";
     private static PackedScene? _dashVfxScene;
 
     public Skill_Dash()
     {
-        SkillName = "Dash";
+        SkillName = "Shield Dash";
+        RequiredLevel = 1;
         Cooldown = 2.0f;
         ResourceCost = 15.0f;
         Range = 5.7f;
@@ -65,14 +69,15 @@ public partial class Skill_Dash : SkillBase
             animator.PlayOneShot("Roll", 0.05, 1.15f);
         }
 
-        // Delegate physical dash and invulnerability to HeroController
+        // Delegate physical dash, invulnerability, and shield-bash impact/stun to HeroController
         if (caster is HeroController hero)
         {
-            hero.StartDash(dashDir, DashSpeed, DashDuration, InvulnerableDuration);
+            hero.StartDash(dashDir, DashSpeed, DashDuration, InvulnerableDuration, ImpactDamage, StunDuration, ImpactRadius);
         }
 
+        Core.AudioManager.Instance?.PlaySfx("sfx_swing");
         SpawnDashDustPuff(caster, casterPos, dashDir);
-        GD.Print($"[Skill_Dash] Dashed towards {dashDir}");
+        GD.Print($"[Skill_Dash] Shield Dash towards {dashDir} (Impact: {ImpactDamage}, Stun: {StunDuration}s)");
         return true;
     }
 

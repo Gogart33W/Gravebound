@@ -469,15 +469,30 @@ public partial class QuestManager : Node
 
     private static int CountItemForHeroOrState(string itemId, HeroController? hero, GameManager? gm)
     {
-        if (hero?.Inventory != null)
+        if (hero != null)
         {
-            return hero.Inventory.CountItemById(itemId);
+            int count = hero.Inventory?.CountItemById(itemId) ?? 0;
+            if (hero.Equipment != null)
+            {
+                foreach (var kvp in hero.Equipment.GetAllEquipped())
+                {
+                    if (kvp.Value != null && kvp.Value.Id == itemId)
+                    {
+                        count++;
+                    }
+                }
+            }
+            return count;
         }
 
         if (gm != null)
         {
             int count = 0;
             foreach (string? id in gm.InventoryItemIds)
+            {
+                if (id == itemId) count++;
+            }
+            foreach (string id in gm.EquippedItemIds.Values)
             {
                 if (id == itemId) count++;
             }
@@ -502,7 +517,7 @@ public partial class QuestManager : Node
             return false;
         }
 
-        // Verify and consume required delivery items
+        // Verify and consume required delivery items (checking Inventory + Equipment atomically)
         var gm = GameManager.Instance;
         foreach (var obj in q.Objectives)
         {
@@ -511,22 +526,70 @@ public partial class QuestManager : Node
                 continue;
             }
 
-            if (hero?.Inventory != null)
+            if (CountItemForHeroOrState(obj.RequiredItemId, hero, gm) < obj.TargetAmount)
             {
-                if (!hero.Inventory.TryConsumeItemsById(obj.RequiredItemId, obj.TargetAmount))
+                return false;
+            }
+        }
+
+        foreach (var obj in q.Objectives)
+        {
+            if (string.IsNullOrEmpty(obj.RequiredItemId) || !obj.ConsumeItemOnTurnIn)
+            {
+                continue;
+            }
+
+            int remaining = obj.TargetAmount;
+            if (hero != null)
+            {
+                if (hero.Inventory != null && remaining > 0)
                 {
-                    return false;
+                    int inBag = hero.Inventory.CountItemById(obj.RequiredItemId);
+                    int toConsumeFromBag = Math.Min(remaining, inBag);
+                    if (toConsumeFromBag > 0 && hero.Inventory.TryConsumeItemsById(obj.RequiredItemId, toConsumeFromBag))
+                    {
+                        remaining -= toConsumeFromBag;
+                    }
                 }
+
+                if (hero.Equipment != null && remaining > 0)
+                {
+                    var equippedKeys = hero.Equipment.GetAllEquipped().Keys.ToList();
+                    foreach (int slotKey in equippedKeys)
+                    {
+                        if (remaining <= 0) break;
+                        var eqItem = hero.Equipment.GetEquipped((EquipmentSlot)slotKey);
+                        if (eqItem != null && eqItem.Id == obj.RequiredItemId)
+                        {
+                            hero.Equipment.Unequip((EquipmentSlot)slotKey);
+                            remaining--;
+                        }
+                    }
+                }
+
+                if (remaining > 0) return false;
             }
             else if (gm != null)
             {
-                int remaining = obj.TargetAmount;
                 for (int i = 0; i < gm.InventoryItemIds.Length && remaining > 0; i++)
                 {
                     if (gm.InventoryItemIds[i] == obj.RequiredItemId)
                     {
                         gm.InventoryItemIds[i] = null;
                         remaining--;
+                    }
+                }
+                if (remaining > 0)
+                {
+                    var eqKeys = gm.EquippedItemIds.Keys.ToList();
+                    foreach (int slotKey in eqKeys)
+                    {
+                        if (remaining <= 0) break;
+                        if (gm.EquippedItemIds.TryGetValue(slotKey, out string? eqId) && eqId == obj.RequiredItemId)
+                        {
+                            gm.EquippedItemIds.Remove(slotKey);
+                            remaining--;
+                        }
                     }
                 }
                 if (remaining > 0) return false;

@@ -86,6 +86,7 @@ public partial class StashChest : Area3D, IInteractable
 
     public void Interact(HeroController hero)
     {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         StashUI.Instance?.Open(hero);
     }
 }

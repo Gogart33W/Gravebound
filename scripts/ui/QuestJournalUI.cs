@@ -69,6 +69,10 @@ public partial class QuestJournalUI : CanvasLayer
 
         if (@event.IsActionPressed("toggle_quest_log") || IsKeyJustPressed(@event, Key.L))
         {
+            if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+            {
+                return;
+            }
             Toggle();
             GetViewport().SetInputAsHandled();
         }
@@ -186,6 +190,18 @@ public partial class QuestJournalUI : CanvasLayer
 
     public void Open(bool loreTab = false)
     {
+        if (NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true)
+        {
+            return;
+        }
+
+        WorldMapUI.Instance?.Close();
+        var invUi = GetTree()?.Root.FindChild("InventoryUI", true, false) as InventoryUI;
+        if (invUi != null && invUi.IsOpen)
+        {
+            invUi.SetOpen(false);
+        }
+
         _showingLoreTab = loreTab;
         var hero = GetTree()?.GetFirstNodeInGroup("Hero") as HeroController;
         QuestManager.Instance?.SyncRetroactiveProgress(hero);

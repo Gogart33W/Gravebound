@@ -136,4 +136,47 @@ public class InventoryAndEquipmentTests
         Assert.Same(equippedHelm, equip.GetEquipped(ItemType.Helmet));
         Assert.Same(bagItem, inv.GetItem(0));
     }
+
+    [Fact]
+    public void Equipment_TwoRingSlots_AutoFillsEmptyRingSlotAndSumsStats()
+    {
+        var equip = CreateEquipment();
+        var ring1 = new TestItem("Iron Band", ItemType.Ring, new() { ["attack_power"] = 6.0f });
+        var ring2 = new TestItem("Flame Ring", ItemType.Ring, new() { ["fire_resist"] = 25.0f, ["attack_power"] = 10.0f });
+        var ring3 = new TestItem("Ember Ring", ItemType.Ring, new() { ["cold_resist"] = 15.0f });
+
+        Assert.True(equip.Equip(ring1, out var prev1));
+        Assert.Null(prev1);
+        Assert.Same(ring1, equip.GetEquipped(EquipmentSlot.Ring1));
+        Assert.Null(equip.GetEquipped(EquipmentSlot.Ring2));
+
+        Assert.True(equip.Equip(ring2, out var prev2));
+        Assert.Null(prev2);
+        Assert.Same(ring1, equip.GetEquipped(EquipmentSlot.Ring1));
+        Assert.Same(ring2, equip.GetEquipped(EquipmentSlot.Ring2));
+        Assert.Equal(16.0f, equip.GetTotalStatModifier("attack_power"), 3);
+        Assert.Equal(25.0f, equip.GetTotalStatModifier("fire_resist"), 3);
+
+        // When both slots full, equipping a 3rd ring swaps Ring1 while keeping Ring2 intact
+        Assert.True(equip.Equip(ring3, out var prev3));
+        Assert.Same(ring1, prev3);
+        Assert.Same(ring3, equip.GetEquipped(EquipmentSlot.Ring1));
+        Assert.Same(ring2, equip.GetEquipped(EquipmentSlot.Ring2));
+
+        // Unequip Ring2 specifically
+        var removed2 = equip.Unequip(EquipmentSlot.Ring2);
+        Assert.Same(ring2, removed2);
+        Assert.Null(equip.GetEquipped(EquipmentSlot.Ring2));
+        Assert.Same(ring3, equip.GetEquipped(EquipmentSlot.Ring1));
+    }
+
+    [Fact]
+    public void Skills_LevelUnlockGating_MatchesGddSchedule()
+    {
+        Assert.True(Gravebound.Combat.SkillBase.IsLevelUnlocked(1, 1));
+        Assert.False(Gravebound.Combat.SkillBase.IsLevelUnlocked(4, 5));
+        Assert.True(Gravebound.Combat.SkillBase.IsLevelUnlocked(5, 5));
+        Assert.False(Gravebound.Combat.SkillBase.IsLevelUnlocked(7, 8));
+        Assert.True(Gravebound.Combat.SkillBase.IsLevelUnlocked(8, 8));
+    }
 }

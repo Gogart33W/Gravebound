@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/LootTable.cs" id="1_loot_table"]
+[ext_resource type="Script" path="res://scripts/items/LootEntry.cs" id="2_loot_entry"]
+[ext_resource type="Resource" path="res://data/items/potion_health.tres" id="3_potion"]
+[ext_resource type="Resource" path="res://data/items/sword_rusty.tres" id="4_sword"]
+[ext_resource type="Resource" path="res://data/items/shield_wooden.tres" id="5_shield"]
+[ext_resource type="Resource" path="res://data/items/boots_steel.tres" id="6_boots"]
+[ext_resource type="Resource" path="res://data/items/gloves_steel.tres" id="7_gloves"]
+[ext_resource type="Resource" path="res://data/items/ring_iron.tres" id="8_ring"]
+[ext_resource type="Resource" path="res://data/items/amulet_iron.tres" id="9_amulet"]
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("3_potion")
+Weight = 35.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e2"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("4_sword")
+Weight = 22.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e3"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("5_shield")
+Weight = 18.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e4"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("6_boots")
+Weight = 12.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e5"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("7_gloves")
+Weight = 12.0
+DropChance = 1.0
+
+[sub_resource type="Resource" id="Resource_e6"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("8_ring")
+Weight = 8.0
+DropChance = 0.85
+
+[sub_resource type="Resource" id="Resource_e7"]
+script = ExtResource("2_loot_entry")
+Item = ExtResource("9_amulet")
+Weight = 6.0
+DropChance = 0.85
+
+[resource]
+script = ExtResource("1_loot_table")
+Entries = [SubResource("Resource_e1"), SubResource("Resource_e2"), SubResource("Resource_e3"), SubResource("Resource_e4"), SubResource("Resource_e5"), SubResource("Resource_e6"), SubResource("Resource_e7")]
+MinDrops = 1
+MaxDrops = 2
+DropChance = 0.75

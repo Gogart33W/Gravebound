@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/ItemData.cs" id="1_item_data"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualShieldHeater.tscn" id="2_visual"]
+[ext_resource type="Texture2D" path="res://assets/textures/items/icon_shield_aegis.svg" id="3_icon"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/ground/GroundShieldRound.tscn" id="4_ground"]
+
+[resource]
+script = ExtResource("1_item_data")
+Id = "shield_aegis_oakhaven"
+ItemName = "Aegis of Oakhaven"
+Rarity = 3
+Type = 1
+Icon = ExtResource("3_icon")
+WorldVisual = ExtResource("2_visual")
+GroundVisual = ExtResource("4_ground")
+StatModifiers = {
+"armor": 28.0,
+"cold_resist": 15.0,
+"max_health": 60.0,
+"poison_resist": 15.0
+}
+GoldValue = 280
+Description = "Carried by the last warden of Oakhaven when the Ash fell."

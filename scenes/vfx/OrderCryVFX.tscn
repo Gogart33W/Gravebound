@@ -1,0 +1,66 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/dash_trail_ring.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cry_ring"]
+render_priority = 5
+shader = ExtResource("1_shader")
+shader_parameter/ring_color = Color(1, 0.86, 0.35, 1)
+shader_parameter/ember_color = Color(1, 0.62, 0.16, 1)
+shader_parameter/progress = 0.0
+shader_parameter/fade_alpha = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cry_ring"]
+material = SubResource("ShaderMaterial_cry_ring")
+size = Vector2(5.2, 5.2)
+
+[sub_resource type="Gradient" id="Gradient_cry_sparks"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.96, 0.7, 1, 1, 0.78, 0.25, 0.9, 0.9, 0.55, 0.1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cry"]
+gradient = SubResource("Gradient_cry_sparks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cry"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.2
+emission_ring_radius = 1.2
+emission_ring_inner_radius = 0.6
+direction = Vector3(0, 1, 0)
+spread = 25.0
+initial_velocity_min = 1.8
+initial_velocity_max = 3.8
+gravity = Vector3(0, 0.5, 0)
+scale_min = 0.8
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture1D_cry")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cry"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_cry"]
+material = SubResource("StandardMaterial3D_cry")
+size = Vector2(0.18, 0.18)
+
+[node name="OrderCryVFX" type="Node3D"]
+
+[node name="AuraRing" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_cry_ring")
+
+[node name="AuraSparks" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+cast_shadow = 0
+emitting = false
+amount = 28
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.75
+process_material = SubResource("ParticleProcessMaterial_cry")
+draw_pass_1 = SubResource("QuadMesh_cry")
