@@ -52,13 +52,34 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     [Export] public bool ResetsOnDeath { get; set; } = true;
     [Export] public float ResetDelay { get; set; } = 1.0f;
     [Export] public string EnemyTypeId { get; set; } = "skeleton_warrior";
+    [Export] public string DisplayName { get; set; } = "";
     [Export] public bool IsBoss { get; set; } = false;
+    [Export] public int XpReward { get; set; } = 35;
+    [Export] public int GoldDropMin { get; set; } = 0;
+    [Export] public int GoldDropMax { get; set; } = 0;
+    [Export] public float Armor { get; set; } = 0.0f;
+    [Export] public bool CanHitStagger { get; set; } = true;
+    [Export] public float HitStaggerDuration { get; set; } = 0.18f;
     [Export] public LootTable? DropTable { get; set; }
     [Export] public PackedScene? WorldItemScene { get; set; }
+
+    [ExportGroup("Visuals & Animations")]
+    [Export] public string IdleAnimName { get; set; } = "Zombie_Idle";
+    [Export] public string WalkAnimName { get; set; } = "Zombie_Walk_Fwd";
+    [Export] public string AttackAnimName { get; set; } = "Punch_Jab";
+    [Export] public string HitAnimName { get; set; } = "Hit_Chest";
+    [Export] public string DeathAnimName { get; set; } = "Death01";
+    [Export] public bool AttachUndeadModularArmor { get; set; } = true;
+    [Export] public bool AttachTatteredClothOnly { get; set; } = false;
+    [Export] public Color BodyTint { get; set; } = new Color(0.42f, 0.45f, 0.44f);
+    [Export] public Color ArmorTint { get; set; } = new Color(0.32f, 0.15f, 0.14f);
+    [Export] public Color EyeGlowColor { get; set; } = new Color(1.0f, 0.22f, 0.06f);
+    [Export] public Color KayKitTint { get; set; } = Colors.White;
 
     public bool IsDead => _health?.IsDead ?? false;
     public bool IsStunned => _stunTimer > 0.0f;
     public bool IsBurning => _burnTimer > 0.0f;
+    public AnimationPlayer? AnimPlayer => _animPlayer;
 
     private HealthComponent _health = null!;
     private AnimationPlayer? _animPlayer;
@@ -70,6 +91,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     private float _burnTimer;
     private float _burnDps;
     private float _burnTickAccum;
+    private string _currentAnimName = "";
 
     public override void _Ready()
     {
@@ -191,6 +213,45 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         }
     }
 
+    public void TriggerVisualFlash(float initialStrength = 1.0f) => TriggerHitFlash(initialStrength);
+
+    public string GetEffectiveDisplayName()
+    {
+        if (!string.IsNullOrWhiteSpace(DisplayName))
+        {
+            return DisplayName;
+        }
+        var bar = GetNodeOrNull<UI.EnemyHealthBar3D>("EnemyHealthBar3D");
+        if (bar != null && !string.IsNullOrWhiteSpace(bar.EnemyName))
+        {
+            return bar.EnemyName;
+        }
+        return "Training Dummy";
+    }
+
+    public void PlayAnimation(string animName, bool force = false, double blend = 0.12)
+    {
+        if (_animPlayer == null || !IsInstanceValid(_animPlayer) || string.IsNullOrEmpty(animName))
+        {
+            return;
+        }
+        if (!_animPlayer.HasAnimation(animName))
+        {
+            return;
+        }
+        if (!force && _currentAnimName == animName && _animPlayer.IsPlaying())
+        {
+            return;
+        }
+
+        _currentAnimName = animName;
+        if (force && _animPlayer.IsPlaying() && _animPlayer.CurrentAnimation == animName)
+        {
+            _animPlayer.Seek(0.0, true);
+        }
+        _animPlayer.Play(animName, customBlend: blend);
+    }
+
     public void TakeDamage(float amount)
     {
         if (IsDead || amount <= 0.0f)
@@ -198,16 +259,34 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
-        _health.TakeDamage(amount);
-        GD.Print($"[DummyEnemy] Hit for {amount} damage! Current HP: {_health.CurrentHealth:0.0}/{_health.MaxHealth:0.0}");
+        float effectiveDamage = Armor > 0.0f
+            ? CombatMath.CalculateMitigatedDamage(amount, DamageType.Physical, Armor, 0.0f, 0.0f, 0.0f)
+            : amount;
+
+        _health.TakeDamage(effectiveDamage);
+        GD.Print($"[DummyEnemy] Hit for {effectiveDamage:0.0} damage! Current HP: {_health.CurrentHealth:0.0}/{_health.MaxHealth:0.0}");
         Core.AudioManager.Instance?.PlaySfx("sfx_enemy_hit");
 
         TriggerHitFlash(1.0f);
 
-        if (!IsDead && _animPlayer != null && _animPlayer.HasAnimation(HitClip))
+        if (!IsDead)
         {
-            _animPlayer.Seek(0.0, true);
-            _animPlayer.Play(HitClip, customBlend: 0.05);
+            var ai = GetNodeOrNull<EnemyAI>("EnemyAI");
+            if (CanHitStagger && HitStaggerDuration > 0.0f && ai != null)
+            {
+                ai.ApplyHitStagger(HitStaggerDuration);
+            }
+            else if (CanHitStagger && _animPlayer != null)
+            {
+                string hitAnim = !string.IsNullOrEmpty(HitAnimName) && _animPlayer.HasAnimation(HitAnimName)
+                    ? HitAnimName
+                    : HitClip;
+                if (_animPlayer.HasAnimation(hitAnim))
+                {
+                    _animPlayer.Seek(0.0, true);
+                    _animPlayer.Play(hitAnim, customBlend: 0.05);
+                }
+            }
         }
 
         SpawnHitImpactVfx();
@@ -237,51 +316,59 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         _skeleton = GetNodeOrNull<Skeleton3D>("CharacterModel/Armature/Skeleton3D");
         if (_skeleton == null)
         {
+            // KayKit Skeletons or other non-Quaternius models
+            var kaykitSkel = GetNodeOrNull<Skeleton3D>("CharacterModel/Rig/Skeleton3D");
+            if (kaykitSkel != null)
+            {
+                _skeleton = kaykitSkel;
+                ApplyKayKitVisualCustomizations(kaykitSkel);
+            }
+
+            var modelNode = GetNodeOrNull<Node>("CharacterModel");
+            if (modelNode != null)
+            {
+                CollectAllMeshes(modelNode, _visualMeshes);
+            }
+            foreach (Node child in GetChildren())
+            {
+                if (child is BoneAttachment3D)
+                {
+                    CollectAllMeshes(child, _visualMeshes);
+                }
+            }
             return;
         }
 
-        // 1. Subset SuperHero_Male strictly to [0:head_neck, 4:hands] so 2_upperarms (clavicle/scapula)
-        //    and 5_thighs (pelvis) never poke out under Zombie_Idle pitch.
+        // 1. Subset SuperHero_Male strictly to [0:head_neck, 4:hands] (or keep full torso for bare Ghoul)
         var bodyMesh = _skeleton.GetNodeOrNull<MeshInstance3D>("SuperHero_Male");
         if (bodyMesh?.Mesh != null)
         {
-            if (_cachedBodySubsetMesh == null || !IsInstanceValid(_cachedBodySubsetMesh))
+            bool useCustomBodyTint = !BodyTint.IsEqualApprox(new Color(0.42f, 0.45f, 0.44f));
+            bool isGhoulBareBody = !AttachUndeadModularArmor && !AttachTatteredClothOnly;
+
+            if (!isGhoulBareBody && !useCustomBodyTint)
             {
-                int surfCount = bodyMesh.Mesh.GetSurfaceCount();
-                if (surfCount >= 7)
+                if (_cachedBodySubsetMesh == null || !IsInstanceValid(_cachedBodySubsetMesh))
                 {
-                    int[] keptSurfaces = { 0, 4 };
-                    var subsetMesh = new ArrayMesh();
-                    foreach (int idx in keptSurfaces)
-                    {
-                        int targetIdx = subsetMesh.GetSurfaceCount();
-                        subsetMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, bodyMesh.Mesh.SurfaceGetArrays(idx));
-                        Material? origMat = bodyMesh.Mesh.SurfaceGetMaterial(idx);
-                        var mat = new StandardMaterial3D
-                        {
-                            AlbedoColor = new Color(0.42f, 0.45f, 0.44f),
-                            Roughness = 0.88f,
-                            Metallic = 0.0f,
-                            MetallicSpecular = 0.22f
-                        };
-                        if (origMat is BaseMaterial3D baseOrig && baseOrig.NormalTexture != null)
-                        {
-                            mat.NormalEnabled = true;
-                            mat.NormalTexture = baseOrig.NormalTexture;
-                        }
-                        subsetMesh.SurfaceSetMaterial(targetIdx, mat);
-                    }
-                    _cachedBodySubsetMesh = subsetMesh;
+                    _cachedBodySubsetMesh = BuildBodySubsetMesh(bodyMesh.Mesh, new[] { 0, 4 }, BodyTint);
+                }
+                if (_cachedBodySubsetMesh != null)
+                {
+                    bodyMesh.Mesh = _cachedBodySubsetMesh;
                 }
             }
-
-            if (_cachedBodySubsetMesh != null)
+            else
             {
-                bodyMesh.Mesh = _cachedBodySubsetMesh;
+                int[] kept = isGhoulBareBody ? new[] { 0, 1, 2, 3, 4, 5, 6 } : new[] { 0, 4 };
+                var customMesh = BuildBodySubsetMesh(bodyMesh.Mesh, kept, BodyTint);
+                if (customMesh != null)
+                {
+                    bodyMesh.Mesh = customMesh;
+                }
             }
         }
 
-        // 2. Hide Eyebrows & WarriorHair (helmeted undead) and make Eyes glow ominous crimson
+        // 2. Hide Eyebrows & WarriorHair (helmeted undead) and make Eyes glow
         var eyebrows = _skeleton.GetNodeOrNull<MeshInstance3D>("Eyebrows");
         if (eyebrows != null)
         {
@@ -297,42 +384,59 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         var eyes = _skeleton.GetNodeOrNull<MeshInstance3D>("Eyes");
         if (eyes != null)
         {
-            if (_cachedEyesMat == null || !IsInstanceValid(_cachedEyesMat))
+            bool defaultEyes = EyeGlowColor.IsEqualApprox(new Color(1.0f, 0.22f, 0.06f));
+            if (defaultEyes)
             {
-                _cachedEyesMat = new StandardMaterial3D
+                if (_cachedEyesMat == null || !IsInstanceValid(_cachedEyesMat))
                 {
-                    AlbedoColor = new Color(0.15f, 0.02f, 0.02f),
-                    EmissionEnabled = true,
-                    Emission = new Color(1.0f, 0.22f, 0.06f),
-                    EmissionEnergyMultiplier = 4.0f,
-                    Roughness = 0.2f
-                };
+                    _cachedEyesMat = CreateEyeGlowMaterial(EyeGlowColor);
+                }
+                eyes.MaterialOverride = _cachedEyesMat;
             }
-            eyes.MaterialOverride = _cachedEyesMat;
+            else
+            {
+                eyes.MaterialOverride = CreateEyeGlowMaterial(EyeGlowColor);
+            }
         }
 
         // 3. Attach cached M2/M6-refitted modular armor + tattered Arms/Legs onto Skeleton3D
-        EnsureUndeadArmorTemplates();
-        if (_cachedArmorTemplates != null)
+        if (AttachUndeadModularArmor || AttachTatteredClothOnly)
         {
-            foreach (var tmpl in _cachedArmorTemplates)
+            EnsureUndeadArmorTemplates();
+            if (_cachedArmorTemplates != null)
             {
-                var attached = new MeshInstance3D
+                bool customArmorTint = !ArmorTint.IsEqualApprox(new Color(0.32f, 0.15f, 0.14f));
+                foreach (var tmpl in _cachedArmorTemplates)
                 {
-                    Name = tmpl.Name,
-                    Mesh = tmpl.Mesh,
-                    Skin = tmpl.Skin,
-                    MaterialOverride = tmpl.MaterialOverride
-                };
-                for (int i = 0; i < tmpl.SurfaceOverrides.Length; i++)
-                {
-                    if (tmpl.SurfaceOverrides[i] != null)
+                    if (AttachTatteredClothOnly && !tmpl.IsCloth)
                     {
-                        attached.SetSurfaceOverrideMaterial(i, tmpl.SurfaceOverrides[i]);
+                        continue;
                     }
+
+                    var attached = new MeshInstance3D
+                    {
+                        Name = tmpl.Name,
+                        Mesh = tmpl.Mesh,
+                        Skin = tmpl.Skin,
+                        MaterialOverride = tmpl.MaterialOverride
+                    };
+                    for (int i = 0; i < tmpl.SurfaceOverrides.Length; i++)
+                    {
+                        if (tmpl.SurfaceOverrides[i] != null)
+                        {
+                            Material mat = tmpl.SurfaceOverrides[i]!;
+                            if (customArmorTint && !tmpl.IsCloth && mat is ShaderMaterial sm)
+                            {
+                                var tinted = (ShaderMaterial)sm.Duplicate();
+                                tinted.SetShaderParameter("tint_color", ArmorTint);
+                                mat = tinted;
+                            }
+                            attached.SetSurfaceOverrideMaterial(i, mat);
+                        }
+                    }
+                    _skeleton.AddChild(attached);
+                    attached.Skeleton = new NodePath("..");
                 }
-                _skeleton.AddChild(attached);
-                attached.Skeleton = new NodePath("..");
             }
         }
 
@@ -387,9 +491,97 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         {
             CollectAllMeshes(charModel, _visualMeshes);
         }
-        if (helmetRoot != null)
+        foreach (Node child in GetChildren())
         {
-            CollectAllMeshes(helmetRoot, _visualMeshes);
+            if (child is BoneAttachment3D)
+            {
+                CollectAllMeshes(child, _visualMeshes);
+            }
+        }
+    }
+
+    private static StandardMaterial3D CreateEyeGlowMaterial(Color glowColor)
+    {
+        return new StandardMaterial3D
+        {
+            AlbedoColor = new Color(glowColor.R * 0.2f, glowColor.G * 0.2f, glowColor.B * 0.2f),
+            EmissionEnabled = true,
+            Emission = glowColor,
+            EmissionEnergyMultiplier = 4.0f,
+            Roughness = 0.2f
+        };
+    }
+
+    private static ArrayMesh? BuildBodySubsetMesh(Mesh sourceMesh, int[] surfaceIndices, Color bodyTint)
+    {
+        int surfCount = sourceMesh.GetSurfaceCount();
+        if (surfCount == 0)
+        {
+            return null;
+        }
+
+        var subsetMesh = new ArrayMesh();
+        foreach (int idx in surfaceIndices)
+        {
+            if (idx < 0 || idx >= surfCount)
+            {
+                continue;
+            }
+            int targetIdx = subsetMesh.GetSurfaceCount();
+            subsetMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, sourceMesh.SurfaceGetArrays(idx));
+            Material? origMat = sourceMesh.SurfaceGetMaterial(idx);
+            var mat = new StandardMaterial3D
+            {
+                AlbedoColor = bodyTint,
+                Roughness = 0.88f,
+                Metallic = 0.0f,
+                MetallicSpecular = 0.22f
+            };
+            if (origMat is BaseMaterial3D baseOrig && baseOrig.NormalTexture != null)
+            {
+                mat.NormalEnabled = true;
+                mat.NormalTexture = baseOrig.NormalTexture;
+            }
+            subsetMesh.SurfaceSetMaterial(targetIdx, mat);
+        }
+        return subsetMesh.GetSurfaceCount() > 0 ? subsetMesh : null;
+    }
+
+    private void ApplyKayKitVisualCustomizations(Skeleton3D skel)
+    {
+        bool hasCustomTint = !KayKitTint.IsEqualApprox(Colors.White);
+        bool hasCustomEyes = !EyeGlowColor.IsEqualApprox(new Color(1.0f, 0.22f, 0.06f));
+        if (!hasCustomTint && !hasCustomEyes)
+        {
+            return;
+        }
+
+        var meshes = new List<MeshInstance3D>();
+        CollectAllMeshes(skel, meshes);
+        foreach (var mesh in meshes)
+        {
+            string mName = mesh.Name.ToString();
+            if (mName.Contains("Eyes", StringComparison.OrdinalIgnoreCase))
+            {
+                if (hasCustomEyes)
+                {
+                    mesh.MaterialOverride = CreateEyeGlowMaterial(EyeGlowColor);
+                }
+                continue;
+            }
+
+            if (hasCustomTint && mesh.Mesh != null)
+            {
+                for (int s = 0; s < mesh.Mesh.GetSurfaceCount(); s++)
+                {
+                    if (mesh.GetActiveMaterial(s) is StandardMaterial3D std)
+                    {
+                        var dup = (StandardMaterial3D)std.Duplicate();
+                        dup.AlbedoColor = dup.AlbedoColor * KayKitTint;
+                        mesh.SetSurfaceOverrideMaterial(s, dup);
+                    }
+                }
+            }
         }
     }
 
@@ -465,7 +657,8 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
     private void SetupAnimations()
     {
-        _animPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+        _animPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer")
+                   ?? GetNodeOrNull<AnimationPlayer>("CharacterModel/AnimationPlayer");
         if (_animPlayer == null)
         {
             return;
@@ -473,30 +666,59 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
         _animPlayer.AnimationFinished += OnAnimationFinished;
 
-        var targetLib = _animPlayer.HasAnimationLibrary("")
-            ? _animPlayer.GetAnimationLibrary("")
-            : new AnimationLibrary();
-        if (!_animPlayer.HasAnimationLibrary(""))
+        bool isQuaterniusRig = GetNodeOrNull<Skeleton3D>("CharacterModel/Armature/Skeleton3D") != null;
+        if (isQuaterniusRig)
         {
-            _animPlayer.AddAnimationLibrary("", targetLib);
-        }
-
-        EnsureCachedAnimations();
-        if (_cachedEnemyAnims != null)
-        {
-            foreach (var kv in _cachedEnemyAnims)
+            var targetLib = _animPlayer.HasAnimationLibrary("")
+                ? _animPlayer.GetAnimationLibrary("")
+                : new AnimationLibrary();
+            if (!_animPlayer.HasAnimationLibrary(""))
             {
-                if (targetLib.HasAnimation(kv.Key))
+                _animPlayer.AddAnimationLibrary("", targetLib);
+            }
+
+            EnsureCachedAnimations();
+            if (_cachedEnemyAnims != null)
+            {
+                foreach (var kv in _cachedEnemyAnims)
                 {
-                    targetLib.RemoveAnimation(kv.Key);
+                    if (targetLib.HasAnimation(kv.Key))
+                    {
+                        targetLib.RemoveAnimation(kv.Key);
+                    }
+                    targetLib.AddAnimation(kv.Key, kv.Value);
                 }
-                targetLib.AddAnimation(kv.Key, kv.Value);
+            }
+        }
+        else
+        {
+            foreach (StringName libName in _animPlayer.GetAnimationLibraryList())
+            {
+                var lib = _animPlayer.GetAnimationLibrary(libName);
+                foreach (StringName animName in lib.GetAnimationList())
+                {
+                    string s = animName.ToString();
+                    if (s == "Idle" || s == "Idle_B" || s == "Idle_Combat" ||
+                        s.StartsWith("Walking_", StringComparison.Ordinal) ||
+                        s.StartsWith("Running_", StringComparison.Ordinal))
+                    {
+                        var anim = lib.GetAnimation(animName);
+                        if (anim != null && anim.LoopMode == Animation.LoopModeEnum.None)
+                        {
+                            anim.LoopMode = Animation.LoopModeEnum.Linear;
+                        }
+                    }
+                }
             }
         }
 
-        if (_animPlayer.HasAnimation(IdleClip))
+        string startIdle = !string.IsNullOrEmpty(IdleAnimName) && _animPlayer.HasAnimation(IdleAnimName)
+            ? IdleAnimName
+            : IdleClip;
+        if (_animPlayer.HasAnimation(startIdle))
         {
-            _animPlayer.Play(IdleClip);
+            _currentAnimName = startIdle;
+            _animPlayer.Play(startIdle);
             double offset = GD.RandRange(0.0, 1.3);
             _animPlayer.Seek(offset, true);
         }
@@ -510,31 +732,32 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         }
 
         var cache = new Dictionary<StringName, Animation>();
-        var idle = ExtractClipFromSource(AnimationsGltfPath, IdleClip, isFbx: false, loop: true);
-        if (idle != null)
+
+        void TryAdd(string key, string path, string sourceClip, bool isFbx, bool loop)
         {
-            cache[IdleClip] = idle;
+            var anim = ExtractClipFromSource(path, sourceClip, isFbx, loop);
+            if (anim != null)
+            {
+                cache[key] = anim;
+            }
         }
-        var walk = ExtractClipFromSource(AnimationsGltfPath, "Zombie_Walk_Fwd", isFbx: false, loop: true);
-        if (walk != null)
-        {
-            cache["Zombie_Walk_Fwd"] = walk;
-        }
-        var attack = ExtractClipFromSource(AnimationsGltfPath, "Punch_Jab", isFbx: false, loop: false);
-        if (attack != null)
-        {
-            cache["Punch_Jab"] = attack;
-        }
-        var death = ExtractClipFromSource(AnimationsGltfPath, "Death01", isFbx: false, loop: false);
-        if (death != null)
-        {
-            cache["Death01"] = death;
-        }
-        var hit = ExtractClipFromSource(LocomotionFbxPath, "Rig|Hit_Chest", isFbx: true, loop: false);
-        if (hit != null)
-        {
-            cache[HitClip] = hit;
-        }
+
+        TryAdd(IdleClip, AnimationsGltfPath, IdleClip, false, true);
+        TryAdd("Zombie_Walk_Fwd", AnimationsGltfPath, "Zombie_Walk_Fwd", false, true);
+        TryAdd("Zombie_Scratch", AnimationsGltfPath, "Zombie_Scratch", false, false);
+        TryAdd("Idle_Shield", AnimationsGltfPath, "Idle_Shield", false, true);
+        TryAdd("Idle_Lantern", AnimationsGltfPath, "Idle_Lantern", false, true);
+        TryAdd("Sword_Regular_A", AnimationsGltfPath, "Sword_Regular_A", false, false);
+        TryAdd("Sword_Regular_B", AnimationsGltfPath, "Sword_Regular_B", false, false);
+        TryAdd("Sword_Regular_C", AnimationsGltfPath, "Sword_Regular_C", false, false);
+        TryAdd("Melee_Hook", AnimationsGltfPath, "Melee_Hook", false, false);
+        TryAdd("Shield_OneShot", AnimationsGltfPath, "Shield_OneShot", false, false);
+        TryAdd("OverhandThrow", AnimationsGltfPath, "OverhandThrow", false, false);
+        TryAdd("Jog_Fwd", "res://assets/models/hero/hero_arpg_anims.glb", "Jog_Fwd", false, true);
+        TryAdd("Punch_Jab", LocomotionFbxPath, "Rig|Punch_Jab", true, false);
+        TryAdd("Death01", LocomotionFbxPath, "Rig|Death01", true, false);
+        TryAdd(HitClip, LocomotionFbxPath, "Rig|Hit_Chest", true, false);
+
         _cachedEnemyAnims = cache;
     }
 
@@ -608,10 +831,21 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
     private void OnAnimationFinished(StringName animName)
     {
-        if (!IsDead && animName == HitClip && _animPlayer != null && IsInstanceValid(_animPlayer) &&
-            _animPlayer.HasAnimation(IdleClip))
+        string hitName = string.IsNullOrEmpty(HitAnimName) ? HitClip : HitAnimName;
+        string idleName = string.IsNullOrEmpty(IdleAnimName) ? IdleClip : IdleAnimName;
+        if (!IsDead && (animName == HitClip || animName == hitName) &&
+            _animPlayer != null && IsInstanceValid(_animPlayer))
         {
-            _animPlayer.Play(IdleClip, customBlend: 0.12);
+            if (_animPlayer.HasAnimation(idleName))
+            {
+                _currentAnimName = idleName;
+                _animPlayer.Play(idleName, customBlend: 0.12);
+            }
+            else if (_animPlayer.HasAnimation(IdleClip))
+            {
+                _currentAnimName = IdleClip;
+                _animPlayer.Play(IdleClip, customBlend: 0.12);
+            }
         }
     }
 
@@ -761,7 +995,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
     private void OnDied()
     {
-        GD.Print("[DummyEnemy] Target dummy destroyed!");
+        GD.Print($"[DummyEnemy] {GetEffectiveDisplayName()} defeated!");
         _stunTimer = 0.0f;
         _burnTimer = 0.0f;
         _burnDps = 0.0f;
@@ -776,10 +1010,28 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             if (IsInsideTree())
             {
                 var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
-                hero?.Stats?.AddXp(35);
+                if (hero != null)
+                {
+                    if (XpReward > 0)
+                    {
+                        hero.Stats?.AddXp(XpReward);
+                    }
+                    if (GoldDropMax > 0)
+                    {
+                        int minGold = Mathf.Clamp(GoldDropMin, 0, GoldDropMax);
+                        int gold = (int)GD.RandRange(minGold, GoldDropMax);
+                        if (gold > 0)
+                        {
+                            hero.Inventory?.AddGold(gold);
+                        }
+                    }
+                }
             }
             Core.EventBus.Instance?.EmitEnemyKilled(EnemyTypeId, IsBoss);
         }
+
+        var bossCtrl = GetNodeOrNull<BossController>("BossController");
+        bossCtrl?.OnBossDied();
 
         if (ResetsOnDeath)
         {
@@ -797,7 +1049,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
                 timer.Timeout += OnRespawnTimeout;
             }
         }
-        else if (GetNodeOrNull<EnemyAI>("EnemyAI") != null && IsInsideTree())
+        else if ((GetNodeOrNull<EnemyAI>("EnemyAI") != null || bossCtrl != null) && IsInsideTree())
         {
             SetPhysicsProcess(false);
             var collider = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
@@ -806,7 +1058,20 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
                 collider.SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
             }
 
-            var timer = GetTree().CreateTimer(1.4f);
+            string deathClip = !string.IsNullOrEmpty(DeathAnimName) ? DeathAnimName : "Death01";
+            if (_animPlayer != null && _animPlayer.HasAnimation(deathClip))
+            {
+                PlayAnimation(deathClip, force: true, blend: 0.10);
+            }
+            else if (_animPlayer != null && _animPlayer.HasAnimation("Death_A"))
+            {
+                PlayAnimation("Death_A", force: true, blend: 0.10);
+            }
+
+            StartDeathDissolve();
+
+            float freeDelay = bossCtrl != null ? 1.8f : 1.4f;
+            var timer = GetTree().CreateTimer(freeDelay);
             timer.Timeout += () =>
             {
                 if (IsInstanceValid(this))
@@ -818,6 +1083,48 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         else
         {
             QueueFree();
+        }
+    }
+
+    private void StartDeathDissolve()
+    {
+        if (!IsInsideTree())
+        {
+            return;
+        }
+
+        var tween = CreateTween();
+        tween.TweenInterval(0.42);
+        tween.SetParallel(true);
+
+        foreach (var mesh in _visualMeshes)
+        {
+            if (!IsInstanceValid(mesh) || mesh.Mesh == null)
+            {
+                continue;
+            }
+
+            if (mesh.MaterialOverride is BaseMaterial3D baseOverride)
+            {
+                var dup = (BaseMaterial3D)baseOverride.Duplicate();
+                dup.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
+                mesh.MaterialOverride = dup;
+                tween.TweenProperty(dup, "albedo_color:a", 0.0f, 0.85);
+            }
+            else
+            {
+                int surfCount = mesh.Mesh.GetSurfaceCount();
+                for (int s = 0; s < surfCount; s++)
+                {
+                    if (mesh.GetActiveMaterial(s) is BaseMaterial3D surfMat)
+                    {
+                        var dup = (BaseMaterial3D)surfMat.Duplicate();
+                        dup.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
+                        mesh.SetSurfaceOverrideMaterial(s, dup);
+                        tween.TweenProperty(dup, "albedo_color:a", 0.0f, 0.85);
+                    }
+                }
+            }
         }
     }
 

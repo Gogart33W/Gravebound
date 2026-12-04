@@ -61,6 +61,7 @@ public partial class AudioManager : Node
     private bool _usingMusicA = true;
     private string _currentMusicPath = "";
     private AudioStreamPlayer _voPlayer = null!;
+    private Tween? _musicTween;
 
     public override void _EnterTree()
     {
@@ -143,6 +144,12 @@ public partial class AudioManager : Node
             ogg.Loop = true;
         }
 
+        if (_musicTween != null && IsInstanceValid(_musicTween))
+        {
+            _musicTween.Kill();
+            _musicTween = null;
+        }
+
         _currentMusicPath = path;
         float targetDb = LinearToAdjustedDb(_musicVolume * _masterVolume, -18.0f);
 
@@ -157,6 +164,7 @@ public partial class AudioManager : Node
         if (fadeSeconds > 0.05f)
         {
             var tween = CreateTween();
+            _musicTween = tween;
             tween.SetParallel(true);
             tween.TweenProperty(nextPlayer, "volume_db", targetDb, fadeSeconds);
             if (prevPlayer.Playing)

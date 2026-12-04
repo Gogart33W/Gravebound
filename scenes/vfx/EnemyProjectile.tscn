@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/EnemyProjectile.cs" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Arrow.gltf" id="2_arrow"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_proj"]
+radius = 0.28
+
+[sub_resource type="SphereMesh" id="SphereMesh_orb"]
+radius = 0.20
+height = 0.40
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_trail"]
+emission_shape = 1
+emission_sphere_radius = 0.14
+direction = Vector3(0, 0.2, 0)
+spread = 45.0
+initial_velocity_min = 0.4
+initial_velocity_max = 1.4
+gravity = Vector3(0, 0.4, 0)
+scale_min = 0.5
+scale_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_particle"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark"]
+material = SubResource("Mat_particle")
+size = Vector2(0.14, 0.14)
+
+[node name="EnemyProjectile" type="Area3D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_proj")
+
+[node name="ArrowVisual" parent="." instance=ExtResource("2_arrow")]
+transform = Transform3D(1.15, 0, 0, 0, 0, -1.15, 0, 1.15, 0, 0, 0, 0)
+visible = false
+
+[node name="OrbVisual" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_orb")
+
+[node name="GlowLight" type="OmniLight3D" parent="."]
+light_color = Color(0.75, 0.28, 1, 1)
+light_energy = 1.6
+omni_range = 2.8
+
+[node name="TrailParticles" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 14
+lifetime = 0.28
+process_material = SubResource("ParticleProcessMaterial_trail")
+draw_pass_1 = SubResource("QuadMesh_spark")

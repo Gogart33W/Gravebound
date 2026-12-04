@@ -1,0 +1,105 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/DummyEnemy.cs" id="1_dummy"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.cs" id="2_health"]
+[ext_resource type="Resource" path="res://data/loot/boss_morgul_loot.tres" id="3_loot"]
+[ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="6_char_model"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualCrownRoyal.tscn" id="7_crown"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Staff.gltf" id="8_staff"]
+[ext_resource type="Script" path="res://scripts/actors/BossController.cs" id="9_boss"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_morgul"]
+radius = 0.58
+height = 2.45
+
+[node name="BossMorGul" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_dummy")
+ResetsOnDeath = false
+EnemyTypeId = "mor_gul"
+DisplayName = "Мор-Гул, Архімаг Розлому"
+IsBoss = true
+XpReward = 800
+GoldDropMin = 200
+GoldDropMax = 300
+Armor = 16.0
+CanHitStagger = false
+DropTable = ExtResource("3_loot")
+WorldItemScene = ExtResource("4_world_item")
+IdleAnimName = "Idle_Lantern"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "OverhandThrow"
+HitAnimName = "Hit_Chest"
+DeathAnimName = "Death01"
+BodyTint = Color(0.24, 0.2, 0.28, 1)
+ArmorTint = Color(0.28, 0.08, 0.34, 1)
+EyeGlowColor = Color(1, 0.32, 0.08, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+shape = SubResource("CapsuleShape3D_morgul")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.7
+target_desired_distance = 0.65
+
+[node name="CharacterModel" parent="." instance=ExtResource("6_char_model")]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, 0, 0, 0)
+
+[node name="Slot_Head" type="BoneAttachment3D" parent="."]
+bone_name = "Head"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Crown" parent="Slot_Head" instance=ExtResource("7_crown")]
+
+[node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
+bone_name = "hand_r"
+bone_idx = 34
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Staff" parent="Slot_MainHand" instance=ExtResource("8_staff")]
+transform = Transform3D(0, 0, 0.9, 0.9, 0, 0, 0, 0.9, 0, 0, 0, 0)
+
+[node name="ArcaneAura" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+light_color = Color(1, 0.38, 0.14, 1)
+light_energy = 2.6
+omni_range = 5.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CharacterModel")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 1250.0
+
+[node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
+EnemyName = "Мор-Гул"
+
+[node name="BossController" type="Node" parent="."]
+script = ExtResource("9_boss")
+BossId = "mor_gul"
+BossDisplayName = "Mor-Gul"
+BossTitle = "Archmage of the Rift"
+Archetype = 1
+Phase2HpThreshold = 0.5
+AggroRange = 15.0
+ArenaRadius = 14.0
+MoveSpeedPhase1 = 3.0
+MoveSpeedPhase2 = 3.6
+AttackRange = 12.0
+AttackDamage = 22.0
+AttackCooldownPhase1 = 2.3
+AttackCooldownPhase2 = 1.75
+AddScenePath = "res://scenes/actors/EliteSkeleton.tscn"
+AddSummonCount = 2
+MinSafeRadius = 6.5
+FireRingShrinkDuration = 24.0
+FireRingDps = 14.0

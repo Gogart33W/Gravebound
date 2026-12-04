@@ -442,7 +442,8 @@ public partial class QuestManager : Node
                 {
                     targetVal = 1;
                 }
-                else if (obj.Key == "defeat_morgul" && gm != null && gm.DefeatedBosses.Contains("morgul"))
+                else if (obj.Key == "defeat_morgul" && gm != null &&
+                         (gm.DefeatedBosses.Contains("morgul") || gm.DefeatedBosses.Contains("mor_gul")))
                 {
                     targetVal = 1;
                 }
@@ -697,7 +698,8 @@ public partial class QuestManager : Node
         {
             SetObjectiveProgress("quest_shard1", "defeat_horn", 1);
         }
-        else if (string.Equals(bossId, "morgul", StringComparison.OrdinalIgnoreCase))
+        else if (string.Equals(bossId, "morgul", StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(bossId, "mor_gul", StringComparison.OrdinalIgnoreCase))
         {
             SetObjectiveProgress("quest_final", "defeat_morgul", 1);
         }

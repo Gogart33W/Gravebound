@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/DummyEnemy.cs" id="1_dummy"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.cs" id="2_health"]
+[ext_resource type="Resource" path="res://data/loot/ashgraves_loot.tres" id="3_loot"]
+[ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="6_char_model"]
+[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="7_ai"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ghoul"]
+radius = 0.42
+height = 1.72
+
+[node name="Ghoul" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_dummy")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 42
+GoldDropMin = 6
+GoldDropMax = 16
+DropTable = ExtResource("3_loot")
+WorldItemScene = ExtResource("4_world_item")
+IdleAnimName = "Zombie_Idle"
+WalkAnimName = "Zombie_Walk_Fwd"
+AttackAnimName = "Zombie_Scratch"
+HitAnimName = "Hit_Chest"
+DeathAnimName = "Death01"
+AttachUndeadModularArmor = false
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_ghoul")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.5
+target_desired_distance = 0.5
+
+[node name="CharacterModel" parent="." instance=ExtResource("6_char_model")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CharacterModel")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 85.0
+
+[node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+EnemyName = "Упир"
+
+[node name="EnemyAI" type="Node" parent="."]
+script = ExtResource("7_ai")
+AggroRange = 11.0
+LeashRange = 20.0
+AttackRange = 1.8
+MoveSpeed = 4.6
+AttackDamage = 12.0
+AttackCooldown = 1.0
+IdleAnim = "Zombie_Idle"
+WalkAnim = "Zombie_Walk_Fwd"
+AttackAnim = "Zombie_Scratch"
+HitAnim = "Hit_Chest"
+DeathAnim = "Death01"

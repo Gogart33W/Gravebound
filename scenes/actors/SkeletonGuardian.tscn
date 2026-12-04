@@ -1,0 +1,86 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/DummyEnemy.cs" id="1_dummy"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.cs" id="2_health"]
+[ext_resource type="Resource" path="res://data/loot/catacombs_loot.tres" id="3_loot"]
+[ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Warrior.glb" id="6_model"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Axe.gltf" id="7_axe"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Shield_Large_A.gltf" id="8_shield"]
+[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="9_ai"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_guard"]
+radius = 0.50
+height = 2.0
+
+[node name="SkeletonGuardian" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_dummy")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Вартовий"
+XpReward = 65
+GoldDropMin = 12
+GoldDropMax = 24
+Armor = 18.0
+CanHitStagger = false
+DropTable = ExtResource("3_loot")
+WorldItemScene = ExtResource("4_world_item")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Walking_B"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_B"
+EyeGlowColor = Color(0.28, 0.72, 1, 1)
+KayKitTint = Color(0.75, 0.82, 0.96, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("CapsuleShape3D_guard")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.55
+
+[node name="CharacterModel" parent="." instance=ExtResource("6_model")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 0.94, 0, 0, 0)
+
+[node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.r"
+bone_idx = 13
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+
+[node name="Axe" parent="Slot_MainHand" instance=ExtResource("7_axe")]
+
+[node name="Slot_OffHand" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.l"
+bone_idx = 8
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+
+[node name="Shield" parent="Slot_OffHand" instance=ExtResource("8_shield")]
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 190.0
+
+[node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+EnemyName = "Скелет-Вартовий"
+
+[node name="EnemyAI" type="Node" parent="."]
+script = ExtResource("9_ai")
+AggroRange = 9.0
+LeashRange = 17.0
+AttackRange = 2.1
+MoveSpeed = 2.7
+AttackDamage = 18.0
+AttackCooldown = 1.6
+IdleAnim = "Idle_Combat"
+WalkAnim = "Walking_B"
+AttackAnim = "1H_Melee_Attack_Slice_Diagonal"
+HitAnim = "Hit_B"
+DeathAnim = "Death_B"
