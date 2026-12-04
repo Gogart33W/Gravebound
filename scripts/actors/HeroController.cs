@@ -61,6 +61,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
     public InventoryComponent? Inventory => _inventoryComponent;
     public EquipmentComponent? Equipment => _equipmentComponent;
     public EquipmentVisuals? Visuals => _equipmentVisuals;
+    public StatsComponent? Stats => _statsComponent;
     public Node3D? CurrentAttackTarget => _attackTarget;
     public float BaseAttackDamage => _baseAttackDamage;
 
@@ -73,6 +74,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private InventoryComponent? _inventoryComponent;
     private EquipmentComponent? _equipmentComponent;
     private EquipmentVisuals? _equipmentVisuals;
+    private StatsComponent? _statsComponent;
 
     private bool _isNavigating;
     private Vector3 _currentTarget;
@@ -96,6 +98,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private float _baseAttackDamage;
     private float _baseMoveSpeed;
     private float _baseMaxHealth;
+    private float _baseMaxMana;
 
     public float BonusAttackPower => _equipmentComponent?.GetTotalStatModifier("attack_power") ?? 0.0f;
     public float TotalArmor => _equipmentComponent?.GetTotalStatModifier("armor") ?? 0.0f;
@@ -115,10 +118,18 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _inventoryComponent = GetNodeOrNull<InventoryComponent>("InventoryComponent");
         _equipmentComponent = GetNodeOrNull<EquipmentComponent>("EquipmentComponent");
         _equipmentVisuals = GetNodeOrNull<EquipmentVisuals>("EquipmentVisuals");
+        _statsComponent = GetNodeOrNull<StatsComponent>("StatsComponent");
 
         _baseAttackDamage = AttackDamage;
         _baseMoveSpeed = MoveSpeed;
         _baseMaxHealth = _healthComponent?.MaxHealth ?? 100.0f;
+        _baseMaxMana = _resourceComponent?.MaxResource ?? 100.0f;
+
+        if (_statsComponent != null)
+        {
+            _statsComponent.StatsChanged += UpdateEquipmentStats;
+            _statsComponent.LevelUp += OnHeroLevelUp;
+        }
 
         if (_equipmentComponent != null)
         {
@@ -255,6 +266,19 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
     public void UpdateEquipmentStats()
     {
+        if (_statsComponent != null)
+        {
+            _statsComponent.Recalculate(_equipmentComponent, _baseAttackDamage, _baseMaxHealth, _baseMaxMana, _baseMoveSpeed);
+            AttackDamage = _statsComponent.TotalAttackPower;
+            MoveSpeed = _statsComponent.TotalMoveSpeed;
+            _healthComponent?.SetMaxHealth(_statsComponent.TotalMaxHealth);
+            if (_resourceComponent != null)
+            {
+                _resourceComponent.MaxResource = _statsComponent.TotalMaxMana;
+            }
+            return;
+        }
+
         if (_equipmentComponent == null)
         {
             return;
@@ -958,6 +982,13 @@ public partial class HeroController : CharacterBody3D, IDamageable
         }
         _isNavigating = true;
         _animator?.StopOneShot();
+    }
+
+    private void OnHeroLevelUp(int newLevel)
+    {
+        UpdateEquipmentStats();
+        _healthComponent?.Heal(99999.0f);
+        _resourceComponent?.Restore(99999.0f);
     }
 
     public void TakeDamage(float amount)

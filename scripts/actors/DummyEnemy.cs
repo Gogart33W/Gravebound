@@ -680,6 +680,9 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         SpawnEnemyDeathVfx();
         SpawnLoot();
 
+        var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+        hero?.Stats?.AddXp(35);
+
         if (ResetsOnDeath)
         {
             Visible = false;

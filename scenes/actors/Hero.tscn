@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/items/InventoryComponent.cs" id="8_inventory"]
 [ext_resource type="Script" path="res://scripts/items/EquipmentComponent.cs" id="9_equipment"]
 [ext_resource type="Script" path="res://scripts/items/EquipmentVisuals.cs" id="10_visuals"]
+[ext_resource type="Script" path="res://scripts/combat/StatsComponent.cs" id="11_stats"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hero"]
 radius = 0.4
@@ -108,3 +109,6 @@ script = ExtResource("9_equipment")
 
 [node name="EquipmentVisuals" type="Node" parent="."]
 script = ExtResource("10_visuals")
+
+[node name="StatsComponent" type="Node" parent="."]
+script = ExtResource("11_stats")
