@@ -9,12 +9,17 @@ uniform float edge_width : hint_range(0.01, 0.25) = 0.10;
 uniform float edge_emission : hint_range(1.0, 8.0) = 4.5;
 
 void fragment() {
-	float n = texture(noise_tex, UV * 2.0).r;
-	if (n < dissolve_amount) {
+	float dist = length(UV - vec2(0.5)) * 2.0;
+	if (dist > 1.0) {
 		discard;
 	}
-	float edge = 1.0 - smoothstep(dissolve_amount, dissolve_amount + edge_width, n);
+	float n = texture(noise_tex, UV * 2.0).r;
+	float radial_mask = smoothstep(1.0, 0.35, dist);
+	if (n * radial_mask < max(dissolve_amount, 0.25)) {
+		discard;
+	}
+	float edge = 1.0 - smoothstep(max(dissolve_amount, 0.25), max(dissolve_amount, 0.25) + edge_width, n * radial_mask);
 	ALBEDO = albedo_color.rgb;
-	ROUGHNESS = 0.78;
-	EMISSION = edge_color.rgb * edge * edge_emission;
+	ROUGHNESS = 0.85;
+	EMISSION = edge_color.rgb * edge * edge_emission * radial_mask;
 }
