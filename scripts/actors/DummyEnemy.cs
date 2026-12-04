@@ -682,6 +682,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
         var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
         hero?.Stats?.AddXp(35);
+        Quests.QuestManager.Instance?.AdvanceQuest("quest_ashgraves_clear", 1);
 
         if (ResetsOnDeath)
         {

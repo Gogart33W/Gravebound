@@ -13,5 +13,6 @@ public partial class ItemData : Resource
     [Export] public PackedScene? WorldVisual { get; set; }
     [Export] public PackedScene? GroundVisual { get; set; }
     [Export] public Godot.Collections.Dictionary<string, float> StatModifiers { get; set; } = new();
+    [Export] public int GoldValue { get; set; } = 25;
     [Export] public string Description { get; set; } = "";
 }
