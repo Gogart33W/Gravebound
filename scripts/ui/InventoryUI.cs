@@ -9,6 +9,13 @@ public partial class InventoryUI : CanvasLayer
 {
     [Export] public PackedScene? SlotScene { get; set; }
 
+    public static bool IsAnyModalOpen { get; private set; }
+
+    private static readonly Color PositiveFeedbackColor = new(0.451f, 0.922f, 0.549f, 1.0f);
+    private static readonly Color WarningFeedbackColor = new(0.949f, 0.420f, 0.361f, 1.0f);
+    private static readonly Color MutedGearColor = new(0.62f, 0.62f, 0.67f, 1.0f);
+
+    private Control _rootControl = null!;
     private Control _windowPanel = null!;
     private GridContainer _inventoryGrid = null!;
 
@@ -22,12 +29,19 @@ public partial class InventoryUI : CanvasLayer
     private ItemSlotUI _slotAmulet = null!;
     private ItemSlotUI _slotRing = null!;
 
-    // Stats Labels
+    // Stats & Feedback Labels
     private Label _statHealth = null!;
     private Label _statMana = null!;
     private Label _statDamage = null!;
     private Label _statArmor = null!;
     private Label _statSpeed = null!;
+    private Label _bonusAttackLabel = null!;
+    private Label _bonusHealthLabel = null!;
+    private Label _bonusArmorLabel = null!;
+    private Label _bonusSpeedLabel = null!;
+    private Label _attackRateLabel = null!;
+    private Label _meleeRangeLabel = null!;
+    private Label _feedbackLabel = null!;
 
     private ItemTooltipUI _tooltip = null!;
     private Button _closeButton = null!;
@@ -36,18 +50,25 @@ public partial class InventoryUI : CanvasLayer
     private readonly Godot.Collections.Array<ItemSlotUI> _inventorySlots = new();
 
     private HeroController? _hero;
+    private HealthComponent? _healthComp;
+    private ResourceComponent? _resourceComp;
     private InventoryComponent? _inventory;
     private EquipmentComponent? _equipment;
+    private double _feedbackTimer;
 
-    public bool IsOpen => _windowPanel?.Visible ?? false;
+    public bool IsOpen => _rootControl?.Visible ?? false;
 
     public override void _Ready()
     {
+        _rootControl = GetNode<Control>("RootControl");
+        _rootControl.AddToGroup("ModalUI");
+
         _windowPanel = GetNode<Control>("%WindowPanel");
         _inventoryGrid = GetNode<GridContainer>("%InventoryGrid");
         _tooltip = GetNode<ItemTooltipUI>("%ItemTooltipUI");
         _closeButton = GetNode<Button>("%CloseButton");
         _capacityLabel = GetNode<Label>("%CapacityLabel");
+        _feedbackLabel = GetNode<Label>("%FeedbackLabel");
 
         // Equipment Slots
         _slotHelmet = GetNode<ItemSlotUI>("%SlotHelmet");
@@ -65,10 +86,15 @@ public partial class InventoryUI : CanvasLayer
         _statDamage = GetNode<Label>("%StatDamage");
         _statArmor = GetNode<Label>("%StatArmor");
         _statSpeed = GetNode<Label>("%StatSpeed");
+        _bonusAttackLabel = GetNode<Label>("%BonusAttackLabel");
+        _bonusHealthLabel = GetNode<Label>("%BonusHealthLabel");
+        _bonusArmorLabel = GetNode<Label>("%BonusArmorLabel");
+        _bonusSpeedLabel = GetNode<Label>("%BonusSpeedLabel");
+        _attackRateLabel = GetNode<Label>("%AttackRateLabel");
+        _meleeRangeLabel = GetNode<Label>("%MeleeRangeLabel");
 
-        _closeButton.Pressed += () => SetOpen(false);
+        _closeButton.Pressed += OnCloseButtonPressed;
 
-        // Configure equipment slots
         SetupEquipmentSlot(_slotHelmet, ItemType.Helmet);
         SetupEquipmentSlot(_slotBodyArmor, ItemType.BodyArmor);
         SetupEquipmentSlot(_slotGloves, ItemType.Gloves);
@@ -80,11 +106,46 @@ public partial class InventoryUI : CanvasLayer
 
         BuildInventoryGrid();
 
-        // Initially closed
         SetOpen(false);
-
-        // Connect to Hero when ready
         CallDeferred(nameof(ConnectToHero));
+    }
+
+    public override void _ExitTree()
+    {
+        if (_closeButton != null)
+        {
+            _closeButton.Pressed -= OnCloseButtonPressed;
+        }
+
+        DisconnectEquipmentSlot(_slotHelmet);
+        DisconnectEquipmentSlot(_slotBodyArmor);
+        DisconnectEquipmentSlot(_slotGloves);
+        DisconnectEquipmentSlot(_slotBoots);
+        DisconnectEquipmentSlot(_slotMainHand);
+        DisconnectEquipmentSlot(_slotOffHand);
+        DisconnectEquipmentSlot(_slotAmulet);
+        DisconnectEquipmentSlot(_slotRing);
+
+        DisconnectInventorySlots();
+        DisconnectHeroSignals();
+        IsAnyModalOpen = false;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_feedbackTimer > 0.0)
+        {
+            _feedbackTimer -= delta;
+            if (_feedbackTimer <= 0.0 && _feedbackLabel != null)
+            {
+                _feedbackLabel.Text = string.Empty;
+            }
+        }
+    }
+
+    private void OnCloseButtonPressed()
+    {
+        SetOpen(false);
     }
 
     private void SetupEquipmentSlot(ItemSlotUI slot, ItemType type)
@@ -94,6 +155,51 @@ public partial class InventoryUI : CanvasLayer
         slot.SlotHovered += OnSlotHovered;
         slot.SlotUnhovered += OnSlotUnhovered;
         slot.EquipSlotRightClicked += OnEquipSlotRightClicked;
+    }
+
+    private void DisconnectEquipmentSlot(ItemSlotUI? slot)
+    {
+        if (slot == null)
+        {
+            return;
+        }
+
+        slot.SlotHovered -= OnSlotHovered;
+        slot.SlotUnhovered -= OnSlotUnhovered;
+        slot.EquipSlotRightClicked -= OnEquipSlotRightClicked;
+    }
+
+    private void DisconnectInventorySlots()
+    {
+        foreach (var slot in _inventorySlots)
+        {
+            if (IsInstanceValid(slot))
+            {
+                slot.SlotHovered -= OnSlotHovered;
+                slot.SlotUnhovered -= OnSlotUnhovered;
+                slot.SlotRightClicked -= OnInventorySlotRightClicked;
+            }
+        }
+    }
+
+    private void DisconnectHeroSignals()
+    {
+        if (_inventory != null && IsInstanceValid(_inventory))
+        {
+            _inventory.InventoryUpdated -= RefreshUI;
+        }
+        if (_equipment != null && IsInstanceValid(_equipment))
+        {
+            _equipment.EquipmentUpdated -= RefreshUI;
+        }
+        if (_healthComp != null && IsInstanceValid(_healthComp))
+        {
+            _healthComp.HealthChanged -= OnHeroHealthChanged;
+        }
+        if (_resourceComp != null && IsInstanceValid(_resourceComp))
+        {
+            _resourceComp.ResourceChanged -= OnHeroResourceChanged;
+        }
     }
 
     private void ConnectToHero()
@@ -107,19 +213,13 @@ public partial class InventoryUI : CanvasLayer
 
     public void SetHero(HeroController hero)
     {
+        DisconnectHeroSignals();
+
         _hero = hero;
-
-        if (_inventory != null)
-        {
-            _inventory.InventoryUpdated -= RefreshUI;
-        }
-        if (_equipment != null)
-        {
-            _equipment.EquipmentUpdated -= RefreshUI;
-        }
-
         _inventory = hero.Inventory;
         _equipment = hero.Equipment;
+        _healthComp = hero.HealthComp;
+        _resourceComp = hero.ResourceComp;
 
         if (_inventory != null)
         {
@@ -129,13 +229,43 @@ public partial class InventoryUI : CanvasLayer
         {
             _equipment.EquipmentUpdated += RefreshUI;
         }
+        if (_healthComp != null)
+        {
+            _healthComp.HealthChanged += OnHeroHealthChanged;
+        }
+        if (_resourceComp != null)
+        {
+            _resourceComp.ResourceChanged += OnHeroResourceChanged;
+        }
 
         BuildInventoryGrid();
         RefreshUI();
     }
 
+    private void OnHeroHealthChanged(float current, float max)
+    {
+        if (!IsOpen)
+        {
+            return;
+        }
+
+        UpdateStatsDisplay();
+    }
+
+    private void OnHeroResourceChanged(float current, float max)
+    {
+        if (!IsOpen)
+        {
+            return;
+        }
+
+        UpdateStatsDisplay();
+    }
+
     private void BuildInventoryGrid()
     {
+        DisconnectInventorySlots();
+
         foreach (var child in _inventoryGrid.GetChildren())
         {
             child.QueueFree();
@@ -161,6 +291,11 @@ public partial class InventoryUI : CanvasLayer
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (GetTree().Paused)
+        {
+            return;
+        }
+
         if (@event.IsActionPressed("toggle_inventory") ||
             (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo &&
              (keyEvent.Keycode == Key.I || keyEvent.PhysicalKeycode == Key.I)))
@@ -169,8 +304,8 @@ public partial class InventoryUI : CanvasLayer
             GetViewport().SetInputAsHandled();
         }
         else if (IsOpen && (@event.IsActionPressed("ui_cancel") ||
-                 (@event is InputEventKey escKey && escKey.Pressed && !escKey.Echo &&
-                  (escKey.Keycode == Key.Escape || escKey.PhysicalKeycode == Key.Escape))))
+                  (@event is InputEventKey escKey && escKey.Pressed && !escKey.Echo &&
+                   (escKey.Keycode == Key.Escape || escKey.PhysicalKeycode == Key.Escape))))
         {
             SetOpen(false);
             GetViewport().SetInputAsHandled();
@@ -184,10 +319,17 @@ public partial class InventoryUI : CanvasLayer
 
     public void SetOpen(bool open)
     {
-        _windowPanel.Visible = open;
+        _rootControl.Visible = open;
+        IsAnyModalOpen = open;
+
         if (!open)
         {
             _tooltip.HideTooltip();
+            if (_feedbackLabel != null)
+            {
+                _feedbackLabel.Text = string.Empty;
+                _feedbackTimer = 0.0;
+            }
         }
         else
         {
@@ -213,7 +355,7 @@ public partial class InventoryUI : CanvasLayer
 
             if (_capacityLabel != null)
             {
-                _capacityLabel.Text = $"Місткість: {filledCount} / {_inventory.Capacity}";
+                _capacityLabel.Text = $"Capacity: {filledCount} / {_inventory.Capacity}";
             }
         }
 
@@ -241,33 +383,78 @@ public partial class InventoryUI : CanvasLayer
 
         if (_statHealth != null && _hero.HealthComp != null)
         {
-            _statHealth.Text = $"❤️ Здоров'я: {Mathf.CeilToInt(_hero.HealthComp.CurrentHealth)} / {Mathf.CeilToInt(_hero.HealthComp.MaxHealth)}";
+            _statHealth.Text = $"Health: {Mathf.CeilToInt(_hero.HealthComp.CurrentHealth)} / {Mathf.CeilToInt(_hero.HealthComp.MaxHealth)}";
         }
 
         if (_statMana != null && _hero.ResourceComp != null)
         {
-            _statMana.Text = $"💧 Мана: {Mathf.CeilToInt(_hero.ResourceComp.CurrentResource)} / {Mathf.CeilToInt(_hero.ResourceComp.MaxResource)}";
+            _statMana.Text = $"Mana: {Mathf.CeilToInt(_hero.ResourceComp.CurrentResource)} / {Mathf.CeilToInt(_hero.ResourceComp.MaxResource)}";
         }
 
+        float bonusAtk = _hero.BonusAttackPower;
         if (_statDamage != null)
         {
-            float bonusAtk = _hero.BonusAttackPower;
             string atkStr = bonusAtk > 0.001f
                 ? $"{_hero.AttackDamage:0} (+{bonusAtk:0})"
                 : $"{_hero.AttackDamage:0}";
-            _statDamage.Text = $"⚔ Шкода: {atkStr}";
+            _statDamage.Text = $"Attack Power: {atkStr}";
         }
 
+        float armor = _equipment?.GetTotalStatModifier("armor") ?? 0.0f;
+        float clampedArmor = Mathf.Max(0.0f, armor);
+        float mitigation = clampedArmor > 0.0f ? (clampedArmor / (100.0f + clampedArmor)) * 100.0f : 0.0f;
         if (_statArmor != null)
         {
-            float armor = _equipment?.GetTotalStatModifier("armor") ?? 0.0f;
-            _statArmor.Text = $"🛡 Броня: {armor:0}";
+            _statArmor.Text = $"Armor: {armor:0} ({mitigation:0.#}% Mit.)";
         }
 
         if (_statSpeed != null)
         {
-            _statSpeed.Text = $"🏃 Швидкість: {_hero.MoveSpeed:0.0}";
+            _statSpeed.Text = $"Move Speed: {_hero.MoveSpeed:0.0} m/s";
         }
+
+        float bonusHealth = _equipment?.GetTotalStatModifier("max_health") ?? 0.0f;
+        float bonusSpeed = _equipment?.GetTotalStatModifier("move_speed") ?? 0.0f;
+
+        UpdateGearBonusLabel(_bonusAttackLabel, bonusAtk, "Attack Power", "0");
+        UpdateGearBonusLabel(_bonusHealthLabel, bonusHealth, "Max Health", "0");
+        UpdateGearBonusLabel(_bonusArmorLabel, armor, "Armor", "0");
+        UpdateGearBonusLabel(_bonusSpeedLabel, bonusSpeed, "Move Speed", "0.0");
+
+        if (_attackRateLabel != null)
+        {
+            float rate = _hero.AttackCooldown > 0.001f ? 1.0f / _hero.AttackCooldown : 0.0f;
+            _attackRateLabel.Text = $"Attack Rate: {rate:0.00} /s";
+        }
+
+        if (_meleeRangeLabel != null)
+        {
+            _meleeRangeLabel.Text = $"Melee Range: {_hero.AttackRange:0.0} m";
+        }
+    }
+
+    private static void UpdateGearBonusLabel(Label? label, float value, string statName, string format)
+    {
+        if (label == null)
+        {
+            return;
+        }
+
+        string sign = value >= 0.0f ? "+" : string.Empty;
+        label.Text = $"{sign}{value.ToString(format)} {statName}";
+        label.AddThemeColorOverride("font_color", value > 0.001f ? PositiveFeedbackColor : MutedGearColor);
+    }
+
+    private void ShowFeedback(string message, bool isWarning)
+    {
+        if (_feedbackLabel == null)
+        {
+            return;
+        }
+
+        _feedbackLabel.Text = message;
+        _feedbackLabel.AddThemeColorOverride("font_color", isWarning ? WarningFeedbackColor : PositiveFeedbackColor);
+        _feedbackTimer = 2.5;
     }
 
     private void OnInventorySlotRightClicked(int slotIndex)
@@ -283,15 +470,52 @@ public partial class InventoryUI : CanvasLayer
             return;
         }
 
+        if (_hero?.IsDead == true || _hero?.HealthComp?.IsDead == true)
+        {
+            string deadMsg = item.Type == ItemType.Consumable
+                ? "Cannot use items while dead."
+                : "Cannot change equipment while dead.";
+            ShowFeedback(deadMsg, isWarning: true);
+            return;
+        }
+
         if (item.Type == ItemType.Consumable)
         {
-            GD.Print($"[InventoryUI] Consumed {item.ItemName}");
-            // If consumable has health restoration
-            if (item.StatModifiers != null && item.StatModifiers.TryGetValue("health_restore", out float restoreAmount))
+            float healAmount = 0.0f;
+            bool hasHeal = item.StatModifiers != null &&
+                           (item.StatModifiers.TryGetValue("heal_amount", out healAmount) ||
+                            item.StatModifiers.TryGetValue("health_restore", out healAmount));
+
+            if (hasHeal && healAmount > 0.0f)
             {
-                _hero?.HealthComp?.Heal(restoreAmount);
+                if (_hero?.HealthComp == null)
+                {
+                    ShowFeedback("Cannot use healing item right now.", isWarning: true);
+                    return;
+                }
+
+                if (_hero.HealthComp.CurrentHealth >= _hero.HealthComp.MaxHealth - 0.01f)
+                {
+                    ShowFeedback("Health is already full.", isWarning: true);
+                    return;
+                }
+
+                float prevHealth = _hero.HealthComp.CurrentHealth;
+                if (!_hero.HealthComp.Heal(healAmount) || _hero.HealthComp.CurrentHealth <= prevHealth)
+                {
+                    ShowFeedback("Health could not be restored.", isWarning: true);
+                    return;
+                }
+
+                float restored = _hero.HealthComp.CurrentHealth - prevHealth;
+                _inventory.RemoveItem(slotIndex);
+                ShowFeedback($"Restored {restored:0} Health.", isWarning: false);
+                GD.Print($"[InventoryUI] Consumed {item.ItemName} (+{restored:0} HP)");
+                return;
             }
+
             _inventory.RemoveItem(slotIndex);
+            ShowFeedback($"Used {item.ItemName}.", isWarning: false);
             return;
         }
 
@@ -309,6 +533,12 @@ public partial class InventoryUI : CanvasLayer
             return;
         }
 
+        if (_hero?.IsDead == true || _hero?.HealthComp?.IsDead == true)
+        {
+            ShowFeedback("Cannot change equipment while dead.", isWarning: true);
+            return;
+        }
+
         var type = (ItemType)slotType;
         var equippedItem = _equipment.GetEquipped(type);
         if (equippedItem == null)
@@ -316,20 +546,20 @@ public partial class InventoryUI : CanvasLayer
             return;
         }
 
-        // Try adding unequipped item to bag
         if (_inventory.TryAddItem(equippedItem))
         {
             _equipment.Unequip(type);
         }
         else
         {
+            ShowFeedback("Inventory is full — cannot unequip.", isWarning: true);
             GD.Print("[InventoryUI] Cannot unequip: Inventory is full!");
         }
     }
 
-    private void OnSlotHovered(ItemData item, Vector2 globalPos, bool isEquipSlot)
+    private void OnSlotHovered(ItemData item, Rect2 slotRect, bool isEquipSlot)
     {
-        _tooltip.ShowItem(item, globalPos, isEquipSlot);
+        _tooltip.ShowItem(item, slotRect, isEquipSlot);
     }
 
     private void OnSlotUnhovered()

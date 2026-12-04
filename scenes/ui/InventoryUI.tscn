@@ -1,16 +1,27 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/InventoryUI.cs" id="1_inventory_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ItemSlotUI.tscn" id="2_slot_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ItemTooltipUI.tscn" id="3_tooltip_ui"]
+[ext_resource type="Theme" path="res://assets/ui/themes/gravebound_theme.tres" id="4_theme"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/LiberationSerif-Bold.ttf" id="5_serif_bold"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/LiberationSans-Bold.ttf" id="6_sans_bold"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_bag.svg" id="7_ic_bag"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_close.svg" id="8_ic_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_sword.svg" id="9_ic_sword"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_stats.svg" id="10_ic_stats"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_heart.svg" id="11_ic_heart"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_mana.svg" id="12_ic_mana"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_shield.svg" id="13_ic_shield"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_boots.svg" id="14_ic_boots"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_window"]
-bg_color = Color(0.07, 0.07, 0.09, 0.96)
+bg_color = Color(0.055, 0.058, 0.075, 0.96)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.55, 0.45, 0.3, 0.95)
+border_color = Color(0.56, 0.45, 0.27, 0.94)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -20,13 +31,13 @@ content_margin_top = 14.0
 content_margin_right = 18.0
 content_margin_bottom = 14.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stats_box"]
-bg_color = Color(0.04, 0.04, 0.05, 0.75)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sub_card"]
+bg_color = Color(0.04, 0.042, 0.056, 0.82)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.25, 0.22, 0.18, 0.8)
+border_color = Color(0.24, 0.22, 0.2, 0.85)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -36,64 +47,82 @@ content_margin_top = 10.0
 content_margin_right = 12.0
 content_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_close"]
-bg_color = Color(0.22, 0.18, 0.18, 0.85)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [node name="InventoryUI" type="CanvasLayer"]
 layer = 20
 script = ExtResource("1_inventory_ui")
 SlotScene = ExtResource("2_slot_ui")
 
 [node name="RootControl" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+mouse_filter = 0
+theme = ExtResource("4_theme")
+
+[node name="ModalBackdrop" type="ColorRect" parent="RootControl"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.02, 0.03, 0.65)
 
 [node name="WindowPanel" type="PanelContainer" parent="RootControl"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(980, 560)
+custom_minimum_size = Vector2(1040, 540)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -490.0
-offset_top = -280.0
-offset_right = 490.0
-offset_bottom = 280.0
+offset_left = -520.0
+offset_top = -270.0
+offset_right = 520.0
+offset_bottom = 270.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_window")
 
 [node name="MainLayout" type="VBoxContainer" parent="RootControl/WindowPanel"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="HeaderBar" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout"]
 layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/HeaderBar"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("7_ic_bag")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/HeaderBar"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.95, 0.82, 0.45, 1)
-theme_override_font_sizes/font_size = 16
-text = "ГЕРОЙ ТА ІНВЕНТАР • CHARACTER & INVENTORY"
+theme_override_colors/font_color = Color(0.922, 0.78, 0.439, 1)
+theme_override_fonts/font = ExtResource("5_serif_bold")
+theme_override_font_sizes/font_size = 18
+text = "CHARACTER & INVENTORY"
 
 [node name="CloseButton" type="Button" parent="RootControl/WindowPanel/MainLayout/HeaderBar"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(28, 28)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_close")
-text = "✕"
+icon = ExtResource("8_ic_close")
+icon_alignment = 1
+expand_icon = true
 
 [node name="TopSeparator" type="HSeparator" parent="RootControl/WindowPanel/MainLayout"]
 layout_mode = 2
@@ -101,82 +130,114 @@ layout_mode = 2
 [node name="ContentSplit" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="EquipmentSection" type="VBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit"]
-custom_minimum_size = Vector2(230, 0)
+custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
-[node name="EquipTitle" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection"]
+[node name="EquipHeader" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.75, 0.5, 1)
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="EquipIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipHeader"]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_ic_sword")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquipTitle" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.64, 0.36, 1)
+theme_override_fonts/font = ExtResource("5_serif_bold")
 theme_override_font_sizes/font_size = 13
-text = "⚔ ЕКІПІРУВАННЯ"
-horizontal_alignment = 1
+text = "EQUIPMENT"
 
-[node name="HelmetRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection"]
+[node name="EquipPanel" type="PanelContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_sub_card")
+
+[node name="PaperdollVBox" type="VBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="HelmetRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox"]
 layout_mode = 2
 alignment = 1
 
-[node name="SlotHelmet" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/HelmetRow" instance=ExtResource("2_slot_ui")]
+[node name="SlotHelmet" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/HelmetRow" instance=ExtResource("2_slot_ui")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 2
 
-[node name="UpperTorsoRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection"]
+[node name="UpperTorsoRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox"]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 12
+alignment = 1
 
-[node name="SlotAmulet" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/UpperTorsoRow" instance=ExtResource("2_slot_ui")]
+[node name="SlotAmulet" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/UpperTorsoRow" instance=ExtResource("2_slot_ui")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 6
 
-[node name="SlotBodyArmor" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/UpperTorsoRow" instance=ExtResource("2_slot_ui")]
+[node name="SlotBodyArmor" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/UpperTorsoRow" instance=ExtResource("2_slot_ui")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 3
 
-[node name="SlotRing" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/UpperTorsoRow" instance=ExtResource("2_slot_ui")]
+[node name="SlotRing" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/UpperTorsoRow" instance=ExtResource("2_slot_ui")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 7
 
-[node name="HandsRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection"]
+[node name="HandsRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox"]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 12
+alignment = 1
 
-[node name="SlotMainHand" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/HandsRow" instance=ExtResource("2_slot_ui")]
+[node name="SlotMainHand" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/HandsRow" instance=ExtResource("2_slot_ui")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 0
 
-[node name="SlotGloves" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/HandsRow" instance=ExtResource("2_slot_ui")]
+[node name="SlotGloves" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/HandsRow" instance=ExtResource("2_slot_ui")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 4
 
-[node name="SlotOffHand" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/HandsRow" instance=ExtResource("2_slot_ui")]
+[node name="SlotOffHand" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/HandsRow" instance=ExtResource("2_slot_ui")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 1
 
-[node name="BootsRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection"]
+[node name="BootsRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox"]
 layout_mode = 2
 alignment = 1
 
-[node name="SlotBoots" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/BootsRow" instance=ExtResource("2_slot_ui")]
+[node name="SlotBoots" parent="RootControl/WindowPanel/MainLayout/ContentSplit/EquipmentSection/EquipPanel/PaperdollVBox/BootsRow" instance=ExtResource("2_slot_ui")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 IsEquipmentSlot = true
 EquipmentSlotType = 5
@@ -195,16 +256,18 @@ layout_mode = 2
 [node name="BagTitle" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/InventorySection/BagHeader"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.85, 0.75, 0.5, 1)
+theme_override_colors/font_color = Color(0.78, 0.64, 0.36, 1)
+theme_override_fonts/font = ExtResource("5_serif_bold")
 theme_override_font_sizes/font_size = 13
-text = "🎒 РЮКЗАК (40 СЛОТІВ)"
+text = "BACKPACK"
 
 [node name="CapacityLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/InventorySection/BagHeader"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_colors/font_color = Color(0.62, 0.62, 0.67, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 12
-text = "Місткість: 0 / 40"
+text = "Capacity: 0 / 40"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/InventorySection"]
 layout_mode = 2
@@ -219,25 +282,49 @@ theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
 columns = 8
 
+[node name="FeedbackLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/InventorySection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.451, 0.922, 0.549, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="SepRight" type="VSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit"]
 layout_mode = 2
 
 [node name="StatsSection" type="VBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit"]
-custom_minimum_size = Vector2(230, 0)
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="StatsTitle" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection"]
+[node name="StatsHeader" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.75, 0.5, 1)
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="StatsIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsHeader"]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_ic_stats")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatsTitle" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.64, 0.36, 1)
+theme_override_fonts/font = ExtResource("5_serif_bold")
 theme_override_font_sizes/font_size = 13
-text = "📜 ХАРАКТЕРИСТИКИ"
-horizontal_alignment = 1
+text = "CHARACTER STATS"
 
 [node name="StatsPanel" type="PanelContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_stats_box")
+theme_override_styles/panel = SubResource("StyleBoxFlat_sub_card")
 
 [node name="StatsVBox" type="VBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel"]
 layout_mode = 2
@@ -245,105 +332,190 @@ theme_override_constants/separation = 6
 
 [node name="HeroClassLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.85, 0.5, 1)
-theme_override_font_sizes/font_size = 13
-text = "Воїн (Рівень 1)"
+theme_override_colors/font_color = Color(0.922, 0.78, 0.439, 1)
+theme_override_fonts/font = ExtResource("5_serif_bold")
+theme_override_font_sizes/font_size = 15
+text = "Gravebound Warden"
 horizontal_alignment = 1
 
 [node name="HSeparator1" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
 layout_mode = 2
 
-[node name="StatHealth" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
-unique_name_in_owner = true
+[node name="HealthRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.35, 0.35, 1)
-theme_override_font_sizes/font_size = 12
-text = "❤️ Здоров'я: 100 / 100"
+theme_override_constants/separation = 8
 
-[node name="StatMana" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
-unique_name_in_owner = true
+[node name="HealthIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/HealthRow"]
+custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.35, 0.65, 0.95, 1)
-theme_override_font_sizes/font_size = 12
-text = "💧 Мана: 100 / 100"
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("11_ic_heart")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="StatDamage" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="StatHealth" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/HealthRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.6, 0.3, 1)
+theme_override_colors/font_color = Color(0.92, 0.45, 0.46, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 12
-text = "⚔ Шкода: 25"
+text = "Health: 100 / 100"
 
-[node name="StatArmor" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
-unique_name_in_owner = true
+[node name="ManaRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.75, 0.85, 1)
-theme_override_font_sizes/font_size = 12
-text = "🛡 Броня: 0"
+theme_override_constants/separation = 8
 
-[node name="StatSpeed" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="ManaIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/ManaRow"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("12_ic_mana")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatMana" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/ManaRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.85, 0.6, 1)
+theme_override_colors/font_color = Color(0.41, 0.67, 1, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 12
-text = "🏃 Швидкість: 6.0"
+text = "Mana: 100 / 100"
+
+[node name="DamageRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DamageIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/DamageRow"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_ic_sword")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatDamage" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/DamageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.65, 0.35, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
+theme_override_font_sizes/font_size = 12
+text = "Attack Power: 25"
+
+[node name="ArmorRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ArmorIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/ArmorRow"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("13_ic_shield")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatArmor" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/ArmorRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.76, 0.85, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
+theme_override_font_sizes/font_size = 12
+text = "Armor: 0 (0% Mit.)"
+
+[node name="SpeedRow" type="HBoxContainer" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedIcon" type="TextureRect" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/SpeedRow"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("14_ic_boots")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatSpeed" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox/SpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.451, 0.922, 0.549, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
+theme_override_font_sizes/font_size = 12
+text = "Move Speed: 5.0 m/s"
 
 [node name="HSeparator2" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
 layout_mode = 2
 
-[node name="AttributesHeader" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="GearHeader" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_colors/font_color = Color(0.78, 0.64, 0.36, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 11
-text = "АТРИБУТИ"
+text = "GEAR BONUSES"
 
-[node name="StatStr" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="BonusAttackLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "ᛯ Сила: 50"
+theme_override_colors/font_color = Color(0.84, 0.83, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "+0 Attack Power"
 
-[node name="StatDex" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="BonusHealthLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "ᛯ Спритність: 50"
+theme_override_colors/font_color = Color(0.84, 0.83, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "+0 Max Health"
 
-[node name="StatInt" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="BonusArmorLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "ᛯ Інтелект: 50"
+theme_override_colors/font_color = Color(0.84, 0.83, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "+0 Armor"
+
+[node name="BonusSpeedLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.83, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "+0.0 Move Speed"
 
 [node name="HSeparator3" type="HSeparator" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
 layout_mode = 2
 
-[node name="ResistsHeader" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="CombatHeader" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_colors/font_color = Color(0.78, 0.64, 0.36, 1)
+theme_override_fonts/font = ExtResource("6_sans_bold")
 theme_override_font_sizes/font_size = 11
-text = "ОПІР"
+text = "COMBAT PROFILE"
 
-[node name="StatResFire" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="AttackRateLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "🔥 Вогонь: 0%"
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "Attack Rate: 1.25 /s"
 
-[node name="StatResCold" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+[node name="MeleeRangeLabel" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "❄️ Холод: 0%"
-
-[node name="StatResPoison" type="Label" parent="RootControl/WindowPanel/MainLayout/ContentSplit/StatsSection/StatsPanel/StatsVBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "🧪 Отрута: 0%"
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "Melee Range: 2.0 m"
 
 [node name="BottomSeparator" type="HSeparator" parent="RootControl/WindowPanel/MainLayout"]
 layout_mode = 2
 
 [node name="FooterLabel" type="Label" parent="RootControl/WindowPanel/MainLayout"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.5, 0.55, 0.8)
+theme_override_colors/font_color = Color(0.62, 0.62, 0.67, 0.9)
 theme_override_font_sizes/font_size = 11
-text = "[ПКМ] Одягти / Зняти предмет • [I] Закрити / Відкрити • [ESC] Закрити"
+text = "[Right-Click] Equip / Use / Unequip   •   [I] Toggle Bag   •   [Esc] Close"
 horizontal_alignment = 1
 
 [node name="ItemTooltipUI" parent="RootControl" instance=ExtResource("3_tooltip_ui")]
