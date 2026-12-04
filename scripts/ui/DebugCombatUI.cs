@@ -206,6 +206,11 @@ public partial class DebugCombatUI : CanvasLayer
         {
             _heroEquipment.EquipmentUpdated += UpdateHeroStatsDisplay;
         }
+        if (_hero.Stats != null)
+        {
+            _hero.Stats.StatsChanged += UpdateHeroStatsDisplay;
+            _hero.Stats.XpChanged += (_, _, _) => UpdateHeroStatsDisplay();
+        }
 
         UpdateHeroStatsDisplay();
     }
@@ -351,9 +356,13 @@ public partial class DebugCombatUI : CanvasLayer
         {
             float bonusAtk = _hero.BonusAttackPower;
             float totalAtk = _hero.AttackDamage;
-            _atkLabel.Text = bonusAtk > 0.001f
+            string atkStr = bonusAtk > 0.001f
                 ? $"ATK: {totalAtk:0} (+{bonusAtk:0})"
                 : $"ATK: {totalAtk:0}";
+            string lvlStr = _hero.Stats != null
+                ? $"Lv.{_hero.Stats.Level} ({_hero.Stats.CurrentXp}/{_hero.Stats.XpToNextLevel} XP)  |  "
+                : "";
+            _atkLabel.Text = lvlStr + atkStr;
         }
 
         if (_armorLabel != null)

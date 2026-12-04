@@ -56,6 +56,87 @@ public partial class InventoryUI : CanvasLayer
     private EquipmentComponent? _equipment;
     private double _feedbackTimer;
 
+    private Label? _attrHeaderLabel;
+    private Label? _strLabel;
+    private Label? _dexLabel;
+    private Label? _intLabel;
+    private Label? _vitLabel;
+    private Button? _strBtn;
+    private Button? _dexBtn;
+    private Button? _intBtn;
+    private Button? _vitBtn;
+
+    private void BuildAttributesSection()
+    {
+        var statsParent = _statHealth?.GetParent()?.GetParent();
+        if (statsParent == null) return;
+
+        var sep = new HSeparator();
+        statsParent.AddChild(sep);
+
+        _attrHeaderLabel = new Label { Text = "Рівень 1 | Очки: 0" };
+        _attrHeaderLabel.AddThemeFontSizeOverride("font_size", 14);
+        statsParent.AddChild(_attrHeaderLabel);
+
+        (_strLabel, _strBtn) = AddAttributeRow(statsParent, "Сила (STR)", "str");
+        (_dexLabel, _dexBtn) = AddAttributeRow(statsParent, "Спритність (DEX)", "dex");
+        (_intLabel, _intBtn) = AddAttributeRow(statsParent, "Інтелект (INT)", "int");
+        (_vitLabel, _vitBtn) = AddAttributeRow(statsParent, "Живучість (VIT)", "vit");
+    }
+
+    private (Label, Button) AddAttributeRow(Node parent, string labelText, string attrKey)
+    {
+        var hbox = new HBoxContainer();
+        var lbl = new Label
+        {
+            Text = $"{labelText}: 10",
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
+        };
+        lbl.AddThemeFontSizeOverride("font_size", 13);
+
+        var btn = new Button
+        {
+            Text = "+",
+            CustomMinimumSize = new Vector2(28, 24),
+            Disabled = true
+        };
+        btn.Pressed += () =>
+        {
+            if (_hero?.Stats != null && _hero.Stats.TrySpendAttributePoint(attrKey))
+            {
+                UpdateAttributesSection();
+            }
+        };
+
+        hbox.AddChild(lbl);
+        hbox.AddChild(btn);
+        parent.AddChild(hbox);
+        return (lbl, btn);
+    }
+
+    private void UpdateAttributesSection()
+    {
+        var stats = _hero?.Stats;
+        if (stats == null) return;
+
+        if (_attrHeaderLabel != null)
+        {
+            _attrHeaderLabel.Text = $"Lv.{stats.Level} ({stats.CurrentXp}/{stats.XpToNextLevel} XP) | Очки: {stats.AttributePoints}";
+            _attrHeaderLabel.Modulate = stats.AttributePoints > 0 ? new Color(1.0f, 0.85f, 0.3f) : Colors.White;
+        }
+
+        bool canSpend = stats.AttributePoints > 0;
+        if (_strLabel != null) _strLabel.Text = $"Сила (STR): {stats.Strength}";
+        if (_dexLabel != null) _dexLabel.Text = $"Спритність (DEX): {stats.Dexterity}";
+        if (_intLabel != null) _intLabel.Text = $"Інтелект (INT): {stats.Intelligence}";
+        if (_vitLabel != null) _vitLabel.Text = $"Живучість (VIT): {stats.Vitality}";
+
+        if (_strBtn != null) _strBtn.Disabled = !canSpend;
+        if (_dexBtn != null) _dexBtn.Disabled = !canSpend;
+        if (_intBtn != null) _intBtn.Disabled = !canSpend;
+        if (_vitBtn != null) _vitBtn.Disabled = !canSpend;
+    }
+
     public bool IsOpen => _rootControl?.Visible ?? false;
 
     public override void _Ready()
@@ -105,6 +186,7 @@ public partial class InventoryUI : CanvasLayer
         SetupEquipmentSlot(_slotRing, ItemType.Ring);
 
         BuildInventoryGrid();
+        BuildAttributesSection();
 
         SetOpen(false);
         CallDeferred(nameof(ConnectToHero));
@@ -385,6 +467,8 @@ public partial class InventoryUI : CanvasLayer
         {
             _statHealth.Text = $"Health: {Mathf.CeilToInt(_hero.HealthComp.CurrentHealth)} / {Mathf.CeilToInt(_hero.HealthComp.MaxHealth)}";
         }
+
+        UpdateAttributesSection();
 
         if (_statMana != null && _hero.ResourceComp != null)
         {
