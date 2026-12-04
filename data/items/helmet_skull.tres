@@ -19,4 +19,5 @@ StatModifiers = {
 "attack_power": 15.0,
 "max_health": 80.0
 }
+GoldValue = 250
 Description = "An ancient ceremonial crown whispering fragments of forgotten incantations."

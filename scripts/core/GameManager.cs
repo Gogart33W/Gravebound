@@ -1,0 +1,700 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using Gravebound.Actors;
+using Gravebound.Items;
+using Gravebound.Quests;
+
+namespace Gravebound.Core;
+
+public partial class GameManager : Node
+{
+    public const int InventoryCapacity = 40;
+    public const int StashCapacity = 40;
+
+    public static GameManager? Instance { get; private set; }
+
+    [Signal] public delegate void StashUpdatedEventHandler();
+
+    public bool HasActiveHeroState { get; set; }
+    public int Level { get; set; } = 1;
+    public int Xp { get; set; } = 0;
+    public int AttributePoints { get; set; } = 0;
+    public int Strength { get; set; } = 10;
+    public int Dexterity { get; set; } = 10;
+    public int Intelligence { get; set; } = 10;
+    public int Vitality { get; set; } = 10;
+    public float CurrentHealth { get; set; } = 100.0f;
+    public float CurrentMana { get; set; } = 100.0f;
+    public int Gold { get; set; } = 100;
+
+    public string?[] InventoryItemIds { get; } = new string?[InventoryCapacity];
+    public Dictionary<int, string> EquippedItemIds { get; } = new();
+    public string?[] StashItemIds { get; } = new string?[StashCapacity];
+
+    public HashSet<string> ActivatedObelisks { get; } = new();
+    public HashSet<string> ActivatedRegions { get; } = new();
+    public HashSet<string> VisitedZones { get; } = new();
+    public string LastRespawnObeliskId { get; set; } = "";
+    public string LastRespawnZonePath { get; set; } = "res://scenes/world/HubOakhaven.tscn";
+    public string PendingSpawnMarker { get; set; } = "";
+    public Vector3? PendingSpawnPosition { get; set; }
+    public string CurrentZonePath { get; set; } = "";
+    public string CurrentZoneId { get; set; } = "";
+    public bool SuppressNextAutoSave { get; set; }
+
+    public HashSet<string> DefeatedBosses { get; } = new();
+    public int OwnedChaliceShards { get; set; } = 0;
+    public HashSet<string> CollectedLore { get; } = new();
+    public HashSet<string> CollectedWorldPickups { get; } = new();
+
+    private readonly Dictionary<string, ItemData> _itemCache = new(StringComparer.Ordinal);
+    private bool _itemsScanned;
+    private bool _eventBusConnected;
+
+    public override void _EnterTree()
+    {
+        Instance = this;
+    }
+
+    public override void _Ready()
+    {
+        ConnectEventBus();
+    }
+
+    public override void _ExitTree()
+    {
+        DisconnectEventBus();
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    private void ConnectEventBus()
+    {
+        if (_eventBusConnected || EventBus.Instance == null)
+        {
+            return;
+        }
+
+        _eventBusConnected = true;
+        EventBus.Instance.EnemyKilled += OnEnemyKilled;
+        EventBus.Instance.ItemPickedUp += OnItemPickedUp;
+        EventBus.Instance.ItemEquipped += OnItemEquipped;
+        EventBus.Instance.ZoneEntered += OnZoneEntered;
+        EventBus.Instance.ObeliskActivated += OnObeliskActivated;
+        EventBus.Instance.BossDefeated += OnBossDefeated;
+        EventBus.Instance.LoreCollected += OnLoreCollected;
+        EventBus.Instance.PlayerDied += OnPlayerDied;
+    }
+
+    private void DisconnectEventBus()
+    {
+        if (!_eventBusConnected)
+        {
+            return;
+        }
+
+        _eventBusConnected = false;
+        if (EventBus.Instance != null && IsInstanceValid(EventBus.Instance))
+        {
+            EventBus.Instance.EnemyKilled -= OnEnemyKilled;
+            EventBus.Instance.ItemPickedUp -= OnItemPickedUp;
+            EventBus.Instance.ItemEquipped -= OnItemEquipped;
+            EventBus.Instance.ZoneEntered -= OnZoneEntered;
+            EventBus.Instance.ObeliskActivated -= OnObeliskActivated;
+            EventBus.Instance.BossDefeated -= OnBossDefeated;
+            EventBus.Instance.LoreCollected -= OnLoreCollected;
+            EventBus.Instance.PlayerDied -= OnPlayerDied;
+        }
+    }
+
+    public ItemData? ResolveItemById(string? itemId)
+    {
+        if (string.IsNullOrWhiteSpace(itemId))
+        {
+            return null;
+        }
+
+        if (_itemCache.TryGetValue(itemId, out var cached))
+        {
+            return cached;
+        }
+
+        string directPath = $"res://data/items/{itemId}.tres";
+        if (ResourceLoader.Exists(directPath))
+        {
+            var direct = GD.Load<ItemData>(directPath);
+            if (direct != null)
+            {
+                string key = string.IsNullOrEmpty(direct.Id) ? itemId : direct.Id;
+                _itemCache[key] = direct;
+                if (key == itemId)
+                {
+                    return direct;
+                }
+            }
+        }
+
+        if (!_itemsScanned)
+        {
+            ScanItemsDirectory();
+        }
+
+        return _itemCache.TryGetValue(itemId, out var found) ? found : null;
+    }
+
+    private void ScanItemsDirectory()
+    {
+        _itemsScanned = true;
+        const string dirPath = "res://data/items";
+        using var dir = DirAccess.Open(dirPath);
+        if (dir == null)
+        {
+            return;
+        }
+
+        dir.ListDirBegin();
+        while (true)
+        {
+            string fileName = dir.GetNext();
+            if (string.IsNullOrEmpty(fileName))
+            {
+                break;
+            }
+            if (dir.CurrentIsDir())
+            {
+                continue;
+            }
+
+            string cleanName = fileName;
+            if (cleanName.EndsWith(".tres.remap", StringComparison.OrdinalIgnoreCase))
+            {
+                cleanName = cleanName[..^".remap".Length];
+            }
+
+            if (!cleanName.EndsWith(".tres", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            string fullPath = $"{dirPath}/{cleanName}";
+            if (!ResourceLoader.Exists(fullPath))
+            {
+                continue;
+            }
+
+            var item = GD.Load<ItemData>(fullPath);
+            if (item == null)
+            {
+                continue;
+            }
+
+            string stem = System.IO.Path.GetFileNameWithoutExtension(cleanName);
+            if (!string.IsNullOrEmpty(item.Id))
+            {
+                _itemCache[item.Id] = item;
+            }
+            _itemCache.TryAdd(stem, item);
+        }
+        dir.ListDirEnd();
+    }
+
+    public void CaptureHeroState(HeroController? hero)
+    {
+        if (hero == null || !IsInstanceValid(hero))
+        {
+            return;
+        }
+
+        if (hero.Stats != null)
+        {
+            Level = hero.Stats.Level;
+            Xp = hero.Stats.CurrentXp;
+            AttributePoints = hero.Stats.AttributePoints;
+            Strength = hero.Stats.Strength;
+            Dexterity = hero.Stats.Dexterity;
+            Intelligence = hero.Stats.Intelligence;
+            Vitality = hero.Stats.Vitality;
+        }
+
+        if (hero.HealthComp != null)
+        {
+            CurrentHealth = hero.HealthComp.CurrentHealth;
+        }
+
+        if (hero.ResourceComp != null)
+        {
+            CurrentMana = hero.ResourceComp.CurrentResource;
+        }
+
+        if (hero.Inventory != null)
+        {
+            Gold = hero.Inventory.Gold;
+            for (int i = 0; i < InventoryCapacity; i++)
+            {
+                var item = i < hero.Inventory.Capacity ? hero.Inventory.GetItem(i) : null;
+                InventoryItemIds[i] = item != null ? ResolveEffectiveItemId(item) : null;
+            }
+        }
+
+        if (hero.Equipment != null)
+        {
+            EquippedItemIds.Clear();
+            foreach (var kvp in hero.Equipment.GetAllEquipped())
+            {
+                if (kvp.Value != null)
+                {
+                    string id = ResolveEffectiveItemId(kvp.Value);
+                    if (!string.IsNullOrEmpty(id))
+                    {
+                        EquippedItemIds[kvp.Key] = id;
+                    }
+                }
+            }
+        }
+
+        HasActiveHeroState = true;
+    }
+
+    private string ResolveEffectiveItemId(ItemData item)
+    {
+        if (!string.IsNullOrEmpty(item.Id))
+        {
+            _itemCache[item.Id] = item;
+            return item.Id;
+        }
+
+        if (!string.IsNullOrEmpty(item.ResourcePath))
+        {
+            string stem = System.IO.Path.GetFileNameWithoutExtension(item.ResourcePath);
+            if (!string.IsNullOrEmpty(stem))
+            {
+                _itemCache[stem] = item;
+                return stem;
+            }
+        }
+
+        return string.Empty;
+    }
+
+    public bool RestoreHeroState(HeroController? hero)
+    {
+        if (!HasActiveHeroState || hero == null || !IsInstanceValid(hero))
+        {
+            return false;
+        }
+
+        if (hero.Stats != null)
+        {
+            hero.Stats.SetState(Level, Xp, AttributePoints, Strength, Dexterity, Intelligence, Vitality);
+        }
+
+        if (hero.Equipment != null)
+        {
+            hero.Equipment.ClearAll();
+            foreach (var kvp in EquippedItemIds)
+            {
+                var item = ResolveItemById(kvp.Value);
+                if (item != null)
+                {
+                    hero.Equipment.Equip(item);
+                }
+            }
+        }
+
+        if (hero.Inventory != null)
+        {
+            hero.Inventory.SetGold(Gold);
+            hero.Inventory.ClearAll();
+            int limit = Math.Min(InventoryCapacity, hero.Inventory.Capacity);
+            for (int i = 0; i < limit; i++)
+            {
+                string? id = InventoryItemIds[i];
+                if (!string.IsNullOrEmpty(id))
+                {
+                    var item = ResolveItemById(id);
+                    if (item != null)
+                    {
+                        hero.Inventory.SetItem(i, item);
+                    }
+                }
+            }
+        }
+
+        hero.UpdateEquipmentStats();
+
+        if (hero.HealthComp != null)
+        {
+            float hp = CurrentHealth > 0.0f ? CurrentHealth : hero.HealthComp.MaxHealth;
+            hero.HealthComp.SetCurrentHealth(hp);
+        }
+
+        if (hero.ResourceComp != null)
+        {
+            float mp = CurrentMana >= 0.0f ? CurrentMana : hero.ResourceComp.MaxResource;
+            hero.ResourceComp.SetCurrentResource(mp);
+        }
+
+        QuestManager.Instance?.SyncRetroactiveProgress(hero);
+        return true;
+    }
+
+    public void ApplyPendingSpawn(HeroController hero)
+    {
+        if (!IsInstanceValid(hero))
+        {
+            return;
+        }
+
+        if (PendingSpawnPosition.HasValue)
+        {
+            hero.GlobalPosition = PendingSpawnPosition.Value;
+            PendingSpawnPosition = null;
+            PendingSpawnMarker = "";
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(PendingSpawnMarker))
+        {
+            Node? currentScene = GetTree().CurrentScene;
+            Node3D? marker = currentScene?.FindChild(PendingSpawnMarker, true, false) as Node3D;
+            if (marker != null && IsInstanceValid(marker))
+            {
+                if (marker is Marker3D)
+                {
+                    hero.GlobalPosition = marker.GlobalPosition;
+                }
+                else
+                {
+                    Vector3 offset = marker.GlobalTransform.Basis.Z.Normalized() * 2.4f;
+                    hero.GlobalPosition = marker.GlobalPosition + offset;
+                }
+            }
+            PendingSpawnMarker = "";
+        }
+    }
+
+    public void TransitionToZone(string scenePath, string spawnMarker = "", HeroController? hero = null)
+    {
+        if (string.IsNullOrWhiteSpace(scenePath))
+        {
+            return;
+        }
+
+        hero ??= GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+        if (hero != null)
+        {
+            CaptureHeroState(hero);
+        }
+
+        PendingSpawnMarker = spawnMarker;
+        PendingSpawnPosition = null;
+        GetTree().ChangeSceneToFile(scenePath);
+    }
+
+    public void ResetNewGame()
+    {
+        HasActiveHeroState = false;
+        Level = 1;
+        Xp = 0;
+        AttributePoints = 0;
+        Strength = 10;
+        Dexterity = 10;
+        Intelligence = 10;
+        Vitality = 10;
+        CurrentHealth = 100.0f;
+        CurrentMana = 100.0f;
+        Gold = 100;
+
+        Array.Clear(InventoryItemIds, 0, InventoryItemIds.Length);
+        EquippedItemIds.Clear();
+        Array.Clear(StashItemIds, 0, StashItemIds.Length);
+
+        ActivatedObelisks.Clear();
+        ActivatedRegions.Clear();
+        VisitedZones.Clear();
+        LastRespawnObeliskId = "";
+        LastRespawnZonePath = "res://scenes/world/HubOakhaven.tscn";
+        PendingSpawnMarker = "";
+        PendingSpawnPosition = null;
+        CurrentZonePath = "";
+        CurrentZoneId = "";
+        SuppressNextAutoSave = false;
+
+        DefeatedBosses.Clear();
+        OwnedChaliceShards = 0;
+        CollectedLore.Clear();
+        CollectedWorldPickups.Clear();
+
+        QuestManager.Instance?.ResetAllQuests();
+        EmitSignal(SignalName.StashUpdated);
+    }
+
+    public void RespawnHeroAtLastAnchor(HeroController hero)
+    {
+        if (!IsInstanceValid(hero))
+        {
+            return;
+        }
+
+        hero.ResetForRespawn();
+        CurrentHealth = hero.HealthComp?.MaxHealth ?? 100.0f;
+        CurrentMana = hero.ResourceComp?.MaxResource ?? 100.0f;
+        CaptureHeroState(hero);
+
+        string currentPath = GetTree().CurrentScene?.SceneFilePath ?? CurrentZonePath;
+        if (!string.IsNullOrEmpty(LastRespawnZonePath) &&
+            !string.Equals(currentPath, LastRespawnZonePath, StringComparison.OrdinalIgnoreCase) &&
+            ResourceLoader.Exists(LastRespawnZonePath))
+        {
+            TransitionToZone(LastRespawnZonePath, LastRespawnObeliskId, hero);
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(LastRespawnObeliskId))
+        {
+            Node3D? anchor = GetTree().CurrentScene?.FindChild(LastRespawnObeliskId, true, false) as Node3D;
+            if (anchor != null && IsInstanceValid(anchor))
+            {
+                hero.GlobalPosition = anchor.GlobalPosition + new Vector3(0.0f, 0.0f, 2.2f);
+                return;
+            }
+        }
+
+        Node3D? defaultSpawn = GetTree().CurrentScene?.FindChild("HeroSpawn", true, false) as Node3D;
+        hero.GlobalPosition = defaultSpawn != null ? defaultSpawn.GlobalPosition : new Vector3(0.0f, 0.0f, 4.0f);
+    }
+
+    public bool IsAnyModalUiOpen() => HeroController.IsModalUiOpen(GetTree());
+
+    public ItemData? GetStashItem(int slot)
+    {
+        if (slot < 0 || slot >= StashCapacity)
+        {
+            return null;
+        }
+
+        return ResolveItemById(StashItemIds[slot]);
+    }
+
+    public int FindFirstEmptyStashSlot()
+    {
+        for (int i = 0; i < StashCapacity; i++)
+        {
+            if (string.IsNullOrEmpty(StashItemIds[i]))
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public bool TryAddStashItem(ItemData? item)
+    {
+        if (item == null)
+        {
+            return false;
+        }
+
+        int slot = FindFirstEmptyStashSlot();
+        if (slot == -1)
+        {
+            return false;
+        }
+
+        StashItemIds[slot] = ResolveEffectiveItemId(item);
+        EmitSignal(SignalName.StashUpdated);
+        return true;
+    }
+
+    public bool SetStashItem(int slot, ItemData? item)
+    {
+        if (slot < 0 || slot >= StashCapacity)
+        {
+            return false;
+        }
+
+        StashItemIds[slot] = item != null ? ResolveEffectiveItemId(item) : null;
+        EmitSignal(SignalName.StashUpdated);
+        return true;
+    }
+
+    public ItemData? RemoveStashItem(int slot)
+    {
+        if (slot < 0 || slot >= StashCapacity)
+        {
+            return null;
+        }
+
+        string? id = StashItemIds[slot];
+        if (string.IsNullOrEmpty(id))
+        {
+            return null;
+        }
+
+        StashItemIds[slot] = null;
+        EmitSignal(SignalName.StashUpdated);
+        return ResolveItemById(id);
+    }
+
+    public bool DepositFromHero(HeroController? hero, int invSlot)
+    {
+        if (hero?.Inventory == null)
+        {
+            return false;
+        }
+
+        ItemData? item = hero.Inventory.GetItem(invSlot);
+        if (item == null || !TryAddStashItem(item))
+        {
+            return false;
+        }
+
+        hero.Inventory.RemoveItem(invSlot);
+        CaptureHeroState(hero);
+        return true;
+    }
+
+    public bool WithdrawToHero(HeroController? hero, int stashSlot)
+    {
+        if (hero?.Inventory == null)
+        {
+            return false;
+        }
+
+        ItemData? item = GetStashItem(stashSlot);
+        if (item == null || !hero.Inventory.TryAddItem(item))
+        {
+            return false;
+        }
+
+        RemoveStashItem(stashSlot);
+        CaptureHeroState(hero);
+        return true;
+    }
+
+    private void OnEnemyKilled(string enemyTypeId, bool isBoss)
+    {
+        QuestManager.Instance?.OnEnemyKilled(enemyTypeId, isBoss);
+    }
+
+    private void OnItemPickedUp(string itemId)
+    {
+        if (itemId == "chalice_shard_1" && OwnedChaliceShards < 1)
+        {
+            OwnedChaliceShards = 1;
+        }
+        var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+        QuestManager.Instance?.OnItemPickedUp(itemId, hero);
+    }
+
+    private void OnItemEquipped(string itemId)
+    {
+        var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+        QuestManager.Instance?.SyncRetroactiveProgress(hero);
+    }
+
+    private void OnZoneEntered(string zoneId)
+    {
+        CurrentZoneId = zoneId;
+        string scenePath = GetTree().CurrentScene?.SceneFilePath ?? "";
+        if (!string.IsNullOrEmpty(scenePath))
+        {
+            CurrentZonePath = scenePath;
+        }
+        if (!string.IsNullOrEmpty(zoneId))
+        {
+            VisitedZones.Add(zoneId);
+        }
+
+        var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+        QuestManager.Instance?.OnZoneEntered(zoneId, hero);
+
+        bool isHub = string.Equals(zoneId, "hub_oakhaven", StringComparison.OrdinalIgnoreCase) ||
+                     scenePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase);
+        if (isHub)
+        {
+            if (SuppressNextAutoSave)
+            {
+                SuppressNextAutoSave = false;
+            }
+            else
+            {
+                SaveSystem.Instance?.SaveGame();
+            }
+        }
+        else if (SuppressNextAutoSave)
+        {
+            SuppressNextAutoSave = false;
+        }
+    }
+
+    private void OnObeliskActivated(string obeliskId, string regionId)
+    {
+        if (!string.IsNullOrEmpty(obeliskId))
+        {
+            ActivatedObelisks.Add(obeliskId);
+            LastRespawnObeliskId = obeliskId;
+        }
+        if (!string.IsNullOrEmpty(regionId))
+        {
+            ActivatedRegions.Add(regionId);
+        }
+
+        string scenePath = GetTree().CurrentScene?.SceneFilePath ?? CurrentZonePath;
+        if (!string.IsNullOrEmpty(scenePath))
+        {
+            LastRespawnZonePath = scenePath;
+        }
+
+        QuestManager.Instance?.OnObeliskActivated(regionId);
+        SaveSystem.Instance?.SaveGame();
+    }
+
+    private void OnBossDefeated(string bossId)
+    {
+        if (!string.IsNullOrEmpty(bossId))
+        {
+            DefeatedBosses.Add(bossId);
+            if (bossId == "horn" && OwnedChaliceShards < 1)
+            {
+                OwnedChaliceShards = 1;
+            }
+        }
+
+        QuestManager.Instance?.OnBossDefeated(bossId);
+        SaveSystem.Instance?.SaveGame();
+    }
+
+    private void OnLoreCollected(string loreId)
+    {
+        if (!string.IsNullOrEmpty(loreId))
+        {
+            CollectedLore.Add(loreId);
+        }
+    }
+
+    private void OnPlayerDied()
+    {
+        if (!IsInsideTree())
+        {
+            return;
+        }
+
+        var timer = GetTree().CreateTimer(1.6f);
+        timer.Timeout += () =>
+        {
+            if (!IsInsideTree())
+            {
+                return;
+            }
+            var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+            if (hero != null && IsInstanceValid(hero) && hero.IsDead)
+            {
+                RespawnHeroAtLastAnchor(hero);
+            }
+        };
+    }
+}

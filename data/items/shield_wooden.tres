@@ -18,4 +18,5 @@ StatModifiers = {
 "armor": 15.0,
 "max_health": 40.0
 }
+GoldValue = 50
 Description = "Reinforced oak planks capable of deflecting glancing strikes."

@@ -150,4 +150,19 @@ public partial class EquipmentComponent : Node
     }
 
     public Godot.Collections.Dictionary<int, ItemData> GetAllEquipped() => _equipped;
+
+    public void ClearAll()
+    {
+        var keys = new List<int>(_equipped.Keys);
+        foreach (int slotKey in keys)
+        {
+            _state.Unequip((ItemType)slotKey);
+            _equipped.Remove(slotKey);
+            EmitSignal(SignalName.ItemUnequipped, slotKey);
+        }
+        if (keys.Count > 0)
+        {
+            EmitSignal(SignalName.EquipmentUpdated);
+        }
+    }
 }

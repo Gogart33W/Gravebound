@@ -139,6 +139,12 @@ public partial class InventoryComponent : Node
         }
     }
 
+    public void SetGold(int amount)
+    {
+        Gold = Math.Max(0, amount);
+        EmitSignal(SignalName.GoldChanged, Gold);
+    }
+
     public void AddGold(int amount)
     {
         if (amount <= 0) return;
@@ -152,6 +158,52 @@ public partial class InventoryComponent : Node
         Gold -= amount;
         EmitSignal(SignalName.GoldChanged, Gold);
         return true;
+    }
+
+    public int CountItemById(string itemId)
+    {
+        if (string.IsNullOrEmpty(itemId)) return 0;
+        EnsureSlots();
+        int count = 0;
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (GetItem(i)?.Id == itemId)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public bool TryConsumeItemsById(string itemId, int amount)
+    {
+        if (amount <= 0) return true;
+        if (string.IsNullOrEmpty(itemId) || CountItemById(itemId) < amount) return false;
+
+        int remaining = amount;
+        for (int i = 0; i < Capacity && remaining > 0; i++)
+        {
+            if (GetItem(i)?.Id == itemId)
+            {
+                _state.RemoveItem(i);
+                remaining--;
+                EmitSignal(SignalName.ItemRemoved, i);
+            }
+        }
+        SyncGodotSlots();
+        EmitSignal(SignalName.InventoryUpdated);
+        return true;
+    }
+
+    public void ClearAll()
+    {
+        EnsureSlots();
+        for (int i = 0; i < Capacity; i++)
+        {
+            _state.SetItem(i, null);
+        }
+        SyncGodotSlots();
+        EmitSignal(SignalName.InventoryUpdated);
     }
 
     public override void _Ready()

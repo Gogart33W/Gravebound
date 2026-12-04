@@ -18,4 +18,5 @@ StatModifiers = {
 "armor": 35.0,
 "max_health": 80.0
 }
+GoldValue = 120
 Description = "Tempered steel breastplate that withstood sieges and monstrous claws."

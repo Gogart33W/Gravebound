@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ringBand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="50%" stop-color="#ffb300"/>
+      <stop offset="100%" stop-color="#b26a00"/>
+    </linearGradient>
+    <radialGradient id="flameGem" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#fff8e1"/>
+      <stop offset="45%" stop-color="#ff6d00"/>
+      <stop offset="100%" stop-color="#b71c1c"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="36" r="17" fill="none" stroke="url(#ringBand)" stroke-width="6"/>
+  <circle cx="32" cy="36" r="17" fill="none" stroke="#fff8e1" stroke-width="1" opacity="0.6"/>
+  <polygon points="32,8 41,18 32,27 23,18" fill="url(#flameGem)" stroke="#ffe082" stroke-width="1.5"/>
+</svg>

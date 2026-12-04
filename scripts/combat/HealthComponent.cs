@@ -86,6 +86,11 @@ public partial class HealthComponent : Node
             CurrentHealth = MaxHealth;
         }
 
+        public void SetCurrentHealth(float value)
+        {
+            CurrentHealth = float.IsFinite(value) ? Math.Clamp(value, 0.0f, MaxHealth) : MaxHealth;
+        }
+
         private static float SanitizeMaxHealth(float value)
         {
             return !float.IsFinite(value) ? 1.0f : MathF.Max(1.0f, value);
@@ -154,6 +159,12 @@ public partial class HealthComponent : Node
     public void ResetHealth()
     {
         _state.ResetHealth();
+        EmitSignal(SignalName.HealthChanged, _state.CurrentHealth, _state.MaxHealth);
+    }
+
+    public void SetCurrentHealth(float value)
+    {
+        _state.SetCurrentHealth(value);
         EmitSignal(SignalName.HealthChanged, _state.CurrentHealth, _state.MaxHealth);
     }
 }

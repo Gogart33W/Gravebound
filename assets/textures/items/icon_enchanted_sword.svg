@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="enchantSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f7fa"/>
+      <stop offset="50%" stop-color="#4dd0e1"/>
+      <stop offset="100%" stop-color="#00838f"/>
+    </linearGradient>
+  </defs>
+  <polygon points="52,8 56,12 24,44 20,40" fill="url(#enchantSteel)" stroke="#e0f7fa" stroke-width="1.5"/>
+  <line x1="22" y1="42" x2="54" y2="10" stroke="#ffffff" stroke-width="1.2" opacity="0.8"/>
+  <polygon points="14,34 30,50 27,53 11,37" fill="#b0bec5" stroke="#455a64" stroke-width="1.5"/>
+  <line x1="19" y1="45" x2="10" y2="54" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="8" cy="56" r="3.5" fill="#4dd0e1" stroke="#006064" stroke-width="1.5"/>
+</svg>

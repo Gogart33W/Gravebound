@@ -54,6 +54,7 @@ public partial class InventoryUI : CanvasLayer
     private ResourceComponent? _resourceComp;
     private InventoryComponent? _inventory;
     private EquipmentComponent? _equipment;
+    private StatsComponent? _stats;
     private double _feedbackTimer;
 
     private Label? _attrHeaderLabel;
@@ -104,7 +105,7 @@ public partial class InventoryUI : CanvasLayer
         {
             if (_hero?.Stats != null && _hero.Stats.TrySpendAttributePoint(attrKey))
             {
-                UpdateAttributesSection();
+                UpdateStatsDisplay();
             }
         };
 
@@ -269,6 +270,7 @@ public partial class InventoryUI : CanvasLayer
         if (_inventory != null && IsInstanceValid(_inventory))
         {
             _inventory.InventoryUpdated -= RefreshUI;
+            _inventory.GoldChanged -= OnHeroGoldChanged;
         }
         if (_equipment != null && IsInstanceValid(_equipment))
         {
@@ -282,6 +284,16 @@ public partial class InventoryUI : CanvasLayer
         {
             _resourceComp.ResourceChanged -= OnHeroResourceChanged;
         }
+        if (_stats != null && IsInstanceValid(_stats))
+        {
+            _stats.StatsChanged -= OnHeroStatsChanged;
+            _stats.XpChanged -= OnHeroXpChanged;
+        }
+        _inventory = null;
+        _equipment = null;
+        _healthComp = null;
+        _resourceComp = null;
+        _stats = null;
     }
 
     private void ConnectToHero()
@@ -302,10 +314,12 @@ public partial class InventoryUI : CanvasLayer
         _equipment = hero.Equipment;
         _healthComp = hero.HealthComp;
         _resourceComp = hero.ResourceComp;
+        _stats = hero.Stats;
 
         if (_inventory != null)
         {
             _inventory.InventoryUpdated += RefreshUI;
+            _inventory.GoldChanged += OnHeroGoldChanged;
         }
         if (_equipment != null)
         {
@@ -319,9 +333,29 @@ public partial class InventoryUI : CanvasLayer
         {
             _resourceComp.ResourceChanged += OnHeroResourceChanged;
         }
+        if (_stats != null)
+        {
+            _stats.StatsChanged += OnHeroStatsChanged;
+            _stats.XpChanged += OnHeroXpChanged;
+        }
 
         BuildInventoryGrid();
         RefreshUI();
+    }
+
+    private void OnHeroGoldChanged(int newGold)
+    {
+        RefreshUI();
+    }
+
+    private void OnHeroStatsChanged()
+    {
+        UpdateStatsDisplay();
+    }
+
+    private void OnHeroXpChanged(int currentXp, int xpToNext, int level)
+    {
+        UpdateStatsDisplay();
     }
 
     private void OnHeroHealthChanged(float current, float max)
@@ -484,7 +518,8 @@ public partial class InventoryUI : CanvasLayer
             _statDamage.Text = $"Attack Power: {atkStr}";
         }
 
-        float armor = _equipment?.GetTotalStatModifier("armor") ?? 0.0f;
+        float armor = _hero.TotalArmor;
+        float gearArmor = _equipment?.GetTotalStatModifier("armor") ?? 0.0f;
         float clampedArmor = Mathf.Max(0.0f, armor);
         float mitigation = clampedArmor > 0.0f ? (clampedArmor / (100.0f + clampedArmor)) * 100.0f : 0.0f;
         if (_statArmor != null)
@@ -502,7 +537,7 @@ public partial class InventoryUI : CanvasLayer
 
         UpdateGearBonusLabel(_bonusAttackLabel, bonusAtk, "Attack Power", "0");
         UpdateGearBonusLabel(_bonusHealthLabel, bonusHealth, "Max Health", "0");
-        UpdateGearBonusLabel(_bonusArmorLabel, armor, "Armor", "0");
+        UpdateGearBonusLabel(_bonusArmorLabel, gearArmor, "Armor", "0");
         UpdateGearBonusLabel(_bonusSpeedLabel, bonusSpeed, "Move Speed", "0.0");
 
         if (_attackRateLabel != null)
@@ -565,6 +600,12 @@ public partial class InventoryUI : CanvasLayer
 
         if (item.Type == ItemType.Consumable)
         {
+            if (item.IsQuestItem)
+            {
+                ShowFeedback("Квестовий предмет не можна використати напряму.", isWarning: true);
+                return;
+            }
+
             float healAmount = 0.0f;
             bool hasHeal = item.StatModifiers != null &&
                            (item.StatModifiers.TryGetValue("heal_amount", out healAmount) ||

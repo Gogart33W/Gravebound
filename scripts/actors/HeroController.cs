@@ -80,6 +80,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private Vector3 _currentTarget;
     private Node3D? _attackTarget;
     private WorldItem? _itemTarget;
+    private Node3D? _interactTarget;
     private float _attackCooldownTimer;
     private float _cooldownQTimer;
     private float _cooldownWTimer;
@@ -101,7 +102,9 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private float _baseMaxMana;
 
     public float BonusAttackPower => _equipmentComponent?.GetTotalStatModifier("attack_power") ?? 0.0f;
-    public float TotalArmor => _equipmentComponent?.GetTotalStatModifier("armor") ?? 0.0f;
+    public float TotalArmor => _statsComponent != null
+        ? _statsComponent.TotalArmor
+        : (_equipmentComponent?.GetTotalStatModifier("armor") ?? 0.0f);
     public float MaxHealth => _healthComponent?.MaxHealth ?? _baseMaxHealth;
     public bool IsDead => _healthComponent?.IsDead ?? false;
 
@@ -134,8 +137,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         if (_equipmentComponent != null)
         {
             _equipmentComponent.EquipmentUpdated += UpdateEquipmentStats;
-            _equipmentComponent.ItemEquipped += (_, _) => Quests.QuestManager.Instance?.AdvanceQuest("quest_first_gear", 1);
-            UpdateEquipmentStats();
+            _equipmentComponent.ItemEquipped += OnEquipmentItemEquipped;
         }
 
         if (_healthComponent != null)
@@ -150,18 +152,44 @@ public partial class HeroController : CharacterBody3D, IDamageable
         // so 3D waypoint/target completion never stalls on Y offset, while horizontal GroundStopDistance=0.15m governs arrival.
         _navAgent.PathDesiredDistance = 0.70f;
         _navAgent.TargetDesiredDistance = 0.55f;
+
+        if (Core.GameManager.Instance != null && Core.GameManager.Instance.HasActiveHeroState)
+        {
+            Core.GameManager.Instance.RestoreHeroState(this);
+        }
+        else
+        {
+            UpdateEquipmentStats();
+        }
+
+        Core.GameManager.Instance?.ApplyPendingSpawn(this);
     }
 
     public override void _ExitTree()
     {
+        if (_statsComponent != null && IsInstanceValid(_statsComponent))
+        {
+            _statsComponent.StatsChanged -= UpdateEquipmentStats;
+            _statsComponent.LevelUp -= OnHeroLevelUp;
+        }
+
         if (_equipmentComponent != null && IsInstanceValid(_equipmentComponent))
         {
             _equipmentComponent.EquipmentUpdated -= UpdateEquipmentStats;
+            _equipmentComponent.ItemEquipped -= OnEquipmentItemEquipped;
         }
 
         if (_healthComponent != null && IsInstanceValid(_healthComponent))
         {
             _healthComponent.Died -= OnHeroDied;
+        }
+    }
+
+    private void OnEquipmentItemEquipped(int slotType, ItemData item)
+    {
+        if (item != null)
+        {
+            Core.EventBus.Instance?.EmitItemEquipped(item.Id);
         }
     }
 
@@ -313,9 +341,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (IsDead || IsModalUiOpen(GetTree()) ||
-            Gravebound.UI.NpcDialogUI.Instance?.IsOpen == true ||
-            Gravebound.UI.QuestJournalUI.Instance?.IsOpen == true)
+        if (IsDead || IsModalUiOpen(GetTree()))
         {
             _isHoldingLmb = false;
             return;
@@ -401,6 +427,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
             _isNavigating = false;
             _attackTarget = null;
             _itemTarget = null;
+            _interactTarget = null;
             _isSingleAttack = false;
             _isDashing = false;
             _castLockTimer = 0.0f;
@@ -482,8 +509,15 @@ public partial class HeroController : CharacterBody3D, IDamageable
             _isNavigating = false;
         }
 
-        // If holding LMB without an enemy or item target, follow cursor on ground (throttled to avoid 60Hz raycast/repath stutter)
-        if (_isHoldingLmb && _attackTarget == null && _itemTarget == null)
+        // Check if interactable target is valid
+        if (_interactTarget != null && (!IsInstanceValid(_interactTarget) || _interactTarget is not World.IInteractable))
+        {
+            _interactTarget = null;
+            _isNavigating = false;
+        }
+
+        // If holding LMB without an enemy, item, or interactable target, follow cursor on ground (throttled)
+        if (_isHoldingLmb && _attackTarget == null && _itemTarget == null && _interactTarget == null)
         {
             _holdRepathTimer -= dt;
             if (_holdRepathTimer <= 0.0f)
@@ -497,7 +531,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
             _holdRepathTimer = 0.0f;
         }
 
-        if (!_isNavigating && _attackTarget == null && _itemTarget == null)
+        if (!_isNavigating && _attackTarget == null && _itemTarget == null && _interactTarget == null)
         {
             SmoothDampHorizontalVelocity(Vector3.Zero, 30.0f, dt);
             ApplyGravity(delta);
@@ -516,8 +550,34 @@ public partial class HeroController : CharacterBody3D, IDamageable
             _currentTarget = _itemTarget.GlobalPosition;
             UpdateChaseNavTarget(_currentTarget, dt);
         }
+        else if (_interactTarget != null)
+        {
+            _currentTarget = _interactTarget.GlobalPosition;
+            UpdateChaseNavTarget(_currentTarget, dt);
+        }
 
         float horizontalDistance = new Vector2(GlobalPosition.X - _currentTarget.X, GlobalPosition.Z - _currentTarget.Z).Length();
+
+        // Check if close enough to interactable target
+        if (_interactTarget is World.IInteractable activeInteractable && horizontalDistance <= activeInteractable.InteractRange)
+        {
+            _isNavigating = false;
+            _isHoldingLmb = false;
+            Velocity = new Vector3(0.0f, Velocity.Y, 0.0f);
+
+            Vector3 toTarget = _interactTarget.GlobalPosition - GlobalPosition;
+            toTarget.Y = 0.0f;
+            if (toTarget.LengthSquared() > 0.001f)
+            {
+                Rotation = new Vector3(Rotation.X, Mathf.Atan2(toTarget.X, toTarget.Z), Rotation.Z);
+            }
+
+            _interactTarget = null;
+            activeInteractable.Interact(this);
+            ApplyGravity(delta);
+            MoveAndSlide();
+            return;
+        }
 
         // Check if close enough to pick up item target (within 1.5m)
         if (_itemTarget != null && horizontalDistance <= 1.5f)
@@ -535,6 +595,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
                         var pickedItem = _itemTarget.Collect();
                         if (pickedItem != null)
                         {
+                            Core.EventBus.Instance?.EmitItemPickedUp(pickedItem.Id);
                             GD.Print($"Picked up {pickedItem.ItemName}");
                         }
                     }
@@ -548,6 +609,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
                     var pickedItem = _itemTarget.Collect();
                     if (pickedItem != null)
                     {
+                        Core.EventBus.Instance?.EmitItemPickedUp(pickedItem.Id);
                         GD.Print($"Picked up {pickedItem.ItemName}");
                     }
                 }
@@ -613,7 +675,11 @@ public partial class HeroController : CharacterBody3D, IDamageable
         // Normal movement arrival check
         float stopDistance = _attackTarget != null
             ? AttackRange
-            : (_itemTarget != null ? 1.5f : MovementHysteresis.GroundStopDistance);
+            : (_itemTarget != null
+                ? 1.5f
+                : (_interactTarget is World.IInteractable stopInteractable
+                    ? stopInteractable.InteractRange
+                    : MovementHysteresis.GroundStopDistance));
         if (horizontalDistance <= stopDistance)
         {
             _isNavigating = false;
@@ -628,7 +694,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         {
             Vector3 finalPos = _navAgent.GetFinalPosition();
             float finalToTarget = new Vector2(finalPos.X - _currentTarget.X, finalPos.Z - _currentTarget.Z).Length();
-            bool isTargetChase = _attackTarget != null || _itemTarget != null;
+            bool isTargetChase = _attackTarget != null || _itemTarget != null || _interactTarget != null;
             bool unreachableGround = !isTargetChase && finalToTarget > 0.35f;
             if (unreachableGround || (isTargetChase && horizontalDistance > stopDistance + 0.5f))
             {
@@ -637,6 +703,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
                 {
                     _attackTarget = null;
                     _itemTarget = null;
+                    _interactTarget = null;
                     _isSingleAttack = false;
                 }
                 SmoothDampHorizontalVelocity(Vector3.Zero, 32.0f, dt);
@@ -774,6 +841,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
         _attackTarget = null;
         _itemTarget = null;
+        _interactTarget = null;
         _isSingleAttack = false;
         _isNavigating = false;
 
@@ -835,7 +903,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         {
             var colliderObj = result["collider"].AsGodotObject();
 
-            // Check if clicked an item / WorldItem (walk parent chain)
+            // 1. Check if clicked an item / WorldItem (walk parent chain)
             WorldItem? worldItem = FindWorldItem(colliderObj);
             if (worldItem != null && IsInstanceValid(worldItem) && worldItem.Item != null)
             {
@@ -844,7 +912,19 @@ public partial class HeroController : CharacterBody3D, IDamageable
                 return;
             }
 
-            // Check if clicked an enemy / IDamageable (walk parent chain to resolve actual Node3D implementing IDamageable)
+            // 2. Check if clicked an IInteractable (NPC, ZonePortal, StashChest, Obelisk, etc.)
+            if (isClick)
+            {
+                World.IInteractable? interactable = FindInteractableTarget(colliderObj, out Node3D? interactNode);
+                if (interactable != null && interactNode != null && IsInstanceValid(interactNode))
+                {
+                    TargetInteractable(interactNode);
+                    GD.Print($"[HeroController] Targeted interactable: {interactNode.Name}");
+                    return;
+                }
+            }
+
+            // 3. Check if clicked an enemy / IDamageable (walk parent chain to resolve actual Node3D implementing IDamageable)
             IDamageable? damageable = FindDamageableTarget(colliderObj, out Node3D? targetNode3D);
             if (damageable != null && targetNode3D != null && targetNode3D != this)
             {
@@ -866,7 +946,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
                 }
             }
 
-            // Clicked on ground or obstacle
+            // 4. Clicked on ground or obstacle
             MoveToWithRepath(hitPosVariant.AsVector3(), isHoldRepath: !isClick);
         }
     }
@@ -882,6 +962,23 @@ public partial class HeroController : CharacterBody3D, IDamageable
             }
             current = current.GetParent();
         }
+        return null;
+    }
+
+    private static World.IInteractable? FindInteractableTarget(GodotObject? obj, out Node3D? targetNode)
+    {
+        Node? current = obj as Node;
+        for (int i = 0; i < 8 && current != null; i++)
+        {
+            if (current is World.IInteractable interactable && current is Node3D node3D)
+            {
+                targetNode = node3D;
+                return interactable;
+            }
+            current = current.GetParent();
+        }
+
+        targetNode = null;
         return null;
     }
 
@@ -902,6 +999,35 @@ public partial class HeroController : CharacterBody3D, IDamageable
         return null;
     }
 
+    public void TargetInteractable(Node3D target)
+    {
+        if (_castLockTimer > 0.0f || IsDead || !IsInstanceValid(target) || target is not World.IInteractable interactable)
+        {
+            return;
+        }
+
+        _attackTarget = null;
+        _itemTarget = null;
+        _isSingleAttack = false;
+        _interactTarget = target;
+        _currentTarget = target.GlobalPosition;
+
+        float dist = new Vector2(GlobalPosition.X - _currentTarget.X, GlobalPosition.Z - _currentTarget.Z).Length();
+        if (dist <= interactable.InteractRange)
+        {
+            _isNavigating = false;
+            _isHoldingLmb = false;
+            _interactTarget = null;
+            interactable.Interact(this);
+            return;
+        }
+
+        _navAgent.TargetPosition = _currentTarget;
+        _chaseRepathTimer = 0.06f;
+        _isNavigating = true;
+        _animator?.StopOneShot();
+    }
+
     public void TargetItem(WorldItem item)
     {
         if (_castLockTimer > 0.0f || IsDead)
@@ -910,6 +1036,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         }
 
         _attackTarget = null;
+        _interactTarget = null;
         _isSingleAttack = false;
         _itemTarget = item;
         _currentTarget = item.GlobalPosition;
@@ -928,6 +1055,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
         bool switchingTarget = _attackTarget != target;
         _itemTarget = null;
+        _interactTarget = null;
         _attackTarget = target;
         _isSingleAttack = isSingleAttack;
         _currentTarget = target.GlobalPosition;
@@ -969,6 +1097,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
             {
                 _attackTarget = null;
                 _itemTarget = null;
+                _interactTarget = null;
                 _isSingleAttack = false;
                 _isNavigating = false;
             }
@@ -977,6 +1106,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
         _attackTarget = null;
         _itemTarget = null;
+        _interactTarget = null;
         _isSingleAttack = false;
         _currentTarget = destination;
         if (!_isNavigating || _navAgent.TargetPosition.DistanceSquaredTo(destination) > MovementHysteresis.NavTargetUpdateThresholdSq)
@@ -1011,6 +1141,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _isNavigating = false;
         _attackTarget = null;
         _itemTarget = null;
+        _interactTarget = null;
         _isSingleAttack = false;
         _isDashing = false;
         _dashTimeRemaining = 0.0f;
@@ -1022,6 +1153,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         }
         _animator?.PlayOneShot(HeroAnimator.ClipHelper.DefaultDeathAnim, 0.12);
         Velocity = new Vector3(0.0f, Velocity.Y, 0.0f);
+        Core.EventBus.Instance?.EmitPlayerDied();
         GD.Print("[HeroController] Hero has died.");
     }
 
@@ -1033,6 +1165,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _isNavigating = false;
         _attackTarget = null;
         _itemTarget = null;
+        _interactTarget = null;
         _isSingleAttack = false;
         _isDashing = false;
         _dashTimeRemaining = 0.0f;

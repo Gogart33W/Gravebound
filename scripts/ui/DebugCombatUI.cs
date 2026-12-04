@@ -23,6 +23,8 @@ public partial class DebugCombatUI : CanvasLayer
     private Label _speedLabel = null!;
 
     private Button _inventoryButton = null!;
+    private Button _journalButton = null!;
+    private Button _mapButton = null!;
     private Button _menuButton = null!;
     private Button _skillQBtn = null!;
     private Button _skillWBtn = null!;
@@ -41,18 +43,25 @@ public partial class DebugCombatUI : CanvasLayer
 
     // Pause Overlay
     private Control _pauseOverlay = null!;
+    private Label _pauseSubtitle = null!;
     private Button _resumeButton = null!;
+    private Button _saveButton = null!;
     private Button _quitButton = null!;
     private CheckButton _fullscreenCheck = null!;
     private CheckButton _labelsCheck = null!;
+    private HSlider? _masterSlider;
+    private HSlider? _musicSlider;
+    private HSlider? _sfxSlider;
 
     private HeroController? _hero;
     private HealthComponent? _heroHealth;
     private ResourceComponent? _heroResource;
     private EquipmentComponent? _heroEquipment;
+    private StatsComponent? _heroStats;
     private Node3D? _currentTarget;
     private HealthComponent? _targetHealth;
     private double _targetVisibleTimer;
+    private double _saveBtnTimer;
 
     private bool? _cachedLootLabelsVisible;
     private SkillButtonCache _skillQCache;
@@ -97,10 +106,15 @@ public partial class DebugCombatUI : CanvasLayer
         _pauseOverlay.AddToGroup("ModalUI");
         _pauseOverlay.Visible = false;
 
+        _pauseSubtitle = _pauseOverlay.GetNode<Label>("CenterContainer/PausePanel/VBox/PauseSubtitle");
         _resumeButton = GetNode<Button>("%ResumeButton");
         _quitButton = GetNode<Button>("%QuitButton");
         _fullscreenCheck = GetNode<CheckButton>("%FullscreenCheck");
         _labelsCheck = GetNode<CheckButton>("%LabelsCheck");
+
+        BuildAdditionalHudAndPauseControls();
+        EnsureSharedModalUIs();
+        UpdatePauseSubtitle();
 
         _inventoryButton.Pressed += OnInventoryButtonPressed;
         _menuButton.Pressed += OnMenuButtonPressed;
@@ -118,19 +132,145 @@ public partial class DebugCombatUI : CanvasLayer
         CallDeferred(nameof(InitHeroConnections));
     }
 
+    private void BuildAdditionalHudAndPauseControls()
+    {
+        var topRightBar = GetNodeOrNull<HBoxContainer>("Control/TopRightBar");
+        if (topRightBar != null)
+        {
+            _journalButton = new Button
+            {
+                Name = "JournalButton",
+                Text = "Journal [L]",
+                CustomMinimumSize = new Vector2(104, 34),
+                FocusMode = Control.FocusModeEnum.None
+            };
+            _journalButton.Pressed += OnJournalButtonPressed;
+            topRightBar.AddChild(_journalButton);
+            topRightBar.MoveChild(_journalButton, 0);
+
+            _mapButton = new Button
+            {
+                Name = "MapButton",
+                Text = "Map [M]",
+                CustomMinimumSize = new Vector2(92, 34),
+                FocusMode = Control.FocusModeEnum.None
+            };
+            _mapButton.Pressed += OnMapButtonPressed;
+            topRightBar.AddChild(_mapButton);
+            topRightBar.MoveChild(_mapButton, 1);
+        }
+
+        var pauseVBox = _pauseOverlay.GetNodeOrNull<VBoxContainer>("CenterContainer/PausePanel/VBox");
+        if (pauseVBox != null)
+        {
+            _saveButton = new Button
+            {
+                Name = "SaveGameButton",
+                Text = "Save Game",
+                CustomMinimumSize = new Vector2(0, 36)
+            };
+            _saveButton.Pressed += OnSaveButtonPressed;
+            pauseVBox.AddChild(_saveButton);
+            int resumeIdx = _resumeButton.GetIndex();
+            pauseVBox.MoveChild(_saveButton, resumeIdx + 1);
+        }
+
+        var settingsVBox = _pauseOverlay.GetNodeOrNull<VBoxContainer>("CenterContainer/PausePanel/VBox/SettingsCard/VBox");
+        if (settingsVBox != null)
+        {
+            var audio = Core.AudioManager.Instance;
+            _masterSlider = AddVolumeSliderRow(settingsVBox, "Master Vol", audio?.MasterVolume ?? 0.85f, OnMasterVolumeChanged);
+            _musicSlider = AddVolumeSliderRow(settingsVBox, "Music Vol", audio?.MusicVolume ?? 0.70f, OnMusicVolumeChanged);
+            _sfxSlider = AddVolumeSliderRow(settingsVBox, "SFX Vol", audio?.SfxVolume ?? 0.85f, OnSfxVolumeChanged);
+        }
+    }
+
+    private static HSlider AddVolumeSliderRow(VBoxContainer parent, string labelText, float initialValue, Range.ValueChangedEventHandler handler)
+    {
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 10);
+
+        var lbl = new Label
+        {
+            Text = labelText,
+            CustomMinimumSize = new Vector2(90, 0)
+        };
+        lbl.AddThemeFontSizeOverride("font_size", 12);
+        row.AddChild(lbl);
+
+        var slider = new HSlider
+        {
+            MinValue = 0.0,
+            MaxValue = 1.0,
+            Step = 0.05,
+            Value = initialValue,
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
+        };
+        slider.ValueChanged += handler;
+        row.AddChild(slider);
+
+        parent.AddChild(row);
+        return slider;
+    }
+
+    private void EnsureSharedModalUIs()
+    {
+        if (QuestJournalUI.Instance == null)
+        {
+            var journal = new QuestJournalUI { Name = "QuestJournalUI" };
+            AddChild(journal);
+        }
+        if (WorldMapUI.Instance == null)
+        {
+            var map = new WorldMapUI { Name = "WorldMapUI" };
+            AddChild(map);
+        }
+        if (NpcDialogUI.Instance == null)
+        {
+            var dialog = new NpcDialogUI { Name = "NpcDialogUI" };
+            AddChild(dialog);
+        }
+        if (StashUI.Instance == null)
+        {
+            var stash = new StashUI { Name = "StashUI" };
+            AddChild(stash);
+        }
+    }
+
+    private void UpdatePauseSubtitle()
+    {
+        if (_pauseSubtitle == null) return;
+        string zoneName = "Training Arena";
+        if (GetTree().CurrentScene is World.TestArena arena)
+        {
+            zoneName = arena.GetEffectiveZoneDisplayName();
+        }
+        else if (!string.IsNullOrEmpty(Core.GameManager.Instance?.CurrentZoneId))
+        {
+            zoneName = Core.GameManager.Instance.CurrentZoneId;
+        }
+        _pauseSubtitle.Text = $"Gravebound — {zoneName}";
+    }
+
     public override void _ExitTree()
     {
         DisconnectHeroConnections();
 
         if (_inventoryButton != null) _inventoryButton.Pressed -= OnInventoryButtonPressed;
+        if (_journalButton != null) _journalButton.Pressed -= OnJournalButtonPressed;
+        if (_mapButton != null) _mapButton.Pressed -= OnMapButtonPressed;
         if (_menuButton != null) _menuButton.Pressed -= OnMenuButtonPressed;
         if (_skillQBtn != null) _skillQBtn.Pressed -= OnSkillQButtonPressed;
         if (_skillWBtn != null) _skillWBtn.Pressed -= OnSkillWButtonPressed;
         if (_lootToggleBtn != null) _lootToggleBtn.Pressed -= OnLootToggleButtonPressed;
         if (_resumeButton != null) _resumeButton.Pressed -= OnResumeButtonPressed;
+        if (_saveButton != null) _saveButton.Pressed -= OnSaveButtonPressed;
         if (_quitButton != null) _quitButton.Pressed -= OnQuitButtonPressed;
         if (_fullscreenCheck != null) _fullscreenCheck.Toggled -= OnFullscreenToggled;
         if (_labelsCheck != null) _labelsCheck.Toggled -= OnLabelsToggled;
+        if (_masterSlider != null) _masterSlider.ValueChanged -= OnMasterVolumeChanged;
+        if (_musicSlider != null) _musicSlider.ValueChanged -= OnMusicVolumeChanged;
+        if (_sfxSlider != null) _sfxSlider.ValueChanged -= OnSfxVolumeChanged;
 
         SceneTree? tree = GetTree();
         if (tree != null && _pauseOverlay != null && _pauseOverlay.Visible)
@@ -170,9 +310,16 @@ public partial class DebugCombatUI : CanvasLayer
         {
             _heroEquipment.EquipmentUpdated -= UpdateHeroStatsDisplay;
         }
+        if (_heroStats != null && IsInstanceValid(_heroStats))
+        {
+            _heroStats.StatsChanged -= UpdateHeroStatsDisplay;
+            _heroStats.XpChanged -= OnHeroXpChanged;
+        }
+        _hero = null;
         _heroHealth = null;
         _heroResource = null;
         _heroEquipment = null;
+        _heroStats = null;
     }
 
     private void InitHeroConnections()
@@ -206,12 +353,19 @@ public partial class DebugCombatUI : CanvasLayer
         {
             _heroEquipment.EquipmentUpdated += UpdateHeroStatsDisplay;
         }
-        if (_hero.Stats != null)
+
+        _heroStats = _hero.Stats;
+        if (_heroStats != null)
         {
-            _hero.Stats.StatsChanged += UpdateHeroStatsDisplay;
-            _hero.Stats.XpChanged += (_, _, _) => UpdateHeroStatsDisplay();
+            _heroStats.StatsChanged += UpdateHeroStatsDisplay;
+            _heroStats.XpChanged += OnHeroXpChanged;
         }
 
+        UpdateHeroStatsDisplay();
+    }
+
+    private void OnHeroXpChanged(int currentXp, int xpToNext, int level)
+    {
         UpdateHeroStatsDisplay();
     }
 
@@ -238,7 +392,7 @@ public partial class DebugCombatUI : CanvasLayer
     {
         foreach (Node node in GetTree().GetNodesInGroup("ModalUI"))
         {
-            if (node != _pauseOverlay && node is CanvasItem ci && ci.Visible)
+            if (node != _pauseOverlay && node is CanvasItem ci && ci.IsVisibleInTree())
             {
                 return true;
             }
@@ -253,11 +407,24 @@ public partial class DebugCombatUI : CanvasLayer
 
         if (paused)
         {
+            UpdatePauseSubtitle();
             var mode = DisplayServer.WindowGetMode();
             bool isFs = mode == DisplayServer.WindowMode.Fullscreen ||
                         mode == DisplayServer.WindowMode.ExclusiveFullscreen;
             _fullscreenCheck.SetPressedNoSignal(isFs);
             _labelsCheck.SetPressedNoSignal(WorldItem.LabelsVisible);
+
+            var audio = Core.AudioManager.Instance;
+            if (audio != null)
+            {
+                if (_masterSlider != null) _masterSlider.SetValueNoSignal(audio.MasterVolume);
+                if (_musicSlider != null) _musicSlider.SetValueNoSignal(audio.MusicVolume);
+                if (_sfxSlider != null) _sfxSlider.SetValueNoSignal(audio.SfxVolume);
+            }
+            if (_saveButton != null)
+            {
+                _saveButton.Text = "Save Game";
+            }
         }
     }
 
@@ -270,6 +437,46 @@ public partial class DebugCombatUI : CanvasLayer
 
         var invUi = GetTree().Root.FindChild("InventoryUI", true, false) as InventoryUI;
         invUi?.Toggle();
+    }
+
+    private void OnJournalButtonPressed()
+    {
+        if (GetTree().Paused) return;
+        QuestJournalUI.Instance?.Toggle();
+    }
+
+    private void OnMapButtonPressed()
+    {
+        if (GetTree().Paused) return;
+        WorldMapUI.Instance?.Toggle();
+    }
+
+    private void OnSaveButtonPressed()
+    {
+        bool ok = Core.SaveSystem.Instance?.SaveGame() == true;
+        if (_saveButton != null)
+        {
+            _saveButton.Text = ok ? "Game Saved! ✓" : "Save Failed";
+            _saveBtnTimer = 2.0;
+        }
+    }
+
+    private static void OnMasterVolumeChanged(double val)
+    {
+        if (Core.AudioManager.Instance != null)
+            Core.AudioManager.Instance.MasterVolume = (float)val;
+    }
+
+    private static void OnMusicVolumeChanged(double val)
+    {
+        if (Core.AudioManager.Instance != null)
+            Core.AudioManager.Instance.MusicVolume = (float)val;
+    }
+
+    private static void OnSfxVolumeChanged(double val)
+    {
+        if (Core.AudioManager.Instance != null)
+            Core.AudioManager.Instance.SfxVolume = (float)val;
     }
 
     private void OnMenuButtonPressed()
@@ -367,8 +574,7 @@ public partial class DebugCombatUI : CanvasLayer
 
         if (_armorLabel != null)
         {
-            float armor = _hero.Equipment?.GetTotalStatModifier("armor") ?? 0.0f;
-            _armorLabel.Text = $"ARM: {armor:0}";
+            _armorLabel.Text = $"ARM: {_hero.TotalArmor:0}";
         }
 
         if (_speedLabel != null)
@@ -409,6 +615,15 @@ public partial class DebugCombatUI : CanvasLayer
 
     public override void _Process(double delta)
     {
+        if (_saveBtnTimer > 0.0)
+        {
+            _saveBtnTimer -= delta;
+            if (_saveBtnTimer <= 0.0 && _saveButton != null)
+            {
+                _saveButton.Text = "Save Game";
+            }
+        }
+
         if (GetTree().Paused)
         {
             return;

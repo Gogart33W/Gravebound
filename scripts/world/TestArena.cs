@@ -4,6 +4,9 @@ namespace Gravebound.World;
 
 public partial class TestArena : Node3D
 {
+    [Export] public string ZoneId { get; set; } = "";
+    [Export] public string ZoneDisplayName { get; set; } = "";
+
     private const string CleaveVfxPath = "res://scenes/vfx/CleaveSlashVFX.tscn";
     private const string DashVfxPath = "res://scenes/vfx/DashTrailVFX.tscn";
     private const string HitImpactVfxPath = "res://scenes/vfx/HitImpactVFX.tscn";
@@ -17,6 +20,32 @@ public partial class TestArena : Node3D
 
     private Node3D? _prewarmRoot;
     private int _prewarmFramesRemaining;
+
+    public string GetEffectiveZoneId()
+    {
+        if (!string.IsNullOrEmpty(ZoneId)) return ZoneId;
+        string path = SceneFilePath ?? "";
+        if (path.EndsWith("HubOakhaven.tscn")) return "hub_oakhaven";
+        if (path.EndsWith("TestArena.tscn")) return "test_arena";
+        if (path.EndsWith("Ashgraves.tscn")) return "ashgraves";
+        if (path.EndsWith("LostCatacombs.tscn")) return "lost_catacombs";
+        if (path.EndsWith("ObsidianNecropolis.tscn")) return "obsidian_necropolis";
+        return Name.ToString().ToLowerInvariant();
+    }
+
+    public string GetEffectiveZoneDisplayName()
+    {
+        if (!string.IsNullOrEmpty(ZoneDisplayName)) return ZoneDisplayName;
+        return GetEffectiveZoneId() switch
+        {
+            "hub_oakhaven" => "Oakhaven Bastion",
+            "test_arena" => "Training Arena",
+            "ashgraves" => "The Ashgraves",
+            "lost_catacombs" => "The Lost Catacombs",
+            "obsidian_necropolis" => "The Obsidian Necropolis",
+            _ => Name.ToString()
+        };
+    }
 
     public override void _Ready()
     {
@@ -49,6 +78,14 @@ public partial class TestArena : Node3D
         }
 
         PrewarmResources();
+        CallDeferred(nameof(NotifyZoneEntered));
+    }
+
+    private void NotifyZoneEntered()
+    {
+        string zoneId = GetEffectiveZoneId();
+        Core.EventBus.Instance?.EmitZoneEntered(zoneId);
+        Core.AudioManager.Instance?.PlayMusic($"mus_{zoneId}");
     }
 
     public override void _Process(double delta)

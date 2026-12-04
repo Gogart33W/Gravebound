@@ -16,4 +16,5 @@ GroundVisual = ExtResource("2_visual")
 StatModifiers = {
 "heal_amount": 50.0
 }
+GoldValue = 25
 Description = "A crimson vial brewed from bitter cave moss that closes shallow wounds."

@@ -1,13 +1,18 @@
 using Godot;
 using Gravebound.Actors;
+using Gravebound.Core;
 
 namespace Gravebound.World;
 
 [GlobalClass]
-public partial class ZonePortal : Area3D
+public partial class ZonePortal : Area3D, IInteractable
 {
     [Export(PropertyHint.File, "*.tscn")] public string TargetScenePath { get; set; } = "";
     [Export] public string PortalName { get; set; } = "Портал";
+    [Export] public string TargetSpawnMarker { get; set; } = "";
+    [Export] public float InteractRange { get; set; } = 2.6f;
+
+    public string InteractPrompt => $"✦ {PortalName} ✦";
 
     private Label3D? _label;
     private bool _playerInRange;
@@ -18,21 +23,27 @@ public partial class ZonePortal : Area3D
         CollisionLayer = 8;
         CollisionMask = 2;
 
-        if (!InputMap.HasAction("interact"))
+        if (!InputMap.HasAction("interact_alt"))
         {
-            InputMap.AddAction("interact");
-            InputMap.ActionAddEvent("interact", new InputEventKey { Keycode = Key.E, PhysicalKeycode = Key.E });
+            InputMap.AddAction("interact_alt");
+            InputMap.ActionAddEvent("interact_alt", new InputEventKey { Keycode = Key.F, PhysicalKeycode = Key.F });
         }
 
         _label = GetNodeOrNull<Label3D>("Label3D");
         if (_label != null)
         {
-            _label.Text = $"✦ {PortalName} ✦\n[E: Перейти]";
+            _label.Text = $"✦ {PortalName} ✦\n[ЛКМ / F: Перейти]";
             _label.Modulate = new Color(0.45f, 0.85f, 1.0f);
         }
 
         BodyEntered += OnBodyEntered;
         BodyExited += OnBodyExited;
+    }
+
+    public override void _ExitTree()
+    {
+        BodyEntered -= OnBodyEntered;
+        BodyExited -= OnBodyExited;
     }
 
     private void OnBodyEntered(Node3D body)
@@ -55,17 +66,36 @@ public partial class ZonePortal : Area3D
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (_playerInRange && !_transitioning && @event.IsActionPressed("interact"))
+        if (HeroController.IsModalUiOpen(GetTree()))
         {
-            ActivatePortal();
+            return;
+        }
+
+        if (_playerInRange && !_transitioning && @event.IsActionPressed("interact_alt"))
+        {
+            var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+            ActivatePortal(hero);
             GetViewport().SetInputAsHandled();
         }
     }
 
-    public void ActivatePortal()
+    public void Interact(HeroController hero)
+    {
+        ActivatePortal(hero);
+    }
+
+    public void ActivatePortal(HeroController? hero = null)
     {
         if (_transitioning || string.IsNullOrEmpty(TargetScenePath)) return;
         _transitioning = true;
-        GetTree().ChangeSceneToFile(TargetScenePath);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.TransitionToZone(TargetScenePath, TargetSpawnMarker, hero);
+        }
+        else
+        {
+            GetTree().ChangeSceneToFile(TargetScenePath);
+        }
     }
 }

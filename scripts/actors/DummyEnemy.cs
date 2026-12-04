@@ -51,6 +51,8 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
     [Export] public bool ResetsOnDeath { get; set; } = true;
     [Export] public float ResetDelay { get; set; } = 1.0f;
+    [Export] public string EnemyTypeId { get; set; } = "skeleton_warrior";
+    [Export] public bool IsBoss { get; set; } = false;
     [Export] public LootTable? DropTable { get; set; }
     [Export] public PackedScene? WorldItemScene { get; set; }
 
@@ -702,7 +704,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
                 var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
                 hero?.Stats?.AddXp(35);
             }
-            Quests.QuestManager.Instance?.AdvanceQuest("quest_ashgraves_clear", 1);
+            Core.EventBus.Instance?.EmitEnemyKilled(EnemyTypeId, IsBoss);
         }
 
         if (ResetsOnDeath)
