@@ -1,4 +1,6 @@
 using Godot;
+using Gravebound.Actors;
+using Gravebound.Combat;
 
 namespace Gravebound.Core;
 
@@ -21,7 +23,14 @@ public partial class IsoCamera : Node3D
 
     public override void _Ready()
     {
+        // IsoCamera smoothly tracks Target.GetGlobalTransformInterpolated() in _Process.
+        // Disabling physics interpolation on the camera rig avoids double-interpolation stutter.
+        PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
+
         _camera = GetNodeOrNull<Camera3D>("Camera3D");
+        float minZoom = Mathf.Min(MinZoom, MaxZoom);
+        float maxZoom = Mathf.Max(MinZoom, MaxZoom);
+        Distance = Mathf.Clamp(Distance, minZoom, maxZoom);
         _targetDistance = Distance;
 
         if (Target == null)
@@ -29,7 +38,7 @@ public partial class IsoCamera : Node3D
             Target = GetTree().GetFirstNodeInGroup("Hero") as Node3D;
         }
 
-        if (Target != null)
+        if (Target != null && IsInstanceValid(Target))
         {
             GlobalPosition = GetTargetPosition();
         }
@@ -39,15 +48,25 @@ public partial class IsoCamera : Node3D
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (HeroController.IsModalUiOpen(GetTree()))
+        {
+            return;
+        }
+
         if (@event is InputEventMouseButton mouseButton && mouseButton.Pressed)
         {
+            float minZoom = Mathf.Min(MinZoom, MaxZoom);
+            float maxZoom = Mathf.Max(MinZoom, MaxZoom);
+
             if (mouseButton.ButtonIndex == MouseButton.WheelUp)
             {
-                _targetDistance = Mathf.Clamp(_targetDistance - ZoomSpeed, MinZoom, MaxZoom);
+                _targetDistance = Mathf.Clamp(_targetDistance - ZoomSpeed, minZoom, maxZoom);
+                GetViewport().SetInputAsHandled();
             }
             else if (mouseButton.ButtonIndex == MouseButton.WheelDown)
             {
-                _targetDistance = Mathf.Clamp(_targetDistance + ZoomSpeed, MinZoom, MaxZoom);
+                _targetDistance = Mathf.Clamp(_targetDistance + ZoomSpeed, minZoom, maxZoom);
+                GetViewport().SetInputAsHandled();
             }
         }
     }
@@ -55,29 +74,44 @@ public partial class IsoCamera : Node3D
     public override void _Process(double delta)
     {
         float dt = (float)delta;
-        float zoomAlpha = 1.0f - Mathf.Exp(-14.0f * dt);
-        Distance = Mathf.Lerp(Distance, _targetDistance, zoomAlpha);
-        ApplyOrientation();
+
+        if (!Mathf.IsEqualApprox(Distance, _targetDistance))
+        {
+            float zoomAlpha = 1.0f - Mathf.Exp(-14.0f * dt);
+            Distance = Mathf.Lerp(Distance, _targetDistance, zoomAlpha);
+            if (Mathf.Abs(Distance - _targetDistance) < 0.0005f)
+            {
+                Distance = _targetDistance;
+            }
+            ApplyOrientation();
+        }
 
         if (Target != null && IsInstanceValid(Target))
         {
-            float followAlpha = 1.0f - Mathf.Exp(-FollowSpeed * dt);
-            GlobalPosition = GlobalPosition.Lerp(GetTargetPosition(), followAlpha);
+            Vector3 desiredPosition = GetTargetPosition();
+            if (GlobalPosition.DistanceSquaredTo(desiredPosition) > 0.000001f)
+            {
+                float followAlpha = 1.0f - Mathf.Exp(-FollowSpeed * dt);
+                GlobalPosition = GlobalPosition.Lerp(desiredPosition, followAlpha);
+            }
         }
     }
 
     private Vector3 GetTargetPosition()
     {
-        if (Target == null) return GlobalPosition;
+        if (Target == null || !IsInstanceValid(Target))
+        {
+            return GlobalPosition;
+        }
 
-        float zoomFactor = Mathf.Clamp((Distance - MinZoom) / (MaxZoom - MinZoom), 0.0f, 1.0f);
+        float zoomFactor = CombatMath.ComputeZoomFactor(Distance, MinZoom, MaxZoom);
         float currentTargetHeight = Mathf.Lerp(MinTargetHeight, MaxTargetHeight, zoomFactor);
         return Target.GetGlobalTransformInterpolated().Origin + new Vector3(0.0f, currentTargetHeight, 0.0f);
     }
 
     private void ApplyOrientation()
     {
-        float zoomFactor = Mathf.Clamp((Distance - MinZoom) / (MaxZoom - MinZoom), 0.0f, 1.0f);
+        float zoomFactor = CombatMath.ComputeZoomFactor(Distance, MinZoom, MaxZoom);
         float currentPitch = Mathf.Lerp(MinPitchDegrees, MaxPitchDegrees, zoomFactor);
 
         RotationDegrees = new Vector3(-currentPitch, YawDegrees, 0.0f);

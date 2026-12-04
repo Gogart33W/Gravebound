@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Godot;
 using Gravebound.Combat;
 using Gravebound.Items;
@@ -6,6 +8,47 @@ namespace Gravebound.Actors;
 
 public partial class DummyEnemy : CharacterBody3D, IDamageable
 {
+    private const string ArmorShaderPath = "res://scenes/items/visuals/armor_metal_variant.gdshader";
+    private const string HitFlashShaderPath = "res://assets/shaders/hit_flash_overlay.gdshader";
+    private const string HitImpactVfxPath = "res://scenes/vfx/HitImpactVFX.tscn";
+    private const string EnemyDeathVfxPath = "res://scenes/vfx/EnemyDeathVFX.tscn";
+    private const string AnimationsGltfPath = "res://assets/models/hero/hero_animations.glb";
+    private const string LocomotionFbxPath = "res://assets/models/hero/hero_locomotion.fbx";
+
+    private const string IdleClip = "Zombie_Idle";
+    private const string HitClip = "Hit_Chest";
+    private const double HitFlashDuration = 0.20;
+
+    private static readonly string[] UndeadArmorPartPaths =
+    {
+        "res://assets/models/equipment/modular_outfits/Male_Ranger_Body.gltf",
+        "res://assets/models/equipment/modular_outfits/Male_Ranger_Acc_Pauldron.gltf",
+        "res://assets/models/equipment/modular_outfits/Male_Ranger_Arms.gltf",
+        "res://assets/models/equipment/modular_outfits/Male_Ranger_Arms_Bracer.gltf",
+        "res://assets/models/equipment/modular_outfits/Male_Ranger_Legs.gltf",
+        "res://assets/models/equipment/modular_outfits/Male_Ranger_Feet_Boots.gltf",
+    };
+
+    private sealed class UndeadArmorTemplate
+    {
+        public string Name = string.Empty;
+        public bool IsCloth;
+        public Mesh Mesh = null!;
+        public Skin Skin = null!;
+        public Material? MaterialOverride;
+        public Material?[] SurfaceOverrides = Array.Empty<Material?>();
+    }
+
+    private static PackedScene? _hitImpactVfxScene;
+    private static PackedScene? _enemyDeathVfxScene;
+    private static Shader? _hitFlashShader;
+    private static ArrayMesh? _cachedBodySubsetMesh;
+    private static StandardMaterial3D? _cachedEyesMat;
+    private static StandardMaterial3D? _cachedHelmetDomeMat;
+    private static StandardMaterial3D? _cachedHelmetTrimMat;
+    private static List<UndeadArmorTemplate>? _cachedArmorTemplates;
+    private static Dictionary<StringName, Animation>? _cachedEnemyAnims;
+
     [Export] public bool ResetsOnDeath { get; set; } = true;
     [Export] public float ResetDelay { get; set; } = 1.0f;
     [Export] public LootTable? DropTable { get; set; }
@@ -14,9 +57,10 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     public bool IsDead => _health?.IsDead ?? false;
 
     private HealthComponent _health = null!;
-    private MeshInstance3D? _mesh;
-    private StandardMaterial3D? _originalMaterial;
-    private StandardMaterial3D? _hitMaterial;
+    private AnimationPlayer? _animPlayer;
+    private Skeleton3D? _skeleton;
+    private readonly List<MeshInstance3D> _visualMeshes = new();
+    private ShaderMaterial? _hitOverlayMat;
     private double _hitFlashTimer;
 
     public override void _Ready()
@@ -30,28 +74,21 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             DropTable = GD.Load<LootTable>("res://data/loot/dummy_loot_table.tres");
         }
 
-        _mesh = GetNodeOrNull<MeshInstance3D>("MeshInstance3D");
-        if (_mesh != null)
+        SetupHitFlashMaterial();
+        SetupEnemyVisuals();
+        SetupAnimations();
+    }
+
+    public override void _ExitTree()
+    {
+        if (_health != null && IsInstanceValid(_health))
         {
-            if (_mesh.GetActiveMaterial(0) is StandardMaterial3D standardMat)
-            {
-                _originalMaterial = (StandardMaterial3D)standardMat.Duplicate();
-            }
-            else
-            {
-                _originalMaterial = new StandardMaterial3D
-                {
-                    AlbedoColor = new Color(0.8f, 0.3f, 0.2f)
-                };
-            }
+            _health.Died -= OnDied;
+        }
 
-            _hitMaterial = (StandardMaterial3D)_originalMaterial.Duplicate();
-            _hitMaterial.AlbedoColor = new Color(1.0f, 0.9f, 0.9f);
-            _hitMaterial.EmissionEnabled = true;
-            _hitMaterial.Emission = new Color(1.0f, 0.2f, 0.2f);
-            _hitMaterial.EmissionEnergyMultiplier = 2.0f;
-
-            _mesh.MaterialOverride = _originalMaterial;
+        if (_animPlayer != null && IsInstanceValid(_animPlayer))
+        {
+            _animPlayer.AnimationFinished -= OnAnimationFinished;
         }
     }
 
@@ -60,44 +97,604 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         if (_hitFlashTimer > 0.0)
         {
             _hitFlashTimer -= delta;
-            if (_hitFlashTimer <= 0.0 && _mesh != null)
+            if (_hitFlashTimer <= 0.0)
             {
-                _mesh.MaterialOverride = _originalMaterial;
+                _hitFlashTimer = 0.0;
+                ClearHitFlashOverlay();
+            }
+            else if (_hitOverlayMat != null)
+            {
+                float amount = Mathf.Clamp((float)(_hitFlashTimer / HitFlashDuration), 0.0f, 1.0f);
+                _hitOverlayMat.SetShaderParameter("flash_amount", amount);
             }
         }
     }
 
     public void TakeDamage(float amount)
     {
+        if (IsDead || amount <= 0.0f)
+        {
+            return;
+        }
+
         _health.TakeDamage(amount);
         GD.Print($"[DummyEnemy] Hit for {amount} damage! Current HP: {_health.CurrentHealth:0.0}/{_health.MaxHealth:0.0}");
 
-        if (_mesh != null && _hitMaterial != null)
+        if (_hitOverlayMat != null)
         {
-            _mesh.MaterialOverride = _hitMaterial;
-            _hitFlashTimer = 0.12;
+            _hitFlashTimer = HitFlashDuration;
+            _hitOverlayMat.SetShaderParameter("flash_amount", 1.0f);
+            foreach (var mesh in _visualMeshes)
+            {
+                if (IsInstanceValid(mesh) && mesh.Visible)
+                {
+                    mesh.MaterialOverlay = _hitOverlayMat;
+                }
+            }
+        }
+
+        if (!IsDead && _animPlayer != null && _animPlayer.HasAnimation(HitClip))
+        {
+            _animPlayer.Seek(0.0, true);
+            _animPlayer.Play(HitClip, customBlend: 0.05);
+        }
+
+        SpawnHitImpactVfx();
+    }
+
+    private void SetupHitFlashMaterial()
+    {
+        if ((_hitFlashShader == null || !IsInstanceValid(_hitFlashShader)) &&
+            ResourceLoader.Exists(HitFlashShaderPath))
+        {
+            _hitFlashShader = GD.Load<Shader>(HitFlashShaderPath);
+        }
+
+        if (_hitFlashShader != null)
+        {
+            _hitOverlayMat = new ShaderMaterial
+            {
+                Shader = _hitFlashShader
+            };
+            _hitOverlayMat.SetShaderParameter("flash_amount", 0.0f);
         }
     }
 
-    private async void OnDied()
+    private void SetupEnemyVisuals()
+    {
+        _visualMeshes.Clear();
+        _skeleton = GetNodeOrNull<Skeleton3D>("CharacterModel/Armature/Skeleton3D");
+        if (_skeleton == null)
+        {
+            return;
+        }
+
+        // 1. Subset SuperHero_Male strictly to [0:head_neck, 4:hands] so 2_upperarms (clavicle/scapula)
+        //    and 5_thighs (pelvis) never poke out under Zombie_Idle pitch.
+        var bodyMesh = _skeleton.GetNodeOrNull<MeshInstance3D>("SuperHero_Male");
+        if (bodyMesh?.Mesh != null)
+        {
+            if (_cachedBodySubsetMesh == null || !IsInstanceValid(_cachedBodySubsetMesh))
+            {
+                int surfCount = bodyMesh.Mesh.GetSurfaceCount();
+                if (surfCount >= 7)
+                {
+                    int[] keptSurfaces = { 0, 4 };
+                    var subsetMesh = new ArrayMesh();
+                    foreach (int idx in keptSurfaces)
+                    {
+                        int targetIdx = subsetMesh.GetSurfaceCount();
+                        subsetMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, bodyMesh.Mesh.SurfaceGetArrays(idx));
+                        Material? origMat = bodyMesh.Mesh.SurfaceGetMaterial(idx);
+                        var mat = new StandardMaterial3D
+                        {
+                            AlbedoColor = new Color(0.42f, 0.45f, 0.44f),
+                            Roughness = 0.88f,
+                            Metallic = 0.0f,
+                            MetallicSpecular = 0.22f
+                        };
+                        if (origMat is BaseMaterial3D baseOrig && baseOrig.NormalTexture != null)
+                        {
+                            mat.NormalEnabled = true;
+                            mat.NormalTexture = baseOrig.NormalTexture;
+                        }
+                        subsetMesh.SurfaceSetMaterial(targetIdx, mat);
+                    }
+                    _cachedBodySubsetMesh = subsetMesh;
+                }
+            }
+
+            if (_cachedBodySubsetMesh != null)
+            {
+                bodyMesh.Mesh = _cachedBodySubsetMesh;
+            }
+        }
+
+        // 2. Hide Eyebrows & WarriorHair (helmeted undead) and make Eyes glow ominous crimson
+        var eyebrows = _skeleton.GetNodeOrNull<MeshInstance3D>("Eyebrows");
+        if (eyebrows != null)
+        {
+            eyebrows.Visible = false;
+        }
+
+        var hair = _skeleton.GetNodeOrNull<MeshInstance3D>("WarriorHair");
+        if (hair != null)
+        {
+            hair.Visible = false;
+        }
+
+        var eyes = _skeleton.GetNodeOrNull<MeshInstance3D>("Eyes");
+        if (eyes != null)
+        {
+            if (_cachedEyesMat == null || !IsInstanceValid(_cachedEyesMat))
+            {
+                _cachedEyesMat = new StandardMaterial3D
+                {
+                    AlbedoColor = new Color(0.15f, 0.02f, 0.02f),
+                    EmissionEnabled = true,
+                    Emission = new Color(1.0f, 0.22f, 0.06f),
+                    EmissionEnergyMultiplier = 4.0f,
+                    Roughness = 0.2f
+                };
+            }
+            eyes.MaterialOverride = _cachedEyesMat;
+        }
+
+        // 3. Attach cached M2/M6-refitted modular armor + tattered Arms/Legs onto Skeleton3D
+        EnsureUndeadArmorTemplates();
+        if (_cachedArmorTemplates != null)
+        {
+            foreach (var tmpl in _cachedArmorTemplates)
+            {
+                var attached = new MeshInstance3D
+                {
+                    Name = tmpl.Name,
+                    Mesh = tmpl.Mesh,
+                    Skin = tmpl.Skin,
+                    MaterialOverride = tmpl.MaterialOverride
+                };
+                for (int i = 0; i < tmpl.SurfaceOverrides.Length; i++)
+                {
+                    if (tmpl.SurfaceOverrides[i] != null)
+                    {
+                        attached.SetSurfaceOverrideMaterial(i, tmpl.SurfaceOverrides[i]);
+                    }
+                }
+                _skeleton.AddChild(attached);
+                attached.Skeleton = new NodePath("..");
+            }
+        }
+
+        // 4. Override Slot_Head/Helmet (helmet_crusader.glb) to dark charred iron + tarnished blood-bronze
+        var helmetRoot = GetNodeOrNull<Node3D>("Slot_Head/Helmet");
+        if (helmetRoot != null)
+        {
+            var helmetMeshes = new List<MeshInstance3D>();
+            CollectAllMeshes(helmetRoot, helmetMeshes);
+            foreach (var hm in helmetMeshes)
+            {
+                if (hm.Mesh == null)
+                {
+                    continue;
+                }
+
+                if (hm.Mesh.GetSurfaceCount() > 0)
+                {
+                    if (_cachedHelmetDomeMat == null || !IsInstanceValid(_cachedHelmetDomeMat))
+                    {
+                        StandardMaterial3D domeMat = hm.GetActiveMaterial(0) is BaseMaterial3D base0
+                            ? (StandardMaterial3D)base0.Duplicate()
+                            : new StandardMaterial3D();
+                        domeMat.AlbedoColor = new Color(0.20f, 0.19f, 0.22f);
+                        domeMat.Metallic = 0.84f;
+                        domeMat.Roughness = 0.44f;
+                        _cachedHelmetDomeMat = domeMat;
+                    }
+                    hm.SetSurfaceOverrideMaterial(0, _cachedHelmetDomeMat);
+                }
+
+                if (hm.Mesh.GetSurfaceCount() > 1)
+                {
+                    if (_cachedHelmetTrimMat == null || !IsInstanceValid(_cachedHelmetTrimMat))
+                    {
+                        StandardMaterial3D trimMat = hm.GetActiveMaterial(1) is BaseMaterial3D base1
+                            ? (StandardMaterial3D)base1.Duplicate()
+                            : new StandardMaterial3D();
+                        trimMat.AlbedoColor = new Color(0.55f, 0.20f, 0.14f);
+                        trimMat.Metallic = 0.88f;
+                        trimMat.Roughness = 0.34f;
+                        _cachedHelmetTrimMat = trimMat;
+                    }
+                    hm.SetSurfaceOverrideMaterial(1, _cachedHelmetTrimMat);
+                }
+            }
+        }
+
+        // 5. Collect all visible meshes for MaterialOverlay hit-flash
+        var charModel = GetNodeOrNull<Node>("CharacterModel");
+        if (charModel != null)
+        {
+            CollectAllMeshes(charModel, _visualMeshes);
+        }
+        if (helmetRoot != null)
+        {
+            CollectAllMeshes(helmetRoot, _visualMeshes);
+        }
+    }
+
+    private static void EnsureUndeadArmorTemplates()
+    {
+        if (_cachedArmorTemplates != null)
+        {
+            return;
+        }
+
+        var list = new List<UndeadArmorTemplate>();
+        foreach (string partPath in UndeadArmorPartPaths)
+        {
+            if (!ResourceLoader.Exists(partPath))
+            {
+                continue;
+            }
+
+            var partScene = GD.Load<PackedScene>(partPath);
+            if (partScene == null)
+            {
+                continue;
+            }
+
+            bool isCloth = partPath.Contains("Male_Ranger_Arms.gltf", StringComparison.OrdinalIgnoreCase) ||
+                           partPath.Contains("Male_Ranger_Legs.gltf", StringComparison.OrdinalIgnoreCase);
+
+            var tempRoot = partScene.Instantiate<Node3D>();
+            var skinnedMeshes = new List<MeshInstance3D>();
+            CollectSkinnedMeshes(tempRoot, skinnedMeshes);
+
+            foreach (var srcMesh in skinnedMeshes)
+            {
+                int surfCount = srcMesh.Mesh?.GetSurfaceCount() ?? 0;
+                var overrides = new Material?[surfCount];
+
+                if (srcMesh.MaterialOverride == null &&
+                    srcMesh.Mesh != null &&
+                    !srcMesh.Name.ToString().Contains("Belt", StringComparison.OrdinalIgnoreCase))
+                {
+                    Color tint = isCloth ? new Color(0.14f, 0.13f, 0.15f) : new Color(0.32f, 0.15f, 0.14f);
+                    float met = isCloth ? 0.06f : 0.78f;
+                    float rough = isCloth ? 0.92f : 0.65f;
+                    float boost = isCloth ? 1.30f : 1.50f;
+                    float bias = isCloth ? 0.06f : 0.12f;
+
+                    for (int i = 0; i < surfCount; i++)
+                    {
+                        if (srcMesh.GetActiveMaterial(i) is BaseMaterial3D baseMat)
+                        {
+                            overrides[i] = EquipmentVisuals.GetOrCreateArmorShaderMaterial(
+                                baseMat, tint, met, rough, boost, bias);
+                        }
+                    }
+                }
+
+                list.Add(new UndeadArmorTemplate
+                {
+                    Name = srcMesh.Name.ToString(),
+                    IsCloth = isCloth,
+                    Mesh = srcMesh.Mesh!,
+                    Skin = srcMesh.Skin!,
+                    MaterialOverride = srcMesh.MaterialOverride,
+                    SurfaceOverrides = overrides
+                });
+            }
+
+            tempRoot.Free();
+        }
+
+        _cachedArmorTemplates = list;
+    }
+
+    private void SetupAnimations()
+    {
+        _animPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+        if (_animPlayer == null)
+        {
+            return;
+        }
+
+        _animPlayer.AnimationFinished += OnAnimationFinished;
+
+        var targetLib = _animPlayer.HasAnimationLibrary("")
+            ? _animPlayer.GetAnimationLibrary("")
+            : new AnimationLibrary();
+        if (!_animPlayer.HasAnimationLibrary(""))
+        {
+            _animPlayer.AddAnimationLibrary("", targetLib);
+        }
+
+        EnsureCachedAnimations();
+        if (_cachedEnemyAnims != null)
+        {
+            foreach (var kv in _cachedEnemyAnims)
+            {
+                if (targetLib.HasAnimation(kv.Key))
+                {
+                    targetLib.RemoveAnimation(kv.Key);
+                }
+                targetLib.AddAnimation(kv.Key, kv.Value);
+            }
+        }
+
+        if (_animPlayer.HasAnimation(IdleClip))
+        {
+            _animPlayer.Play(IdleClip);
+            double offset = GD.RandRange(0.0, 1.3);
+            _animPlayer.Seek(offset, true);
+        }
+    }
+
+    private static void EnsureCachedAnimations()
+    {
+        if (_cachedEnemyAnims != null)
+        {
+            return;
+        }
+
+        var cache = new Dictionary<StringName, Animation>();
+        var idle = ExtractClipFromSource(AnimationsGltfPath, IdleClip, isFbx: false, loop: true);
+        if (idle != null)
+        {
+            cache[IdleClip] = idle;
+        }
+        var hit = ExtractClipFromSource(LocomotionFbxPath, "Rig|Hit_Chest", isFbx: true, loop: false);
+        if (hit != null)
+        {
+            cache[HitClip] = hit;
+        }
+        _cachedEnemyAnims = cache;
+    }
+
+    private static Animation? ExtractClipFromSource(
+        string scenePath,
+        string sourceClipName,
+        bool isFbx,
+        bool loop)
+    {
+        if (!ResourceLoader.Exists(scenePath))
+        {
+            return null;
+        }
+
+        var sourceScene = GD.Load<PackedScene>(scenePath);
+        if (sourceScene == null)
+        {
+            return null;
+        }
+
+        Animation? extracted = null;
+        var animInst = sourceScene.Instantiate();
+        var sourcePlayer = animInst.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+        if (sourcePlayer != null)
+        {
+            foreach (StringName libName in sourcePlayer.GetAnimationLibraryList())
+            {
+                var sourceLib = sourcePlayer.GetAnimationLibrary(libName);
+                if (!sourceLib.HasAnimation(sourceClipName))
+                {
+                    continue;
+                }
+
+                var anim = (Animation)sourceLib.GetAnimation(sourceClipName).Duplicate();
+                for (int t = 0; t < anim.GetTrackCount(); t++)
+                {
+                    string trackPath = HeroAnimator.ClipHelper.RetargetTrackPath(anim.TrackGetPath(t).ToString(), out bool isRigTrack);
+                    if (isRigTrack)
+                    {
+                        anim.TrackSetPath(t, new NodePath(trackPath));
+                    }
+
+                    if (isFbx && anim.TrackGetType(t) == Animation.TrackType.Position3D)
+                    {
+                        for (int k = 0; k < anim.TrackGetKeyCount(t); k++)
+                        {
+                            Vector3 pos = (Vector3)anim.TrackGetKeyValue(t, k);
+                            anim.TrackSetKeyValue(t, k, pos * 100.0f);
+                        }
+                    }
+
+                    if (trackPath.EndsWith(":root", StringComparison.Ordinal) &&
+                        anim.TrackGetType(t) == Animation.TrackType.Position3D)
+                    {
+                        for (int k = 0; k < anim.TrackGetKeyCount(t); k++)
+                        {
+                            anim.TrackSetKeyValue(t, k, Vector3.Zero);
+                        }
+                    }
+                }
+
+                anim.LoopMode = loop ? Animation.LoopModeEnum.Linear : Animation.LoopModeEnum.None;
+                extracted = anim;
+                break;
+            }
+        }
+
+        animInst.Free();
+        return extracted;
+    }
+
+    private void OnAnimationFinished(StringName animName)
+    {
+        if (!IsDead && animName == HitClip && _animPlayer != null && IsInstanceValid(_animPlayer) &&
+            _animPlayer.HasAnimation(IdleClip))
+        {
+            _animPlayer.Play(IdleClip, customBlend: 0.12);
+        }
+    }
+
+    private void ClearHitFlashOverlay()
+    {
+        foreach (var mesh in _visualMeshes)
+        {
+            if (IsInstanceValid(mesh))
+            {
+                mesh.MaterialOverlay = null;
+            }
+        }
+    }
+
+    private void SpawnHitImpactVfx()
+    {
+        if (!IsInsideTree())
+        {
+            return;
+        }
+
+        SceneTree tree = GetTree();
+        if (tree.CurrentScene == null)
+        {
+            return;
+        }
+
+        if ((_hitImpactVfxScene == null || !GodotObject.IsInstanceValid(_hitImpactVfxScene)) &&
+            ResourceLoader.Exists(HitImpactVfxPath))
+        {
+            _hitImpactVfxScene = GD.Load<PackedScene>(HitImpactVfxPath);
+        }
+
+        if (_hitImpactVfxScene == null)
+        {
+            return;
+        }
+
+        var vfx = _hitImpactVfxScene.Instantiate<Node3D>();
+        vfx.Position = GlobalPosition + new Vector3(0.0f, 1.05f, 0.0f);
+        tree.CurrentScene.AddChild(vfx);
+
+        var sparks = vfx.GetNodeOrNull<GpuParticles3D>("Sparks");
+        if (sparks != null)
+        {
+            sparks.Emitting = true;
+        }
+
+        var flashRing = vfx.GetNodeOrNull<MeshInstance3D>("FlashRing");
+        if (flashRing != null)
+        {
+            flashRing.SetInstanceShaderParameter("progress", 0.0f);
+            flashRing.SetInstanceShaderParameter("fade_alpha", 1.0f);
+
+            var tween = vfx.CreateTween();
+            tween.SetParallel(true);
+            tween.TweenProperty(flashRing, "instance_shader_parameters/progress", 1.0f, 0.24f)
+                 .SetTrans(Tween.TransitionType.Cubic)
+                 .SetEase(Tween.EaseType.Out);
+            tween.TweenProperty(flashRing, "instance_shader_parameters/fade_alpha", 0.0f, 0.24f);
+            tween.Chain().TweenInterval(0.16f);
+            tween.TweenCallback(Callable.From(() =>
+            {
+                if (GodotObject.IsInstanceValid(vfx))
+                {
+                    vfx.QueueFree();
+                }
+            }));
+        }
+        else
+        {
+            var timer = tree.CreateTimer(0.40f);
+            timer.Timeout += () =>
+            {
+                if (GodotObject.IsInstanceValid(vfx))
+                {
+                    vfx.QueueFree();
+                }
+            };
+        }
+    }
+
+    private void SpawnEnemyDeathVfx()
+    {
+        if (!IsInsideTree())
+        {
+            return;
+        }
+
+        SceneTree tree = GetTree();
+        if (tree.CurrentScene == null)
+        {
+            return;
+        }
+
+        if ((_enemyDeathVfxScene == null || !GodotObject.IsInstanceValid(_enemyDeathVfxScene)) &&
+            ResourceLoader.Exists(EnemyDeathVfxPath))
+        {
+            _enemyDeathVfxScene = GD.Load<PackedScene>(EnemyDeathVfxPath);
+        }
+
+        if (_enemyDeathVfxScene == null)
+        {
+            return;
+        }
+
+        var vfx = _enemyDeathVfxScene.Instantiate<Node3D>();
+        vfx.Position = GlobalPosition;
+        tree.CurrentScene.AddChild(vfx);
+
+        var ash = vfx.GetNodeOrNull<GpuParticles3D>("AshEmbers");
+        if (ash != null)
+        {
+            ash.Emitting = true;
+        }
+
+        var dissolveRing = vfx.GetNodeOrNull<MeshInstance3D>("DissolveRing");
+        if (dissolveRing != null)
+        {
+            dissolveRing.SetInstanceShaderParameter("dissolve_amount", 0.05f);
+
+            var tween = vfx.CreateTween();
+            tween.TweenProperty(dissolveRing, "instance_shader_parameters/dissolve_amount", 1.0f, 0.50f)
+                 .SetTrans(Tween.TransitionType.Quad)
+                 .SetEase(Tween.EaseType.In);
+            tween.TweenInterval(0.20f);
+            tween.TweenCallback(Callable.From(() =>
+            {
+                if (GodotObject.IsInstanceValid(vfx))
+                {
+                    vfx.QueueFree();
+                }
+            }));
+        }
+        else
+        {
+            var timer = tree.CreateTimer(0.70f);
+            timer.Timeout += () =>
+            {
+                if (GodotObject.IsInstanceValid(vfx))
+                {
+                    vfx.QueueFree();
+                }
+            };
+        }
+    }
+
+    private void OnDied()
     {
         GD.Print("[DummyEnemy] Target dummy destroyed!");
+        ClearHitFlashOverlay();
+        SpawnEnemyDeathVfx();
         SpawnLoot();
 
         if (ResetsOnDeath)
         {
-            // Brief visual fade/disable and restore for continuous training
             Visible = false;
             SetPhysicsProcess(false);
-            GetNode<CollisionShape3D>("CollisionShape3D").Disabled = true;
+            var collider = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+            if (collider != null)
+            {
+                collider.SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
+            }
 
-            await ToSignal(GetTree().CreateTimer(ResetDelay), SceneTreeTimer.SignalName.Timeout);
-
-            _health.ResetHealth();
-            Visible = true;
-            SetPhysicsProcess(true);
-            GetNode<CollisionShape3D>("CollisionShape3D").Disabled = false;
-            GD.Print("[DummyEnemy] Target dummy respawned and ready for combat.");
+            if (IsInsideTree())
+            {
+                var timer = GetTree().CreateTimer(Mathf.Max(0.05f, ResetDelay));
+                timer.Timeout += OnRespawnTimeout;
+            }
         }
         else
         {
@@ -105,9 +702,36 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         }
     }
 
+    private void OnRespawnTimeout()
+    {
+        if (!IsInstanceValid(this) || !IsInsideTree() || _health == null || !IsInstanceValid(_health))
+        {
+            return;
+        }
+
+        _hitFlashTimer = 0.0;
+        ClearHitFlashOverlay();
+
+        _health.ResetHealth();
+        Visible = true;
+        SetPhysicsProcess(true);
+        var collider = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+        if (collider != null)
+        {
+            collider.Disabled = false;
+        }
+
+        if (_animPlayer != null && _animPlayer.HasAnimation(IdleClip))
+        {
+            _animPlayer.Play(IdleClip);
+        }
+
+        GD.Print("[DummyEnemy] Target dummy respawned and ready for combat.");
+    }
+
     private void SpawnLoot()
     {
-        if (DropTable == null)
+        if (DropTable == null || !IsInsideTree())
         {
             return;
         }
@@ -124,6 +748,9 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
+        SceneTree tree = GetTree();
+        Node lootParent = tree.CurrentScene ?? tree.Root;
+
         foreach (var item in drops)
         {
             var worldItem = itemScene.Instantiate<WorldItem>();
@@ -132,7 +759,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             Vector3 offset = new Vector3(Mathf.Cos(angle) * dist, 0.0f, Mathf.Sin(angle) * dist);
 
             worldItem.Position = GlobalPosition + offset;
-            GetTree().Root.AddChild(worldItem);
+            lootParent.AddChild(worldItem);
             worldItem.Initialize(item);
 
             // Pop-up bounce animation
@@ -141,6 +768,30 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             var tween = worldItem.CreateTween();
             tween.SetTrans(Tween.TransitionType.Bounce).SetEase(Tween.EaseType.Out);
             tween.TweenProperty(worldItem, "position:y", targetY, 0.35f);
+        }
+    }
+
+    private static void CollectSkinnedMeshes(Node node, List<MeshInstance3D> results)
+    {
+        if (node is MeshInstance3D meshInst && meshInst.Mesh != null && meshInst.Skin != null)
+        {
+            results.Add(meshInst);
+        }
+        foreach (Node child in node.GetChildren())
+        {
+            CollectSkinnedMeshes(child, results);
+        }
+    }
+
+    private static void CollectAllMeshes(Node node, List<MeshInstance3D> results)
+    {
+        if (node is MeshInstance3D meshInst && meshInst.Mesh != null)
+        {
+            results.Add(meshInst);
+        }
+        foreach (Node child in node.GetChildren())
+        {
+            CollectAllMeshes(child, results);
         }
     }
 }

@@ -10,6 +10,9 @@ public partial class Skill_Dash : SkillBase
     [Export] public float DashDuration { get; set; } = 0.38f;
     [Export] public float InvulnerableDuration { get; set; } = 0.40f;
 
+    private const string DashVfxPath = "res://scenes/vfx/DashTrailVFX.tscn";
+    private static PackedScene? _dashVfxScene;
+
     public Skill_Dash()
     {
         SkillName = "Dash";
@@ -44,15 +47,22 @@ public partial class Skill_Dash : SkillBase
             dashDir = dashDir.Normalized();
         }
 
-        // Rotate caster to face dash direction
-        float targetAngle = Mathf.Atan2(dashDir.X, dashDir.Z);
-        caster.Rotation = new Vector3(caster.Rotation.X, targetAngle, caster.Rotation.Z);
+        // Rotate caster in physics step so physics interpolation stays smooth
+        if (caster is HeroController heroController)
+        {
+            heroController.RequestFacingDirection(dashDir);
+        }
+        else
+        {
+            float targetAngle = Mathf.Atan2(dashDir.X, dashDir.Z);
+            caster.Rotation = new Vector3(caster.Rotation.X, targetAngle, caster.Rotation.Z);
+        }
 
-        // Trigger combat dive roll animation at 2.8x speed (~0.5s roll)
+        // Trigger shield-charge dash animation at 1.15x speed (~0.39s lunge)
         var animator = caster.GetNodeOrNull<HeroAnimator>("HeroAnimator");
         if (animator != null)
         {
-            animator.PlayOneShot("Roll", 0.05, 2.8f);
+            animator.PlayOneShot("Roll", 0.05, 1.15f);
         }
 
         // Delegate physical dash and invulnerability to HeroController
@@ -68,35 +78,62 @@ public partial class Skill_Dash : SkillBase
 
     private void SpawnDashDustPuff(Node3D caster, Vector3 startPos, Vector3 dashDir)
     {
-        var vfx = new Node3D();
-        vfx.Position = startPos + (Vector3.Up * 0.05f);
-
-        // Ground dust ring expanding at launch
-        var dustMesh = new MeshInstance3D();
-        var torus = new TorusMesh
+        if ((_dashVfxScene == null || !GodotObject.IsInstanceValid(_dashVfxScene)) &&
+            ResourceLoader.Exists(DashVfxPath))
         {
-            InnerRadius = 0.3f,
-            OuterRadius = 0.6f,
-            Rings = 16,
-            RingSegments = 8
-        };
-        dustMesh.Mesh = torus;
+            _dashVfxScene = GD.Load<PackedScene>(DashVfxPath);
+        }
 
-        var mat = new StandardMaterial3D
+        SceneTree tree = caster.GetTree();
+        Node parentNode = tree.CurrentScene ?? tree.Root;
+
+        if (_dashVfxScene == null)
         {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            AlbedoColor = new Color(0.9f, 0.88f, 0.82f, 0.5f),
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha
-        };
-        dustMesh.MaterialOverride = mat;
-        vfx.AddChild(dustMesh);
+            return;
+        }
 
-        caster.GetTree().Root.AddChild(vfx);
+        var vfx = _dashVfxScene.Instantiate<Node3D>();
+        vfx.Position = startPos + (Vector3.Up * 0.08f);
+        vfx.Rotation = new Vector3(0.0f, Mathf.Atan2(dashDir.X, dashDir.Z), 0.0f);
+        parentNode.AddChild(vfx);
 
-        var tween = vfx.CreateTween();
-        tween.SetParallel(true);
-        tween.TweenProperty(dustMesh, "scale", new Vector3(2.2f, 0.5f, 2.2f), 0.3f);
-        tween.TweenProperty(mat, "albedo_color:a", 0.0f, 0.3f);
-        tween.Chain().TweenCallback(Callable.From(() => vfx.QueueFree()));
+        var wake = vfx.GetNodeOrNull<GpuParticles3D>("WakeParticles");
+        if (wake != null)
+        {
+            wake.Emitting = true;
+        }
+
+        var ringDisc = vfx.GetNodeOrNull<MeshInstance3D>("RingDisc");
+        if (ringDisc != null)
+        {
+            ringDisc.SetInstanceShaderParameter("progress", 0.0f);
+            ringDisc.SetInstanceShaderParameter("fade_alpha", 1.0f);
+
+            var tween = vfx.CreateTween();
+            tween.SetParallel(true);
+            tween.TweenProperty(ringDisc, "instance_shader_parameters/progress", 1.0f, 0.38f)
+                 .SetTrans(Tween.TransitionType.Cubic)
+                 .SetEase(Tween.EaseType.Out);
+            tween.TweenProperty(ringDisc, "instance_shader_parameters/fade_alpha", 0.0f, 0.38f);
+            tween.Chain().TweenInterval(0.17f);
+            tween.TweenCallback(Callable.From(() =>
+            {
+                if (GodotObject.IsInstanceValid(vfx))
+                {
+                    vfx.QueueFree();
+                }
+            }));
+        }
+        else
+        {
+            var timer = tree.CreateTimer(0.55f);
+            timer.Timeout += () =>
+            {
+                if (GodotObject.IsInstanceValid(vfx))
+                {
+                    vfx.QueueFree();
+                }
+            };
+        }
     }
 }

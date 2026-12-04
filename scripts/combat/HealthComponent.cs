@@ -1,65 +1,159 @@
+using System;
 using Godot;
 
 namespace Gravebound.Combat;
 
 public partial class HealthComponent : Node
 {
+    public sealed class HealthState
+    {
+        public float MaxHealth { get; private set; }
+        public float CurrentHealth { get; private set; }
+        public bool IsInvulnerable { get; set; }
+        public bool IsDead => CurrentHealth <= 0.0f;
+
+        public HealthState(float maxHealth = 100.0f, bool isInvulnerable = false)
+        {
+            MaxHealth = SanitizeMaxHealth(maxHealth);
+            CurrentHealth = MaxHealth;
+            IsInvulnerable = isInvulnerable;
+        }
+
+        public void InitializeMaxHealth(float maxHealth)
+        {
+            MaxHealth = SanitizeMaxHealth(maxHealth);
+            CurrentHealth = MaxHealth;
+        }
+
+        public bool TakeDamage(float amount)
+        {
+            if (IsDead || IsInvulnerable || float.IsNaN(amount) || amount <= 0.0f)
+            {
+                return false;
+            }
+
+            CurrentHealth = MathF.Max(0.0f, CurrentHealth - amount);
+            return true;
+        }
+
+        public bool Heal(float amount)
+        {
+            if (IsDead || float.IsNaN(amount) || amount <= 0.0f)
+            {
+                return false;
+            }
+
+            float previous = CurrentHealth;
+            CurrentHealth = MathF.Min(MaxHealth, CurrentHealth + amount);
+            return CurrentHealth > previous;
+        }
+
+        /// <summary>
+        /// Updates MaxHealth without granting free healing on equip/unequip cycles.
+        /// Clamps newMax >= 1.0f and preserves health ratio (or clamps if preserveRatio is false).
+        /// </summary>
+        public void SetMaxHealth(float newMax, bool preserveRatio = true)
+        {
+            float clampedMax = SanitizeMaxHealth(newMax);
+            float oldMax = MaxHealth;
+            MaxHealth = clampedMax;
+
+            if (IsDead)
+            {
+                CurrentHealth = 0.0f;
+                return;
+            }
+
+            if (MathF.Abs(clampedMax - oldMax) < 0.00001f)
+            {
+                CurrentHealth = Math.Clamp(CurrentHealth, 0.0f, MaxHealth);
+                return;
+            }
+
+            if (preserveRatio && oldMax > 0.0f)
+            {
+                double ratio = Math.Clamp((double)CurrentHealth / oldMax, 0.0, 1.0);
+                CurrentHealth = Math.Clamp((float)(clampedMax * ratio), 0.0f, MaxHealth);
+            }
+            else
+            {
+                CurrentHealth = Math.Clamp(CurrentHealth, 0.0f, MaxHealth);
+            }
+        }
+
+        public void ResetHealth()
+        {
+            CurrentHealth = MaxHealth;
+        }
+
+        private static float SanitizeMaxHealth(float value)
+        {
+            return !float.IsFinite(value) ? 1.0f : MathF.Max(1.0f, value);
+        }
+    }
+
     [Signal] public delegate void HealthChangedEventHandler(float current, float max);
     [Signal] public delegate void DiedEventHandler();
 
-    [Export] public float MaxHealth { get; set; } = 100.0f;
-    [Export] public bool IsInvulnerable { get; set; }
+    private readonly HealthState _state = new(100.0f);
 
-    public float CurrentHealth { get; private set; }
-    public bool IsDead => CurrentHealth <= 0.0f;
+    [Export]
+    public float MaxHealth
+    {
+        get => _state.MaxHealth;
+        set => _state.InitializeMaxHealth(value);
+    }
+
+    [Export]
+    public bool IsInvulnerable
+    {
+        get => _state.IsInvulnerable;
+        set => _state.IsInvulnerable = value;
+    }
+
+    public float CurrentHealth => _state.CurrentHealth;
+    public bool IsDead => _state.IsDead;
 
     public override void _Ready()
     {
-        CurrentHealth = MaxHealth;
+        _state.ResetHealth();
     }
 
     public void TakeDamage(float amount)
     {
-        if (IsDead || IsInvulnerable || amount <= 0.0f)
+        if (!_state.TakeDamage(amount))
         {
             return;
         }
 
-        CurrentHealth = Mathf.Max(0.0f, CurrentHealth - amount);
-        EmitSignal(SignalName.HealthChanged, CurrentHealth, MaxHealth);
+        EmitSignal(SignalName.HealthChanged, _state.CurrentHealth, _state.MaxHealth);
 
-        if (CurrentHealth <= 0.0f)
+        if (_state.IsDead)
         {
             EmitSignal(SignalName.Died);
         }
     }
 
-    public void Heal(float amount)
+    public bool Heal(float amount)
     {
-        if (IsDead || amount <= 0.0f)
+        if (!_state.Heal(amount))
         {
-            return;
+            return false;
         }
 
-        CurrentHealth = Mathf.Min(MaxHealth, CurrentHealth + amount);
-        EmitSignal(SignalName.HealthChanged, CurrentHealth, MaxHealth);
+        EmitSignal(SignalName.HealthChanged, _state.CurrentHealth, _state.MaxHealth);
+        return true;
     }
 
-    public void SetMaxHealth(float newMax, bool healDifference = true)
+    public void SetMaxHealth(float newMax, bool preserveRatio = true)
     {
-        float diff = newMax - MaxHealth;
-        MaxHealth = newMax;
-        if (healDifference && diff > 0.0f)
-        {
-            CurrentHealth += diff;
-        }
-        CurrentHealth = Mathf.Clamp(CurrentHealth, 0.0f, MaxHealth);
-        EmitSignal(SignalName.HealthChanged, CurrentHealth, MaxHealth);
+        _state.SetMaxHealth(newMax, preserveRatio);
+        EmitSignal(SignalName.HealthChanged, _state.CurrentHealth, _state.MaxHealth);
     }
 
     public void ResetHealth()
     {
-        CurrentHealth = MaxHealth;
-        EmitSignal(SignalName.HealthChanged, CurrentHealth, MaxHealth);
+        _state.ResetHealth();
+        EmitSignal(SignalName.HealthChanged, _state.CurrentHealth, _state.MaxHealth);
     }
 }

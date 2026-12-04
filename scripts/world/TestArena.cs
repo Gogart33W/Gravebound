@@ -4,6 +4,20 @@ namespace Gravebound.World;
 
 public partial class TestArena : Node3D
 {
+    private const string CleaveVfxPath = "res://scenes/vfx/CleaveSlashVFX.tscn";
+    private const string DashVfxPath = "res://scenes/vfx/DashTrailVFX.tscn";
+    private const string HitImpactVfxPath = "res://scenes/vfx/HitImpactVFX.tscn";
+    private const string EnemyDeathVfxPath = "res://scenes/vfx/EnemyDeathVFX.tscn";
+    private const string WorldItemPath = "res://scenes/items/WorldItem.tscn";
+    private const string ArmorShaderPath = "res://scenes/items/visuals/armor_metal_variant.gdshader";
+    private const string HitFlashShaderPath = "res://assets/shaders/hit_flash_overlay.gdshader";
+    private const string RangerAlbedoPath = "res://assets/models/equipment/modular_outfits/T_Ranger_BaseColor.png";
+    private const string RangerNormalPath = "res://assets/models/equipment/modular_outfits/T_Ranger_Normal.png";
+    private const string RangerOrmPath = "res://assets/models/equipment/modular_outfits/T_Ranger_ORM.png";
+
+    private Node3D? _prewarmRoot;
+    private int _prewarmFramesRemaining;
+
     public override void _Ready()
     {
         var navRegion = GetNodeOrNull<NavigationRegion3D>("NavigationRegion3D");
@@ -16,7 +30,155 @@ public partial class TestArena : Node3D
                     GeometryParsedGeometryType = NavigationMesh.ParsedGeometryType.StaticColliders
                 };
             }
-            navRegion.BakeNavigationMesh(onThread: false);
+
+            if (navRegion.NavigationMesh.GetPolygonCount() == 0)
+            {
+                navRegion.BakeNavigationMesh(onThread: true);
+            }
+        }
+
+        if (DisplayServer.GetName() != "headless")
+        {
+            RenderingServer.EnvironmentSetSsaoQuality(
+                RenderingServer.EnvironmentSsaoQuality.Low,
+                true,
+                0.5f,
+                1,
+                50.0f,
+                300.0f);
+        }
+
+        PrewarmResources();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_prewarmRoot == null)
+        {
+            SetProcess(false);
+            return;
+        }
+
+        _prewarmFramesRemaining--;
+        if (_prewarmFramesRemaining <= 0)
+        {
+            if (IsInstanceValid(_prewarmRoot))
+            {
+                _prewarmRoot.QueueFree();
+            }
+            _prewarmRoot = null;
+            SetProcess(false);
+        }
+    }
+
+    private void PrewarmResources()
+    {
+        // Spawn a microscopic batch inside the camera frustum for 3 frames so Vulkan Forward+
+        // compiles all combat VFX, GPUParticles3D, armor, hit-flash, and WorldItem pipelines on load.
+        _prewarmRoot = new Node3D
+        {
+            Name = "PrewarmBatch",
+            Position = new Vector3(0.0f, 0.05f, 0.0f),
+            Scale = new Vector3(0.001f, 0.001f, 0.001f)
+        };
+        AddChild(_prewarmRoot);
+        _prewarmFramesRemaining = 3;
+        SetProcess(true);
+
+        SpawnPrewarmVfx(CleaveVfxPath, "Sparks");
+        SpawnPrewarmVfx(DashVfxPath, "WakeParticles");
+        SpawnPrewarmVfx(HitImpactVfxPath, "Sparks");
+        SpawnPrewarmVfx(EnemyDeathVfxPath, "AshEmbers");
+
+        if (ResourceLoader.Exists(WorldItemPath))
+        {
+            var wiPacked = GD.Load<PackedScene>(WorldItemPath);
+            if (wiPacked != null)
+            {
+                var wi = wiPacked.Instantiate();
+                _prewarmRoot.AddChild(wi);
+                if (wi is Gravebound.Items.WorldItem worldItem &&
+                    ResourceLoader.Exists("res://data/items/sword_rusty.tres"))
+                {
+                    var sampleItem = GD.Load<Gravebound.Items.ItemData>("res://data/items/sword_rusty.tres");
+                    if (sampleItem != null)
+                    {
+                        worldItem.Initialize(sampleItem);
+                    }
+                }
+                if (wi.IsInGroup("WorldItems"))
+                {
+                    wi.RemoveFromGroup("WorldItems");
+                }
+                var labelSprite = wi.GetNodeOrNull<Sprite3D>("LabelSprite");
+                if (labelSprite != null)
+                {
+                    labelSprite.PixelSize = 0.00001f;
+                }
+                var glow = wi.GetNodeOrNull<OmniLight3D>("GlowLight");
+                if (glow != null)
+                {
+                    glow.LightEnergy = 0.001f;
+                }
+            }
+        }
+
+        var shaderBox = new MeshInstance3D
+        {
+            Mesh = new BoxMesh { Size = new Vector3(0.05f, 0.05f, 0.05f) },
+            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+        };
+
+        if (ResourceLoader.Exists(ArmorShaderPath))
+        {
+            var armorShader = GD.Load<Shader>(ArmorShaderPath);
+            if (armorShader != null)
+            {
+                var armorMat = new ShaderMaterial { Shader = armorShader };
+                if (ResourceLoader.Exists(RangerAlbedoPath))
+                    armorMat.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(RangerAlbedoPath));
+                if (ResourceLoader.Exists(RangerNormalPath))
+                    armorMat.SetShaderParameter("normal_tex", GD.Load<Texture2D>(RangerNormalPath));
+                if (ResourceLoader.Exists(RangerOrmPath))
+                    armorMat.SetShaderParameter("orm_tex", GD.Load<Texture2D>(RangerOrmPath));
+                shaderBox.MaterialOverride = armorMat;
+            }
+        }
+
+        if (ResourceLoader.Exists(HitFlashShaderPath))
+        {
+            var flashShader = GD.Load<Shader>(HitFlashShaderPath);
+            if (flashShader != null)
+            {
+                var flashMat = new ShaderMaterial { Shader = flashShader };
+                flashMat.SetShaderParameter("flash_amount", 0.5f);
+                shaderBox.MaterialOverlay = flashMat;
+            }
+        }
+
+        _prewarmRoot.AddChild(shaderBox);
+    }
+
+    private void SpawnPrewarmVfx(string scenePath, string particlesNodeName)
+    {
+        if (_prewarmRoot == null || !ResourceLoader.Exists(scenePath))
+        {
+            return;
+        }
+
+        var packed = GD.Load<PackedScene>(scenePath);
+        if (packed == null)
+        {
+            return;
+        }
+
+        var inst = packed.Instantiate<Node3D>();
+        _prewarmRoot.AddChild(inst);
+
+        var particles = inst.GetNodeOrNull<GpuParticles3D>(particlesNodeName);
+        if (particles != null)
+        {
+            particles.Emitting = true;
         }
     }
 }
