@@ -27,3 +27,9 @@ Thumbs.db
 
 # Godot-generated .uid sidecars for test scripts
 tests/**/*.uid
+
+# Personal AI tooling (local only, never pushed)
+.tools/
+.serena/
+GEMINI.md
+.antigravity/
