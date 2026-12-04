@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/equipment/gloves/glove.fbx" id="1_model"]
+
+[node name="GroundGlovesSteel" type="Node3D"]
+metadata/surf_0_albedo = Color(0.68, 0.72, 0.78, 1)
+metadata/surf_0_metallic = 0.85
+metadata/surf_0_roughness = 0.35
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0.42, 0.0, 0.0, 0.0, 0.42, 0.0, 0.0, 0.0, 0.42, 0.0, 0.06, 0.0)

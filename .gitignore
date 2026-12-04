@@ -15,6 +15,7 @@ obj/
 _scratch/
 *.tmp
 .notes/
+.agents/
 
 # OS / Export / Archive ignores
 *.zip
@@ -23,3 +24,6 @@ export/
 *.apk
 Thumbs.db
 .DS_Store
+
+# Godot-generated .uid sidecars for test scripts
+tests/**/*.uid

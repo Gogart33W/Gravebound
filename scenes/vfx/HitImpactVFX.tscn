@@ -1,0 +1,79 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/dash_trail_ring.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_impact"]
+render_priority = 5
+shader = ExtResource("1_shader")
+shader_parameter/ring_color = Color(1, 0.75, 0.35, 1)
+shader_parameter/ember_color = Color(1, 0.25, 0.12, 1)
+shader_parameter/progress = 0.0
+shader_parameter/fade_alpha = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_impact"]
+material = SubResource("ShaderMaterial_impact")
+size = Vector2(1.3, 1.3)
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.92, 0.65, 1, 1, 0.35, 0.12, 0.9, 0.6, 0.1, 0.05, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sparks"]
+gradient = SubResource("Gradient_sparks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_impact"]
+emission_shape = 1
+emission_sphere_radius = 0.15
+direction = Vector3(0, 0.5, 0)
+spread = 180.0
+initial_velocity_min = 2.5
+initial_velocity_max = 5.5
+gravity = Vector3(0, -6.0, 0)
+scale_min = 0.6
+scale_max = 1.3
+color_ramp = SubResource("GradientTexture1D_sparks")
+
+[sub_resource type="Gradient" id="Gradient_radial"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.6, 0.3, 0.7, 1, 0.2, 0.05, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mote"]
+gradient = SubResource("Gradient_radial")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_impact"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_mote")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_impact"]
+material = SubResource("StandardMaterial3D_impact")
+size = Vector2(0.14, 0.14)
+
+[node name="HitImpactVFX" type="Node3D"]
+
+[node name="FlashRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_impact")
+
+[node name="Sparks" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 0.28
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_impact")
+draw_pass_1 = SubResource("QuadMesh_impact")

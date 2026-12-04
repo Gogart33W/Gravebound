@@ -7,7 +7,7 @@ namespace Gravebound.UI;
 
 public partial class EnemyHealthBar3D : Node3D
 {
-    [Export] public string EnemyName { get; set; } = "Манекен";
+    [Export] public string EnemyName { get; set; } = "Training Dummy";
     [Export] public NodePath? HealthComponentPath { get; set; }
 
     private SubViewport _subViewport = null!;
@@ -19,6 +19,10 @@ public partial class EnemyHealthBar3D : Node3D
     private HealthComponent? _health;
     private HeroController? _hero;
     private EquipmentComponent? _equipment;
+    private float _lastMaxHealth = -1.0f;
+    private float _lastCurrentHealth = -1.0f;
+    private string _lastHpText = string.Empty;
+    private bool _lastVisible;
 
     public override void _Ready()
     {
@@ -28,13 +32,29 @@ public partial class EnemyHealthBar3D : Node3D
         _nameLabel = GetNode<Label>("SubViewport/Control/VBox/NameLabel");
         _hpLabel = GetNode<Label>("SubViewport/Control/VBox/ProgressBar/HPLabel");
 
+        _subViewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
         _sprite3D.Texture = _subViewport.GetTexture();
-
         _nameLabel.Text = EnemyName;
 
         FindHealthComponent();
         ConnectHero();
         UpdateDisplay();
+    }
+
+    public override void _ExitTree()
+    {
+        if (_health != null && IsInstanceValid(_health))
+        {
+            _health.HealthChanged -= OnHealthChanged;
+            _health.Died -= OnDied;
+        }
+        if (_equipment != null && IsInstanceValid(_equipment))
+        {
+            _equipment.EquipmentUpdated -= OnHeroStatsChanged;
+        }
+        _health = null;
+        _equipment = null;
+        _hero = null;
     }
 
     private void FindHealthComponent()
@@ -58,6 +78,12 @@ public partial class EnemyHealthBar3D : Node3D
 
     private void ConnectHero()
     {
+        if (_equipment != null && IsInstanceValid(_equipment))
+        {
+            _equipment.EquipmentUpdated -= OnHeroStatsChanged;
+            _equipment = null;
+        }
+
         _hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
         if (_hero != null)
         {
@@ -95,6 +121,7 @@ public partial class EnemyHealthBar3D : Node3D
     private void OnDied()
     {
         Visible = false;
+        _lastVisible = false;
     }
 
     public void UpdateDisplay()
@@ -104,17 +131,16 @@ public partial class EnemyHealthBar3D : Node3D
             return;
         }
 
-        Visible = !_health.IsDead;
-        if (!Visible)
+        bool shouldBeVisible = !_health.IsDead;
+        Visible = shouldBeVisible;
+        if (!shouldBeVisible)
         {
+            _lastVisible = false;
             return;
         }
 
         float cur = _health.CurrentHealth;
         float max = _health.MaxHealth;
-
-        _progressBar.MaxValue = max;
-        _progressBar.Value = cur;
 
         float heroDamage = 25.0f;
         if (_hero != null)
@@ -123,26 +149,31 @@ public partial class EnemyHealthBar3D : Node3D
         }
 
         int hitsLeft = Mathf.CeilToInt(cur / heroDamage);
-        string hitWord = GetHitWord(hitsLeft);
+        string hitWord = hitsLeft == 1 ? "hit" : "hits";
+        string newHpText = $"{Mathf.CeilToInt(cur)} / {Mathf.CeilToInt(max)} HP  ({hitsLeft} {hitWord})";
 
-        _hpLabel.Text = $"{Mathf.CeilToInt(cur)}/{Mathf.CeilToInt(max)} HP ({hitsLeft} {hitWord})";
-    }
+        bool changed = !_lastVisible
+                    || !Mathf.IsEqualApprox(max, _lastMaxHealth)
+                    || !Mathf.IsEqualApprox(cur, _lastCurrentHealth)
+                    || !string.Equals(newHpText, _lastHpText, System.StringComparison.Ordinal);
 
-    private static string GetHitWord(int count)
-    {
-        int rem100 = count % 100;
-        int rem10 = count % 10;
-
-        if (rem100 is >= 11 and <= 19)
+        if (!changed)
         {
-            return "ударів";
+            return;
         }
 
-        return rem10 switch
+        _lastVisible = true;
+        _lastMaxHealth = max;
+        _lastCurrentHealth = cur;
+        _lastHpText = newHpText;
+
+        _progressBar.MaxValue = max;
+        _progressBar.Value = cur;
+        _hpLabel.Text = newHpText;
+
+        if (_subViewport != null)
         {
-            1 => "удар",
-            2 or 3 or 4 => "удари",
-            _ => "ударів"
-        };
+            _subViewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
+        }
     }
 }

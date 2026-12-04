@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stone_weathered.gdshader" id="1_shader"]
+[ext_resource type="NoiseTexture2D" path="res://assets/materials/noise_arena_detail.tres" id="2_noise"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/stone_base = Color(0.2, 0.2, 0.22, 1)
+shader_parameter/stone_highlight = Color(0.32, 0.31, 0.3, 1)
+shader_parameter/moss_color = Color(0.1, 0.16, 0.09, 1)
+shader_parameter/block_scale = 1.15
+shader_parameter/noise_tex = ExtResource("2_noise")

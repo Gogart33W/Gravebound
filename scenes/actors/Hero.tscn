@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/actors/HeroController.cs" id="1_controller"]
 [ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="2_character_model"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://scripts/combat/ResourceComponent.cs" id="7_resource"]
 [ext_resource type="Script" path="res://scripts/items/InventoryComponent.cs" id="8_inventory"]
 [ext_resource type="Script" path="res://scripts/items/EquipmentComponent.cs" id="9_equipment"]
+[ext_resource type="Script" path="res://scripts/items/EquipmentVisuals.cs" id="10_visuals"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_arpg_anims.glb" id="11_arpg_anims"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hero"]
 radius = 0.4
@@ -24,26 +26,59 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("CapsuleShape3D_hero")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
-path_desired_distance = 0.6
-target_desired_distance = 0.6
+path_desired_distance = 0.25
+target_desired_distance = 0.15
 
 [node name="CharacterModel" parent="." instance=ExtResource("2_character_model")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 
 [node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
 bone_name = "hand_r"
+bone_idx = 34
 use_external_skeleton = true
-external_skeleton = NodePath("CharacterModel/Armature/Skeleton3D")
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
 
 [node name="Slot_OffHand" type="BoneAttachment3D" parent="."]
 bone_name = "hand_l"
+bone_idx = 10
 use_external_skeleton = true
-external_skeleton = NodePath("CharacterModel/Armature/Skeleton3D")
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
 
 [node name="Slot_Head" type="BoneAttachment3D" parent="."]
 bone_name = "Head"
+bone_idx = 6
 use_external_skeleton = true
-external_skeleton = NodePath("CharacterModel/Armature/Skeleton3D")
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Slot_BodyArmor" type="BoneAttachment3D" parent="."]
+bone_name = "spine_03"
+bone_idx = 4
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Slot_GlovesLeft" type="BoneAttachment3D" parent="."]
+bone_name = "lowerarm_l"
+bone_idx = 9
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Slot_GlovesRight" type="BoneAttachment3D" parent="."]
+bone_name = "lowerarm_r"
+bone_idx = 33
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Slot_BootsLeft" type="BoneAttachment3D" parent="."]
+bone_name = "calf_l"
+bone_idx = 56
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="Slot_BootsRight" type="BoneAttachment3D" parent="."]
+bone_name = "calf_r"
+bone_idx = 61
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../CharacterModel")
@@ -51,10 +86,11 @@ root_node = NodePath("../CharacterModel")
 [node name="HeroAnimator" type="Node" parent="."]
 script = ExtResource("3_animator")
 IdleAnim = &"Idle_Shield"
-RunAnim = &"Walk"
+RunAnim = &"Jog_Fwd"
 AttackAnim = &"Sword_Regular_A"
 AnimationSource = ExtResource("4_animations")
 LocomotionSource = ExtResource("5_locomotion")
+ArpgOverrideSource = ExtResource("11_arpg_anims")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("6_health")
@@ -71,3 +107,6 @@ Capacity = 40
 
 [node name="EquipmentComponent" type="Node" parent="."]
 script = ExtResource("9_equipment")
+
+[node name="EquipmentVisuals" type="Node" parent="."]
+script = ExtResource("10_visuals")

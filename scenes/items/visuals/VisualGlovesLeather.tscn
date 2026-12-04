@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/equipment/modular_outfits/Male_Ranger_Arms.gltf" id="1_arms"]
+
+[node name="VisualGlovesLeather" type="Node3D"]
+metadata/hide_upperarms = true
+metadata/armor_tint = Color(0.36, 0.25, 0.18, 1)
+metadata/armor_metallic = 0.05
+metadata/armor_roughness_scale = 0.85
+metadata/armor_lum_boost = 1.45
+metadata/armor_lum_bias = 0.08
+
+[node name="Arms" parent="." instance=ExtResource("1_arms")]

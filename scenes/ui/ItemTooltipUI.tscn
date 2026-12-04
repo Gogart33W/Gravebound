@@ -1,48 +1,56 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/ItemTooltipUI.cs" id="1_tooltip"]
+[ext_resource type="Theme" path="res://assets/ui/themes/gravebound_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/LiberationSerif-Bold.ttf" id="3_serif_bold"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/LiberationSans-Bold.ttf" id="4_sans_bold"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
-bg_color = Color(0.07, 0.07, 0.09, 0.96)
+bg_color = Color(0.055, 0.058, 0.075, 0.97)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.35, 0.35, 0.42, 0.9)
+border_color = Color(0.56, 0.45, 0.27, 0.92)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
 content_margin_bottom = 10.0
 
 [node name="ItemTooltipUI" type="PanelContainer"]
-z_index = 50
-custom_minimum_size = Vector2(210, 0)
-offset_right = 210.0
+z_index = 60
+custom_minimum_size = Vector2(240, 0)
+offset_right = 240.0
 offset_bottom = 120.0
 mouse_filter = 2
+theme = ExtResource("2_theme")
 theme_override_styles/panel = SubResource("StyleBoxFlat_tooltip")
 script = ExtResource("1_tooltip")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 5
 
 [node name="ItemName" type="Label" parent="VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(212, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 15
 text = "ITEM NAME"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="ItemType" type="Label" parent="VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.7, 0.75, 1)
+theme_override_fonts/font = ExtResource("4_sans_bold")
 theme_override_font_sizes/font_size = 11
 text = "RARE MAIN HAND"
 horizontal_alignment = 1
@@ -55,20 +63,27 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 3
+
+[node name="DescSeparator" type="HSeparator" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
 
 [node name="ItemDescription" type="Label" parent="VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(212, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.65, 0.68, 1)
+theme_override_colors/font_color = Color(0.68, 0.67, 0.72, 1)
 theme_override_font_sizes/font_size = 11
 text = "\"Description...\""
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="ActionHint" type="Label" parent="VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.75, 0.95, 0.8)
-theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.922, 0.78, 0.439, 0.92)
+theme_override_fonts/font = ExtResource("4_sans_bold")
+theme_override_font_sizes/font_size = 11
 text = "[Right-Click] Equip"
 horizontal_alignment = 2

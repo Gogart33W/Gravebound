@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/equipment/modular_outfits/Male_Ranger_Arms_Bracer.gltf" id="1_arms"]
+
+[node name="VisualGlovesMetal" type="Node3D"]
+metadata/armor_tint = Color(0.74, 0.78, 0.84, 1)
+metadata/armor_metallic = 0.88
+
+[node name="Arms" parent="." instance=ExtResource("1_arms")]
