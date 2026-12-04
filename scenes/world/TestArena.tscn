@@ -1,21 +1,21 @@
-[gd_scene load_steps=44 format=3]
+[gd_scene load_steps=52 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/TestArena.cs" id="1_arena_script"]
 [ext_resource type="PackedScene" path="res://scenes/actors/Hero.tscn" id="2_hero_scene"]
 [ext_resource type="Script" path="res://scripts/core/IsoCamera.cs" id="3_camera_script"]
 [ext_resource type="PackedScene" path="res://scenes/actors/DummyEnemy.tscn" id="4_dummy_scene"]
-[ext_resource type="PackedScene" path="res://scenes/actors/UndeadWarrior.tscn" id="7_undead_warrior"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DebugCombatUI.tscn" id="5_debug_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="6_inventory_ui"]
-[ext_resource type="Script" path="res://scripts/quests/QuestManager.cs" id="7_quest_mgr"]
-[ext_resource type="Script" path="res://scripts/ui/NpcDialogUI.cs" id="8_npc_ui"]
-[ext_resource type="Script" path="res://scripts/ui/QuestJournalUI.cs" id="9_journal_ui"]
-[ext_resource type="Script" path="res://scripts/world/ZonePortal.cs" id="10_portal"]
 [ext_resource type="Material" path="res://assets/materials/mat_arena_floor.tres" id="7_mat_floor"]
 [ext_resource type="Material" path="res://assets/materials/mat_arena_stone.tres" id="8_mat_stone"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/BrazierFlame.tscn" id="9_brazier"]
 [ext_resource type="PackedScene" path="res://assets/models/equipment/helmets/helmet_skull.fbx" id="10_skull"]
 [ext_resource type="Material" path="res://assets/materials/mat_skull_bone.tres" id="11_mat_skull"]
+[ext_resource type="PackedScene" path="res://scenes/actors/UndeadWarrior.tscn" id="12_undead_warrior"]
+[ext_resource type="Script" path="res://scripts/quests/QuestManager.cs" id="13_quest_mgr"]
+[ext_resource type="Script" path="res://scripts/ui/NpcDialogUI.cs" id="14_npc_ui"]
+[ext_resource type="Script" path="res://scripts/ui/QuestJournalUI.cs" id="15_journal_ui"]
+[ext_resource type="Script" path="res://scripts/world/ZonePortal.cs" id="16_portal"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_arena"]
 vertices = PackedVector3Array(-2.5, 0.5, -20.25, 0.25, 0.5, -20.5, 0.25, 0.5, -29.5, -12.25, 0.5, -10.5, -7.75, 0.5, -10.5, -2.5, 0.5, -15.75, -29.5, 0.5, -29.5, -29.5, 0.5, -8, -12.5, 0.5, -8, 2.75, 0.5, -20.25, 2.75, 0.5, -16, 5, 0.5, -14, 11.5, 0.5, -14, 29.5, 0.5, -12, 29.5, 0.5, -29.5, 11.75, 0.5, -12, -1.5, 4.5, -19.5, -1.5, 4.5, -16.5, 1.5, 4.5, -16.5, 1.5, 4.5, -19.5, -1.25, 0.5, -19.25, -1.25, 0.5, -16.5, 1.5, 0.5, -16.5, 1.5, 0.5, -19.25, 4.5, 0.5, -13.75, 2.25, 0.5, -15.25, 4.75, 0.5, -9.75, -2.25, 0.5, -15.25, -7.25, 0.5, -5.75, -4, 0.5, 7, 10, 0.5, 8.25, 10, 0.5, 2.75, -7.25, 0.5, -10.25, -3.75, 0.5, 8.5, -8.75, 0.5, -5.25, -8.5, 0.5, 7, 10.75, 0.5, 2.5, 10.5, 0.5, -9.75, 5.5, 3.5, -13, 5.5, 3.5, -11, 10.5, 3.5, -11, 10.5, 3.5, -13, 5.75, 0.5, -12.75, 5.75, 0.5, -11, 10.5, 0.5, -11, 10.5, 0.5, -12.75, 14, 0.5, 2.5, 11.75, 0.5, -10.25, 14.25, 0.5, 4.25, 29.5, 0.5, 4, -11.5, 3.5, -9.5, -11.5, 3.5, -6.5, -8.5, 3.5, -6.5, -8.5, 3.5, -9.5, -11.25, 0.5, -9.25, -11.25, 0.5, -6.5, -8.5, 0.5, -6.5, -8.5, 0.5, -9.25, -10, 0.5, 7.25, -12.25, 0.5, -5.25, -10, 0.5, 9.25, -29.5, 0.5, 9.25, 11, 3.5, 3.5, 11, 3.5, 8.5, 13, 3.5, 8.5, 13, 3.5, 3.5, 11.25, 0.5, 3.75, 11.25, 0.5, 8.5, 13, 0.5, 8.5, 13, 0.5, 3.75, 14.25, 0.5, 7.75, 29.5, 0.5, 8, 14.25, 0.5, 9.25, 13.75, 0.5, 9.75, 12, 0.5, 29.5, 29.5, 0.5, 29.5, 12, 0.5, 9.75, -9, 3.5, 8, -9, 3.5, 12, -5, 3.5, 12, -5, 3.5, 8, -8.75, 0.5, 8.25, -8.75, 0.5, 12, -5, 0.5, 12, -5, 0.5, 8.25, 10.25, 0.5, 9.75, -3.75, 0.5, 12.75, -4.25, 0.5, 13.25, -5.75, 0.5, 13.25, -5.5, 0.5, 29.5, -29.5, 0.5, 11, -10, 0.5, 11, -8.5, 0.5, 29.5, -8.25, 0.5, 13.25, -10, 0.5, 13, -29.5, 0.5, 29.5)
@@ -429,10 +429,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
 [node name="Dummy2" parent="." instance=ExtResource("4_dummy_scene")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -5)
 
-[node name="UndeadWarrior1" parent="." instance=ExtResource("7_undead_warrior")]
+[node name="UndeadWarrior1" parent="." instance=ExtResource("12_undead_warrior")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
 
-[node name="UndeadWarrior2" parent="." instance=ExtResource("7_undead_warrior")]
+[node name="UndeadWarrior2" parent="." instance=ExtResource("12_undead_warrior")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -11)
 
 [node name="DebugCombatUI" parent="." instance=ExtResource("5_debug_ui")]
@@ -440,19 +440,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -11)
 [node name="InventoryUI" parent="." instance=ExtResource("6_inventory_ui")]
 
 [node name="QuestManager" type="Node" parent="."]
-script = ExtResource("7_quest_mgr")
+script = ExtResource("13_quest_mgr")
 
 [node name="NpcDialogUI" type="CanvasLayer" parent="."]
-script = ExtResource("8_npc_ui")
+script = ExtResource("14_npc_ui")
 
 [node name="QuestJournalUI" type="CanvasLayer" parent="."]
-script = ExtResource("9_journal_ui")
+script = ExtResource("15_journal_ui")
 
 [node name="PortalToOakhaven" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
 collision_layer = 8
 collision_mask = 2
-script = ExtResource("10_portal")
+script = ExtResource("16_portal")
 TargetScenePath = "res://scenes/world/HubOakhaven.tscn"
 PortalName = "Табір Оукхейвен (Хаб)"
 
