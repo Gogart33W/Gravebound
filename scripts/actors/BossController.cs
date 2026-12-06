@@ -712,7 +712,10 @@ public partial class BossController : Node
         var timer = GetTree().CreateTimer(duration);
         timer.Timeout += () =>
         {
-            _activeTelegraphs.Remove(node);
+            if (IsInstanceValid(this))
+            {
+                _activeTelegraphs.Remove(node);
+            }
             if (IsInstanceValid(node))
             {
                 node.QueueFree();

@@ -13,6 +13,11 @@ public partial class Skill_MeleeCleave : SkillBase
     private const string CleaveVfxPath = "res://scenes/vfx/CleaveSlashVFX.tscn";
     private static PackedScene? _cleaveVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _cleaveVfxScene = null;
+    }
+
     public Skill_MeleeCleave()
     {
         SkillName = "Cleave";

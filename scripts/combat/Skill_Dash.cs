@@ -16,6 +16,11 @@ public partial class Skill_Dash : SkillBase
     private const string DashVfxPath = "res://scenes/vfx/DashTrailVFX.tscn";
     private static PackedScene? _dashVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _dashVfxScene = null;
+    }
+
     public Skill_Dash()
     {
         SkillName = "Shield Dash";

@@ -139,6 +139,13 @@ public partial class EquipmentVisuals : Node
         }
     }
 
+    public static void ClearStaticCaches()
+    {
+        _armorShader = null;
+        _skinnedTemplateCache.Clear();
+        _armorMaterialCache.Clear();
+    }
+
     public override void _ExitTree()
     {
         if (_equipment != null && IsInstanceValid(_equipment))

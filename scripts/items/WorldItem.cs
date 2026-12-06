@@ -37,6 +37,16 @@ public partial class WorldItem : Area3D
         }
     }
 
+    public override void _ExitTree()
+    {
+        if (_labelSprite != null && IsInstanceValid(_labelSprite))
+        {
+            _labelSprite.Texture = null;
+        }
+        _labelViewport = null;
+        _labelSprite = null;
+    }
+
     private void EnsureNodes()
     {
         _visualContainer ??= GetNodeOrNull<Node3D>("VisualContainer")!;

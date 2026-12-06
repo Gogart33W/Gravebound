@@ -52,6 +52,10 @@ public partial class EnemyHealthBar3D : Node3D
         {
             _equipment.EquipmentUpdated -= OnHeroStatsChanged;
         }
+        if (_sprite3D != null && IsInstanceValid(_sprite3D))
+        {
+            _sprite3D.Texture = null;
+        }
         _health = null;
         _equipment = null;
         _hero = null;

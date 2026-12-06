@@ -96,7 +96,15 @@ public partial class ZonePortal : Area3D, IInteractable
         }
         else
         {
-            GetTree().ChangeSceneToFile(TargetScenePath);
+            var packed = GameManager.GetOrLoadPinnedScene(TargetScenePath);
+            if (packed != null)
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+            }
+            else
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, TargetScenePath);
+            }
         }
     }
 }

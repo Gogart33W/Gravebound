@@ -125,16 +125,37 @@ public partial class EndingScreen : Control
         }
         else if (ResourceLoader.Exists(HubScenePath))
         {
-            GetTree().ChangeSceneToFile(HubScenePath);
+            var packed = GameManager.GetOrLoadPinnedScene(HubScenePath);
+            if (packed != null)
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+            }
+            else
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, HubScenePath);
+            }
         }
     }
 
     public void ReturnToMainMenu()
     {
         AudioManager.Instance?.PlaySfx("sfx_ui_click");
-        if (ResourceLoader.Exists(MainMenuPath))
+        var gm = GameManager.Instance;
+        if (gm != null && ResourceLoader.Exists(MainMenuPath))
         {
-            GetTree().ChangeSceneToFile(MainMenuPath);
+            gm.ChangeSceneDeferred(MainMenuPath);
+        }
+        else if (ResourceLoader.Exists(MainMenuPath))
+        {
+            var packed = GameManager.GetOrLoadPinnedScene(MainMenuPath);
+            if (packed != null)
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+            }
+            else
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, MainMenuPath);
+            }
         }
     }
 }

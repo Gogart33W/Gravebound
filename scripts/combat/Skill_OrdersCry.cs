@@ -13,6 +13,11 @@ public partial class Skill_OrdersCry : SkillBase
     private const string OrderCryVfxPath = "res://scenes/vfx/OrderCryVFX.tscn";
     private static PackedScene? _cryVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _cryVfxScene = null;
+    }
+
     public Skill_OrdersCry()
     {
         SkillName = "Order's Cry";

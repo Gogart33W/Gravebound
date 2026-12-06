@@ -96,9 +96,21 @@ public partial class MainMenu : Control
         AudioManager.Instance?.PlaySfx("sfx_ui_click");
         SaveSystem.Instance?.DeleteSaveFile();
         GameManager.Instance?.ResetNewGame();
-        if (ResourceLoader.Exists(FirstZonePath))
+        if (GameManager.Instance != null)
         {
-            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, FirstZonePath);
+            GameManager.Instance.ChangeSceneDeferred(FirstZonePath);
+        }
+        else if (ResourceLoader.Exists(FirstZonePath))
+        {
+            var packed = GameManager.GetOrLoadPinnedScene(FirstZonePath);
+            if (packed != null)
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+            }
+            else
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, FirstZonePath);
+            }
         }
     }
 

@@ -16,6 +16,11 @@ public partial class FlameProjectile : Area3D
     private const string HitImpactVfxPath = "res://scenes/vfx/HitImpactVFX.tscn";
     private static PackedScene? _explosionVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _explosionVfxScene = null;
+    }
+
     private Vector3 _direction = Vector3.Forward;
     private Node3D? _caster;
     private float _distanceTraveled;

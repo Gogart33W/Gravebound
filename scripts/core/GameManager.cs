@@ -48,6 +48,8 @@ public partial class GameManager : Node
     public HashSet<string> CollectedLore { get; } = new();
     public HashSet<string> CollectedWorldPickups { get; } = new();
 
+    private static readonly Dictionary<string, PackedScene> _pinnedScenes = new(StringComparer.Ordinal);
+
     private readonly Dictionary<string, ItemData> _itemCache = new(StringComparer.Ordinal);
     private bool _itemsScanned;
     private bool _eventBusConnected;
@@ -67,9 +69,64 @@ public partial class GameManager : Node
     public override void _ExitTree()
     {
         DisconnectEventBus();
+        _pinnedScenes.Clear();
+        _itemCache.Clear();
+        DummyEnemy.ClearStaticCaches();
+        EquipmentVisuals.ClearStaticCaches();
+        HeroAnimator.ClearStaticCaches();
+        NPC.MerchantNPC.ClearStaticCaches();
+        EnemyProjectile.ClearStaticCaches();
+        Combat.FlameProjectile.ClearStaticCaches();
+        Combat.Skill_Dash.ClearStaticCaches();
+        Combat.Skill_FlameStrike.ClearStaticCaches();
+        Combat.Skill_MeleeCleave.ClearStaticCaches();
+        Combat.Skill_OrdersCry.ClearStaticCaches();
         if (Instance == this)
         {
             Instance = null;
+        }
+    }
+
+    public static PackedScene? GetOrLoadPinnedScene(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return null;
+        }
+
+        if (_pinnedScenes.TryGetValue(path, out var cached) && IsInstanceValid(cached))
+        {
+            return cached;
+        }
+
+        if (!ResourceLoader.Exists(path))
+        {
+            return null;
+        }
+
+        var packed = GD.Load<PackedScene>(path);
+        if (packed != null)
+        {
+            _pinnedScenes[path] = packed;
+        }
+        return packed;
+    }
+
+    public void ChangeSceneDeferred(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !IsInsideTree())
+        {
+            return;
+        }
+
+        var packed = GetOrLoadPinnedScene(path);
+        if (packed != null)
+        {
+            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+        }
+        else if (ResourceLoader.Exists(path))
+        {
+            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, path);
         }
     }
 
@@ -410,7 +467,7 @@ public partial class GameManager : Node
         _finaleTransitionPending = false;
         PendingSpawnMarker = spawnMarker;
         PendingSpawnPosition = null;
-        GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, scenePath);
+        ChangeSceneDeferred(scenePath);
     }
 
     public void ResetNewGame()
@@ -757,14 +814,14 @@ public partial class GameManager : Node
         var timer = GetTree().CreateTimer(Mathf.Max(0.1f, delaySeconds));
         timer.Timeout += () =>
         {
-            if (!_finaleTransitionPending || !IsInsideTree())
+            if (!IsInstanceValid(this) || !_finaleTransitionPending || !IsInsideTree())
             {
                 return;
             }
             _finaleTransitionPending = false;
             PendingSpawnMarker = "";
             PendingSpawnPosition = null;
-            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, endingPath);
+            ChangeSceneDeferred(endingPath);
         };
     }
 
@@ -810,7 +867,7 @@ public partial class GameManager : Node
         var timer = GetTree().CreateTimer(1.6f);
         timer.Timeout += () =>
         {
-            if (!IsInsideTree())
+            if (!IsInstanceValid(this) || !IsInsideTree())
             {
                 return;
             }

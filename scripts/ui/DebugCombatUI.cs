@@ -1120,9 +1120,22 @@ public partial class DebugCombatUI : CanvasLayer
     {
         Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         SetPaused(false);
-        if (ResourceLoader.Exists("res://scenes/ui/MainMenu.tscn"))
+        const string mainMenuPath = "res://scenes/ui/MainMenu.tscn";
+        if (Core.GameManager.Instance != null)
         {
-            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, "res://scenes/ui/MainMenu.tscn");
+            Core.GameManager.Instance.ChangeSceneDeferred(mainMenuPath);
+        }
+        else if (ResourceLoader.Exists(mainMenuPath))
+        {
+            var packed = Core.GameManager.GetOrLoadPinnedScene(mainMenuPath);
+            if (packed != null)
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+            }
+            else
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, mainMenuPath);
+            }
         }
     }
 

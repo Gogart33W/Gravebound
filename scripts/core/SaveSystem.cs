@@ -292,7 +292,22 @@ public partial class SaveSystem : Node
 
         if (willChangeScene)
         {
-            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, data.CurrentZonePath!);
+            if (gm != null)
+            {
+                gm.ChangeSceneDeferred(data.CurrentZonePath!);
+            }
+            else
+            {
+                var packed = GameManager.GetOrLoadPinnedScene(data.CurrentZonePath!);
+                if (packed != null)
+                {
+                    GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+                }
+                else
+                {
+                    GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, data.CurrentZonePath!);
+                }
+            }
         }
         else
         {

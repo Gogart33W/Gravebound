@@ -109,6 +109,19 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         SetupAnimations();
     }
 
+    public static void ClearStaticCaches()
+    {
+        _hitImpactVfxScene = null;
+        _enemyDeathVfxScene = null;
+        _hitFlashShader = null;
+        _cachedBodySubsetMesh = null;
+        _cachedEyesMat = null;
+        _cachedHelmetDomeMat = null;
+        _cachedHelmetTrimMat = null;
+        _cachedArmorTemplates = null;
+        _cachedEnemyAnims = null;
+    }
+
     public override void _ExitTree()
     {
         if (_health != null && IsInstanceValid(_health))
@@ -349,14 +362,15 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
-        // 1. Subset SuperHero_Male strictly to [0:head_neck, 4:hands] (or keep full torso for bare Ghoul)
+        // 1. Subset SuperHero_Male strictly to [0:head_neck, 4:hands] (or keep torso+feet [0,1,4,6] for tattered Ghoul, full for bare Ghoul)
         var bodyMesh = _skeleton.GetNodeOrNull<MeshInstance3D>("SuperHero_Male");
         if (bodyMesh?.Mesh != null)
         {
             bool useCustomBodyTint = !BodyTint.IsEqualApprox(new Color(0.42f, 0.45f, 0.44f));
             bool isGhoulBareBody = !AttachUndeadModularArmor && !AttachTatteredClothOnly;
+            bool isGhoulTattered = !AttachUndeadModularArmor && AttachTatteredClothOnly;
 
-            if (!isGhoulBareBody && !useCustomBodyTint)
+            if (!isGhoulBareBody && !isGhoulTattered && !useCustomBodyTint)
             {
                 if (_cachedBodySubsetMesh == null || !IsInstanceValid(_cachedBodySubsetMesh))
                 {
@@ -369,7 +383,9 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             }
             else
             {
-                int[] kept = isGhoulBareBody ? new[] { 0, 1, 2, 3, 4, 5, 6 } : new[] { 0, 4 };
+                int[] kept = isGhoulBareBody
+                    ? new[] { 0, 1, 2, 3, 4, 5, 6 }
+                    : (isGhoulTattered ? new[] { 0, 1, 4, 6 } : new[] { 0, 4 });
                 var customMesh = BuildBodySubsetMesh(bodyMesh.Mesh, kept, BodyTint);
                 if (customMesh != null)
                 {
@@ -659,7 +675,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
                 });
             }
 
-            tempRoot.Free();
+            tempRoot.QueueFree();
         }
 
         _cachedArmorTemplates = list;
@@ -835,7 +851,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             }
         }
 
-        animInst.Free();
+        animInst.QueueFree();
         return extracted;
     }
 

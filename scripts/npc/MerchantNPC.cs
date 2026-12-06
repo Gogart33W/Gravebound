@@ -97,6 +97,26 @@ public partial class MerchantNPC : Area3D, IInteractable
         UpdateQuestMarker();
     }
 
+    private sealed class NpcPartTemplate
+    {
+        public string Name = string.Empty;
+        public Mesh Mesh = null!;
+        public Skin Skin = null!;
+        public Material? MaterialOverride;
+        public Material?[] SurfaceMaterials = Array.Empty<Material?>();
+    }
+
+    private static ArrayMesh? _cachedBodySubsetMesh;
+    private static readonly Dictionary<string, List<NpcPartTemplate>> _cachedPartTemplates = new(StringComparer.Ordinal);
+    private static readonly Dictionary<string, Animation> _cachedIdleAnims = new(StringComparer.Ordinal);
+
+    public static void ClearStaticCaches()
+    {
+        _cachedBodySubsetMesh = null;
+        _cachedPartTemplates.Clear();
+        _cachedIdleAnims.Clear();
+    }
+
     public override void _ExitTree()
     {
         BodyEntered -= OnBodyEntered;
@@ -105,6 +125,8 @@ public partial class MerchantNPC : Area3D, IInteractable
         {
             QuestManager.Instance.QuestsUpdated -= UpdateQuestMarker;
         }
+        _wares.Clear();
+        Portrait = null;
     }
 
     private string ResolveVisualPreset()
@@ -139,18 +161,22 @@ public partial class MerchantNPC : Area3D, IInteractable
         var bodyMesh = skel.GetNodeOrNull<MeshInstance3D>("SuperHero_Male");
         if (bodyMesh?.Mesh != null && bodyMesh.Mesh.GetSurfaceCount() >= 5)
         {
-            var subset = new ArrayMesh();
-            foreach (int idx in new[] { 0, 4 })
+            if (_cachedBodySubsetMesh == null || !IsInstanceValid(_cachedBodySubsetMesh))
             {
-                int targetIdx = subset.GetSurfaceCount();
-                subset.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, bodyMesh.Mesh.SurfaceGetArrays(idx));
-                var origMat = bodyMesh.Mesh.SurfaceGetMaterial(idx);
-                if (origMat != null)
+                var subset = new ArrayMesh();
+                foreach (int idx in new[] { 0, 4 })
                 {
-                    subset.SurfaceSetMaterial(targetIdx, origMat);
+                    int targetIdx = subset.GetSurfaceCount();
+                    subset.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, bodyMesh.Mesh.SurfaceGetArrays(idx));
+                    var origMat = bodyMesh.Mesh.SurfaceGetMaterial(idx);
+                    if (origMat != null)
+                    {
+                        subset.SurfaceSetMaterial(targetIdx, origMat);
+                    }
                 }
+                _cachedBodySubsetMesh = subset;
             }
-            bodyMesh.Mesh = subset;
+            bodyMesh.Mesh = _cachedBodySubsetMesh;
         }
 
         var hair = skel.GetNodeOrNull<MeshInstance3D>("WarriorHair");
@@ -250,11 +276,10 @@ public partial class MerchantNPC : Area3D, IInteractable
             {
                 Name = "NpcPropHand",
                 BoneName = "hand_r",
-                BoneIdx = handIdx
+                BoneIdx = handIdx,
+                UseExternalSkeleton = false
             };
-            AddChild(handSlot);
-            handSlot.UseExternalSkeleton = true;
-            handSlot.ExternalSkeleton = handSlot.GetPathTo(skel);
+            skel.AddChild(handSlot);
 
             var propPacked = GD.Load<PackedScene>(propPath);
             if (propPacked != null)
@@ -290,12 +315,30 @@ public partial class MerchantNPC : Area3D, IInteractable
         PlayNpcIdleAnimation(model, preset == "olgerd" ? "Idle_Lantern" : "Idle_Shield");
     }
 
-    private static void AttachModularNpcPart(Skeleton3D skel, string path, Color tint, float met, float rough)
+    private static List<NpcPartTemplate>? GetOrLoadPartTemplates(string path)
     {
-        if (!ResourceLoader.Exists(path)) return;
-        var packed = GD.Load<PackedScene>(path);
-        if (packed == null) return;
+        if (_cachedPartTemplates.TryGetValue(path, out var cached) && cached.Count > 0)
+        {
+            bool valid = true;
+            foreach (var entry in cached)
+            {
+                if (!GodotObject.IsInstanceValid(entry.Mesh) || !GodotObject.IsInstanceValid(entry.Skin))
+                {
+                    valid = false;
+                    break;
+                }
+            }
+            if (valid)
+            {
+                return cached;
+            }
+        }
 
+        if (!ResourceLoader.Exists(path)) return null;
+        var packed = GD.Load<PackedScene>(path);
+        if (packed == null) return null;
+
+        var list = new List<NpcPartTemplate>();
         var temp = packed.Instantiate<Node3D>();
         var stack = new Stack<Node>();
         stack.Push(temp);
@@ -305,62 +348,100 @@ public partial class MerchantNPC : Area3D, IInteractable
             foreach (Node ch in cur.GetChildren()) stack.Push(ch);
             if (cur is MeshInstance3D src && src.Mesh != null && src.Skin != null)
             {
-                var inst = new MeshInstance3D
+                int surfCount = src.Mesh.GetSurfaceCount();
+                var surfMats = new Material?[surfCount];
+                for (int s = 0; s < surfCount; s++)
                 {
-                    Name = $"{src.Name}_Npc",
+                    surfMats[s] = src.GetActiveMaterial(s);
+                }
+                list.Add(new NpcPartTemplate
+                {
+                    Name = src.Name.ToString(),
                     Mesh = src.Mesh,
-                    Skin = src.Skin
-                };
-                if (!src.Name.ToString().Contains("Belt", StringComparison.OrdinalIgnoreCase))
+                    Skin = src.Skin,
+                    MaterialOverride = src.MaterialOverride,
+                    SurfaceMaterials = surfMats
+                });
+            }
+        }
+        temp.QueueFree();
+
+        if (list.Count > 0)
+        {
+            _cachedPartTemplates[path] = list;
+        }
+        return list;
+    }
+
+    private static void AttachModularNpcPart(Skeleton3D skel, string path, Color tint, float met, float rough)
+    {
+        var templates = GetOrLoadPartTemplates(path);
+        if (templates == null || templates.Count == 0) return;
+
+        foreach (var entry in templates)
+        {
+            var inst = new MeshInstance3D
+            {
+                Name = $"{entry.Name}_Npc",
+                Mesh = entry.Mesh,
+                Skin = entry.Skin,
+                MaterialOverride = entry.MaterialOverride
+            };
+            if (!entry.Name.Contains("Belt", StringComparison.OrdinalIgnoreCase))
+            {
+                int surfCount = Math.Min(entry.Mesh.GetSurfaceCount(), entry.SurfaceMaterials.Length);
+                for (int s = 0; s < surfCount; s++)
                 {
-                    for (int s = 0; s < src.Mesh.GetSurfaceCount(); s++)
+                    if (entry.SurfaceMaterials[s] is BaseMaterial3D baseMat)
                     {
-                        if (src.GetActiveMaterial(s) is BaseMaterial3D baseMat)
+                        var shaderMat = EquipmentVisuals.GetOrCreateArmorShaderMaterial(baseMat, tint, met, rough, 1.45f, 0.08f);
+                        if (shaderMat != null)
                         {
-                            inst.SetSurfaceOverrideMaterial(
-                                s,
-                                EquipmentVisuals.GetOrCreateArmorShaderMaterial(baseMat, tint, met, rough, 1.45f, 0.08f));
+                            inst.SetSurfaceOverrideMaterial(s, shaderMat);
                         }
                     }
                 }
-                skel.AddChild(inst);
-                inst.Skeleton = new NodePath("..");
             }
+            skel.AddChild(inst);
+            inst.Skeleton = new NodePath("..");
         }
-        temp.Free();
     }
 
     private static void PlayNpcIdleAnimation(Node3D model, string clipName)
     {
-        const string animSourcePath = "res://assets/models/hero/hero_animations.glb";
-        if (!ResourceLoader.Exists(animSourcePath)) return;
-        var packed = GD.Load<PackedScene>(animSourcePath);
-        if (packed == null) return;
-
-        var animInst = packed.Instantiate();
-        var srcPlayer = animInst.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
-        Animation? found = null;
-        if (srcPlayer != null)
+        if (!_cachedIdleAnims.TryGetValue(clipName, out Animation? found) || !GodotObject.IsInstanceValid(found))
         {
-            foreach (StringName libName in srcPlayer.GetAnimationLibraryList())
+            const string animSourcePath = "res://assets/models/hero/hero_animations.glb";
+            if (!ResourceLoader.Exists(animSourcePath)) return;
+            var packed = GD.Load<PackedScene>(animSourcePath);
+            if (packed == null) return;
+
+            found = null;
+            var animInst = packed.Instantiate();
+            var srcPlayer = animInst.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+            if (srcPlayer != null)
             {
-                var lib = srcPlayer.GetAnimationLibrary(libName);
-                if (lib.HasAnimation(clipName))
+                foreach (StringName libName in srcPlayer.GetAnimationLibraryList())
                 {
-                    found = (Animation)lib.GetAnimation(clipName).Duplicate();
-                    break;
+                    var lib = srcPlayer.GetAnimationLibrary(libName);
+                    if (lib.HasAnimation(clipName))
+                    {
+                        found = (Animation)lib.GetAnimation(clipName).Duplicate();
+                        break;
+                    }
                 }
             }
-        }
-        animInst.Free();
+            animInst.QueueFree();
 
-        if (found == null) return;
-        for (int t = 0; t < found.GetTrackCount(); t++)
-        {
-            string tp = HeroAnimator.ClipHelper.RetargetTrackPath(found.TrackGetPath(t).ToString(), out bool isRig);
-            if (isRig) found.TrackSetPath(t, new NodePath(tp));
+            if (found == null) return;
+            for (int t = 0; t < found.GetTrackCount(); t++)
+            {
+                string tp = HeroAnimator.ClipHelper.RetargetTrackPath(found.TrackGetPath(t).ToString(), out bool isRig);
+                if (isRig) found.TrackSetPath(t, new NodePath(tp));
+            }
+            found.LoopMode = Animation.LoopModeEnum.Linear;
+            _cachedIdleAnims[clipName] = found;
         }
-        found.LoopMode = Animation.LoopModeEnum.Linear;
 
         var player = new AnimationPlayer { Name = "NpcAnimPlayer" };
         model.AddChild(player);

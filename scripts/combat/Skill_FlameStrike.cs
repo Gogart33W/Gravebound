@@ -14,6 +14,11 @@ public partial class Skill_FlameStrike : SkillBase
     private const string FlameProjectilePath = "res://scenes/vfx/FlameProjectile.tscn";
     private static PackedScene? _projectileScene;
 
+    public static void ClearStaticCaches()
+    {
+        _projectileScene = null;
+    }
+
     public Skill_FlameStrike()
     {
         SkillName = "Flame Strike";

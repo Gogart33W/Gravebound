@@ -15,6 +15,11 @@ public partial class EnemyProjectile : Area3D
     private const string HitImpactVfxPath = "res://scenes/vfx/HitImpactVFX.tscn";
     private static PackedScene? _impactVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _impactVfxScene = null;
+    }
+
     private Node3D? _caster;
     private Vector3 _direction = Vector3.Forward;
     private float _distanceTraveled;
