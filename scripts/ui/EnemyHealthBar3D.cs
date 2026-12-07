@@ -19,6 +19,7 @@ public partial class EnemyHealthBar3D : Node3D
     private HealthComponent? _health;
     private HeroController? _hero;
     private EquipmentComponent? _equipment;
+    private ViewportTexture? _viewportTexture;
     private float _lastMaxHealth = -1.0f;
     private float _lastCurrentHealth = -1.0f;
     private string _lastHpText = string.Empty;
@@ -33,7 +34,15 @@ public partial class EnemyHealthBar3D : Node3D
         _hpLabel = GetNode<Label>("SubViewport/Control/VBox/ProgressBar/HPLabel");
 
         _subViewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
-        _sprite3D.Texture = _subViewport.GetTexture();
+        if (_sprite3D.Texture is ViewportTexture existingVt)
+        {
+            _viewportTexture = existingVt;
+        }
+        else if (_sprite3D.Texture == null)
+        {
+            _viewportTexture = _subViewport.GetTexture();
+            _sprite3D.Texture = _viewportTexture;
+        }
         _nameLabel.Text = EnemyName;
 
         FindHealthComponent();
@@ -55,6 +64,11 @@ public partial class EnemyHealthBar3D : Node3D
         if (_sprite3D != null && IsInstanceValid(_sprite3D))
         {
             _sprite3D.Texture = null;
+        }
+        if (_viewportTexture != null)
+        {
+            _viewportTexture.Dispose();
+            _viewportTexture = null;
         }
         _health = null;
         _equipment = null;

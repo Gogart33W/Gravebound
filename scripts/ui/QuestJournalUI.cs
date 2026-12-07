@@ -91,9 +91,7 @@ public partial class QuestJournalUI : CanvasLayer
 
     private void BuildUI()
     {
-        Theme? theme = ResourceLoader.Exists("res://assets/ui/themes/gravebound_theme.tres")
-            ? GD.Load<Theme>("res://assets/ui/themes/gravebound_theme.tres")
-            : null;
+        Theme? theme = Core.GameManager.GetOrLoadPinnedResource<Theme>("res://assets/ui/themes/gravebound_theme.tres");
 
         _modalRoot = new Control
         {

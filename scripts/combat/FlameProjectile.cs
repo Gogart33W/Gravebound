@@ -164,7 +164,7 @@ public partial class FlameProjectile : Area3D
         if ((_explosionVfxScene == null || !IsInstanceValid(_explosionVfxScene)) &&
             ResourceLoader.Exists(HitImpactVfxPath))
         {
-            _explosionVfxScene = GD.Load<PackedScene>(HitImpactVfxPath);
+            _explosionVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(HitImpactVfxPath);
         }
 
         if (_explosionVfxScene == null)

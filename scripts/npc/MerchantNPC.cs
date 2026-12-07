@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using Gravebound.Actors;
+using Gravebound.Core;
 using Gravebound.Items;
 using Gravebound.Quests;
 using Gravebound.UI;
@@ -71,18 +72,15 @@ public partial class MerchantNPC : Area3D, IInteractable
             AddChild(_questMarker);
         }
 
-        if (Portrait == null && !string.IsNullOrEmpty(PortraitPath) && ResourceLoader.Exists(PortraitPath))
+        if (Portrait == null && !string.IsNullOrEmpty(PortraitPath))
         {
-            Portrait = GD.Load<Texture2D>(PortraitPath);
+            Portrait = GameManager.GetOrLoadPinnedResource<Texture2D>(PortraitPath);
         }
 
         foreach (string path in WarePaths)
         {
-            if (ResourceLoader.Exists(path))
-            {
-                var item = GD.Load<ItemData>(path);
-                if (item != null) _wares.Add(item);
-            }
+            var item = GameManager.GetOrLoadPinnedResource<ItemData>(path);
+            if (item != null) _wares.Add(item);
         }
 
         SetupNpcVisuals();
@@ -281,7 +279,7 @@ public partial class MerchantNPC : Area3D, IInteractable
             };
             skel.AddChild(handSlot);
 
-            var propPacked = GD.Load<PackedScene>(propPath);
+            var propPacked = GameManager.GetOrLoadPinnedResource<PackedScene>(propPath);
             if (propPacked != null)
             {
                 var prop = propPacked.Instantiate<Node3D>();
@@ -334,8 +332,7 @@ public partial class MerchantNPC : Area3D, IInteractable
             }
         }
 
-        if (!ResourceLoader.Exists(path)) return null;
-        var packed = GD.Load<PackedScene>(path);
+        var packed = GameManager.GetOrLoadPinnedResource<PackedScene>(path);
         if (packed == null) return null;
 
         var list = new List<NpcPartTemplate>();
@@ -412,8 +409,7 @@ public partial class MerchantNPC : Area3D, IInteractable
         if (!_cachedIdleAnims.TryGetValue(clipName, out Animation? found) || !GodotObject.IsInstanceValid(found))
         {
             const string animSourcePath = "res://assets/models/hero/hero_animations.glb";
-            if (!ResourceLoader.Exists(animSourcePath)) return;
-            var packed = GD.Load<PackedScene>(animSourcePath);
+            var packed = GameManager.GetOrLoadPinnedResource<PackedScene>(animSourcePath);
             if (packed == null) return;
 
             found = null;
@@ -564,9 +560,9 @@ public partial class MerchantNPC : Area3D, IInteractable
     public void Interact(HeroController hero)
     {
         Texture2D? portrait = Portrait;
-        if (portrait == null && !string.IsNullOrEmpty(PortraitPath) && ResourceLoader.Exists(PortraitPath))
+        if (portrait == null && !string.IsNullOrEmpty(PortraitPath))
         {
-            portrait = GD.Load<Texture2D>(PortraitPath);
+            portrait = GameManager.GetOrLoadPinnedResource<Texture2D>(PortraitPath);
         }
 
         NpcDialogUI.Instance?.Open(NpcName, NpcRole, Greeting, _wares, GetEffectiveQuestIds(), HasShop, portrait);

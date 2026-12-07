@@ -129,12 +129,7 @@ public partial class AudioManager : Node
     public void PlaySfx(string nameOrPath, float volumeDbOffset)
     {
         string path = ResolveAudioPath(nameOrPath, "sfx");
-        if (!ResourceLoader.Exists(path))
-        {
-            return;
-        }
-
-        var stream = GD.Load<AudioStream>(path);
+        var stream = GameManager.GetOrLoadPinnedResource<AudioStream>(path);
         if (stream == null || _sfxPool.Count == 0)
         {
             return;
@@ -157,12 +152,7 @@ public partial class AudioManager : Node
             return;
         }
 
-        if (!ResourceLoader.Exists(path))
-        {
-            return;
-        }
-
-        var stream = GD.Load<AudioStream>(path);
+        var stream = GameManager.GetOrLoadPinnedResource<AudioStream>(path);
         if (stream == null)
         {
             return;
@@ -198,7 +188,13 @@ public partial class AudioManager : Node
             if (prevPlayer.Playing)
             {
                 tween.TweenProperty(prevPlayer, "volume_db", -60.0f, fadeSeconds);
-                tween.Chain().TweenCallback(Callable.From(() => prevPlayer.Stop()));
+                tween.Chain().TweenCallback(Callable.From(() =>
+                {
+                    if (IsInstanceValid(prevPlayer))
+                    {
+                        prevPlayer.Stop();
+                    }
+                }));
             }
         }
         else if (prevPlayer.Playing)
@@ -210,12 +206,7 @@ public partial class AudioManager : Node
     public void PlayVo(string voIdOrPath)
     {
         string path = ResolveAudioPath(voIdOrPath, "vo");
-        if (!ResourceLoader.Exists(path))
-        {
-            return;
-        }
-
-        var stream = GD.Load<AudioStream>(path);
+        var stream = GameManager.GetOrLoadPinnedResource<AudioStream>(path);
         if (stream == null)
         {
             return;

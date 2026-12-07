@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/EnemyHealthBar3D.cs" id="1_script"]
 [ext_resource type="Theme" path="res://assets/ui/themes/gravebound_theme.tres" id="2_theme"]
@@ -23,6 +23,10 @@ corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hp"]
+resource_local_to_scene = true
+viewport_path = NodePath("SubViewport")
 
 [node name="EnemyHealthBar3D" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
@@ -94,3 +98,4 @@ double_sided = true
 no_depth_test = true
 render_priority = 10
 pixel_size = 0.00092
+texture = SubResource("ViewportTexture_hp")

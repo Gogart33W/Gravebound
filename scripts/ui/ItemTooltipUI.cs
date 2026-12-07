@@ -26,7 +26,7 @@ public partial class ItemTooltipUI : PanelContainer
         _descSeparator = GetNode<HSeparator>("%DescSeparator");
         _descriptionLabel = GetNode<Label>("%ItemDescription");
         _actionHintLabel = GetNode<Label>("%ActionHint");
-        _boldFont = ResourceLoader.Load<Font>("res://assets/ui/fonts/LiberationSans-Bold.ttf");
+        _boldFont = Core.GameManager.GetOrLoadPinnedResource<Font>("res://assets/ui/fonts/LiberationSans-Bold.ttf");
 
         _panelStyle = new StyleBoxFlat
         {

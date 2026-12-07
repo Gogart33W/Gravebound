@@ -48,13 +48,14 @@ public partial class GameManager : Node
     public HashSet<string> CollectedLore { get; } = new();
     public HashSet<string> CollectedWorldPickups { get; } = new();
 
-    private static readonly Dictionary<string, PackedScene> _pinnedScenes = new(StringComparer.Ordinal);
+    private static readonly Dictionary<string, Resource> _pinnedResources = new(StringComparer.Ordinal);
 
     private readonly Dictionary<string, ItemData> _itemCache = new(StringComparer.Ordinal);
     private bool _itemsScanned;
     private bool _eventBusConnected;
     private bool _questManagerConnected;
     private bool _finaleTransitionPending;
+    private bool _sceneChangePending;
 
     public override void _EnterTree()
     {
@@ -64,13 +65,21 @@ public partial class GameManager : Node
     public override void _Ready()
     {
         ConnectEventBus();
+        if (!_itemsScanned)
+        {
+            ScanItemsDirectory();
+        }
+        ScanLootTablesDirectory();
     }
 
     public override void _ExitTree()
     {
         DisconnectEventBus();
-        _pinnedScenes.Clear();
+        _sceneChangePending = false;
+        _pinnedResources.Clear();
         _itemCache.Clear();
+        _itemsScanned = false;
+        World.TestArena.ClearStaticCaches();
         DummyEnemy.ClearStaticCaches();
         EquipmentVisuals.ClearStaticCaches();
         HeroAnimator.ClearStaticCaches();
@@ -87,16 +96,16 @@ public partial class GameManager : Node
         }
     }
 
-    public static PackedScene? GetOrLoadPinnedScene(string path)
+    public static T? GetOrLoadPinnedResource<T>(string path) where T : Resource
     {
         if (string.IsNullOrWhiteSpace(path))
         {
             return null;
         }
 
-        if (_pinnedScenes.TryGetValue(path, out var cached) && IsInstanceValid(cached))
+        if (_pinnedResources.TryGetValue(path, out var cached) && IsInstanceValid(cached))
         {
-            return cached;
+            return cached as T;
         }
 
         if (!ResourceLoader.Exists(path))
@@ -104,17 +113,66 @@ public partial class GameManager : Node
             return null;
         }
 
-        var packed = GD.Load<PackedScene>(path);
-        if (packed != null)
+        var res = GD.Load<T>(path);
+        if (res != null)
         {
-            _pinnedScenes[path] = packed;
+            _pinnedResources[path] = res;
         }
-        return packed;
+        return res;
+    }
+
+    public static PackedScene? GetOrLoadPinnedScene(string path) => GetOrLoadPinnedResource<PackedScene>(path);
+
+    public static LootTable? LoadLootTable(string path)
+    {
+        var table = GetOrLoadPinnedResource<LootTable>(path);
+        if (table?.Entries != null)
+        {
+            foreach (var entry in table.Entries)
+            {
+                if (entry?.Item != null && IsInstanceValid(entry.Item))
+                {
+                    if (!string.IsNullOrEmpty(entry.Item.ResourcePath))
+                    {
+                        _pinnedResources[entry.Item.ResourcePath] = entry.Item;
+                    }
+                    PinItemSubResources(entry.Item);
+                }
+            }
+        }
+        return table;
+    }
+
+    private static void PinItemSubResources(ItemData item)
+    {
+        if (item.Icon != null && IsInstanceValid(item.Icon))
+        {
+            string iconKey = !string.IsNullOrEmpty(item.Icon.ResourcePath)
+                ? item.Icon.ResourcePath
+                : $"__item_icon_{item.Id}_{item.Icon.GetInstanceId()}";
+            _pinnedResources[iconKey] = item.Icon;
+        }
+
+        if (item.WorldVisual != null && IsInstanceValid(item.WorldVisual))
+        {
+            string wvKey = !string.IsNullOrEmpty(item.WorldVisual.ResourcePath)
+                ? item.WorldVisual.ResourcePath
+                : $"__item_wv_{item.Id}_{item.WorldVisual.GetInstanceId()}";
+            _pinnedResources[wvKey] = item.WorldVisual;
+        }
+
+        if (item.GroundVisual != null && IsInstanceValid(item.GroundVisual))
+        {
+            string gvKey = !string.IsNullOrEmpty(item.GroundVisual.ResourcePath)
+                ? item.GroundVisual.ResourcePath
+                : $"__item_gv_{item.Id}_{item.GroundVisual.GetInstanceId()}";
+            _pinnedResources[gvKey] = item.GroundVisual;
+        }
     }
 
     public void ChangeSceneDeferred(string path)
     {
-        if (string.IsNullOrWhiteSpace(path) || !IsInsideTree())
+        if (_sceneChangePending || string.IsNullOrWhiteSpace(path) || !IsInsideTree())
         {
             return;
         }
@@ -122,12 +180,21 @@ public partial class GameManager : Node
         var packed = GetOrLoadPinnedScene(path);
         if (packed != null)
         {
+            _sceneChangePending = true;
             GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+            CallDeferred(MethodName.ClearPendingSceneChange);
         }
         else if (ResourceLoader.Exists(path))
         {
+            _sceneChangePending = true;
             GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, path);
+            CallDeferred(MethodName.ClearPendingSceneChange);
         }
+    }
+
+    private void ClearPendingSceneChange()
+    {
+        _sceneChangePending = false;
     }
 
     private void ConnectEventBus()
@@ -187,7 +254,7 @@ public partial class GameManager : Node
             return null;
         }
 
-        if (_itemCache.TryGetValue(itemId, out var cached))
+        if (_itemCache.TryGetValue(itemId, out var cached) && IsInstanceValid(cached))
         {
             return cached;
         }
@@ -195,9 +262,10 @@ public partial class GameManager : Node
         string directPath = $"res://data/items/{itemId}.tres";
         if (ResourceLoader.Exists(directPath))
         {
-            var direct = GD.Load<ItemData>(directPath);
+            var direct = GetOrLoadPinnedResource<ItemData>(directPath);
             if (direct != null)
             {
+                PinItemSubResources(direct);
                 string key = string.IsNullOrEmpty(direct.Id) ? itemId : direct.Id;
                 _itemCache[key] = direct;
                 if (key == itemId)
@@ -212,7 +280,7 @@ public partial class GameManager : Node
             ScanItemsDirectory();
         }
 
-        return _itemCache.TryGetValue(itemId, out var found) ? found : null;
+        return _itemCache.TryGetValue(itemId, out var found) && IsInstanceValid(found) ? found : null;
     }
 
     private void ScanItemsDirectory()
@@ -255,18 +323,61 @@ public partial class GameManager : Node
                 continue;
             }
 
-            var item = GD.Load<ItemData>(fullPath);
+            var item = GetOrLoadPinnedResource<ItemData>(fullPath);
             if (item == null)
             {
                 continue;
             }
 
+            PinItemSubResources(item);
             string stem = System.IO.Path.GetFileNameWithoutExtension(cleanName);
             if (!string.IsNullOrEmpty(item.Id))
             {
                 _itemCache[item.Id] = item;
             }
             _itemCache.TryAdd(stem, item);
+        }
+        dir.ListDirEnd();
+    }
+
+    private static void ScanLootTablesDirectory()
+    {
+        const string dirPath = "res://data/loot";
+        using var dir = DirAccess.Open(dirPath);
+        if (dir == null)
+        {
+            return;
+        }
+
+        dir.ListDirBegin();
+        while (true)
+        {
+            string fileName = dir.GetNext();
+            if (string.IsNullOrEmpty(fileName))
+            {
+                break;
+            }
+            if (dir.CurrentIsDir())
+            {
+                continue;
+            }
+
+            string cleanName = fileName;
+            if (cleanName.EndsWith(".tres.remap", StringComparison.OrdinalIgnoreCase))
+            {
+                cleanName = cleanName[..^".remap".Length];
+            }
+
+            if (!cleanName.EndsWith(".tres", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            string fullPath = $"{dirPath}/{cleanName}";
+            if (ResourceLoader.Exists(fullPath))
+            {
+                LoadLootTable(fullPath);
+            }
         }
         dir.ListDirEnd();
     }
@@ -675,6 +786,7 @@ public partial class GameManager : Node
 
     private void OnZoneEntered(string zoneId)
     {
+        _sceneChangePending = false;
         CurrentZoneId = zoneId;
         string scenePath = GetTree().CurrentScene?.SceneFilePath ?? "";
         if (!string.IsNullOrEmpty(scenePath))

@@ -424,7 +424,11 @@ public partial class InventoryUI : CanvasLayer
         }
         _inventorySlots.Clear();
 
-        SlotScene ??= GD.Load<PackedScene>("res://scenes/ui/ItemSlotUI.tscn");
+        SlotScene ??= Core.GameManager.GetOrLoadPinnedResource<PackedScene>("res://scenes/ui/ItemSlotUI.tscn");
+        if (SlotScene == null)
+        {
+            return;
+        }
 
         int capacity = _inventory?.Capacity ?? 40;
         for (int i = 0; i < capacity; i++)

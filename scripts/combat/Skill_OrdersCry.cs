@@ -50,7 +50,7 @@ public partial class Skill_OrdersCry : SkillBase
         if ((_cryVfxScene == null || !GodotObject.IsInstanceValid(_cryVfxScene)) &&
             ResourceLoader.Exists(OrderCryVfxPath))
         {
-            _cryVfxScene = GD.Load<PackedScene>(OrderCryVfxPath);
+            _cryVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(OrderCryVfxPath);
         }
 
         if (_cryVfxScene == null)

@@ -91,7 +91,7 @@ public partial class Skill_Dash : SkillBase
         if ((_dashVfxScene == null || !GodotObject.IsInstanceValid(_dashVfxScene)) &&
             ResourceLoader.Exists(DashVfxPath))
         {
-            _dashVfxScene = GD.Load<PackedScene>(DashVfxPath);
+            _dashVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(DashVfxPath);
         }
 
         SceneTree tree = caster.GetTree();

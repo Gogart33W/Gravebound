@@ -242,10 +242,7 @@ public partial class DebugCombatUI : CanvasLayer
         var panelVBox = GetNodeOrNull<VBoxContainer>("Control/Panel/VBox");
         if (panelVBox != null)
         {
-            if (ResourceLoader.Exists("res://assets/ui/icons/ic_potion.svg"))
-            {
-                _defaultPotionIcon = GD.Load<Texture2D>("res://assets/ui/icons/ic_potion.svg");
-            }
+            _defaultPotionIcon = Core.GameManager.GetOrLoadPinnedResource<Texture2D>("res://assets/ui/icons/ic_potion.svg");
 
             var quickbarHBox = new HBoxContainer
             {
@@ -694,10 +691,7 @@ public partial class DebugCombatUI : CanvasLayer
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
         };
-        if (ResourceLoader.Exists(iconPath))
-        {
-            iconRect.Texture = GD.Load<Texture2D>(iconPath);
-        }
+        iconRect.Texture = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(iconPath);
         hbox.AddChild(iconRect);
 
         var vbox = new VBoxContainer

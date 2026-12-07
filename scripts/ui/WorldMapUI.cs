@@ -87,9 +87,7 @@ public partial class WorldMapUI : CanvasLayer
 
     private void BuildUI()
     {
-        Theme? theme = ResourceLoader.Exists("res://assets/ui/themes/gravebound_theme.tres")
-            ? GD.Load<Theme>("res://assets/ui/themes/gravebound_theme.tres")
-            : null;
+        Theme? theme = Core.GameManager.GetOrLoadPinnedResource<Theme>("res://assets/ui/themes/gravebound_theme.tres");
 
         _modalRoot = new Control
         {
@@ -167,10 +165,7 @@ public partial class WorldMapUI : CanvasLayer
             StretchMode = TextureRect.StretchModeEnum.Scale,
             MouseFilter = Control.MouseFilterEnum.Pass
         };
-        if (ResourceLoader.Exists("res://assets/ui/Game_map.jpg"))
-        {
-            _mapRect.Texture = GD.Load<Texture2D>("res://assets/ui/Game_map.jpg");
-        }
+        _mapRect.Texture = Core.GameManager.GetOrLoadPinnedResource<Texture2D>("res://assets/ui/Game_map.jpg");
         aspect.AddChild(_mapRect);
 
         CreatePin("ashgraves", "obelisk_ashgraves", "res://scenes/world/Ashgraves.tscn", "The Ashgraves", new Vector2(0.135f, 0.61f));

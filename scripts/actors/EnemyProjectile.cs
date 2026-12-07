@@ -207,7 +207,7 @@ public partial class EnemyProjectile : Area3D
         if ((_impactVfxScene == null || !IsInstanceValid(_impactVfxScene)) &&
             ResourceLoader.Exists(HitImpactVfxPath))
         {
-            _impactVfxScene = GD.Load<PackedScene>(HitImpactVfxPath);
+            _impactVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(HitImpactVfxPath);
         }
 
         if (_impactVfxScene == null)

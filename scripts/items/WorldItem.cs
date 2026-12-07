@@ -20,6 +20,9 @@ public partial class WorldItem : Area3D
     private Label3D? _compatLabel3D;
     private OmniLight3D? _glowLight;
     private MeshInstance3D? _lootPillar;
+    private ViewportTexture? _viewportTexture;
+    private Tween? _labelTween;
+    private Tween? _collectTween;
 
     public override void _EnterTree()
     {
@@ -39,9 +42,26 @@ public partial class WorldItem : Area3D
 
     public override void _ExitTree()
     {
+        if (_labelTween != null && IsInstanceValid(_labelTween))
+        {
+            _labelTween.Kill();
+        }
+        _labelTween = null;
+
+        if (_collectTween != null && IsInstanceValid(_collectTween))
+        {
+            _collectTween.Kill();
+        }
+        _collectTween = null;
+
         if (_labelSprite != null && IsInstanceValid(_labelSprite))
         {
             _labelSprite.Texture = null;
+        }
+        if (_viewportTexture != null)
+        {
+            _viewportTexture.Dispose();
+            _viewportTexture = null;
         }
         _labelViewport = null;
         _labelSprite = null;
@@ -61,7 +81,15 @@ public partial class WorldItem : Area3D
 
         if (_labelSprite != null && _labelViewport != null)
         {
-            _labelSprite.Texture = _labelViewport.GetTexture();
+            if (_labelSprite.Texture is ViewportTexture existingVt)
+            {
+                _viewportTexture = existingVt;
+            }
+            else if (_labelSprite.Texture == null)
+            {
+                _viewportTexture = _labelViewport.GetTexture();
+                _labelSprite.Texture = _viewportTexture;
+            }
         }
     }
 
@@ -111,10 +139,15 @@ public partial class WorldItem : Area3D
 
             if (_platePanel.GetThemeStylebox("panel") is StyleBoxFlat styleBox)
             {
-                var uniqueBox = (StyleBoxFlat)styleBox.Duplicate();
-                uniqueBox.BgColor = new Color(0.051f, 0.055f, 0.071f, 0.88f);
-                uniqueBox.BorderColor = new Color(rarityColor.R, rarityColor.G, rarityColor.B, 0.78f);
-                _platePanel.AddThemeStyleboxOverride("panel", uniqueBox);
+                StyleBoxFlat targetBox = styleBox.ResourceLocalToScene
+                    ? styleBox
+                    : (StyleBoxFlat)styleBox.Duplicate();
+                targetBox.BgColor = new Color(0.051f, 0.055f, 0.071f, 0.88f);
+                targetBox.BorderColor = new Color(rarityColor.R, rarityColor.G, rarityColor.B, 0.78f);
+                if (!ReferenceEquals(targetBox, styleBox))
+                {
+                    _platePanel.AddThemeStyleboxOverride("panel", targetBox);
+                }
             }
 
             Font font = _plateLabel.GetThemeFont("font") ?? ThemeDB.FallbackFont;
@@ -135,18 +168,27 @@ public partial class WorldItem : Area3D
             var colShape = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
             if (colShape?.Shape is BoxShape3D box)
             {
-                var uniqueBox = (BoxShape3D)box.Duplicate();
-                uniqueBox.Size = new Vector3(Mathf.Max(worldWidth, 0.55f), box.Size.Y, box.Size.Z);
-                colShape.Shape = uniqueBox;
+                BoxShape3D targetShape = box.ResourceLocalToScene
+                    ? box
+                    : (BoxShape3D)box.Duplicate();
+                targetShape.Size = new Vector3(Mathf.Max(worldWidth, 0.55f), box.Size.Y, box.Size.Z);
+                if (!ReferenceEquals(targetShape, box))
+                {
+                    colShape.Shape = targetShape;
+                }
             }
 
             SetLabelVisible(LabelsVisible);
 
             if (LabelsVisible)
             {
+                if (_labelTween != null && IsInstanceValid(_labelTween))
+                {
+                    _labelTween.Kill();
+                }
                 _labelSprite.Scale = new Vector3(0.6f, 0.6f, 0.6f);
-                var labelTween = CreateTween();
-                labelTween.TweenProperty(_labelSprite, "scale", Vector3.One, 0.22f)
+                _labelTween = CreateTween();
+                _labelTween.TweenProperty(_labelSprite, "scale", Vector3.One, 0.22f)
                     .SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
             }
         }
@@ -263,7 +305,18 @@ public partial class WorldItem : Area3D
             _lootPillar.Visible = false;
         }
 
+        if (_labelTween != null && IsInstanceValid(_labelTween))
+        {
+            _labelTween.Kill();
+            _labelTween = null;
+        }
+        if (_collectTween != null && IsInstanceValid(_collectTween))
+        {
+            _collectTween.Kill();
+        }
+
         var tween = CreateTween();
+        _collectTween = tween;
         tween.SetParallel(true);
         tween.TweenProperty(this, "scale", new Vector3(0.01f, 0.01f, 0.01f), 0.15f);
         if (_labelSprite != null)

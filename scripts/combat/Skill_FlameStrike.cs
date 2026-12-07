@@ -64,7 +64,7 @@ public partial class Skill_FlameStrike : SkillBase
         if ((_projectileScene == null || !GodotObject.IsInstanceValid(_projectileScene)) &&
             ResourceLoader.Exists(FlameProjectilePath))
         {
-            _projectileScene = GD.Load<PackedScene>(FlameProjectilePath);
+            _projectileScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(FlameProjectilePath);
         }
 
         float bonusAtk = caster is HeroController hero ? hero.BonusAttackPower : 0.0f;

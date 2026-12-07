@@ -147,7 +147,7 @@ public partial class Skill_MeleeCleave : SkillBase
         if ((_cleaveVfxScene == null || !GodotObject.IsInstanceValid(_cleaveVfxScene)) &&
             ResourceLoader.Exists(CleaveVfxPath))
         {
-            _cleaveVfxScene = GD.Load<PackedScene>(CleaveVfxPath);
+            _cleaveVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(CleaveVfxPath);
         }
 
         if (_cleaveVfxScene == null)

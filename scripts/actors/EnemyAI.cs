@@ -344,7 +344,7 @@ public partial class EnemyAI : Node
         if ((_projectileScene == null || !IsInstanceValid(_projectileScene)) &&
             ResourceLoader.Exists(ProjectileScenePath))
         {
-            _projectileScene = GD.Load<PackedScene>(ProjectileScenePath);
+            _projectileScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(ProjectileScenePath);
         }
 
         if (_projectileScene == null)
