@@ -1401,7 +1401,13 @@ public partial class DebugCombatUI : CanvasLayer
                 };
                 btnBox.AddChild(loadBtn);
 
-                var delBtn = new Button { Text = "Delete", CustomMinimumSize = new Vector2(64, 30) };
+                var delBtn = new Button
+                {
+                    Text = "Delete",
+                    CustomMinimumSize = new Vector2(64, 30),
+                    Disabled = isActive,
+                    TooltipText = isActive ? "Cannot delete the currently active save slot." : ""
+                };
                 delBtn.Pressed += () =>
                 {
                     _pausePendingDeleteSlotId = slotId;

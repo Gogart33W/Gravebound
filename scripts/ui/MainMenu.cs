@@ -357,8 +357,12 @@ public partial class MainMenu : Control
                 };
                 confirmBtn.AddThemeColorOverride("font_color", new Color(1.0f, 0.45f, 0.35f));
                 string targetId = slot.SlotId;
-                string chosenName = _newSlotNameEdit.Text.Trim();
-                confirmBtn.Pressed += () => OverwriteSlotAndStart(targetId, string.IsNullOrEmpty(chosenName) ? slot.SlotName : chosenName);
+                string fallbackName = slot.SlotName;
+                confirmBtn.Pressed += () =>
+                {
+                    string chosenName = _newSlotNameEdit.Text.Trim();
+                    OverwriteSlotAndStart(targetId, string.IsNullOrEmpty(chosenName) ? fallbackName : chosenName);
+                };
                 row.AddChild(confirmBtn);
 
                 var cancelBtn = new Button

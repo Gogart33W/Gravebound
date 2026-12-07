@@ -244,4 +244,28 @@ public class SaveAndWorldMapTests
             WorldMapHotspotEvaluator.EvaluateState(byZone["rotmire"], "hub_oakhaven", obelisks));
         Assert.False(WorldMapHotspotEvaluator.CanFastTravel(byZone["rotmire"], "hub_oakhaven", obelisks));
     }
+
+    [Fact]
+    public void ResolveAutoSaveSlotId_WhenActiveSlotEmptyAndSlot1Exists_AllocatesNextUnusedSlot()
+    {
+        var existing = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "slot_1" };
+
+        string resolved = SaveSerializationHelper.ResolveAutoSaveSlotId(
+            explicitSlotId: null,
+            activeSlotId: "",
+            slotFileExists: id => existing.Contains(id));
+
+        Assert.Equal("slot_2", resolved);
+    }
+
+    [Fact]
+    public void ResolveAutoSaveSlotId_RespectsExplicitAndActiveAndFallsBackToSlot1WhenEmpty()
+    {
+        var existing = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "slot_1", "slot_2" };
+
+        Assert.Equal("slot_1", SaveSerializationHelper.ResolveAutoSaveSlotId("slot_1", "slot_2", id => existing.Contains(id)));
+        Assert.Equal("slot_2", SaveSerializationHelper.ResolveAutoSaveSlotId(null, "slot_2", id => existing.Contains(id)));
+        Assert.Equal("slot_3", SaveSerializationHelper.ResolveAutoSaveSlotId(null, "", id => existing.Contains(id)));
+        Assert.Equal("slot_1", SaveSerializationHelper.ResolveAutoSaveSlotId(null, "", _ => false));
+    }
 }

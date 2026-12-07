@@ -129,6 +129,33 @@ public static class SaveSerializationHelper
         return $"{SavesDirectory}/{NormalizeSlotId(slotId)}.json";
     }
 
+    public static string ResolveAutoSaveSlotId(
+        string? explicitSlotId,
+        string? activeSlotId,
+        Func<string, bool> slotFileExists)
+    {
+        if (!string.IsNullOrWhiteSpace(explicitSlotId))
+        {
+            return NormalizeSlotId(explicitSlotId);
+        }
+
+        if (!string.IsNullOrWhiteSpace(activeSlotId))
+        {
+            return NormalizeSlotId(activeSlotId);
+        }
+
+        int index = 1;
+        while (true)
+        {
+            string candidateId = $"slot_{index}";
+            if (!slotFileExists(candidateId))
+            {
+                return candidateId;
+            }
+            index++;
+        }
+    }
+
     public static string SerializeSaveData(SaveData data)
     {
         data.SchemaVersion = CurrentSchemaVersion;
@@ -743,19 +770,10 @@ public partial class SaveSystem : Node
             EnsureSavesDirectory();
             CleanupLegacySaveFile();
 
-            string targetSlotId;
-            if (!string.IsNullOrWhiteSpace(slotId))
-            {
-                targetSlotId = SaveSerializationHelper.NormalizeSlotId(slotId);
-            }
-            else if (!string.IsNullOrWhiteSpace(ActiveSlotId))
-            {
-                targetSlotId = SaveSerializationHelper.NormalizeSlotId(ActiveSlotId);
-            }
-            else
-            {
-                targetSlotId = SaveSerializationHelper.DefaultFirstSlotId;
-            }
+            string targetSlotId = SaveSerializationHelper.ResolveAutoSaveSlotId(
+                slotId,
+                ActiveSlotId,
+                candidateId => File.Exists(ProjectSettings.GlobalizePath(SaveSerializationHelper.GetSlotFilePath(candidateId))));
 
             string targetName = ResolveSlotNameForSave(targetSlotId);
             ActiveSlotId = targetSlotId;

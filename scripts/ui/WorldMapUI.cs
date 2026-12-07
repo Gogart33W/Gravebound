@@ -399,7 +399,8 @@ public partial class WorldMapUI : CanvasLayer
             Visible = false,
             MouseFilter = Control.MouseFilterEnum.Ignore,
             ZIndex = 20,
-            CustomMinimumSize = new Vector2(260, 0)
+            CustomMinimumSize = new Vector2(260, 0),
+            SizeFlagsVertical = Control.SizeFlags.ShrinkBegin
         };
         _tooltipPanel.AddThemeStyleboxOverride("panel", tooltipStyle);
         _modalRoot.AddChild(_tooltipPanel);
@@ -424,7 +425,8 @@ public partial class WorldMapUI : CanvasLayer
         _tooltipSubLabel = new Label
         {
             MouseFilter = Control.MouseFilterEnum.Ignore,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(236.0f, 0.0f)
         };
         _tooltipSubLabel.AddThemeFontSizeOverride("font_size", 11);
         _tooltipSubLabel.AddThemeColorOverride("font_color", new Color(0.76f, 0.76f, 0.80f));
@@ -528,10 +530,11 @@ public partial class WorldMapUI : CanvasLayer
         });
         _tooltipSubLabel.Text = node.Spec.Subtitle;
         _tooltipPanel.Visible = true;
+        _tooltipPanel.Size = Vector2.Zero;
         _tooltipPanel.ResetSize();
 
         Rect2 rect = node.Button.GetGlobalRect();
-        Vector2 tipSize = _tooltipPanel.Size;
+        Vector2 tipSize = _tooltipPanel.GetCombinedMinimumSize();
         if (tipSize.X < 260.0f) tipSize.X = 260.0f;
         if (tipSize.Y < 68.0f) tipSize.Y = 74.0f;
 
