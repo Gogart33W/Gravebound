@@ -190,6 +190,7 @@ public partial class DebugCombatUI : CanvasLayer
         if (Core.EventBus.Instance != null)
         {
             Core.EventBus.Instance.PlayerDied += OnEventPlayerDied;
+            Core.EventBus.Instance.ZoneEntered += OnEventZoneEntered;
             _playerDiedConnected = true;
         }
 
@@ -923,19 +924,24 @@ public partial class DebugCombatUI : CanvasLayer
         }
     }
 
+    private void OnEventZoneEntered(string _zoneId)
+    {
+        UpdatePauseSubtitle();
+    }
+
     private void UpdatePauseSubtitle()
     {
         if (_pauseSubtitle == null) return;
         string zoneName = "Training Arena";
-        if (GetTree().CurrentScene is World.TestArena arena)
-        {
-            zoneName = arena.GetEffectiveZoneDisplayName();
-        }
-        else if (!string.IsNullOrEmpty(Core.GameManager.Instance?.CurrentZoneId))
+        if (!string.IsNullOrEmpty(Core.GameManager.Instance?.CurrentZoneId))
         {
             zoneName = Core.SaveSerializationHelper.GetZoneDisplayName(
                 Core.GameManager.Instance.CurrentZoneId,
                 Core.GameManager.Instance.CurrentZonePath);
+        }
+        else if (GetTree().CurrentScene is World.TestArena arena)
+        {
+            zoneName = arena.GetEffectiveZoneDisplayName();
         }
 
         string slotName = Core.SaveSystem.Instance?.ActiveSlotName ?? "";
@@ -955,6 +961,7 @@ public partial class DebugCombatUI : CanvasLayer
         if (_playerDiedConnected && Core.EventBus.Instance != null && IsInstanceValid(Core.EventBus.Instance))
         {
             Core.EventBus.Instance.PlayerDied -= OnEventPlayerDied;
+            Core.EventBus.Instance.ZoneEntered -= OnEventZoneEntered;
         }
         _playerDiedConnected = false;
 

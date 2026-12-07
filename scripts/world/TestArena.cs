@@ -35,6 +35,7 @@ public partial class TestArena : Node3D
     {
         if (!string.IsNullOrEmpty(ZoneId)) return ZoneId;
         string path = SceneFilePath ?? "";
+        if (path.EndsWith("ValgardOverworld.tscn")) return "ashgraves";
         if (path.EndsWith("HubOakhaven.tscn")) return "hub_oakhaven";
         if (path.EndsWith("TestArena.tscn")) return "test_arena";
         if (path.EndsWith("Ashgraves.tscn")) return "ashgraves";
@@ -46,15 +47,7 @@ public partial class TestArena : Node3D
     public string GetEffectiveZoneDisplayName()
     {
         if (!string.IsNullOrEmpty(ZoneDisplayName)) return ZoneDisplayName;
-        return GetEffectiveZoneId() switch
-        {
-            "hub_oakhaven" => "Oakhaven Bastion",
-            "test_arena" => "Training Arena",
-            "ashgraves" => "The Ashgraves",
-            "lost_catacombs" => "The Lost Catacombs",
-            "obsidian_necropolis" => "The Obsidian Necropolis",
-            _ => Name.ToString()
-        };
+        return Core.SaveSerializationHelper.GetZoneDisplayName(GetEffectiveZoneId(), SceneFilePath);
     }
 
     public override void _Ready()
@@ -103,16 +96,25 @@ public partial class TestArena : Node3D
 
     private void NotifyZoneEntered()
     {
-        string zoneId = GetEffectiveZoneId();
+        var hero = GetTree().GetFirstNodeInGroup("Hero") as Actors.HeroController;
+        RegionTrigger? activeRegion = RegionTrigger.FindBestTriggerForHero(this, hero);
+
+        string zoneId = activeRegion != null && !string.IsNullOrEmpty(activeRegion.ZoneId)
+            ? activeRegion.ZoneId
+            : GetEffectiveZoneId();
+
         Core.EventBus.Instance?.EmitZoneEntered(zoneId);
-        string trackName = zoneId switch
-        {
-            "hub_oakhaven" => "mus_hub",
-            "ashgraves" or "test_arena" => "mus_ashgraves",
-            "lost_catacombs" => "mus_catacombs",
-            "obsidian_necropolis" => "mus_necropolis",
-            _ => $"mus_{zoneId}"
-        };
+        string trackName = activeRegion != null && !string.IsNullOrEmpty(activeRegion.MusicTrack)
+            ? activeRegion.MusicTrack
+            : zoneId switch
+            {
+                "hub_oakhaven" => "mus_hub",
+                "ashgraves" or "deadwood_road" or "catacombs_foothills" or "test_arena" => "mus_ashgraves",
+                "necropolis_ridge" => "mus_necropolis",
+                "lost_catacombs" => "mus_catacombs",
+                "obsidian_necropolis" => "mus_necropolis",
+                _ => $"mus_{zoneId}"
+            };
         Core.AudioManager.Instance?.PlayMusic(trackName);
 
         if (zoneId == "ashgraves" && Quests.QuestManager.Instance != null)
@@ -123,8 +125,8 @@ public partial class TestArena : Node3D
                 qm.AcceptQuest("quest_wake");
                 Core.AudioManager.Instance?.PlayVo("vo_olgerd_wake");
                 UI.DebugCombatUI.ShowGlobalBanner(
-                    "ПРОБУДЖЕННЯ В ПОПЕЛІ",
-                    "Ольгерд: «Якщо чуєш мене — ти ще належиш Ордену. Знищ 5 скелетів і йди на схід, до Оукхейвена.»",
+                    "AWAKENING IN ASH",
+                    "Olgerd: \"If you can hear me, you still belong to the Order. Slay 5 skeletons and march east to Oakhaven.\"",
                     5.0f);
             }
         }
@@ -158,12 +160,17 @@ public partial class TestArena : Node3D
         }
         _resourcesPrewarmed = true;
 
+        var hero = GetTree().GetFirstNodeInGroup("Hero") as Node3D;
+        Vector3 prewarmPos = (hero != null && IsInstanceValid(hero))
+            ? hero.GlobalPosition + new Vector3(0.0f, 0.05f, 0.0f)
+            : new Vector3(0.0f, 0.05f, 0.0f);
+
         // Spawn a microscopic batch inside the camera frustum once per session so Vulkan Forward+
         // compiles all combat VFX, GPUParticles3D, armor, hit-flash, and loot-pillar pipelines on load.
         _prewarmRoot = new Node3D
         {
             Name = "PrewarmBatch",
-            Position = new Vector3(0.0f, 0.05f, 0.0f),
+            Position = prewarmPos,
             Scale = new Vector3(0.001f, 0.001f, 0.001f)
         };
         AddChild(_prewarmRoot);

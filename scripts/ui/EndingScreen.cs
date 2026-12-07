@@ -5,7 +5,7 @@ namespace Gravebound.UI;
 
 public partial class EndingScreen : Control
 {
-    private const string HubScenePath = "res://scenes/world/HubOakhaven.tscn";
+    private const string HubScenePath = "res://scenes/world/ValgardOverworld.tscn";
     private const string MainMenuPath = "res://scenes/ui/MainMenu.tscn";
 
     private sealed record FinaleBeat(string Title, string Body, Color AccentColor);

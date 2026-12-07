@@ -429,8 +429,7 @@ public partial class QuestManager : Node
                 if (obj.Key == "reach_oakhaven" && gm != null)
                 {
                     if (gm.VisitedZones.Contains("hub_oakhaven") ||
-                        string.Equals(gm.CurrentZoneId, "hub_oakhaven", StringComparison.OrdinalIgnoreCase) ||
-                        gm.CurrentZonePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase))
+                        string.Equals(gm.CurrentZoneId, "hub_oakhaven", StringComparison.OrdinalIgnoreCase))
                     {
                         targetVal = 1;
                     }

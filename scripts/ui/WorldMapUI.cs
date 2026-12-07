@@ -36,7 +36,7 @@ public static class WorldMapHotspotEvaluator
         new(
             ZoneId: "ashgraves",
             ObeliskId: "obelisk_ashgraves",
-            ScenePath: "res://scenes/world/Ashgraves.tscn",
+            ScenePath: "res://scenes/world/ValgardOverworld.tscn",
             Title: "The Ashgraves",
             Subtitle: "Ashen burial wastes where the Graveborn awaken.",
             AnchorLeft: 0.078f,
@@ -47,7 +47,7 @@ public static class WorldMapHotspotEvaluator
         new(
             ZoneId: "hub_oakhaven",
             ObeliskId: "obelisk_oakhaven",
-            ScenePath: "res://scenes/world/HubOakhaven.tscn",
+            ScenePath: "res://scenes/world/ValgardOverworld.tscn",
             Title: "Oakhaven Bastion",
             Subtitle: "Last fortified refuge of the Order of the Graveborn.",
             AnchorLeft: 0.595f,
@@ -667,15 +667,7 @@ public partial class WorldMapUI : CanvasLayer
             }
         }
 
-        string currentTitle = currentZone switch
-        {
-            "hub_oakhaven" => "Oakhaven Bastion",
-            "ashgraves" => "The Ashgraves",
-            "lost_catacombs" => "The Lost Catacombs",
-            "obsidian_necropolis" => "The Obsidian Necropolis",
-            "test_arena" => "Training Arena",
-            _ => string.IsNullOrEmpty(currentZone) ? "Valgard" : currentZone
-        };
+        string currentTitle = SaveSerializationHelper.GetZoneDisplayName(currentZone, gm?.CurrentZonePath);
         _statusLabel.Text = $"Region: {currentTitle}  |  Obelisks: {gm?.ActivatedObelisks.Count ?? 0}/4  |  Chalice Shards: {gm?.OwnedChaliceShards ?? 0}/1";
     }
 }

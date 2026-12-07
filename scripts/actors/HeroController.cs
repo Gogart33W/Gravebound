@@ -1462,6 +1462,22 @@ public partial class HeroController : CharacterBody3D, IDamageable
         _animator?.StopOneShot();
     }
 
+    public void CancelNavigation()
+    {
+        _isNavigating = false;
+        _isHoldingLmb = false;
+        _attackTarget = null;
+        _itemTarget = null;
+        _interactTarget = null;
+        _isSingleAttack = false;
+        _holdRepathTimer = 0.0f;
+        Velocity = Vector3.Zero;
+        if (_navAgent != null && IsInstanceValid(_navAgent))
+        {
+            _navAgent.TargetPosition = GlobalPosition;
+        }
+    }
+
     private void OnHeroLevelUp(int newLevel)
     {
         UpdateEquipmentStats();

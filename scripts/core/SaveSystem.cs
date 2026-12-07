@@ -87,7 +87,7 @@ public static class SaveSerializationHelper
     public const string SavesDirectory = "user://saves";
     public const string LegacySavePath = "user://save.json";
     public const string DefaultFirstSlotId = "slot_1";
-    public const string DefaultStartZonePath = "res://scenes/world/Ashgraves.tscn";
+    public const string DefaultStartZonePath = "res://scenes/world/ValgardOverworld.tscn";
 
     public static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -303,7 +303,8 @@ public static class SaveSerializationHelper
         string id = zoneId?.Trim().ToLowerInvariant() ?? "";
         if (string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(zonePath))
         {
-            if (zonePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase)) id = "hub_oakhaven";
+            if (zonePath.EndsWith("ValgardOverworld.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
+            else if (zonePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase)) id = "hub_oakhaven";
             else if (zonePath.EndsWith("Ashgraves.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
             else if (zonePath.EndsWith("LostCatacombs.tscn", StringComparison.OrdinalIgnoreCase)) id = "lost_catacombs";
             else if (zonePath.EndsWith("ObsidianNecropolis.tscn", StringComparison.OrdinalIgnoreCase)) id = "obsidian_necropolis";
@@ -314,6 +315,9 @@ public static class SaveSerializationHelper
         {
             "hub_oakhaven" => "Oakhaven Bastion",
             "ashgraves" => "The Ashgraves",
+            "deadwood_road" => "Deadwood Edge",
+            "catacombs_foothills" => "Catacombs Foothills",
+            "necropolis_ridge" => "Obsidian Ridge",
             "lost_catacombs" => "The Lost Catacombs",
             "obsidian_necropolis" => "The Obsidian Necropolis",
             "test_arena" => "Training Arena",

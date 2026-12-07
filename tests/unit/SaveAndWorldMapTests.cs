@@ -173,7 +173,7 @@ public class SaveAndWorldMapTests
     public void SaveData_DefaultLastRespawnZonePath_MatchesAshgravesStartZone()
     {
         var fresh = new SaveData();
-        Assert.Equal("res://scenes/world/Ashgraves.tscn", fresh.LastRespawnZonePath);
+        Assert.Equal("res://scenes/world/ValgardOverworld.tscn", fresh.LastRespawnZonePath);
         Assert.False(fresh.HasHeroPosition);
     }
 

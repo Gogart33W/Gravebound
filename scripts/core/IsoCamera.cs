@@ -97,6 +97,21 @@ public partial class IsoCamera : Node3D
         }
     }
 
+    public void SnapToTarget()
+    {
+        if (Target == null || !IsInstanceValid(Target))
+        {
+            Target = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
+        }
+
+        if (Target != null && IsInstanceValid(Target))
+        {
+            GlobalPosition = GetTargetPosition();
+        }
+
+        ApplyOrientation();
+    }
+
     private Vector3 GetTargetPosition()
     {
         if (Target == null || !IsInstanceValid(Target))

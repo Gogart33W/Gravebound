@@ -20,5 +20,6 @@
 | Graveyard Kit (5.0) | Kenney | https://kenney.nl/assets/graveyard-kit | CC0 | Tombstones, crypts, iron fences, obelisk pillars, altars, braziers & dead trees (`assets/models/environment/graveyard/`) |
 | Castle Kit (2.0) | Kenney | https://kenney.nl/assets/castle-kit | CC0 | Fortress walls, gates, towers, bridges & stone stairs (`assets/models/environment/castle/`) |
 | Fantasy Town Kit (2.0) | Kenney | https://kenney.nl/assets/fantasy-town-kit | CC0 | Town walls, roofs, market stalls, carts, lanterns & fountains (`assets/models/environment/town/`) |
+| Nature Kit (2.1) | Kenney | https://kenney.nl/assets/nature-kit | CC0 | Dark broadleaf/pine trees, cliff faces, boulders, bushes, reeds, stumps & logs (`assets/models/environment/nature/`) |
 | Liberation Fonts (LiberationSans, LiberationSerif) | Red Hat, Inc. / Google | https://github.com/liberationfonts/liberation-fonts | SIL Open Font License 1.1 (`assets/ui/fonts/OFL.txt`) | UI typography (`assets/ui/fonts/`) |
 

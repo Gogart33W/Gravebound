@@ -6,33 +6,44 @@
 
 ## 1. Current Repository & Branch State
 
-- **Active Branch**: `feat/m4-zones-menu-finale` (HEAD at last cloud pause: `4f71d89`)
-- **Open PR**: **PR #18** (`feat/m4-zones-menu-finale` -> `main`) — **DO NOT MERGE OR DELETE YET** (has open gate blockers below).
-- **`main` Branch**: `c59c8d5` (stable, verified M1–M4a: Hub, Quests, NPCs, Trade, 4 GDD Skills, Items/Loot Pillars, CC0 Audio, 7 Enemy Archetypes, Horn & Mor-Gul Bosses).
+- **Active Branch**: `feat/m5-seamless-world` (M3 `M_WORLD_SEAMLESS` implementation checkpoint — **DO NOT MERGE YET** until full M3 runtime/navigation verification & Reviewer/Auditor gates pass).
+- **`main` Branch**: `4555497` (M1 PR #18 + M2 PR #19 merged: `GCHandle` scene-transition safety, `MerchantNPC`/`Ghoul` fixes, `WorldMapUI` artwork-anchored hotspots on `assets/ui/Game_map.jpg`, multi-slot `SaveSystem` `SchemaVersion = 2`, 120/120 unit tests).
 - **Tech Stack**: Godot 4.7.2 Mono / .NET 8 / Jolt Physics (`Gravebound.sln`).
 - **Build Command**: `dotnet build Gravebound.sln --no-restore`
-- **Test Command**: `dotnet test` (keep test additions minimal; do NOT write hundreds of tests).
+- **Test Command**: `dotnet test tests/unit/Gravebound.Tests.csproj --no-build --verbosity minimal`
 
 ---
 
-## 2. What Is Safe for `claude-local` (`qwen2.5-coder:7b`) vs Reserved for Antigravity
+## 2. Remaining Work & Safety Notes
 
-### Safe, Scoped Tasks for `claude-local` (pick 1 small task at a time)
-1. **`docs/ASSET_CREDITS.md` update** (trivial/safe):
-   - Add a credit row for `LiberationSans` / `LiberationSerif` fonts (`assets/ui/fonts/OFL.txt`, SIL Open Font License 1.1).
-2. **`scripts/npc/MerchantNPC.cs` prop attachment fix** (1-file surgical fix, ~lines 249-257):
-   - Problem: `NpcPropHand` (`BoneAttachment3D`) is added via `AddChild(handSlot)` BEFORE setting `UseExternalSkeleton`/`ExternalSkeleton`, causing NPC held props (staff/axe/potion) to sit at `Y=0` on the ground.
-   - Fix: Attach `handSlot` directly as a child of `skel` (`skel.AddChild(handSlot)` with `UseExternalSkeleton = false`). Run `dotnet build Gravebound.sln --no-restore` after editing.
-3. **Small UI / Dialogue / Lore / Scene polish** (e.g. text, tooltips, minor layout tweaks, `Ghoul.tscn` / `DummyEnemy.cs` if carefully scoped to 1 edit + `dotnet build`).
+### DO NOT MERGE `feat/m5-seamless-world` Yet
+`feat/m5-seamless-world` compiles (`0W/0E`, `120/120` unit tests) and loads all 4 world scenes (`ValgardOverworld.tscn`, `LostCatacombs.tscn`, `ObsidianNecropolis.tscn`, `TestArena.tscn`) with pre-baked `NavigationMesh`es and `0` `ZonePortal`s, **but full M3 runtime E2E verification and M3 Gate have NOT run yet** due to the quota pause.
 
-### Reserved for Antigravity / Cloud Team (DO NOT attempt with 7B local model)
-1. **CRITICAL `GCHandle` lifecycle crash on PR #18**:
-   - During full 4-zone E2E run + `EndingScreen.ContinueExploring()` / `Ashgraves`, `.NET` GC finalization hits `SwapGCHandleForType` / `SetGodotObjectPtr` (`Handle is not initialized`) and exit-134 `gchandle.is_released()`. Suspected area: `GameManager._itemCache` / cached `Resource` lifecycle across scene switches.
-2. **PR #18 Re-Audit, Merge to `main`, and Milestone 5 (`M_FINAL`)** full headless Package A verification.
+### Remaining Steps on Resume
+1. **M3 (`M_WORLD_SEAMLESS`) Verification & Gate** on `feat/m5-seamless-world`:
+   - Run targeted headless Godot verification (`/tmp/verify_m3_world.gd` under `DOTNET_GCConserveMemory=9`, delete `/tmp/*.gd` afterward):
+     - Cross-map `NavigationServer3D` pathfinding (`HeroSpawn` -> Ruined Abbey -> `StoneBridge_West` -> Oakhaven Plaza -> `StoneBridge_South` -> `CatacombsEntrance` -> `NecropolisEntrance`).
+     - Ground raycast (`mask = 1u`) across roads, bridges, courtyard, and boss sanctums (verify no canopy/arch blocks).
+     - Automatic walk-through `ZoneEntrance` transitions (`CatacombsEntrance` <-> `LostCatacombs`, `NecropolisEntrance` <-> `ObsidianNecropolis`) and `0.6s` grace / `SpawnFrom*` non-loop check.
+     - `RegionTrigger` transitions (`ashgraves` -> `deadwood_road` -> `hub_oakhaven` -> `catacombs_foothills` -> `necropolis_ridge`), `quest_wake` completion, `WorldMapUI` in-scene fast travel, multi-slot `SaveSystem` save/load inside Oakhaven & Deadwood Road, `BossHorn`, `EmberGate`, `BossMorGul` (`±7.28m` teleports), and `EndingScreen.ContinueExploring()` with `0` `GCHandle` errors.
+   - Pass M3 Reviewer/Auditor Gate -> merge `feat/m5-seamless-world` into `main` and delete branch.
+2. **M4 (`M_VISUAL_COHESION`)**: UI font/glyph/theme/copy unification (remove remaining unsupported Unicode emojis in `ObeliskUI`/`RunicObelisk`/`EmberGate`/`StashChest`/Ukrainian banners) + 3D lighting/material/backdrop polish.
+3. **M5 (`M_FINAL`)**: Final build, unit tests, forced-GC headless E2E, visual inspection rubric, branch cleanup, and `AGENT_HANDOFF.md` update.
 
 ---
 
 ## 3. Handoff Log (Newest First)
+
+### [2026-12-07] Antigravity (`/teamwork` — Graceful Pause for Quota on M3)
+- **Branch**: `feat/m5-seamless-world` (created from `main` `4555497`).
+- **Completed on `feat/m5-seamless-world`**:
+  - Cherry-picked 16 CC0 `.glb` models from **Kenney Nature Kit (2.1)** into `assets/models/environment/nature/` (imported cleanly, credited in `docs/ASSET_CREDITS.md`).
+  - Added `assets/shaders/terrain_overworld.gdshader` and `assets/shaders/river_water.gdshader`.
+  - Implemented `TerrainBuilder.cs`, `RegionTrigger.cs`, `ZoneEntrance.cs`.
+  - Updated `GameManager.cs` (in-scene teleport fast-path + Oakhaven respawn anchor), `SaveSystem.cs` (`ValgardOverworld.tscn` + sub-region display names), `WorldMapUI.cs`, `ObeliskUI.cs`, `MainMenu.cs`, `EndingScreen.cs`, `DebugCombatUI.cs`, `TestArena.cs` (hero-centered `PrewarmResources` + spawn `RegionTrigger` resolution), `HeroController.cs` (`CancelNavigation`), `IsoCamera.cs` (`SnapToTarget`), `QuestManager.cs`, and `tests/unit/SaveAndWorldMapTests.cs`.
+  - Generated 520m × 360m `ValgardOverworld.tscn` (`nav_valgard_overworld.res`: 3,632 polys), multi-wing `LostCatacombs.tscn` (`nav_lost_catacombs.res`: 182 polys), multi-tier `ObsidianNecropolis.tscn` (`nav_obsidian_necropolis.res`: 191 polys), updated `TestArena.tscn` (`ZoneEntrance`), and removed obsolete `Ashgraves.tscn` & `HubOakhaven.tscn`.
+- **Verification**: `dotnet build Gravebound.sln --no-restore` (`0W/0E`), `dotnet test` (`120/120`), headless smoke load (`ValgardOverworld`, `LostCatacombs`, `ObsidianNecropolis`, `TestArena`: all `ZonePortals=0`, all navmeshes `> 0` polys).
+- **Next**: Complete M3 runtime E2E verification & Gate on `feat/m5-seamless-world` before merging to `main`, then proceed to M4 & M5.
 
 ### [2026-12-04] Antigravity (`/teamwork` — Graceful Pause at 8% Weekly Quota)
 - **Branch**: `feat/m4-zones-menu-finale` (`4f71d89`, PR #18 open)

@@ -36,7 +36,7 @@ public partial class GameManager : Node
     public HashSet<string> ActivatedRegions { get; } = new();
     public HashSet<string> VisitedZones { get; } = new();
     public string LastRespawnObeliskId { get; set; } = "";
-    public string LastRespawnZonePath { get; set; } = "res://scenes/world/Ashgraves.tscn";
+    public string LastRespawnZonePath { get; set; } = "res://scenes/world/ValgardOverworld.tscn";
     public string PendingSpawnMarker { get; set; } = "";
     public Vector3? PendingSpawnPosition { get; set; }
     public string CurrentZonePath { get; set; } = "";
@@ -662,6 +662,43 @@ public partial class GameManager : Node
         }
 
         _finaleTransitionPending = false;
+        Node? currentScene = GetTree().CurrentScene;
+        string currentScenePath = currentScene?.SceneFilePath ?? CurrentZonePath;
+        if (currentScene != null &&
+            !string.IsNullOrEmpty(currentScenePath) &&
+            string.Equals(currentScenePath, scenePath, StringComparison.OrdinalIgnoreCase) &&
+            hero != null &&
+            IsInstanceValid(hero))
+        {
+            if (!string.IsNullOrEmpty(spawnMarker))
+            {
+                Node3D? marker = currentScene.FindChild(spawnMarker, true, false) as Node3D;
+                if (marker != null && IsInstanceValid(marker))
+                {
+                    if (marker is Marker3D)
+                    {
+                        hero.GlobalPosition = marker.GlobalPosition;
+                    }
+                    else
+                    {
+                        Vector3 offset = marker.GlobalTransform.Basis.Z.Normalized() * 2.4f;
+                        hero.GlobalPosition = marker.GlobalPosition + offset;
+                    }
+                }
+            }
+
+            hero.CancelNavigation();
+            if (currentScene.FindChild("IsoCameraRig", true, false) is IsoCamera isoCam)
+            {
+                isoCam.SnapToTarget();
+            }
+
+            PendingSpawnMarker = "";
+            PendingSpawnPosition = null;
+            World.RegionTrigger.ResolveAndApplyAtHero(currentScene, hero, suppressBanner: false);
+            return;
+        }
+
         PendingSpawnMarker = spawnMarker;
         PendingSpawnPosition = null;
         ChangeSceneDeferred(scenePath);
@@ -690,7 +727,7 @@ public partial class GameManager : Node
         ActivatedRegions.Clear();
         VisitedZones.Clear();
         LastRespawnObeliskId = "";
-        LastRespawnZonePath = "res://scenes/world/Ashgraves.tscn";
+        LastRespawnZonePath = "res://scenes/world/ValgardOverworld.tscn";
         PendingSpawnMarker = "";
         PendingSpawnPosition = null;
         CurrentZonePath = "";
@@ -720,7 +757,8 @@ public partial class GameManager : Node
         CurrentMana = hero.ResourceComp?.MaxResource ?? 100.0f;
         CaptureHeroState(hero);
 
-        string currentPath = GetTree().CurrentScene?.SceneFilePath ?? CurrentZonePath;
+        Node? currentScene = GetTree().CurrentScene;
+        string currentPath = currentScene?.SceneFilePath ?? CurrentZonePath;
         if (!string.IsNullOrEmpty(LastRespawnZonePath) &&
             !string.Equals(currentPath, LastRespawnZonePath, StringComparison.OrdinalIgnoreCase) &&
             ResourceLoader.Exists(LastRespawnZonePath))
@@ -732,17 +770,31 @@ public partial class GameManager : Node
 
         if (!string.IsNullOrEmpty(LastRespawnObeliskId))
         {
-            Node3D? anchor = GetTree().CurrentScene?.FindChild(LastRespawnObeliskId, true, false) as Node3D;
+            Node3D? anchor = currentScene?.FindChild(LastRespawnObeliskId, true, false) as Node3D;
             if (anchor != null && IsInstanceValid(anchor))
             {
-                hero.GlobalPosition = anchor.GlobalPosition + new Vector3(0.0f, 0.0f, 2.2f);
+                hero.GlobalPosition = anchor is Marker3D
+                    ? anchor.GlobalPosition
+                    : anchor.GlobalPosition + new Vector3(0.0f, 0.0f, 2.2f);
+                hero.CancelNavigation();
+                if (currentScene?.FindChild("IsoCameraRig", true, false) is IsoCamera isoCam)
+                {
+                    isoCam.SnapToTarget();
+                }
+                World.RegionTrigger.ResolveAndApplyAtHero(currentScene, hero, suppressBanner: true);
                 SaveSystem.Instance?.SaveGame();
                 return;
             }
         }
 
-        Node3D? defaultSpawn = GetTree().CurrentScene?.FindChild("HeroSpawn", true, false) as Node3D;
+        Node3D? defaultSpawn = currentScene?.FindChild("HeroSpawn", true, false) as Node3D;
         hero.GlobalPosition = defaultSpawn != null ? defaultSpawn.GlobalPosition : new Vector3(0.0f, 0.0f, 4.0f);
+        hero.CancelNavigation();
+        if (currentScene?.FindChild("IsoCameraRig", true, false) is IsoCamera isoCamFallback)
+        {
+            isoCamFallback.SnapToTarget();
+        }
+        World.RegionTrigger.ResolveAndApplyAtHero(currentScene, hero, suppressBanner: true);
         SaveSystem.Instance?.SaveGame();
     }
 
@@ -904,7 +956,10 @@ public partial class GameManager : Node
                      scenePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase);
         if (isHub && string.IsNullOrEmpty(LastRespawnObeliskId))
         {
-            LastRespawnZonePath = "res://scenes/world/HubOakhaven.tscn";
+            LastRespawnZonePath = ResourceLoader.Exists("res://scenes/world/ValgardOverworld.tscn")
+                ? "res://scenes/world/ValgardOverworld.tscn"
+                : scenePath;
+            LastRespawnObeliskId = "SpawnFromAshgraves";
         }
 
         bool shouldAutoSave = isHub || PendingAutoSaveOnZoneEntered;
@@ -1002,13 +1057,12 @@ public partial class GameManager : Node
         }
 
         // Ensure Continue / Respawn points back to safe Hub after victory
-        if (ResourceLoader.Exists("res://scenes/world/HubOakhaven.tscn"))
+        if (ResourceLoader.Exists("res://scenes/world/ValgardOverworld.tscn"))
         {
-            LastRespawnZonePath = "res://scenes/world/HubOakhaven.tscn";
-            if (ActivatedObelisks.Contains("obelisk_oakhaven"))
-            {
-                LastRespawnObeliskId = "obelisk_oakhaven";
-            }
+            LastRespawnZonePath = "res://scenes/world/ValgardOverworld.tscn";
+            LastRespawnObeliskId = ActivatedObelisks.Contains("obelisk_oakhaven")
+                ? "obelisk_oakhaven"
+                : "SpawnFromAshgraves";
         }
 
         UI.DebugCombatUI.ShowGlobalBanner(

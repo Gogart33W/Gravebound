@@ -17,10 +17,10 @@ public partial class ObeliskUI : CanvasLayer
 
     private static readonly ObeliskDestination[] Destinations =
     {
-        new("obelisk_oakhaven", "oakhaven", "Бастіон Оукхейвен (Хаб)", "res://scenes/world/HubOakhaven.tscn"),
-        new("obelisk_ashgraves", "ashgraves", "Попелясті Могили (The Ashgraves)", "res://scenes/world/Ashgraves.tscn"),
-        new("obelisk_catacombs", "catacombs", "Загублені Катакомби (Lost Catacombs)", "res://scenes/world/LostCatacombs.tscn"),
-        new("obelisk_necropolis", "necropolis", "Обсидіановий Некрополь (Obsidian Necropolis)", "res://scenes/world/ObsidianNecropolis.tscn"),
+        new("obelisk_oakhaven", "oakhaven", "Oakhaven Bastion (Hub)", "res://scenes/world/ValgardOverworld.tscn"),
+        new("obelisk_ashgraves", "ashgraves", "The Ashgraves", "res://scenes/world/ValgardOverworld.tscn"),
+        new("obelisk_catacombs", "catacombs", "The Lost Catacombs", "res://scenes/world/LostCatacombs.tscn"),
+        new("obelisk_necropolis", "necropolis", "The Obsidian Necropolis", "res://scenes/world/ObsidianNecropolis.tscn"),
     };
 
     private Control _modalRoot = null!;

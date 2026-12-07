@@ -7,7 +7,7 @@ namespace Gravebound.UI;
 
 public partial class MainMenu : Control
 {
-    private const string FirstZonePath = "res://scenes/world/Ashgraves.tscn";
+    private const string FirstZonePath = "res://scenes/world/ValgardOverworld.tscn";
 
     private Button _continueBtn = null!;
     private Button _newGameBtn = null!;
