@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/cart.glb" id="1_cart"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="2_planks"]
+
+[node name="WreckedCart" type="Node3D"]
+
+[node name="CartModel" parent="." instance=ExtResource("1_cart")]
+transform = Transform3D(2.0, 0, 0, 0, 2.0, 0, 0, 0, 2.0, 0, 0, 0)
+
+[node name="cart" parent="CartModel" index="0"]
+material_override = ExtResource("2_planks")
+
+[node name="Group" parent="CartModel/cart" index="0"]
+material_override = ExtResource("2_planks")
+
+[node name="Group2" parent="CartModel/cart" index="1"]
+material_override = ExtResource("2_planks")
+
+[editable path="CartModel"]

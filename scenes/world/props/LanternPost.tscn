@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/post_lantern.gltf" id="1_post"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+albedo_color = Color(1, 0.72, 0.32, 1)
+emission_enabled = true
+emission = Color(1, 0.56, 0.18, 1)
+emission_energy_multiplier = 3.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_bulb"]
+material = SubResource("StandardMaterial3D_glow")
+radius = 0.16
+height = 0.30
+radial_segments = 10
+rings = 6
+
+[node name="LanternPost" type="Node3D"]
+
+[node name="PostModel" parent="." instance=ExtResource("1_post")]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, 0, 0, 0)
+
+[node name="GlowCore" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0.82)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_bulb")
+
+[node name="WarmLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 0.86)
+light_color = Color(1, 0.54, 0.18, 1)
+light_energy = 4.2
+omni_range = 14.5
+omni_attenuation = 1.25

@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-base.glb" id="1_base"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-mid.glb" id="2_mid"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-damaged.glb" id="3_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_lantern_01/wooden_lantern_01_1k.gltf" id="4_lantern"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="5_bricks"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="6_planks"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam"]
+material = ExtResource("6_planks")
+size = Vector3(4.3, 0.22, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ledge"]
+material = ExtResource("6_planks")
+size = Vector3(4.1, 0.16, 4.1)
+
+[node name="WeatheredWatchtower" type="Node3D"]
+
+[node name="Base" parent="." instance=ExtResource("1_base")]
+transform = Transform3D(3.8, 0, 0, 0, 2.8, 0, 0, 0, 3.8, 0, 0, 0)
+
+[node name="tower-square-base" parent="Base" index="0"]
+material_override = ExtResource("5_bricks")
+
+[node name="Mid" parent="." instance=ExtResource("2_mid")]
+transform = Transform3D(3.65, 0, 0, 0, 2.3, 0, 0, 0, 3.65, 0, 2.72, 0)
+
+[node name="tower-square-mid" parent="Mid" index="0"]
+material_override = ExtResource("5_bricks")
+
+[node name="TimberLedge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.74, 0)
+mesh = SubResource("BoxMesh_ledge")
+
+[node name="TimberJoist1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, -1.1)
+mesh = SubResource("BoxMesh_beam")
+
+[node name="TimberJoist2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.996195, 0, 0.087156, 0, 1, 0, -0.087156, 0, 0.996195, 0, 4.95, 1.05)
+mesh = SubResource("BoxMesh_beam")
+
+[node name="RuinParapetN" parent="." instance=ExtResource("3_wall")]
+transform = Transform3D(3.2, 0, 0, 0, 2.0, 0, 0, 0, 2.4, 0, 4.92, -0.45)
+
+[node name="stone-wall-damaged" parent="RuinParapetN" index="0"]
+material_override = ExtResource("5_bricks")
+
+[node name="RuinParapetW" parent="." instance=ExtResource("3_wall")]
+transform = Transform3D(0, 0, 2.4, 0, 1.8, 0, -3.2, 0, 0, -0.45, 4.92, 0)
+
+[node name="stone-wall-damaged" parent="RuinParapetW" index="0"]
+material_override = ExtResource("5_bricks")
+
+[node name="WallLantern" parent="." instance=ExtResource("4_lantern")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 2.05, 1.98)
+
+[node name="TowerLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 2.35)
+light_color = Color(1, 0.56, 0.22, 1)
+light_energy = 2.8
+omni_range = 12.0
+omni_attenuation = 1.3
+
+[editable path="Base"]
+[editable path="Mid"]
+[editable path="RuinParapetN"]
+[editable path="RuinParapetW"]

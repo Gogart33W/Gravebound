@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-damaged.glb" id="1_wall"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="2_bricks"]
+
+[node name="RuinedStoneWall" type="Node3D"]
+
+[node name="WallModel" parent="." instance=ExtResource("1_wall")]
+
+[node name="stone-wall-damaged" parent="WallModel" index="0"]
+material_override = ExtResource("2_bricks")
+
+[editable path="WallModel"]

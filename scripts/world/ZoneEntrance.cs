@@ -14,6 +14,9 @@ public partial class ZoneEntrance : Area3D
 
     private Label3D? _label;
     private float _graceTimer;
+    private float _elapsedSinceReady;
+    private int _physicsTicksSinceReady;
+    private bool _suppressInitialOverlap;
     private bool _transitioning;
 
     public override void _Ready()
@@ -32,24 +35,42 @@ public partial class ZoneEntrance : Area3D
         }
 
         BodyEntered += OnBodyEntered;
+        BodyExited += OnBodyExited;
     }
 
     public override void _ExitTree()
     {
         BodyEntered -= OnBodyEntered;
+        BodyExited -= OnBodyExited;
     }
 
     public override void _PhysicsProcess(double delta)
     {
+        _elapsedSinceReady += (float)delta;
+        _physicsTicksSinceReady++;
         if (_graceTimer > 0.0f)
         {
             _graceTimer -= (float)delta;
+            if (_graceTimer <= 0.0f)
+            {
+                _graceTimer = 0.0f;
+                TryTriggerFromOverlappingBodies();
+            }
         }
     }
 
     private void OnBodyEntered(Node3D body)
     {
-        if (_transitioning || _graceTimer > 0.0f || string.IsNullOrWhiteSpace(TargetScenePath))
+        if (_graceTimer > 0.0f)
+        {
+            if ((_elapsedSinceReady <= 0.05f || _physicsTicksSinceReady <= 2) && body is HeroController)
+            {
+                _suppressInitialOverlap = true;
+            }
+            return;
+        }
+
+        if (_transitioning || string.IsNullOrWhiteSpace(TargetScenePath))
         {
             return;
         }
@@ -65,6 +86,36 @@ public partial class ZoneEntrance : Area3D
         }
 
         TriggerTransition(hero);
+    }
+
+    private void OnBodyExited(Node3D body)
+    {
+        if (body is HeroController)
+        {
+            _suppressInitialOverlap = false;
+        }
+    }
+
+    private void TryTriggerFromOverlappingBodies()
+    {
+        if (_transitioning || _suppressInitialOverlap || string.IsNullOrWhiteSpace(TargetScenePath))
+        {
+            return;
+        }
+
+        if (HeroController.IsModalUiOpen(GetTree()))
+        {
+            return;
+        }
+
+        foreach (Node3D body in GetOverlappingBodies())
+        {
+            if (body is HeroController hero && !hero.IsDead)
+            {
+                TriggerTransition(hero);
+                return;
+            }
+        }
     }
 
     public void TriggerTransition(HeroController? hero = null)

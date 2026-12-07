@@ -87,3 +87,11 @@ amount = 18
 lifetime = 1.0
 process_material = SubResource("ParticleProcessMaterial_flame")
 draw_pass_1 = SubResource("QuadMesh_flame")
+
+[node name="WarmLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+light_color = Color(1, 0.54, 0.2, 1)
+light_energy = 3.6
+omni_range = 13.0
+omni_attenuation = 1.25
+

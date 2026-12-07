@@ -20,6 +20,7 @@ public partial class IsoCamera : Node3D
 
     private Camera3D? _camera;
     private float _targetDistance;
+    private int _snapPhysicsTicksRemaining;
 
     public override void _Ready()
     {
@@ -38,12 +39,15 @@ public partial class IsoCamera : Node3D
             Target = GetTree().GetFirstNodeInGroup("Hero") as Node3D;
         }
 
-        if (Target != null && IsInstanceValid(Target))
-        {
-            GlobalPosition = GetTargetPosition();
-        }
+        SnapToTarget();
+    }
 
-        ApplyOrientation();
+    public override void _PhysicsProcess(double delta)
+    {
+        if (_snapPhysicsTicksRemaining > 0)
+        {
+            _snapPhysicsTicksRemaining--;
+        }
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -106,13 +110,18 @@ public partial class IsoCamera : Node3D
 
         if (Target != null && IsInstanceValid(Target))
         {
-            GlobalPosition = GetTargetPosition();
+            if (Target.IsInsideTree())
+            {
+                Target.ResetPhysicsInterpolation();
+            }
+            _snapPhysicsTicksRemaining = 2;
+            GlobalPosition = GetTargetPosition(useDirectPosition: true);
         }
 
         ApplyOrientation();
     }
 
-    private Vector3 GetTargetPosition()
+    private Vector3 GetTargetPosition(bool useDirectPosition = false)
     {
         if (Target == null || !IsInstanceValid(Target))
         {
@@ -121,7 +130,10 @@ public partial class IsoCamera : Node3D
 
         float zoomFactor = CombatMath.ComputeZoomFactor(Distance, MinZoom, MaxZoom);
         float currentTargetHeight = Mathf.Lerp(MinTargetHeight, MaxTargetHeight, zoomFactor);
-        return Target.GetGlobalTransformInterpolated().Origin + new Vector3(0.0f, currentTargetHeight, 0.0f);
+        Vector3 targetOrigin = (useDirectPosition || _snapPhysicsTicksRemaining > 0)
+            ? Target.GlobalPosition
+            : Target.GetGlobalTransformInterpolated().Origin;
+        return targetOrigin + new Vector3(0.0f, currentTargetHeight, 0.0f);
     }
 
     private void ApplyOrientation()

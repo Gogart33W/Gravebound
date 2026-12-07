@@ -1001,6 +1001,12 @@ public partial class SaveSystem : Node
             {
                 gm.RestoreHeroState(hero);
                 gm.ApplyPendingSpawn(hero);
+                hero.CancelNavigation();
+                if (tree.CurrentScene?.FindChild("IsoCameraRig", true, false) is IsoCamera isoCam)
+                {
+                    isoCam.SnapToTarget();
+                }
+                World.RegionTrigger.ResolveAndApplyAtHero(tree.CurrentScene, hero, suppressBanner: true);
             }
             else if (gm != null)
             {

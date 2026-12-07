@@ -34,6 +34,19 @@
 
 ## 3. Handoff Log (Newest First)
 
+### [2026-12-07] Antigravity (`o3_worker_m3_visual_base` — M3A + M3B Pass 1 on `feat/m5-seamless-world`)
+- **Branch**: `feat/m5-seamless-world` (Pass 1 visual & functional checkpoint; NOT merged to `main`).
+- **Completed (M3A Functional & Spatial Fixes)**:
+  - `IsoCamera.cs` & `SaveSystem.cs`: `_snapPhysicsTicksRemaining = 2` direct-position snap window across `_PhysicsProcess` + `_Ready()` `SnapToTarget()`, and `changeScene == false` load path cancelling navigation, snapping camera, and resolving `RegionTrigger` silently (`0.000m` XZ lag across Test 2E, Test 2F, and `LoadSlot(..., false)`).
+  - `TestArena.tscn` & `ZoneEntrance.cs`: moved `PortalToOakhaven` to `(0, 0, 13)` (`8.5m` clearance), added post-grace `TryTriggerFromOverlappingBodies()` with initial spawn-overlap suppression (`_elapsedSinceReady <= 0.05f || _physicsTicksSinceReady <= 2`, cleared on `BodyExited`).
+  - `WorldItem.cs` & `ValgardOverworld.tscn`: added `PersistentPickupId` persisted via `GameManager.CollectedWorldPickups` across the 4 `CacheDrop_*` nodes.
+  - `ValgardOverworld.tscn` & `TerrainBuilder.cs`: split `Region_CatacombsFoothills` (`Box_0/1/2`) & raised region Y ceilings (`0` gaps across 22 landmarks/hillside/postern), relocated `CliffBaseCol_2`/`CliffFace_2` (`(148, -61)`) and `AbbeyWallW`/`AbbeyMeshW` (`(-143, 68.5)`), added bridge ramp-tip waypoints `(-81.0, 96.4)` & `(26.8, 22.0)` with widened `GetEndpointBaseHeight`, tapered `CreekPoints[0]` headwater, and regenerated `.res` terrain/shape/water/navmesh (`3,676` polys).
+- **Completed (M3B CC0 Assets, Shaders, Lighting & Deadwood Edge Overhaul)**:
+  - Downloaded verified CC0 1K PBR sets (`ambientCG`: `PavingStones141`, `Ground024`, `Ground068`, `Moss002`, `Rock064`, `Bricks008`, `Planks023A`), cherry-picked `KayKit-Halloween-Bits-1.0` glTFs, and 10 `Poly Haven` 1K glTF props; all credited with exact URLs & `CC0 1.0` in `docs/ASSET_CREDITS.md`.
+  - Upgraded `terrain_overworld.gdshader` to world-space tiled PBR with mid-value albedo & normal maps, `river_water.gdshader` to murky olive-teal with shoreline fade/Fresnel, `WorldEnvironment` to cool blue-grey dusk mist, `BrazierFlame.tscn` + `LanternPost.tscn` with warm orange `OmniLight3D` pools, eliminated all neon cyan-teal `FoliageMultiMeshes` (replaced with `KayKit` dead trees, `fern_02`, darkened pines/reeds, `Rock064` boulders, all Y-snapped), and overhauled Deadwood Edge & Watchtower (`WeatheredWatchtower.tscn`, `RuinedStoneWall.tscn`, `WreckedCart.tscn`, lanterns, fences, gravestones, boulders, barrels, crates, logs).
+- **Verification**: `dotnet build` (`0W/0E`), `dotnet test` (`120/120`), headless M3A+M3B checks passed, non-headless `1600x900` screenshot inspected (`pass1_deadwood_road.png`).
+- **Next**: M3B Region-by-region visual polish for Oakhaven Hub (`02_oakhaven_hub.jpg`), Ashgraves (`03_ashgraves_graveyard.jpg`), and Bridges/Foothills/Rotmire/Dungeons (`04_swamp_rotmire_bridges.jpg`) before M3 Gate.
+
 ### [2026-12-07] Antigravity (`/teamwork` — Graceful Pause for Quota on M3)
 - **Branch**: `feat/m5-seamless-world` (created from `main` `4555497`).
 - **Completed on `feat/m5-seamless-world`**:

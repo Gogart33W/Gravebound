@@ -22,4 +22,21 @@
 | Fantasy Town Kit (2.0) | Kenney | https://kenney.nl/assets/fantasy-town-kit | CC0 | Town walls, roofs, market stalls, carts, lanterns & fountains (`assets/models/environment/town/`) |
 | Nature Kit (2.1) | Kenney | https://kenney.nl/assets/nature-kit | CC0 | Dark broadleaf/pine trees, cliff faces, boulders, bushes, reeds, stumps & logs (`assets/models/environment/nature/`) |
 | Liberation Fonts (LiberationSans, LiberationSerif) | Red Hat, Inc. / Google | https://github.com/liberationfonts/liberation-fonts | SIL Open Font License 1.1 (`assets/ui/fonts/OFL.txt`) | UI typography (`assets/ui/fonts/`) |
-
+| PavingStones141 (1K PBR) | Lennart Demes (ambientCG) | https://ambientcg.com/view?id=PavingStones141 (https://ambientcg.com/get?file=PavingStones141_1K-JPG.zip) | CC0 1.0 | Overworld cobblestone roads & Oakhaven courtyard (`assets/textures/environment/PavingStones141/`) |
+| Ground024 (1K PBR) | Lennart Demes (ambientCG) | https://ambientcg.com/view?id=Ground024 (https://ambientcg.com/get?file=Ground024_1K-JPG.zip) | CC0 1.0 | Muddy forest dirt & trails (`assets/textures/environment/Ground024/`) |
+| Ground068 (1K PBR) | Lennart Demes (ambientCG) | https://ambientcg.com/view?id=Ground068 (https://ambientcg.com/get?file=Ground068_1K-JPG.zip) | CC0 1.0 | Ashgraves soil, pebbles & dry dirt (`assets/textures/environment/Ground068/`) |
+| Moss002 (1K PBR) | Lennart Demes (ambientCG) | https://ambientcg.com/view?id=Moss002 (https://ambientcg.com/get?file=Moss002_1K-JPG.zip) | CC0 1.0 | Deadwood & forest moss ground blending (`assets/textures/environment/Moss002/`) |
+| Rock064 (1K PBR) | Lennart Demes (ambientCG) | https://ambientcg.com/view?id=Rock064 (https://ambientcg.com/get?file=Rock064_1K-JPG.zip) | CC0 1.0 | Cliffs, boulders & steep terrain rock slopes (`assets/textures/environment/Rock064/`) |
+| Bricks008 (1K PBR) | Lennart Demes (ambientCG) | https://ambientcg.com/view?id=Bricks008 (https://ambientcg.com/get?file=Bricks008_1K-JPG.zip) | CC0 1.0 | Weathered stone walls, towers, arches & masonry (`assets/textures/environment/Bricks008/`) |
+| Planks023A (1K PBR) | Lennart Demes (ambientCG) | https://ambientcg.com/view?id=Planks023A (https://ambientcg.com/get?file=Planks023A_1K-JPG.zip) | CC0 1.0 | Weathered timber framing, bridges & watchtower wood (`assets/textures/environment/Planks023A/`) |
+| KayKit - Halloween Bits (1.0) | Kay Lousberg (KayKit) | https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0 | CC0 1.0 | Gnarled dead trees, lantern posts, arches, crypts, shrines, fences, gravestones, coffins & paths (`assets/models/environment/halloween/`) |
+| Gothic Statue (`gothic_statue`) | Poly Haven | https://polyhaven.com/a/gothic_statue | CC0 1.0 | Weathered graveyard/roadside statue (`assets/models/environment/polyhaven/gothic_statue/`) |
+| Wooden Lantern 01 (`wooden_lantern_01`) | Poly Haven | https://polyhaven.com/a/wooden_lantern_01 | CC0 1.0 | Roadside wooden lantern prop (`assets/models/environment/polyhaven/wooden_lantern_01/`) |
+| Stone Fire Pit (`stone_fire_pit`) | Poly Haven | https://polyhaven.com/a/stone_fire_pit | CC0 1.0 | Road/camp fire pit (`assets/models/environment/polyhaven/stone_fire_pit/`) |
+| Rock 07 (`rock_07`) | Poly Haven | https://polyhaven.com/a/rock_07 | CC0 1.0 | Mossy boulders (`assets/models/environment/polyhaven/rock_07/`) |
+| Rock 09 (`rock_09`) | Poly Haven | https://polyhaven.com/a/rock_09 | CC0 1.0 | Jagged rocks & outcrops (`assets/models/environment/polyhaven/rock_09/`) |
+| Dead Quiver Trunk (`dead_quiver_trunk`) | Poly Haven | https://polyhaven.com/a/dead_quiver_trunk | CC0 1.0 | Fallen/dead tree trunk (`assets/models/environment/polyhaven/dead_quiver_trunk/`) |
+| Dry Branches Medium 01 (`dry_branches_medium_01`) | Poly Haven | https://polyhaven.com/a/dry_branches_medium_01 | CC0 1.0 | Forest floor dead branches & roots (`assets/models/environment/polyhaven/dry_branches_medium_01/`) |
+| Fern 02 (`fern_02`) | Poly Haven | https://polyhaven.com/a/fern_02 | CC0 1.0 | Underbrush ferns (`assets/models/environment/polyhaven/fern_02/`) |
+| Wine Barrel 01 (`wine_barrel_01`) | Poly Haven | https://polyhaven.com/a/wine_barrel_01 | CC0 1.0 | Roadside & camp wooden barrels (`assets/models/environment/polyhaven/wine_barrel_01/`) |
+| Wooden Crate 01 (`wooden_crate_01`) | Poly Haven | https://polyhaven.com/a/wooden_crate_01 | CC0 1.0 | Roadside & camp wooden crates (`assets/models/environment/polyhaven/wooden_crate_01/`) |

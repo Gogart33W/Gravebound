@@ -69,9 +69,11 @@ public partial class TerrainBuilder : Node3D
             new Vector2(-136.0f, 82.0f),
             new Vector2(-112.0f, 98.0f),
             new Vector2(-92.0f, 92.0f),
+            new Vector2(-81.0f, 96.4f),
             new Vector2(-72.0f, 54.0f),
             new Vector2(-42.0f, 22.0f),
             new Vector2(10.0f, 22.0f),
+            new Vector2(26.8f, 22.0f),
             new Vector2(40.0f, 12.0f),
             new Vector2(64.0f, 0.0f)
         },
@@ -221,11 +223,11 @@ public partial class TerrainBuilder : Node3D
         if (pt.X > 28.0f && pt.X < 44.0f && pt.Y > 80.0f && pt.Y < 96.0f) return 1.2f;
         if (pt.X > 0.0f && pt.X < 20.0f && pt.Y > 98.0f && pt.Y < 114.0f) return 1.6f;
         if (pt.X > 18.0f && pt.X < 38.0f && pt.Y > 125.0f) return 2.2f;
-        if (pt.X > 2.0f && pt.X < 18.0f && pt.Y > 14.0f && pt.Y < 30.0f) return 0.60f;  // West bridge approach
+        if (pt.X > 2.0f && pt.X < 30.0f && pt.Y > 14.0f && pt.Y < 30.0f) return 0.60f;  // West bridge approach
         if (pt.X < -30.0f && pt.X > -55.0f && pt.Y > 10.0f && pt.Y < 35.0f) return 0.60f;
         if (pt.X < -55.0f && pt.X > -98.0f && pt.Y > -22.0f && pt.Y < 18.0f) return 0.50f; // Deadwood Glade side road
         if (pt.X < -60.0f && pt.X > -85.0f && pt.Y > 42.0f && pt.Y < 66.0f) return 0.50f;
-        if (pt.X < -82.0f && pt.X > -102.0f && pt.Y > 82.0f && pt.Y < 102.0f) return 0.30f; // Ford approach
+        if (pt.X < -78.0f && pt.X > -102.0f && pt.Y > 82.0f && pt.Y < 102.0f) return 0.30f; // Ford approach
         if (pt.X < -175.0f && pt.Y < 65.0f) return 0.80f;
         if (pt.X < -125.0f && pt.Y < 95.0f) return 0.50f;
         return 0.35f;
@@ -457,8 +459,8 @@ public partial class TerrainBuilder : Node3D
         var uvs = new List<Vector2>();
         var indices = new List<int>();
 
-        AppendRibbon(MainRiverPoints, halfWidth: 9.2f, waterY: -0.45f, subdivideStep: 4.0f, verts, normals, uvs, indices);
-        AppendRibbon(CreekPoints, halfWidth: 5.2f, waterY: -0.35f, subdivideStep: 4.0f, verts, normals, uvs, indices);
+        AppendRibbon(MainRiverPoints, halfWidth: 9.2f, waterY: -0.45f, subdivideStep: 4.0f, taperStart: false, verts, normals, uvs, indices);
+        AppendRibbon(CreekPoints, halfWidth: 5.2f, waterY: -0.35f, subdivideStep: 4.0f, taperStart: true, verts, normals, uvs, indices);
 
         // Shallow Rotmire marsh water sheet in SE corner
         int baseIdx = verts.Count;
@@ -499,6 +501,7 @@ public partial class TerrainBuilder : Node3D
         float halfWidth,
         float waterY,
         float subdivideStep,
+        bool taperStart,
         List<Vector3> verts,
         List<Vector3> normals,
         List<Vector2> uvs,
@@ -532,11 +535,21 @@ public partial class TerrainBuilder : Node3D
             Vector2 tangent = (next - prev).Normalized();
             Vector2 right = new(-tangent.Y, tangent.X);
 
-            Vector2 pL = samples[i] - right * halfWidth;
-            Vector2 pR = samples[i] + right * halfWidth;
+            float effectiveHalfWidth = halfWidth;
+            float sampleY = waterY;
+            if (taperStart && accumLen < 12.0f)
+            {
+                float wT = SmoothStep(0.0f, 12.0f, accumLen);
+                effectiveHalfWidth = halfWidth * Mathf.Lerp(0.14f, 1.0f, wT);
+                float yT = SmoothStep(0.0f, 7.5f, accumLen);
+                sampleY = Mathf.Lerp(waterY - 0.65f, waterY, yT);
+            }
 
-            verts.Add(new Vector3(pL.X, waterY, pL.Y));
-            verts.Add(new Vector3(pR.X, waterY, pR.Y));
+            Vector2 pL = samples[i] - right * effectiveHalfWidth;
+            Vector2 pR = samples[i] + right * effectiveHalfWidth;
+
+            verts.Add(new Vector3(pL.X, sampleY, pL.Y));
+            verts.Add(new Vector3(pR.X, sampleY, pR.Y));
             normals.Add(Vector3.Up);
             normals.Add(Vector3.Up);
             uvs.Add(new Vector2(0.0f, accumLen * 0.05f));

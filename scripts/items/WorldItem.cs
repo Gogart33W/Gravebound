@@ -1,4 +1,5 @@
 using Godot;
+using Gravebound.Core;
 
 namespace Gravebound.Items;
 
@@ -10,6 +11,7 @@ public partial class WorldItem : Area3D
     public static bool LabelsVisible { get; private set; } = true;
 
     [Export] public ItemData? Item { get; set; }
+    [Export] public string PersistentPickupId { get; set; } = "";
 
     private Node3D _visualContainer = null!;
     private Node3D _defaultMesh = null!;
@@ -31,6 +33,21 @@ public partial class WorldItem : Area3D
 
     public override void _Ready()
     {
+        if (!string.IsNullOrWhiteSpace(PersistentPickupId) &&
+            GameManager.Instance?.CollectedWorldPickups.Contains(PersistentPickupId) == true)
+        {
+            Item = null;
+            Visible = false;
+            Monitoring = false;
+            Monitorable = false;
+            CollisionLayer = 0;
+            var col = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+            col?.SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
+            RemoveFromGroup("WorldItems");
+            QueueFree();
+            return;
+        }
+
         AddToGroup("WorldItems");
         EnsureNodes();
 
@@ -297,6 +314,10 @@ public partial class WorldItem : Area3D
 
         var collectedItem = Item;
         Item = null;
+        if (!string.IsNullOrWhiteSpace(PersistentPickupId))
+        {
+            GameManager.Instance?.CollectedWorldPickups.Add(PersistentPickupId);
+        }
         EmitSignal(SignalName.ItemPickedUp, collectedItem);
         GD.Print($"[WorldItem] Picked up: [{collectedItem.Rarity}] {collectedItem.ItemName}");
 
