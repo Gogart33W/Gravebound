@@ -1,6 +1,7 @@
 using Godot;
 using Gravebound.Actors;
 using Gravebound.Core;
+using Gravebound.UI;
 
 namespace Gravebound.World;
 
@@ -11,6 +12,10 @@ public partial class ZoneEntrance : Area3D
     [Export] public string TargetSpawnMarker { get; set; } = "";
     [Export] public string EntranceTitle { get; set; } = "Dungeon Entrance";
     [Export] public float GraceSeconds { get; set; } = 0.6f;
+    [Export] public string RequiredDefeatedBossId { get; set; } = "";
+    [Export] public int RequiredChaliceShards { get; set; } = 0;
+    [Export] public string LockedBannerTitle { get; set; } = "Entrance Sealed";
+    [Export] public string LockedBannerSubtitle { get; set; } = "Defeat Horn in The Lost Catacombs to claim the First Chalice Shard.";
 
     private Label3D? _label;
     private float _graceTimer;
@@ -18,6 +23,7 @@ public partial class ZoneEntrance : Area3D
     private int _physicsTicksSinceReady;
     private bool _suppressInitialOverlap;
     private bool _transitioning;
+    private double _lastLockedFeedbackSec = -10.0;
 
     public override void _Ready()
     {
@@ -42,6 +48,41 @@ public partial class ZoneEntrance : Area3D
     {
         BodyEntered -= OnBodyEntered;
         BodyExited -= OnBodyExited;
+    }
+
+    public bool IsUnlocked()
+    {
+        if (string.IsNullOrEmpty(RequiredDefeatedBossId) && RequiredChaliceShards <= 0)
+        {
+            return true;
+        }
+
+        var gm = GameManager.Instance;
+        if (gm == null)
+        {
+            return false;
+        }
+
+        bool bossDefeated = !string.IsNullOrEmpty(RequiredDefeatedBossId) && gm.DefeatedBosses.Contains(RequiredDefeatedBossId);
+        bool hasShards = RequiredChaliceShards > 0 && gm.OwnedChaliceShards >= RequiredChaliceShards;
+        if (!string.IsNullOrEmpty(RequiredDefeatedBossId) && RequiredChaliceShards > 0)
+        {
+            return bossDefeated || hasShards;
+        }
+        return (!string.IsNullOrEmpty(RequiredDefeatedBossId) && bossDefeated) ||
+               (RequiredChaliceShards > 0 && hasShards);
+    }
+
+    private void ShowLockedFeedback()
+    {
+        double nowSec = Time.GetTicksMsec() / 1000.0;
+        if (nowSec - _lastLockedFeedbackSec < 2.5)
+        {
+            return;
+        }
+        _lastLockedFeedbackSec = nowSec;
+        AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        DebugCombatUI.ShowGlobalBanner(LockedBannerTitle, LockedBannerSubtitle, 3.2f);
     }
 
     public override void _PhysicsProcess(double delta)
@@ -85,6 +126,12 @@ public partial class ZoneEntrance : Area3D
             return;
         }
 
+        if (!IsUnlocked())
+        {
+            ShowLockedFeedback();
+            return;
+        }
+
         TriggerTransition(hero);
     }
 
@@ -112,6 +159,11 @@ public partial class ZoneEntrance : Area3D
         {
             if (body is HeroController hero && !hero.IsDead)
             {
+                if (!IsUnlocked())
+                {
+                    ShowLockedFeedback();
+                    return;
+                }
                 TriggerTransition(hero);
                 return;
             }
@@ -122,6 +174,12 @@ public partial class ZoneEntrance : Area3D
     {
         if (_transitioning || string.IsNullOrWhiteSpace(TargetScenePath))
         {
+            return;
+        }
+
+        if (!IsUnlocked())
+        {
+            ShowLockedFeedback();
             return;
         }
 

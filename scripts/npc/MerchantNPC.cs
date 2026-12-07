@@ -136,6 +136,7 @@ public partial class MerchantNPC : Area3D, IInteractable
         string n = $"{Name} {NpcName}".ToLowerInvariant();
         if (n.Contains("olgerd") || n.Contains("ольгерд")) return "olgerd";
         if (n.Contains("brann") || n.Contains("бранн")) return "brann";
+        if (n.Contains("torin") || n.Contains("торін")) return "torin";
         if (n.Contains("selena") || n.Contains("селена")) return "selena";
         return "";
     }
@@ -222,6 +223,23 @@ public partial class MerchantNPC : Area3D, IInteractable
                 }
                 break;
 
+            case "torin":
+                primaryTint = new Color(0.38f, 0.12f, 0.12f);
+                accentTint = new Color(0.62f, 0.64f, 0.68f);
+                useHood = false;
+                usePauldrons = true;
+                useBracers = true;
+                metallic = 0.72f;
+                roughness = 0.52f;
+                propPath = "res://assets/models/enemies/Skeleton_Blade.gltf";
+                propLightColor = new Color(1.0f, 0.68f, 0.28f);
+                model.Scale = new Vector3(1.04f, 1.03f, 1.04f);
+                if (hair != null)
+                {
+                    hair.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.24f, 0.22f, 0.20f), Roughness = 0.85f };
+                }
+                break;
+
             default: // selena
                 primaryTint = new Color(0.12f, 0.36f, 0.26f);
                 accentTint = new Color(0.24f, 0.52f, 0.34f);
@@ -291,6 +309,11 @@ public partial class MerchantNPC : Area3D, IInteractable
                 else if (preset == "brann")
                 {
                     prop.Scale = new Vector3(0.85f, 0.85f, 0.85f);
+                    prop.RotationDegrees = new Vector3(0.0f, 0.0f, 90.0f);
+                }
+                else if (preset == "torin")
+                {
+                    prop.Scale = new Vector3(0.88f, 0.88f, 0.88f);
                     prop.RotationDegrees = new Vector3(0.0f, 0.0f, 90.0f);
                 }
                 else

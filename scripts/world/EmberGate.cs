@@ -9,10 +9,20 @@ namespace Gravebound.World;
 public partial class EmberGate : Area3D, IInteractable
 {
     [Export] public int RequiredShards { get; set; } = 1;
+    [Export] public string RequiredBossId { get; set; } = "";
+    [Export] public bool RequireAllConditions { get; set; } = false;
+    [Export] public bool AutoOpenWhenUnlocked { get; set; } = false;
     [Export] public string GateId { get; set; } = "ember_gate_necropolis";
     [Export] public float InteractRange { get; set; } = 3.2f;
+    [Export] public string LockedBannerTitle { get; set; } = "Ember Gate Sealed";
+    [Export] public string LockedBannerFormat { get; set; } = "Sealed by the Ember Gate — Requires {0} Chalice Shard ({1}/{0})";
+    [Export] public string UnlockedBannerTitle { get; set; } = "Ember Seal Shattered";
+    [Export] public string UnlockedBannerSubtitle { get; set; } = "The path to Mor-Gul's sanctum lies open.";
+    [Export] public string LockedLabelFormat { get; set; } = "Брама Попелу\n[Потрібен Уламок Чаші: {1}/{0}]";
+    [Export] public string UnlockedReadyLabel { get; set; } = "";
+    [Export] public string OpenedLabelText { get; set; } = "Браму Відчинено";
 
-    public string InteractPrompt => IsOpened ? "✦ Брама Попелу (Відкрито) ✦" : "🔥 Брама Ефірного Вогню";
+    public string InteractPrompt => IsOpened ? $"{OpenedLabelText}" : "Брама Попелу";
     public bool IsOpened { get; private set; }
 
     private CollisionShape3D? _barrierCollider;
@@ -21,6 +31,8 @@ public partial class EmberGate : Area3D, IInteractable
     private OmniLight3D? _sealLight;
     private Label3D? _label;
     private bool _playerInRange;
+    private float _initialMetalGateY;
+    private double _lastLockedFeedbackSec = -10.0;
 
     public override void _Ready()
     {
@@ -38,19 +50,15 @@ public partial class EmberGate : Area3D, IInteractable
         _metalGate = GetNodeOrNull<Node3D>("MetalGate");
         _sealLight = GetNodeOrNull<OmniLight3D>("SealLight");
         _label = GetNodeOrNull<Label3D>("Label3D");
+        if (_metalGate != null)
+        {
+            _initialMetalGateY = _metalGate.Position.Y;
+        }
 
         BodyEntered += OnBodyEntered;
         BodyExited += OnBodyExited;
 
-        bool alreadyOpened = GameManager.Instance?.IsGateOpened(GateId) == true;
-        if (alreadyOpened)
-        {
-            SetOpenedState(immediate: true);
-        }
-        else
-        {
-            UpdateLockedLabel();
-        }
+        RefreshStateFromGameManager();
     }
 
     public override void _ExitTree()
@@ -59,12 +67,89 @@ public partial class EmberGate : Area3D, IInteractable
         BodyExited -= OnBodyExited;
     }
 
+    public bool IsUnlockRequirementMet()
+    {
+        var gm = GameManager.Instance;
+        int owned = gm?.OwnedChaliceShards ?? 0;
+        bool hasShards = RequiredShards <= 0 || owned >= RequiredShards;
+        bool hasBoss = string.IsNullOrEmpty(RequiredBossId) || (gm?.DefeatedBosses.Contains(RequiredBossId) == true);
+
+        if (RequireAllConditions)
+        {
+            return hasShards && hasBoss;
+        }
+        if (!string.IsNullOrEmpty(RequiredBossId) && RequiredShards > 0)
+        {
+            return hasBoss || hasShards;
+        }
+        return hasShards && hasBoss;
+    }
+
+    public void RefreshStateFromGameManager()
+    {
+        bool shouldBeOpen = GameManager.Instance?.IsGateOpened(GateId) == true;
+        if (shouldBeOpen)
+        {
+            if (!IsOpened)
+            {
+                SetOpenedState(immediate: true);
+            }
+        }
+        else
+        {
+            ResetToLockedState();
+        }
+    }
+
+    private void ResetToLockedState()
+    {
+        IsOpened = false;
+        if (_barrierCollider != null)
+        {
+            _barrierCollider.Disabled = false;
+        }
+        if (_sealBarrier != null)
+        {
+            _sealBarrier.Visible = true;
+            _sealBarrier.Scale = Vector3.One;
+        }
+        if (_metalGate != null)
+        {
+            Vector3 p = _metalGate.Position;
+            p.Y = _initialMetalGateY;
+            _metalGate.Position = p;
+        }
+        if (_sealLight != null)
+        {
+            _sealLight.LightColor = new Color(1.0f, 0.38f, 0.12f);
+            _sealLight.LightEnergy = 3.2f;
+        }
+        UpdateLockedLabel();
+    }
+
     private void OnBodyEntered(Node3D body)
     {
-        if (body is HeroController)
+        if (body is not HeroController hero)
         {
-            _playerInRange = true;
-            if (!IsOpened) UpdateLockedLabel();
+            return;
+        }
+
+        _playerInRange = true;
+        if (IsOpened)
+        {
+            return;
+        }
+
+        if (AutoOpenWhenUnlocked && IsUnlockRequirementMet())
+        {
+            Interact(hero);
+            return;
+        }
+
+        UpdateLockedLabel();
+        if (!IsUnlockRequirementMet())
+        {
+            ShowLockedBannerWithCooldown();
         }
     }
 
@@ -102,12 +187,10 @@ public partial class EmberGate : Area3D, IInteractable
             return;
         }
 
-        int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
-        if (owned < RequiredShards)
+        if (!IsUnlockRequirementMet())
         {
             AudioManager.Instance?.PlaySfx("sfx_ui_click");
-            string msg = $"Sealed by the Ember Gate — Requires {RequiredShards} Chalice Shard ({owned}/{RequiredShards})";
-            DebugCombatUI.ShowGlobalBanner("Ember Gate Sealed", msg, 3.2f);
+            ShowLockedBannerWithCooldown(force: true);
             UpdateLockedLabel();
             return;
         }
@@ -115,18 +198,31 @@ public partial class EmberGate : Area3D, IInteractable
         GameManager.Instance?.MarkGateOpened(GateId, autoSave: true);
         AudioManager.Instance?.PlaySfx("sfx_obelisk");
         SetOpenedState(immediate: false);
-        DebugCombatUI.ShowGlobalBanner(
-            "Ember Seal Shattered",
-            "The path to Mor-Gul's sanctum lies open.",
-            3.5f);
+        DebugCombatUI.ShowGlobalBanner(UnlockedBannerTitle, UnlockedBannerSubtitle, 3.5f);
+    }
+
+    private void ShowLockedBannerWithCooldown(bool force = false)
+    {
+        double nowSec = Time.GetTicksMsec() / 1000.0;
+        if (!force && nowSec - _lastLockedFeedbackSec < 2.5)
+        {
+            return;
+        }
+        _lastLockedFeedbackSec = nowSec;
+        int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
+        string msg = string.Format(LockedBannerFormat, RequiredShards, owned);
+        DebugCombatUI.ShowGlobalBanner(LockedBannerTitle, msg, 3.2f);
     }
 
     private void UpdateLockedLabel()
     {
         if (_label == null || IsOpened) return;
         int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
-        _label.Text = $"🔥 Брама Попелу\n[Потрібен Уламок Чаші: {owned}/{RequiredShards}]";
-        _label.Modulate = owned >= RequiredShards
+        bool ready = IsUnlockRequirementMet();
+        _label.Text = ready && !string.IsNullOrEmpty(UnlockedReadyLabel)
+            ? UnlockedReadyLabel
+            : string.Format(LockedLabelFormat, RequiredShards, owned);
+        _label.Modulate = ready
             ? new Color(0.45f, 1.0f, 0.72f)
             : new Color(1.0f, 0.48f, 0.25f);
     }
@@ -148,7 +244,7 @@ public partial class EmberGate : Area3D, IInteractable
 
         if (_label != null)
         {
-            _label.Text = "✦ Браму Відчинено ✦";
+            _label.Text = OpenedLabelText;
             _label.Modulate = new Color(0.55f, 0.95f, 0.75f);
         }
 
@@ -161,7 +257,12 @@ public partial class EmberGate : Area3D, IInteractable
         if (immediate)
         {
             if (_sealBarrier != null) _sealBarrier.Visible = false;
-            if (_metalGate != null) _metalGate.Position += new Vector3(0.0f, 3.2f, 0.0f);
+            if (_metalGate != null)
+            {
+                Vector3 p = _metalGate.Position;
+                p.Y = _initialMetalGateY + 3.2f;
+                _metalGate.Position = p;
+            }
             return;
         }
 
@@ -169,7 +270,7 @@ public partial class EmberGate : Area3D, IInteractable
         tween.SetParallel(true);
         if (_metalGate != null)
         {
-            tween.TweenProperty(_metalGate, "position:y", _metalGate.Position.Y + 3.2f, 0.9f)
+            tween.TweenProperty(_metalGate, "position:y", _initialMetalGateY + 3.2f, 0.9f)
                  .SetTrans(Tween.TransitionType.Quad)
                  .SetEase(Tween.EaseType.Out);
         }

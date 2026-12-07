@@ -59,7 +59,7 @@ public partial class EnemyProjectile : Area3D
     public override void _Ready()
     {
         CollisionLayer = 0;
-        CollisionMask = 3; // Layer 1 (walls/ground) | Layer 2 (Hero)
+        CollisionMask = 19; // Layer 1 (ground) | Layer 2 (Hero) | Layer 5 (Walls)
         BodyEntered += OnBodyEntered;
 
         _arrowVisual = GetNodeOrNull<Node3D>("ArrowVisual");

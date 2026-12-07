@@ -48,6 +48,20 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="34_1sujt"]
 [ext_resource type="Script" path="res://scripts/ui/InventoryUI.cs" id="35_6vjk5"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ItemSlotUI.tscn" id="36_452p3"]
+[ext_resource type="PackedScene" path="res://scenes/actors/EliteSkeleton.tscn" id="47_elite_skel"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_banner_crimson.tres" id="48_banner_crim"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RuinedStoneWall.tscn" id="50_ruined_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/altar-stone.glb" id="51_altar"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/candle-multiple.glb" id="52_candles"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/coffin-old.glb" id="53_coffin_old"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/column-large.glb" id="54_col_large"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/debris.glb" id="55_debris"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/urn-round.glb" id="56_urn"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_01/wooden_crate_01_1k.gltf" id="57_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wine_barrel_01/wine_barrel_01_1k.gltf" id="58_barrel"]
+[ext_resource type="Resource" path="res://data/items/boots_catacomb_strider.tres" id="59_boots_strider"]
+[ext_resource type="Resource" path="res://data/items/amulet_silver_ward.tres" id="60_amulet_silver"]
+[ext_resource type="Script" path="res://scripts/items/WorldItem.cs" id="61_world_item_cs"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_WhirlwindCleave.cs" id="43_rm8uq"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_Dash.cs" id="44_maff0"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_FlameStrike.cs" id="45_nys6x"]
@@ -419,14 +433,25 @@ radius = 2.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qeg6j"]
 transparency = 1
-shading_mode = 0
-albedo_color = Color(0.35, 0.88, 1, 0.42)
+albedo_color = Color(0.35, 0.88, 1, 0.55)
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.28, 0.82, 1, 1)
+emission_energy_multiplier = 0.9
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_r7epk"]
+[sub_resource type="TorusMesh" id="TorusMesh_r7epk"]
 material = SubResource("StandardMaterial3D_qeg6j")
-top_radius = 2.125
-bottom_radius = 2.375
-height = 0.08
+inner_radius = 2.15
+outer_radius = 2.45
+rings = 24
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="Mat_candle_wax"]
+albedo_color = Color(0.76, 0.7, 0.56, 1)
+roughness = 0.62
+emission_enabled = true
+emission = Color(0.95, 0.64, 0.22, 1)
+emission_energy_multiplier = 0.25
 
 [sub_resource type="Resource" id="Resource_vjvcq"]
 script = ExtResource("43_rm8uq")
@@ -536,6 +561,7 @@ mesh = SubResource("CylinderMesh_mccjr")
 
 [node name="WallVestibuleS" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1021787987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 34.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallVestibuleS" unique_id=386932137]
@@ -543,6 +569,7 @@ shape = SubResource("BoxShape3D_ys37x")
 
 [node name="WallVestibuleW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1499032022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.75, 2, 23)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallVestibuleW" unique_id=1531296289]
@@ -550,6 +577,7 @@ shape = SubResource("BoxShape3D_ryv5k")
 
 [node name="WallVestibuleE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=350899914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.75, 2, 23)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallVestibuleE" unique_id=2080811698]
@@ -557,6 +585,7 @@ shape = SubResource("BoxShape3D_3k3wk")
 
 [node name="WallOssuarySW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1035037890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 2, 12.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallOssuarySW" unique_id=1249288247]
@@ -564,6 +593,7 @@ shape = SubResource("BoxShape3D_by8ep")
 
 [node name="WallOssuarySE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=803716813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2, 12.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallOssuarySE" unique_id=621272118]
@@ -571,6 +601,7 @@ shape = SubResource("BoxShape3D_081hx")
 
 [node name="WallWestDivN" type="StaticBody3D" parent="NavigationRegion3D" unique_id=900527146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 2, -12)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallWestDivN" unique_id=1064039981]
@@ -578,6 +609,7 @@ shape = SubResource("BoxShape3D_ep1qn")
 
 [node name="WallWestDivS" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1521966488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 2, 8.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallWestDivS" unique_id=1173659708]
@@ -585,6 +617,7 @@ shape = SubResource("BoxShape3D_38wqf")
 
 [node name="WallEastDivN" type="StaticBody3D" parent="NavigationRegion3D" unique_id=39335918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2, -12.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallEastDivN" unique_id=1258684837]
@@ -592,6 +625,7 @@ shape = SubResource("BoxShape3D_efhox")
 
 [node name="WallEastDivS" type="StaticBody3D" parent="NavigationRegion3D" unique_id=798493984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2, 8.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallEastDivS" unique_id=613909638]
@@ -599,6 +633,7 @@ shape = SubResource("BoxShape3D_r8amd")
 
 [node name="WallWestOuterW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1739678030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.75, 2, -2)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallWestOuterW" unique_id=16555182]
@@ -606,6 +641,7 @@ shape = SubResource("BoxShape3D_pvajw")
 
 [node name="WallWestOuterN" type="StaticBody3D" parent="NavigationRegion3D" unique_id=98016328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 2, -18.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallWestOuterN" unique_id=1063345104]
@@ -613,6 +649,7 @@ shape = SubResource("BoxShape3D_2y6lm")
 
 [node name="WallWestOuterS" type="StaticBody3D" parent="NavigationRegion3D" unique_id=450329763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 2, 14.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallWestOuterS" unique_id=1244203187]
@@ -620,6 +657,7 @@ shape = SubResource("BoxShape3D_8n0l5")
 
 [node name="WallEastOuterE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1632421438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.75, 2, -3)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallEastOuterE" unique_id=74958129]
@@ -627,6 +665,7 @@ shape = SubResource("BoxShape3D_3uqhw")
 
 [node name="WallEastOuterN" type="StaticBody3D" parent="NavigationRegion3D" unique_id=114412205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 2, -20.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallEastOuterN" unique_id=335273577]
@@ -634,6 +673,7 @@ shape = SubResource("BoxShape3D_cf5m4")
 
 [node name="WallEastOuterS" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1863848590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 2, 14.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallEastOuterS" unique_id=1734623544]
@@ -641,6 +681,7 @@ shape = SubResource("BoxShape3D_l02ss")
 
 [node name="WallOssuaryNW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=604053510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, -18.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallOssuaryNW" unique_id=2031522887]
@@ -648,6 +689,7 @@ shape = SubResource("BoxShape3D_xjs2h")
 
 [node name="WallOssuaryNE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=26814227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, -18.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallOssuaryNE" unique_id=290833177]
@@ -655,6 +697,7 @@ shape = SubResource("BoxShape3D_rnh6p")
 
 [node name="WallRampW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=675427531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 1.2, -28)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallRampW" unique_id=1034384806]
@@ -662,6 +705,7 @@ shape = SubResource("BoxShape3D_au6n6")
 
 [node name="WallRampE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=796121013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 1.2, -28)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallRampE" unique_id=798135295]
@@ -669,6 +713,7 @@ shape = SubResource("BoxShape3D_1ekii")
 
 [node name="SanctumRim_2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=281404498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.084407, 0.5, -41.598366)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_2" unique_id=3100031]
@@ -676,6 +721,7 @@ shape = SubResource("CylinderShape3D_bykp1")
 
 [node name="SanctumRim_3" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1336442707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.281277, 0.5, -46.6)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_3" unique_id=831662814]
@@ -683,6 +729,7 @@ shape = SubResource("CylinderShape3D_3n7y0")
 
 [node name="SanctumRim_4" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1767058707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.514385, 0.5, -52.735413)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_4" unique_id=987884954]
@@ -690,6 +737,7 @@ shape = SubResource("CylinderShape3D_7ct7q")
 
 [node name="SanctumRim_5" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2079560364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.514385, 0.5, -59.264587)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_5" unique_id=1443946454]
@@ -697,6 +745,7 @@ shape = SubResource("CylinderShape3D_jff6h")
 
 [node name="SanctumRim_6" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1401056773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.281277, 0.5, -65.4)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_6" unique_id=2090693439]
@@ -704,6 +753,7 @@ shape = SubResource("CylinderShape3D_gt0gh")
 
 [node name="SanctumRim_7" type="StaticBody3D" parent="NavigationRegion3D" unique_id=137403963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.084407, 0.5, -70.401634)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_7" unique_id=80997716]
@@ -711,6 +761,7 @@ shape = SubResource("CylinderShape3D_v3puc")
 
 [node name="SanctumRim_8" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1252425373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.429979, 0.5, -73.66622)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_8" unique_id=166169889]
@@ -718,6 +769,7 @@ shape = SubResource("CylinderShape3D_kyrbp")
 
 [node name="SanctumRim_9" type="StaticBody3D" parent="NavigationRegion3D" unique_id=81510356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.302336e-15, 0.5, -74.8)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_9" unique_id=2096082545]
@@ -725,6 +777,7 @@ shape = SubResource("CylinderShape3D_gq5ou")
 
 [node name="SanctumRim_10" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1283453467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.429979, 0.5, -73.66622)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_10" unique_id=38884504]
@@ -732,6 +785,7 @@ shape = SubResource("CylinderShape3D_8oh5a")
 
 [node name="SanctumRim_11" type="StaticBody3D" parent="NavigationRegion3D" unique_id=301771987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.084407, 0.5, -70.401634)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_11" unique_id=838129129]
@@ -739,6 +793,7 @@ shape = SubResource("CylinderShape3D_8ywih")
 
 [node name="SanctumRim_12" type="StaticBody3D" parent="NavigationRegion3D" unique_id=652128747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.281277, 0.5, -65.4)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_12" unique_id=1118707535]
@@ -746,6 +801,7 @@ shape = SubResource("CylinderShape3D_086he")
 
 [node name="SanctumRim_13" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1084284552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.514385, 0.5, -59.264587)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_13" unique_id=1788922039]
@@ -753,6 +809,7 @@ shape = SubResource("CylinderShape3D_qness")
 
 [node name="SanctumRim_14" type="StaticBody3D" parent="NavigationRegion3D" unique_id=697962900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.514385, 0.5, -52.735413)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_14" unique_id=1049495909]
@@ -760,6 +817,7 @@ shape = SubResource("CylinderShape3D_pkh0y")
 
 [node name="SanctumRim_15" type="StaticBody3D" parent="NavigationRegion3D" unique_id=483437646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.281277, 0.5, -46.6)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_15" unique_id=1092343391]
@@ -767,6 +825,7 @@ shape = SubResource("CylinderShape3D_i35ae")
 
 [node name="SanctumRim_16" type="StaticBody3D" parent="NavigationRegion3D" unique_id=827340863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.084407, 0.5, -41.598366)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_16" unique_id=65988908]
@@ -1158,6 +1217,463 @@ transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49
 material_override = ExtResource("19_rmpw0")
 mesh = SubResource("ArrayMesh_qt0pl")
 
+
+[node name="VestCoffin_W" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000101 instance=ExtResource("13_nqg82")]
+transform = Transform3D(0.93937, 0, 0.34290, 0, 1.00000, 0, -0.34290, 0, 0.93937, -8.5, 0, 27.0)
+
+[node name="coffin" parent="DungeonArchitecture/CatacombsPass2Dressing/VestCoffin_W" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="coffin_lid" parent="DungeonArchitecture/CatacombsPass2Dressing/VestCoffin_W/coffin" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="VestCoffin_E" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000102 instance=ExtResource("13_nqg82")]
+transform = Transform3D(0.93937, 0, -0.34290, 0, 1.00000, 0, 0.34290, 0, 0.93937, 8.5, 0, 27.0)
+
+[node name="coffin" parent="DungeonArchitecture/CatacombsPass2Dressing/VestCoffin_E" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="coffin_lid" parent="DungeonArchitecture/CatacombsPass2Dressing/VestCoffin_E/coffin" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="VestCandles_W" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000103 instance=ExtResource("52_candles")]
+transform = Transform3D(1.28949, 0, 0.54519, 0, 1.40000, 0, -0.54519, 0, 1.28949, -7.0, 0, 16.0)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/VestCandles_W" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="VestCandles_E" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000104 instance=ExtResource("52_candles")]
+transform = Transform3D(1.28949, 0, -0.54519, 0, 1.40000, 0, 0.54519, 0, 1.28949, 7.0, 0, 16.0)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/VestCandles_E" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="VestCrate_W" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000105 instance=ExtResource("57_crate")]
+transform = Transform3D(1.16269, 0, 0.29688, 0, 1.20000, 0, -0.29688, 0, 1.16269, -8.5, 0, 19.5)
+
+[node name="VestBarrel_E" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000106 instance=ExtResource("58_barrel")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, 8.5, 0, 19.5)
+
+[node name="OssAltar_Center" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000107 instance=ExtResource("51_altar")]
+transform = Transform3D(1.45000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.45000, 0, 0, -3.0)
+
+[node name="altar-stone" parent="DungeonArchitecture/CatacombsPass2Dressing/OssAltar_Center" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="OssBrazier_CenterW" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000108 instance=ExtResource("12_8uwm8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -1.9, 0, -3.0)
+
+[node name="OssBrazier_CenterE" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000109 instance=ExtResource("12_8uwm8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 1.9, 0, -3.0)
+
+[node name="OssCandles_CenterN" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000110 instance=ExtResource("52_candles")]
+transform = Transform3D(1.37209, 0, 0.27814, 0, 1.40000, 0, -0.27814, 0, 1.37209, -1.0, 0, -4.6)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/OssCandles_CenterN" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="OssCandles_CenterS" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000111 instance=ExtResource("52_candles")]
+transform = Transform3D(1.37209, 0, -0.27814, 0, 1.40000, 0, 0.27814, 0, 1.37209, 1.0, 0, -1.4)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/OssCandles_CenterS" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="OssDebris_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000112 instance=ExtResource("55_debris")]
+transform = Transform3D(1.07294, 0, 0.73404, 0, 1.30000, 0, -0.73404, 0, 1.07294, -3.3, 0, -4.8)
+
+[node name="debris" parent="DungeonArchitecture/CatacombsPass2Dressing/OssDebris_1" index="0"]
+material_override = ExtResource("19_rmpw0")
+
+[node name="OssDebris_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000113 instance=ExtResource("55_debris")]
+transform = Transform3D(0.99429, 0, -0.83748, 0, 1.30000, 0, 0.83748, 0, 0.99429, 3.4, 0, -1.2)
+
+[node name="debris" parent="DungeonArchitecture/CatacombsPass2Dressing/OssDebris_2" index="0"]
+material_override = ExtResource("19_rmpw0")
+
+[node name="OssPillar_NW" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000114 instance=ExtResource("6_65tvs")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, -7, 0, -10)
+
+[node name="pillar_decorated" parent="DungeonArchitecture/CatacombsPass2Dressing/OssPillar_NW" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="OssPillar_NE" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000115 instance=ExtResource("6_65tvs")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, 7, 0, -10)
+
+[node name="pillar_decorated" parent="DungeonArchitecture/CatacombsPass2Dressing/OssPillar_NE" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="OssPillar_SW" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000116 instance=ExtResource("6_65tvs")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, -7, 0, 4)
+
+[node name="pillar_decorated" parent="DungeonArchitecture/CatacombsPass2Dressing/OssPillar_SW" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="OssPillar_SE" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000117 instance=ExtResource("6_65tvs")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, 7, 0, 4)
+
+[node name="pillar_decorated" parent="DungeonArchitecture/CatacombsPass2Dressing/OssPillar_SE" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="WestWall_Alcove1" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000118 instance=ExtResource("50_ruined_wall")]
+transform = Transform3D(1.07807, 0, 0.21854, 0, 1.10000, 0, -0.21854, 0, 1.07807, -44.0, 0, 10.5)
+
+[node name="WestWall_Alcove2" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000119 instance=ExtResource("50_ruined_wall")]
+transform = Transform3D(1.07807, 0, -0.21854, 0, 1.10000, 0, 0.21854, 0, 1.07807, -26.0, 0, 10.5)
+
+[node name="WestBrazier_1" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000120 instance=ExtResource("12_8uwm8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -44.0, 0, 6.5)
+
+[node name="WestBrazier_2" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000121 instance=ExtResource("12_8uwm8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -27.0, 0, 6.5)
+
+[node name="WestCoffinOld_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000122 instance=ExtResource("53_coffin_old")]
+transform = Transform3D(1.14425, 0, 0.11481, 0, 1.15000, 0, -0.11481, 0, 1.14425, -44.0, 0, 8.2)
+
+[node name="coffin-old" parent="DungeonArchitecture/CatacombsPass2Dressing/WestCoffinOld_1" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="WestCoffinOld_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000123 instance=ExtResource("53_coffin_old")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, -35.5, 0, 9.2)
+
+[node name="coffin-old" parent="DungeonArchitecture/CatacombsPass2Dressing/WestCoffinOld_2" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="WestCoffinOld_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000124 instance=ExtResource("53_coffin_old")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, -33.0, 0, 9.2)
+
+[node name="coffin-old" parent="DungeonArchitecture/CatacombsPass2Dressing/WestCoffinOld_3" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="WestCoffinOld_4" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000125 instance=ExtResource("53_coffin_old")]
+transform = Transform3D(1.14425, 0, -0.11481, 0, 1.15000, 0, 0.11481, 0, 1.14425, -26.0, 0, 8.2)
+
+[node name="coffin-old" parent="DungeonArchitecture/CatacombsPass2Dressing/WestCoffinOld_4" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="WestUrn_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000126 instance=ExtResource("56_urn")]
+transform = Transform3D(1.03167, 0, 0.70580, 0, 1.25000, 0, -0.70580, 0, 1.03167, -45.5, 0, 7.5)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_1" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_1/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="WestUrn_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000127 instance=ExtResource("56_urn")]
+transform = Transform3D(0.45295, 0, 1.16505, 0, 1.25000, 0, -1.16505, 0, 0.45295, -42.5, 0, 7.8)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_2" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_2/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="WestUrn_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000128 instance=ExtResource("56_urn")]
+transform = Transform3D(-0.28400, 0, 1.21731, 0, 1.25000, 0, -1.21731, 0, -0.28400, -36.5, 0, 8.5)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_3" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_3/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="WestUrn_4" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000129 instance=ExtResource("56_urn")]
+transform = Transform3D(-0.92174, 0, 0.84433, 0, 1.25000, 0, -0.84433, 0, -0.92174, -31.5, 0, 8.5)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_4" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_4/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="WestUrn_5" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000130 instance=ExtResource("56_urn")]
+transform = Transform3D(-1.23749, 0, 0.17640, 0, 1.25000, 0, -0.17640, 0, -1.23749, -27.5, 0, 7.8)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_5" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_5/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="WestUrn_6" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000131 instance=ExtResource("56_urn")]
+transform = Transform3D(-1.12095, 0, -0.55315, 0, 1.25000, 0, 0.55315, 0, -1.12095, -24.5, 0, 7.5)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_6" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_6/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="EastAltar" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000132 instance=ExtResource("51_altar")]
+transform = Transform3D(-1.40000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, -1.40000, 35.0, 0, 9.0)
+
+[node name="altar-stone" parent="DungeonArchitecture/CatacombsPass2Dressing/EastAltar" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="EastStatueN" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000133 instance=ExtResource("16_ln0sm")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 35.0, 0, -14.0)
+
+[node name="EastBrazier_1" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000134 instance=ExtResource("12_8uwm8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 32.5, 0, 8.5)
+
+[node name="EastBrazier_2" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000135 instance=ExtResource("12_8uwm8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 43.5, 0, 8.5)
+
+[node name="EastCandles_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000136 instance=ExtResource("52_candles")]
+transform = Transform3D(1.22862, 0, 0.67120, 0, 1.40000, 0, -0.67120, 0, 1.22862, 34.0, 0, 7.6)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCandles_1" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="EastCandles_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000137 instance=ExtResource("52_candles")]
+transform = Transform3D(0.75642, 0, 1.17806, 0, 1.40000, 0, -1.17806, 0, 0.75642, 36.0, 0, 7.6)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCandles_2" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="EastCandles_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000138 instance=ExtResource("52_candles")]
+transform = Transform3D(0.09903, 0, 1.39649, 0, 1.40000, 0, -1.39649, 0, 0.09903, 44.0, 0, 7.5)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCandles_3" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="EastCoffin_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000139 instance=ExtResource("13_nqg82")]
+transform = Transform3D(0.98007, 0, 0.19867, 0, 1.00000, 0, -0.19867, 0, 0.98007, 42.0, 0, 9.5)
+
+[node name="coffin" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_1" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="coffin_lid" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_1/coffin" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="EastCoffin_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000140 instance=ExtResource("13_nqg82")]
+transform = Transform3D(0.95534, 0, -0.29552, 0, 1.00000, 0, 0.29552, 0, 0.95534, 45.5, 0, 9.0)
+
+[node name="coffin" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_2" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="coffin_lid" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_2/coffin" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="EastCoffin_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000141 instance=ExtResource("13_nqg82")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1.00000, 0, -0.38942, 0, 0.92106, 28.5, 0, 8.5)
+
+[node name="coffin" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_3" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="coffin_lid" parent="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_3/coffin" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="EastCrate_1" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000142 instance=ExtResource("57_crate")]
+transform = Transform3D(1.12708, 0, 0.22847, 0, 1.15000, 0, -0.22847, 0, 1.12708, 27.0, 0, 6.0)
+
+[node name="EastCrate_2" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000143 instance=ExtResource("57_crate")]
+transform = Transform3D(0.80121, 0, 0.82496, 0, 1.15000, 0, -0.82496, 0, 0.80121, 43.0, 0, 5.0)
+
+[node name="EastCrate_3" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000144 instance=ExtResource("57_crate")]
+transform = Transform3D(1.05922, 0, -0.44783, 0, 1.15000, 0, 0.44783, 0, 1.05922, 44.5, 0, 5.5)
+
+[node name="EastUrn_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000145 instance=ExtResource("56_urn")]
+transform = Transform3D(0.95605, 0, 0.80527, 0, 1.25000, 0, -0.80527, 0, 0.95605, 33.5, 0, 10.0)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_1" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_1/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="EastUrn_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000146 instance=ExtResource("56_urn")]
+transform = Transform3D(0.21246, 0, 1.23181, 0, 1.25000, 0, -1.23181, 0, 0.21246, 36.5, 0, 10.0)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_2" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_2/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="EastUrn_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000147 instance=ExtResource("56_urn")]
+transform = Transform3D(-0.63106, 0, 1.07901, 0, 1.25000, 0, -1.07901, 0, -0.63106, 41.0, 0, 7.0)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_3" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_3/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="EastUrn_4" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000148 instance=ExtResource("56_urn")]
+transform = Transform3D(-1.17778, 0, 0.41874, 0, 1.25000, 0, -0.41874, 0, -1.17778, 46.0, 0, 7.0)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_4" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_4/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="EastUrn_5" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000149 instance=ExtResource("56_urn")]
+transform = Transform3D(-1.17057, 0, -0.43848, 0, 1.25000, 0, 0.43848, 0, -1.17057, 29.5, 0, 6.8)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_5" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_5/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="RampTorch_NW" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000150 instance=ExtResource("5_nt2qs")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, -4.8, -0.75, -32)
+
+[node name="RampTorch_NE" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000151 instance=ExtResource("5_nt2qs")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, 4.8, -0.75, -32)
+
+[node name="RampTorch_SW" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000152 instance=ExtResource("5_nt2qs")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, -4.8, -0.75, -24)
+
+[node name="RampTorch_SE" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000153 instance=ExtResource("5_nt2qs")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, 4.8, -0.75, -24)
+
+[node name="RampBanner_W" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000154 instance=ExtResource("8_1txjg")]
+transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -4.8, -0.75, -28.0)
+
+[node name="banner_red" parent="DungeonArchitecture/CatacombsPass2Dressing/RampBanner_W" index="0"]
+material_override = ExtResource("48_banner_crim")
+
+[node name="RampBanner_E" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000155 instance=ExtResource("8_1txjg")]
+transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 4.8, -0.75, -28.0)
+
+[node name="banner_red" parent="DungeonArchitecture/CatacombsPass2Dressing/RampBanner_E" index="0"]
+material_override = ExtResource("48_banner_crim")
+
+[node name="RampUrn_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000156 instance=ExtResource("56_urn")]
+transform = Transform3D(0.83605, 0, 0.86083, 0, 1.20000, 0, -0.86083, 0, 0.83605, -4.5, -1.0, -30)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_1" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_1/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="RampUrn_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000157 instance=ExtResource("56_urn")]
+transform = Transform3D(-0.03504, 0, 1.19949, 0, 1.20000, 0, -1.19949, 0, -0.03504, 4.5, -1.0, -30)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_2" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_2/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="RampUrn_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000158 instance=ExtResource("56_urn")]
+transform = Transform3D(-0.88487, 0, 0.81056, 0, 1.20000, 0, -0.81056, 0, -0.88487, -4.5, -0.5, -26)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_3" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_3/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="RampUrn_4" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000159 instance=ExtResource("56_urn")]
+transform = Transform3D(-1.19795, 0, -0.07005, 0, 1.20000, 0, 0.07005, 0, -1.19795, 4.5, -0.5, -26)
+
+[node name="urn-round" parent="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_4" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="lid" parent="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_4/urn-round" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="SancCol_NW" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000160 instance=ExtResource("54_col_large")]
+transform = Transform3D(1.25000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.25000, -9.5, -1.5, -47)
+
+[node name="column-large" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCol_NW" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="SancCol_NE" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000161 instance=ExtResource("54_col_large")]
+transform = Transform3D(1.25000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.25000, 9.5, -1.5, -47)
+
+[node name="column-large" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCol_NE" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="SancCol_SW" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000162 instance=ExtResource("54_col_large")]
+transform = Transform3D(1.25000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.25000, -9.5, -1.5, -65)
+
+[node name="column-large" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCol_SW" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="SancCol_SE" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000163 instance=ExtResource("54_col_large")]
+transform = Transform3D(1.25000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.25000, 9.5, -1.5, -65)
+
+[node name="column-large" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCol_SE" index="0"]
+material_override = ExtResource("10_ln0sm")
+
+[node name="SancCoffin_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000164 instance=ExtResource("53_coffin_old")]
+transform = Transform3D(0.41671, 0, 1.07184, 0, 1.15000, 0, -1.07184, 0, 0.41671, -15.5, -1.5, -52)
+
+[node name="coffin-old" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCoffin_1" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="SancCoffin_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000165 instance=ExtResource("53_coffin_old")]
+transform = Transform3D(0.41671, 0, -1.07184, 0, 1.15000, 0, 1.07184, 0, 0.41671, 15.5, -1.5, -52)
+
+[node name="coffin-old" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCoffin_2" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="SancCoffin_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000166 instance=ExtResource("53_coffin_old")]
+transform = Transform3D(0.94914, 0, 0.64934, 0, 1.15000, 0, -0.64934, 0, 0.94914, -14.5, -1.5, -62)
+
+[node name="coffin-old" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCoffin_3" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="SancCoffin_4" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000167 instance=ExtResource("53_coffin_old")]
+transform = Transform3D(0.94914, 0, -0.64934, 0, 1.15000, 0, 0.64934, 0, 0.94914, 14.5, -1.5, -62)
+
+[node name="coffin-old" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCoffin_4" index="0"]
+material_override = ExtResource("14_e3u1r")
+
+[node name="SancDebris_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000168 instance=ExtResource("55_debris")]
+transform = Transform3D(0.83917, 0, 1.05749, 0, 1.35000, 0, -1.05749, 0, 0.83917, -12, -1.5, -43)
+
+[node name="debris" parent="DungeonArchitecture/CatacombsPass2Dressing/SancDebris_1" index="0"]
+material_override = ExtResource("19_rmpw0")
+
+[node name="SancDebris_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000169 instance=ExtResource("55_debris")]
+transform = Transform3D(-0.30672, 0, 1.31469, 0, 1.35000, 0, -1.31469, 0, -0.30672, 12, -1.5, -43)
+
+[node name="debris" parent="DungeonArchitecture/CatacombsPass2Dressing/SancDebris_2" index="0"]
+material_override = ExtResource("19_rmpw0")
+
+[node name="SancDebris_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000170 instance=ExtResource("55_debris")]
+transform = Transform3D(-1.22050, 0, 0.57696, 0, 1.35000, 0, -0.57696, 0, -1.22050, -11, -1.5, -69)
+
+[node name="debris" parent="DungeonArchitecture/CatacombsPass2Dressing/SancDebris_3" index="0"]
+material_override = ExtResource("19_rmpw0")
+
+[node name="SancDebris_4" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000171 instance=ExtResource("55_debris")]
+transform = Transform3D(-1.21062, 0, -0.59740, 0, 1.35000, 0, 0.59740, 0, -1.21062, 11, -1.5, -69)
+
+[node name="debris" parent="DungeonArchitecture/CatacombsPass2Dressing/SancDebris_4" index="0"]
+material_override = ExtResource("19_rmpw0")
+
+[node name="SancCandles_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000172 instance=ExtResource("52_candles")]
+transform = Transform3D(1.33554, 0, 0.56466, 0, 1.45000, 0, -0.56466, 0, 1.33554, -8.5, -1.5, -46)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCandles_1" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="SancCandles_2" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000173 instance=ExtResource("52_candles")]
+transform = Transform3D(1.01022, 0, 1.04017, 0, 1.45000, 0, -1.04017, 0, 1.01022, 8.5, -1.5, -46)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCandles_2" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="SancCandles_3" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000174 instance=ExtResource("52_candles")]
+transform = Transform3D(0.52542, 0, 1.35146, 0, 1.45000, 0, -1.35146, 0, 0.52542, -8.5, -1.5, -64)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCandles_3" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="SancCandles_4" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000175 instance=ExtResource("52_candles")]
+transform = Transform3D(-0.04234, 0, 1.44938, 0, 1.45000, 0, -1.44938, 0, -0.04234, 8.5, -1.5, -64)
+
+[node name="candle-multiple" parent="DungeonArchitecture/CatacombsPass2Dressing/SancCandles_4" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
 [node name="HeroSpawn" type="Marker3D" parent="." unique_id=2089083498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
 
@@ -1188,9 +1704,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CylinderShape3D_qckaw")
 
 [node name="RunicPad" type="MeshInstance3D" parent="OverworldExit" unique_id=859321729]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 0.14, 0, 0, 0, 1, 0, 0.04, 0)
 cast_shadow = 0
-mesh = SubResource("CylinderMesh_r7epk")
+mesh = SubResource("TorusMesh_r7epk")
 
 [node name="EntranceLight" type="OmniLight3D" parent="OverworldExit" unique_id=194879728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
@@ -1272,6 +1788,93 @@ collision_mask = 2
 script = ExtResource("17_ln0sm")
 Damage = 20.0
 InitialDelay = 1.5
+
+[node name="FloorTrap_5" type="Area3D" parent="." unique_id=1910000176 instance=ExtResource("16_51qju")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -3)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("17_ln0sm")
+Damage = 20.0
+InitialDelay = 0.4
+
+[node name="FloorTrap_6" type="Area3D" parent="." unique_id=1910000177 instance=ExtResource("16_51qju")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -3)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("17_ln0sm")
+Damage = 20.0
+InitialDelay = 1.2
+
+[node name="FloorTrap_7" type="Area3D" parent="." unique_id=1910000178 instance=ExtResource("16_51qju")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("17_ln0sm")
+Damage = 20.0
+InitialDelay = 0.8
+
+[node name="FloorTrap_8" type="Area3D" parent="." unique_id=1910000179 instance=ExtResource("16_51qju")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -4)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("17_ln0sm")
+Damage = 20.0
+InitialDelay = 1.6
+
+[node name="FloorTrap_9" type="Area3D" parent="." unique_id=1910000180 instance=ExtResource("16_51qju")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 4)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("17_ln0sm")
+Damage = 20.0
+InitialDelay = 0.3
+
+[node name="FloorTrap_10" type="Area3D" parent="." unique_id=1910000181 instance=ExtResource("16_51qju")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -6)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("17_ln0sm")
+Damage = 20.0
+InitialDelay = 1.1
+
+[node name="MiniBoss_OssuaryReaver" type="CharacterBody3D" parent="." unique_id=1910000182 instance=ExtResource("47_elite_skel")]
+transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, -44, 0, 4)
+collision_layer = 4
+script = ExtResource("19_aque5")
+ResetsOnDeath = false
+EnemyTypeId = "miniboss_ossuary_reaver"
+DisplayName = "Жнець Склепу"
+XpReward = 150
+GoldDropMin = 30
+GoldDropMax = 55
+Armor = 22.0
+MaxHealthOverride = 320.0
+CanHitStagger = false
+DropTable = ExtResource("20_rmpw0")
+WorldItemScene = ExtResource("21_6h70l")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Jump_Chop"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+EyeGlowColor = Color(0.28, 0.95, 1, 1)
+KayKitTint = Color(0.75, 0.88, 0.96, 1)
+
+[node name="CacheDrop_CatacombsWest" type="Area3D" parent="." unique_id=1910000183 instance=ExtResource("21_6h70l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.5, 0, 2.5)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("61_world_item_cs")
+Item = ExtResource("59_boots_strider")
+PersistentPickupId = "cache_catacombs_west"
+
+[node name="CacheDrop_CatacombsEast" type="Area3D" parent="." unique_id=1910000184 instance=ExtResource("21_6h70l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.5, 0, 6.5)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("61_world_item_cs")
+Item = ExtResource("60_amulet_silver")
+PersistentPickupId = "cache_catacombs_east"
 
 [node name="SkeletonGuardian_1" type="CharacterBody3D" parent="." unique_id=559996302 instance=ExtResource("18_mbhev")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
@@ -1639,3 +2242,60 @@ SlotScene = ExtResource("36_452p3")
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_110"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_130"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_150"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/VestCoffin_W"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/VestCoffin_E"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/VestCandles_W"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/VestCandles_E"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssAltar_Center"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssCandles_CenterN"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssCandles_CenterS"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssDebris_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssDebris_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssPillar_NW"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssPillar_NE"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssPillar_SW"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/OssPillar_SE"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestCoffinOld_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestCoffinOld_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestCoffinOld_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestCoffinOld_4"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_4"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_5"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/WestUrn_6"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastAltar"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastCandles_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastCandles_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastCandles_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastCoffin_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_4"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_5"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/RampBanner_W"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/RampBanner_E"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_4"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCol_NW"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCol_NE"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCol_SW"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCol_SE"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCoffin_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCoffin_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCoffin_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCoffin_4"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancDebris_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancDebris_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancDebris_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancDebris_4"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCandles_1"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCandles_2"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCandles_3"]
+[editable path="DungeonArchitecture/CatacombsPass2Dressing/SancCandles_4"]

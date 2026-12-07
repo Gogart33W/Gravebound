@@ -317,6 +317,7 @@ public static class SaveSerializationHelper
             "ashgraves" => "The Ashgraves",
             "deadwood_road" => "Deadwood Edge",
             "catacombs_foothills" => "Catacombs Foothills",
+            "rotmire" => "The Rotmire",
             "necropolis_ridge" => "Obsidian Ridge",
             "lost_catacombs" => "The Lost Catacombs",
             "obsidian_necropolis" => "The Obsidian Necropolis",
@@ -1006,7 +1007,8 @@ public partial class SaveSystem : Node
                 {
                     isoCam.SnapToTarget();
                 }
-                World.RegionTrigger.ResolveAndApplyAtHero(tree.CurrentScene, hero, suppressBanner: true);
+                World.RegionTrigger.ResolveAndApplyAtHero(tree.CurrentScene, hero, suppressBanner: true, forceRefreshMusic: true);
+                RefreshGatesInScene(tree.CurrentScene);
             }
             else if (gm != null)
             {
@@ -1016,6 +1018,22 @@ public partial class SaveSystem : Node
         }
 
         return true;
+    }
+
+    private static void RefreshGatesInScene(Node? root)
+    {
+        if (root == null) return;
+        foreach (Node child in root.GetChildren())
+        {
+            if (child is World.EmberGate gate)
+            {
+                gate.RefreshStateFromGameManager();
+            }
+            if (child.GetChildCount() > 0)
+            {
+                RefreshGatesInScene(child);
+            }
+        }
     }
 
     public bool LoadSlot(string slotId, bool changeScene = true)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/LorePedestal.cs" id="1_lore"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/altar-stone.glb" id="2_altar"]
@@ -22,6 +22,13 @@ emission_energy_multiplier = 2.0
 material = SubResource("Mat_scroll")
 size = Vector3(0.42, 0.12, 0.28)
 
+[sub_resource type="StandardMaterial3D" id="Mat_candle_wax"]
+albedo_color = Color(0.76, 0.7, 0.56, 1)
+roughness = 0.62
+emission_enabled = true
+emission = Color(0.95, 0.64, 0.22, 1)
+emission_energy_multiplier = 0.25
+
 [node name="LorePedestal" type="Area3D"]
 collision_layer = 8
 collision_mask = 2
@@ -32,7 +39,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("Shape_interact")
 
 [node name="SolidBody" type="StaticBody3D" parent="."]
-collision_layer = 1
+collision_layer = 16
 collision_mask = 0
 
 [node name="SolidCollision" type="CollisionShape3D" parent="SolidBody"]
@@ -47,6 +54,9 @@ material_override = ExtResource("4_bricks")
 
 [node name="Candles" parent="." instance=ExtResource("3_candles")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.45, 0.68, 0.18)
+
+[node name="candle-multiple" parent="Candles" index="0"]
+material_override = SubResource("Mat_candle_wax")
 
 [node name="ScrollMesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0, 1.08, 0)
@@ -64,8 +74,9 @@ billboard = 1
 fixed_size = true
 pixel_size = 0.0014
 no_depth_test = true
-text = "📖 Літопис\n[ЛКМ / F: Прочитати]"
+text = "Літопис\n[ЛКМ / F: Прочитати]"
 font_size = 17
 outline_size = 6
 
 [editable path="AltarMesh"]
+[editable path="Candles"]

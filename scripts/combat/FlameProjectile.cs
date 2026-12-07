@@ -48,7 +48,7 @@ public partial class FlameProjectile : Area3D
     public override void _Ready()
     {
         CollisionLayer = 0;
-        CollisionMask = 5; // Layer 1 (walls/ground) | Layer 3 (enemies)
+        CollisionMask = 21; // Layer 1 (ground) | Layer 3 (enemies) | Layer 5 (Walls)
         BodyEntered += OnBodyEntered;
     }
 

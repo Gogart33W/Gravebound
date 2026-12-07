@@ -14,7 +14,7 @@ height = 1.8
 
 [node name="DummyEnemy" type="CharacterBody3D"]
 collision_layer = 4
-collision_mask = 1
+collision_mask = 17
 script = ExtResource("1_dummy")
 DropTable = ExtResource("3_loot")
 WorldItemScene = ExtResource("4_world_item")

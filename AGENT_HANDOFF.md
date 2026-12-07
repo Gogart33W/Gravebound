@@ -6,33 +6,49 @@
 
 ## 1. Current Repository & Branch State
 
-- **Active Branch**: `feat/m5-seamless-world` (M3 `M_WORLD_SEAMLESS` implementation checkpoint — **DO NOT MERGE YET** until full M3 runtime/navigation verification & Reviewer/Auditor gates pass).
+- **Active Branch**: `feat/m5-seamless-world` (M3 Iter 3 Remediation checkpoint — Phases 1–5 implemented, compiled, and unit-tested; **DO NOT MERGE YET** until Phase 6–7 runtime/screenshot verification & M3 Gate Iter 3 Reviewer/Challenger/Auditor pass).
 - **`main` Branch**: `4555497` (M1 PR #18 + M2 PR #19 merged: `GCHandle` scene-transition safety, `MerchantNPC`/`Ghoul` fixes, `WorldMapUI` artwork-anchored hotspots on `assets/ui/Game_map.jpg`, multi-slot `SaveSystem` `SchemaVersion = 2`, 120/120 unit tests).
 - **Tech Stack**: Godot 4.7.2 Mono / .NET 8 / Jolt Physics (`Gravebound.sln`).
-- **Build Command**: `dotnet build Gravebound.sln --no-restore`
-- **Test Command**: `dotnet test tests/unit/Gravebound.Tests.csproj --no-build --verbosity minimal`
+- **Build Command**: `dotnet build Gravebound.sln --no-restore` (`0 Warning(s)`, `0 Error(s)`)
+- **Test Command**: `dotnet test tests/unit/Gravebound.Tests.csproj --no-build --verbosity minimal` (`120/120` passed)
 
 ---
 
 ## 2. Remaining Work & Safety Notes
 
 ### DO NOT MERGE `feat/m5-seamless-world` Yet
-`feat/m5-seamless-world` compiles (`0W/0E`, `120/120` unit tests) and loads all 4 world scenes (`ValgardOverworld.tscn`, `LostCatacombs.tscn`, `ObsidianNecropolis.tscn`, `TestArena.tscn`) with pre-baked `NavigationMesh`es and `0` `ZonePortal`s, **but full M3 runtime E2E verification and M3 Gate have NOT run yet** due to the quota pause.
+`feat/m5-seamless-world` compiles (`0W/0E`, `120/120` unit tests) and includes all M3 Iter 3 Remediation Phases 1–5 changes plus re-baked navmeshes (`nav_valgard_overworld.res`: `3,345` polys; `nav_lost_catacombs.res`: `186` polys; `nav_obsidian_necropolis.res`: `203` polys). However, **Phase 6 headless E2E & `CharacterBody3D` movement checks, Phase 7 `1600x900` screenshot capture/inspection, and M3 Gate Iter 3 have NOT completed yet** due to the user-requested checkpoint stop.
 
 ### Remaining Steps on Resume
-1. **M3 (`M_WORLD_SEAMLESS`) Verification & Gate** on `feat/m5-seamless-world`:
-   - Run targeted headless Godot verification (`/tmp/verify_m3_world.gd` under `DOTNET_GCConserveMemory=9`, delete `/tmp/*.gd` afterward):
-     - Cross-map `NavigationServer3D` pathfinding (`HeroSpawn` -> Ruined Abbey -> `StoneBridge_West` -> Oakhaven Plaza -> `StoneBridge_South` -> `CatacombsEntrance` -> `NecropolisEntrance`).
-     - Ground raycast (`mask = 1u`) across roads, bridges, courtyard, and boss sanctums (verify no canopy/arch blocks).
-     - Automatic walk-through `ZoneEntrance` transitions (`CatacombsEntrance` <-> `LostCatacombs`, `NecropolisEntrance` <-> `ObsidianNecropolis`) and `0.6s` grace / `SpawnFrom*` non-loop check.
-     - `RegionTrigger` transitions (`ashgraves` -> `deadwood_road` -> `hub_oakhaven` -> `catacombs_foothills` -> `necropolis_ridge`), `quest_wake` completion, `WorldMapUI` in-scene fast travel, multi-slot `SaveSystem` save/load inside Oakhaven & Deadwood Road, `BossHorn`, `EmberGate`, `BossMorGul` (`±7.28m` teleports), and `EndingScreen.ContinueExploring()` with `0` `GCHandle` errors.
-   - Pass M3 Reviewer/Auditor Gate -> merge `feat/m5-seamless-world` into `main` and delete branch.
-2. **M4 (`M_VISUAL_COHESION`)**: UI font/glyph/theme/copy unification (remove remaining unsupported Unicode emojis in `ObeliskUI`/`RunicObelisk`/`EmberGate`/`StashChest`/Ukrainian banners) + 3D lighting/material/backdrop polish.
-3. **M5 (`M_FINAL`)**: Final build, unit tests, forced-GC headless E2E, visual inspection rubric, branch cleanup, and `AGENT_HANDOFF.md` update.
+1. **M3 (`M_WORLD_SEAMLESS`) Verification & Gate Iter 3** on `feat/m5-seamless-world`:
+   - Run targeted headless E2E & `CharacterBody3D` physical movement verification (`/tmp/verify_m3_e2e.gd`, delete `/tmp/*.gd` afterward):
+     - Actual `CharacterBody3D` bridge/ramp/boardwalk step-up traversal across all 6 bridgeheads & `RotmireBoardwalk_Walkable` (zero height-lip snags).
+     - Progression gating (`ObsidianPassGate` & `NecropolisEntrance` locked until `BossHorn` defeated / `ShardOfValgard` acquired, then unlocked cleanly; L-shaped `ObsidianPassCliff_N/E` blocking bypass).
+     - Physics Layer 5 (`16` / `"Walls"`) camera occlusion & actor/projectile collision (`0` unwanted Layer-1 wall occlusion hits).
+     - `RegionTrigger` coverage including `Region_Rotmire` (`forceRefreshMusic` on sub-region transition), `ZoneEntrance` walk-through transitions (`LostCatacombs`, `ObsidianNecropolis`), `CaptainTorin`, 3 side quests (`quest_bounty_deadwood`, `quest_rotmire_relics`, `quest_ridge_vanguard`), `lore_5..7`, `BossHorn`, `EmberGate`, `BossMorGul`, multi-slot `SaveSystem`, and `EndingScreen.ContinueExploring()` with `0` `GCHandle` errors.
+   - Capture & inspect updated `1600x900` rendered screenshots across overworld regions and dungeons via `view_file`.
+   - Pass M3 Gate Iter 3 (Reviewer/Challenger/Auditor) -> merge `feat/m5-seamless-world` into `main` and delete branch.
+2. **M4 (`M_VISUAL_COHESION`)**: UI font/glyph/theme/copy unification (remove remaining unsupported Unicode emojis in `ObeliskUI`/`RunicObelisk`/`EmberGate`/`StashChest`/Ukrainian banners) + dark-fantasy UI/HUD/material cohesion pass.
+3. **M5 (`M_FINAL`)**: Final clean-`main` build, unit tests, forced-GC headless E2E, visual inspection rubric, branch cleanup, and `AGENT_HANDOFF.md` update.
 
 ---
 
 ## 3. Handoff Log (Newest First)
+
+### [2026-12-07] Antigravity (`o4_worker_m3_remediation` + `o4_worker_checkpoint` — M3 Iter 3 Remediation Checkpoint on `feat/m5-seamless-world`)
+- **Branch**: `feat/m5-seamless-world` (WIP checkpoint committed & pushed; `main` untouched at `4555497`).
+- **Completed (M3 Iter 3 Remediation Phases 1–5)**:
+  - **Bridges & Boardwalk (`TerrainBuilder.cs`, `ValgardOverworld.tscn`)**: Added 6 `BridgeheadSpec` terrain stabilizers and `RotmireBoardwalk_Walkable` collision, regenerating `terrain_valgard_overworld.res` and `terrain_shape_valgard.res`.
+  - **Progression Gating (`EmberGate.cs`, `ZoneEntrance.cs`, `ValgardOverworld.tscn`)**: Implemented story/progression gating on `EmberGate` & `ZoneEntrance` and placed `ObsidianPassGate` + L-shaped `ObsidianPassCliff_N/E` so Level 1 players cannot walk straight into Obsidian Ridge / `ObsidianNecropolis` before defeating `BossHorn`.
+  - **Physics Layer 5 `"Walls"` & Navigation (`project.godot`, actors, projectiles, props, dungeons)**: Enabled Physics Layer 5 (`16` / `"Walls"`) across `project.godot`, `Hero.tscn`, enemies, `EnemyProjectile` / `FlameProjectile`, `WoodenStoneBridge14/24`, buildings/props, `LostCatacombs.tscn`, and `ObsidianNecropolis.tscn`; deleted `CenterFountain` blocker and added `NavigationObstacle3D`s.
+  - **Region Audio & Visual Polish (`RegionTrigger.cs`, `GameManager.cs`, `SaveSystem.cs`, materials/shaders)**: Added `Region_Rotmire`, expanded `RegionTriggers`, and added `forceRefreshMusic` support; applied `7 -> 0` `colormap.png` fixes and emissive/material polish (`mat_emissive_cyan_rune.tres`, `mat_emissive_teal_mushroom.tres`, `LorePedestal.tscn`, `EmberGate.tscn`).
+  - **World Density, POIs & Quests (`QuestManager.cs`, `MerchantNPC.cs`, `data/items/rotmire_spore.tres`, `scenes/world/mm_*.res`, `ValgardOverworld.tscn`, `LostCatacombs.tscn`, `ObsidianNecropolis.tscn`)**: Generated 6 `mm_*.res` MultiMeshes (`mm_ashgraves_dead_trees.res`, `mm_ashgraves_grave_cluster.res`, `mm_global_bushes_dense.res`, `mm_global_ferns.res`, `mm_obsidian_volcanic_spikes.res`, `mm_rotmire_swamp_trees.res`), added 18 POIs, 14 lanterns, caches, dungeon interior enrichment, `CaptainTorin`, 3 side quests (`quest_bounty_deadwood`, `quest_rotmire_relics`, `quest_ridge_vanguard`), and `lore_5..7`.
+  - **Navmesh Re-bake**: Re-baked `nav_valgard_overworld.res` (`3,345` polys), `nav_lost_catacombs.res` (`186` polys), and `nav_obsidian_necropolis.res` (`203` polys).
+- **Verification**:
+  - `dotnet build Gravebound.sln --no-restore`: `Build succeeded. 0 Warning(s), 0 Error(s)` (`1.04s`).
+  - `dotnet test tests/unit/Gravebound.Tests.csproj --no-build --verbosity minimal`: `Passed! - Failed: 0, Passed: 120, Skipped: 0, Total: 120` (`88 ms`).
+  - `/tmp/*.gd` temporary verification scripts cleaned; `git status` clean.
+- **Next**: Resume with Phase 6 headless E2E & `CharacterBody3D` bridge/gate/occlusion/region/quest verification, Phase 7 `1600x900` screenshot capture & visual inspection, and M3 Gate Iter 3 (Reviewer/Challenger/Auditor) before merging `feat/m5-seamless-world` into `main` -> M4 (`M_VISUAL_COHESION`) -> M5 (`M_FINAL`).
 
 ### [2026-12-07] Antigravity (`o4_worker_m3b_pass2` — M3B Pass 2 on `feat/m5-seamless-world`)
 - **Branch**: `feat/m5-seamless-world` (M3B Pass 2 visual overhaul complete; ready for M3 Gate, NOT merged to `main`).

@@ -16,7 +16,7 @@ height = 2.05
 
 [node name="EliteSkeleton" type="CharacterBody3D"]
 collision_layer = 4
-collision_mask = 1
+collision_mask = 17
 script = ExtResource("1_dummy")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"

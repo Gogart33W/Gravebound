@@ -786,7 +786,7 @@ public partial class GameManager : Node
                 {
                     isoCam.SnapToTarget();
                 }
-                World.RegionTrigger.ResolveAndApplyAtHero(currentScene, hero, suppressBanner: true);
+                World.RegionTrigger.ResolveAndApplyAtHero(currentScene, hero, suppressBanner: true, forceRefreshMusic: true);
                 SaveSystem.Instance?.SaveGame();
                 return;
             }
@@ -800,7 +800,7 @@ public partial class GameManager : Node
         {
             isoCamFallback.SnapToTarget();
         }
-        World.RegionTrigger.ResolveAndApplyAtHero(currentScene, hero, suppressBanner: true);
+        World.RegionTrigger.ResolveAndApplyAtHero(currentScene, hero, suppressBanner: true, forceRefreshMusic: true);
         SaveSystem.Instance?.SaveGame();
     }
 

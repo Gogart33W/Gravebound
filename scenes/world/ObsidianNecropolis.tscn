@@ -46,6 +46,22 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/ItemSlotUI.tscn" id="34_u8ssw"]
 [ext_resource type="PackedScene" path="res://scenes/world/FloorTrap.tscn" id="35_trap_sc"]
 [ext_resource type="Script" path="res://scripts/world/FloorTrap.cs" id="36_trap_cs"]
+[ext_resource type="PackedScene" path="res://scenes/world/LorePedestal.tscn" id="45_lore_sc"]
+[ext_resource type="Script" path="res://scripts/world/LorePedestal.cs" id="46_lore_cs"]
+[ext_resource type="Script" path="res://scripts/items/WorldItem.cs" id="47_world_item_cs"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/GothicStatuePlinth.tscn" id="48_statue"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_banner_crimson.tres" id="49_banner_crim"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="50_planks_dark"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/torch_lit.gltf.glb" id="51_torch"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/altar-stone.glb" id="52_altar"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/candle-multiple.glb" id="53_candles"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/coffin.gltf" id="54_coffin"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/crypt-small.glb" id="55_crypt_sm"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/debris.glb" id="56_debris"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/urn-round.glb" id="57_urn"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_01/wooden_crate_01_1k.gltf" id="58_crate"]
+[ext_resource type="Resource" path="res://data/items/ring_ember_ward.tres" id="59_ring_ember"]
+[ext_resource type="Resource" path="res://data/items/potion_greater_elixir.tres" id="60_elixir"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_WhirlwindCleave.cs" id="41_m03xo"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_Dash.cs" id="42_hl8qr"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_FlameStrike.cs" id="43_m3pnt"]
@@ -600,14 +616,25 @@ radius = 2.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lw006"]
 transparency = 1
-shading_mode = 0
-albedo_color = Color(0.35, 0.88, 1, 0.42)
+albedo_color = Color(0.95, 0.36, 0.16, 0.55)
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.32, 0.12, 1)
+emission_energy_multiplier = 0.9
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_mjhkr"]
+[sub_resource type="TorusMesh" id="TorusMesh_mjhkr"]
 material = SubResource("StandardMaterial3D_lw006")
-top_radius = 2.125
-bottom_radius = 2.375
-height = 0.08
+inner_radius = 2.15
+outer_radius = 2.45
+rings = 24
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="Mat_candle_wax"]
+albedo_color = Color(0.76, 0.7, 0.56, 1)
+roughness = 0.62
+emission_enabled = true
+emission = Color(0.95, 0.64, 0.22, 1)
+emission_energy_multiplier = 0.25
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mka21"]
 size = Vector3(32, 4, 5)
@@ -720,6 +747,7 @@ mesh = SubResource("CylinderMesh_yrqu5")
 
 [node name="WallGatehouseS" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2038634063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 38.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallGatehouseS" unique_id=56173446]
@@ -727,6 +755,7 @@ shape = SubResource("BoxShape3D_wol6j")
 
 [node name="WallGatehouseW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=658298724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.75, 2.2, 29)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallGatehouseW" unique_id=500181010]
@@ -734,6 +763,7 @@ shape = SubResource("BoxShape3D_bk1p6")
 
 [node name="WallGatehouseE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1491891598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.75, 2.2, 29)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallGatehouseE" unique_id=281278467]
@@ -741,6 +771,7 @@ shape = SubResource("BoxShape3D_ekkes")
 
 [node name="WallCourtyardS_W" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1804537932]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 2.2, 20.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallCourtyardS_W" unique_id=547247439]
@@ -748,6 +779,7 @@ shape = SubResource("BoxShape3D_oxadp")
 
 [node name="WallCourtyardS_E" type="StaticBody3D" parent="NavigationRegion3D" unique_id=398267634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.2, 20.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallCourtyardS_E" unique_id=1227024528]
@@ -755,6 +787,7 @@ shape = SubResource("BoxShape3D_yxtcr")
 
 [node name="WallCourtyardW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1264758422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.75, 2.2, 0)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallCourtyardW" unique_id=294126310]
@@ -762,6 +795,7 @@ shape = SubResource("BoxShape3D_uvke0")
 
 [node name="WallCourtyardE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=379827555]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.75, 2.2, 0)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallCourtyardE" unique_id=43545035]
@@ -769,6 +803,7 @@ shape = SubResource("BoxShape3D_hb6e8")
 
 [node name="WallCourtyardNW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=960039903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.2, -20.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallCourtyardNW" unique_id=929612367]
@@ -776,6 +811,7 @@ shape = SubResource("BoxShape3D_oyofn")
 
 [node name="WallCourtyardNE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1739290618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.2, -20.75)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallCourtyardNE" unique_id=282899993]
@@ -783,6 +819,7 @@ shape = SubResource("BoxShape3D_mdgp2")
 
 [node name="WallBridgeW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=770328164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 2.2, -28)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallBridgeW" unique_id=1093458083]
@@ -790,6 +827,7 @@ shape = SubResource("BoxShape3D_cr0ok")
 
 [node name="WallBridgeE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=982247176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 2.2, -28)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallBridgeE" unique_id=426668037]
@@ -797,6 +835,7 @@ shape = SubResource("BoxShape3D_5nb3v")
 
 [node name="EmberGateFlankW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1453427251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2.2, -28)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/EmberGateFlankW" unique_id=1608943999]
@@ -804,6 +843,7 @@ shape = SubResource("BoxShape3D_d74ee")
 
 [node name="EmberGateFlankE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=484718558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.2, -28)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/EmberGateFlankE" unique_id=986065792]
@@ -811,6 +851,7 @@ shape = SubResource("BoxShape3D_jpj7r")
 
 [node name="WallTerraceW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=756373202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.75, 2.6, -45)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallTerraceW" unique_id=1751469039]
@@ -818,6 +859,7 @@ shape = SubResource("BoxShape3D_vm6ae")
 
 [node name="WallTerraceE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=406391514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.75, 2.6, -45)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallTerraceE" unique_id=149888670]
@@ -825,6 +867,7 @@ shape = SubResource("BoxShape3D_3wnjl")
 
 [node name="WallTerraceSW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=338947601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.6, -35.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallTerraceSW" unique_id=600056864]
@@ -832,6 +875,7 @@ shape = SubResource("BoxShape3D_thc7e")
 
 [node name="WallTerraceSE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2062295730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.6, -35.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallTerraceSE" unique_id=269460974]
@@ -839,6 +883,7 @@ shape = SubResource("BoxShape3D_ey3b4")
 
 [node name="WallTerraceNW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=940445457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.6, -54.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallTerraceNW" unique_id=1852947004]
@@ -846,6 +891,7 @@ shape = SubResource("BoxShape3D_hkrao")
 
 [node name="WallTerraceNE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1507371612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.6, -54.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallTerraceNE" unique_id=442581600]
@@ -853,6 +899,7 @@ shape = SubResource("BoxShape3D_yjmxe")
 
 [node name="WallRampW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=974380350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 3, -58)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallRampW" unique_id=1463926278]
@@ -860,6 +907,7 @@ shape = SubResource("BoxShape3D_345ao")
 
 [node name="WallRampE" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1845480890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 3, -58)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WallRampE" unique_id=334959837]
@@ -867,6 +915,7 @@ shape = SubResource("BoxShape3D_bmot0")
 
 [node name="SanctumRim_2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2091795125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.341522, 3.5, -63.291946)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_2" unique_id=2028947485]
@@ -874,6 +923,7 @@ shape = SubResource("CylinderShape3D_0q17n")
 
 [node name="SanctumRim_3" type="StaticBody3D" parent="NavigationRegion3D" unique_id=284889168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.627687, 3.5, -68.4)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_3" unique_id=150330177]
@@ -881,6 +931,7 @@ shape = SubResource("CylinderShape3D_82ryg")
 
 [node name="SanctumRim_4" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1186576939]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.908308, 3.5, -74.665955)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_4" unique_id=1140644138]
@@ -888,6 +939,7 @@ shape = SubResource("CylinderShape3D_xdd5q")
 
 [node name="SanctumRim_5" type="StaticBody3D" parent="NavigationRegion3D" unique_id=829641304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.908308, 3.5, -81.334045)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_5" unique_id=2092902627]
@@ -895,6 +947,7 @@ shape = SubResource("CylinderShape3D_d8sh7")
 
 [node name="SanctumRim_6" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1399715352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.627687, 3.5, -87.6)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_6" unique_id=1054982172]
@@ -902,6 +955,7 @@ shape = SubResource("CylinderShape3D_ppn7b")
 
 [node name="SanctumRim_7" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1189241225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.341522, 3.5, -92.70805)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_7" unique_id=579653407]
@@ -909,6 +963,7 @@ shape = SubResource("CylinderShape3D_mtrmc")
 
 [node name="SanctumRim_8" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1456120930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.566787, 3.5, -96.0421)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_8" unique_id=398634511]
@@ -916,6 +971,7 @@ shape = SubResource("CylinderShape3D_bm7p6")
 
 [node name="SanctumRim_9" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1748892707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.351322e-15, 3.5, -97.2)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_9" unique_id=1820791950]
@@ -923,6 +979,7 @@ shape = SubResource("CylinderShape3D_syl1b")
 
 [node name="SanctumRim_10" type="StaticBody3D" parent="NavigationRegion3D" unique_id=489085181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.566787, 3.5, -96.0421)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_10" unique_id=1373242009]
@@ -930,6 +987,7 @@ shape = SubResource("CylinderShape3D_7t3gj")
 
 [node name="SanctumRim_11" type="StaticBody3D" parent="NavigationRegion3D" unique_id=87181296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.341522, 3.5, -92.70805)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_11" unique_id=1382813646]
@@ -937,6 +995,7 @@ shape = SubResource("CylinderShape3D_ni4ix")
 
 [node name="SanctumRim_12" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1026037254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.627687, 3.5, -87.6)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_12" unique_id=2119105467]
@@ -944,6 +1003,7 @@ shape = SubResource("CylinderShape3D_xpr15")
 
 [node name="SanctumRim_13" type="StaticBody3D" parent="NavigationRegion3D" unique_id=65803099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.908308, 3.5, -81.334045)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_13" unique_id=376562707]
@@ -951,6 +1011,7 @@ shape = SubResource("CylinderShape3D_o8jlt")
 
 [node name="SanctumRim_14" type="StaticBody3D" parent="NavigationRegion3D" unique_id=382897564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.908308, 3.5, -74.665955)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_14" unique_id=350820964]
@@ -958,6 +1019,7 @@ shape = SubResource("CylinderShape3D_a2rx3")
 
 [node name="SanctumRim_15" type="StaticBody3D" parent="NavigationRegion3D" unique_id=768945186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.627687, 3.5, -68.4)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_15" unique_id=1526744780]
@@ -965,6 +1027,7 @@ shape = SubResource("CylinderShape3D_yw4kl")
 
 [node name="SanctumRim_16" type="StaticBody3D" parent="NavigationRegion3D" unique_id=563462270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.341522, 3.5, -63.291946)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_16" unique_id=2082038498]
@@ -1471,6 +1534,427 @@ transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49
 material_override = ExtResource("10_tt66w")
 mesh = SubResource("ArrayMesh_57ywt")
 
+
+[node name="GHBanner_NW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000101 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, 1.25000, 0, 1.25000, 0, -1.25000, 0, -0.00000, -10, 0, 24)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_NW" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="GHBanner_NE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000102 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, -1.25000, 0, 1.25000, 0, 1.25000, 0, -0.00000, 10, 0, 24)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_NE" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="GHBanner_SW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000103 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, 1.25000, 0, 1.25000, 0, -1.25000, 0, -0.00000, -10, 0, 34)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_SW" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="GHBanner_SE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000104 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, -1.25000, 0, 1.25000, 0, 1.25000, 0, -0.00000, 10, 0, 34)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_SE" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="GHBrazier_W" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000105 instance=ExtResource("5_fog43")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -9.0, 0, 32.0)
+
+[node name="GHBrazier_E" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000106 instance=ExtResource("5_fog43")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 9.0, 0, 32.0)
+
+[node name="GHSpire_W" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000107 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(1.71961, 0, 0.53194, 0, 3.00000, 0, -0.53194, 0, 1.71961, -12.5, 0, 25.0)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHSpire_W" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="GHSpire_E" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000108 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(1.71961, 0, -0.53194, 0, 3.00000, 0, 0.53194, 0, 1.71961, 12.5, 0, 25.0)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHSpire_E" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="GHCrate_1" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000109 instance=ExtResource("58_crate")]
+transform = Transform3D(1.12708, 0, 0.22847, 0, 1.15000, 0, -0.22847, 0, 1.12708, 9.5, 0, 33.5)
+
+[node name="GHCrate_2" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000110 instance=ExtResource("58_crate")]
+transform = Transform3D(0.87957, 0, 0.74085, 0, 1.15000, 0, -0.74085, 0, 0.87957, 11.0, 0, 33.0)
+
+[node name="GHCrate_3" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000111 instance=ExtResource("58_crate")]
+transform = Transform3D(1.09864, 0, -0.33985, 0, 1.15000, 0, 0.33985, 0, 1.09864, 10.2, 0, 34.5)
+
+[node name="GHUrn_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000112 instance=ExtResource("57_urn")]
+transform = Transform3D(1.09698, 0, 0.59928, 0, 1.25000, 0, -0.59928, 0, 1.09698, 8.5, 0, 34.5)
+
+[node name="urn-round" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_1" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_1/urn-round" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="GHUrn_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000113 instance=ExtResource("57_urn")]
+transform = Transform3D(0.67538, 0, 1.05184, 0, 1.25000, 0, -1.05184, 0, 0.67538, 11.5, 0, 34.2)
+
+[node name="urn-round" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_2" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_2/urn-round" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="GHUrn_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000114 instance=ExtResource("57_urn")]
+transform = Transform3D(0.08842, 0, 1.24687, 0, 1.25000, 0, -1.24687, 0, 0.08842, -9.8, 0, 34.2)
+
+[node name="urn-round" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_3" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_3/urn-round" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="GHUrn_4" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000115 instance=ExtResource("57_urn")]
+transform = Transform3D(-0.52018, 0, 1.13662, 0, 1.25000, 0, -1.13662, 0, -0.52018, -11.0, 0, 33.0)
+
+[node name="urn-round" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_4" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_4/urn-round" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayPillar_W_10" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000116 instance=ExtResource("9_girek")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, -7.5, 0, 10.0)
+
+[node name="pillar_decorated" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_W_10" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayPillar_E_10" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000117 instance=ExtResource("9_girek")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, 7.5, 0, 10.0)
+
+[node name="pillar_decorated" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_E_10" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayPillar_W_0" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000118 instance=ExtResource("9_girek")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, -7.5, 0, 0.0)
+
+[node name="pillar_decorated" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_W_0" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayPillar_E_0" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000119 instance=ExtResource("9_girek")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, 7.5, 0, 0.0)
+
+[node name="pillar_decorated" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_E_0" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayPillar_W_-10" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000120 instance=ExtResource("9_girek")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, -7.5, 0, -10.0)
+
+[node name="pillar_decorated" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_W_-10" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayPillar_E_-10" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000121 instance=ExtResource("9_girek")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, 7.5, 0, -10.0)
+
+[node name="pillar_decorated" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_E_-10" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayBanner_W_5" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000122 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -7.5, 0, 5.0)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_W_5" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="CausewayBanner_E_5" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000123 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 7.5, 0, 5.0)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_E_5" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="CausewayBanner_W_-5" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000124 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -7.5, 0, -5.0)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_W_-5" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="CausewayBanner_E_-5" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000125 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 7.5, 0, -5.0)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_E_-5" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="CausewayDebris_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000126 instance=ExtResource("56_debris")]
+transform = Transform3D(1.03254, 0, 0.86969, 0, 1.35000, 0, -0.86969, 0, 1.03254, -4.5, 0, 12)
+
+[node name="debris" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayDebris_1" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayDebris_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000127 instance=ExtResource("56_debris")]
+transform = Transform3D(0.22946, 0, 1.33036, 0, 1.35000, 0, -1.33036, 0, 0.22946, 4.5, 0, 12)
+
+[node name="debris" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayDebris_2" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayDebris_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000128 instance=ExtResource("56_debris")]
+transform = Transform3D(-0.68154, 0, 1.16533, 0, 1.35000, 0, -1.16533, 0, -0.68154, -4.5, 0, -12)
+
+[node name="debris" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayDebris_3" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="CausewayDebris_4" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000129 instance=ExtResource("56_debris")]
+transform = Transform3D(-1.27200, 0, 0.45223, 0, 1.35000, 0, -0.45223, 0, -1.27200, 4.5, 0, -12)
+
+[node name="debris" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayDebris_4" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="WestRitualAltar" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000130 instance=ExtResource("52_altar")]
+transform = Transform3D(1.50000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.50000, -28.0, 0, 8.0)
+
+[node name="altar-stone" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestRitualAltar" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="WestRitualStatueN" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000131 instance=ExtResource("48_statue")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -28.0, 0, -16.0)
+
+[node name="WestRitualBrazier_1" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000132 instance=ExtResource("5_fog43")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -31.0, 0, 8.0)
+
+[node name="WestRitualBrazier_2" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000133 instance=ExtResource("5_fog43")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -25.0, 0, 8.0)
+
+[node name="WestCourtCoffin_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000134 instance=ExtResource("54_coffin")]
+transform = Transform3D(0.98007, 0, 0.19867, 0, 1.00000, 0, -0.19867, 0, 0.98007, -34, 0, 2)
+
+[node name="coffin" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_1" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="coffin_lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_1/coffin" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="WestCourtCoffin_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000135 instance=ExtResource("54_coffin")]
+transform = Transform3D(0.98007, 0, -0.19867, 0, 1.00000, 0, 0.19867, 0, 0.98007, -24, 0, 2)
+
+[node name="coffin" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_2" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="coffin_lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_2/coffin" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="WestCourtCoffin_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000136 instance=ExtResource("54_coffin")]
+transform = Transform3D(0.87758, 0, 0.47943, 0, 1.00000, 0, -0.47943, 0, 0.87758, -35, 0, -6)
+
+[node name="coffin" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_3" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="coffin_lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_3/coffin" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="WestCourtSpire_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000137 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(1.18440, 0, 1.21951, 0, 2.80000, 0, -1.21951, 0, 1.18440, -37, 0, 16)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_1" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="WestCourtSpire_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000138 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(-0.04964, 0, 1.69928, 0, 2.50000, 0, -1.69928, 0, -0.04964, -21, 0, 16)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_2" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="WestCourtSpire_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000139 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(-1.25357, 0, 1.14829, 0, 2.60000, 0, -1.14829, 0, -1.25357, -37, 0, 4)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_3" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="EastCrypt_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000140 instance=ExtResource("55_crypt_sm")]
+transform = Transform3D(1.35000, 0, 0.00000, 0, 1.35000, 0, -0.00000, 0, 1.35000, 26.0, 0, -15.0)
+
+[node name="crypt-small" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCrypt_1" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="EastCrypt_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000141 instance=ExtResource("55_crypt_sm")]
+transform = Transform3D(1.35000, 0, 0.00000, 0, 1.35000, 0, -0.00000, 0, 1.35000, 35.0, 0, -15.0)
+
+[node name="crypt-small" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCrypt_2" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="EastCryptBrazier_1" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000142 instance=ExtResource("5_fog43")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 26.0, 0, -11.0)
+
+[node name="EastCryptBrazier_2" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000143 instance=ExtResource("5_fog43")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 35.0, 0, -11.0)
+
+[node name="EastCourtCoffin_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000144 instance=ExtResource("54_coffin")]
+transform = Transform3D(0.98007, 0, -0.19867, 0, 1.00000, 0, 0.19867, 0, 0.98007, 24, 0, 2)
+
+[node name="coffin" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_1" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="coffin_lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_1/coffin" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="EastCourtCoffin_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000145 instance=ExtResource("54_coffin")]
+transform = Transform3D(0.98007, 0, 0.19867, 0, 1.00000, 0, -0.19867, 0, 0.98007, 34, 0, 2)
+
+[node name="coffin" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_2" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="coffin_lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_2/coffin" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="EastCourtCoffin_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000146 instance=ExtResource("54_coffin")]
+transform = Transform3D(0.87758, 0, -0.47943, 0, 1.00000, 0, 0.47943, 0, 0.87758, 35, 0, -6)
+
+[node name="coffin" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_3" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="coffin_lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_3/coffin" index="0"]
+material_override = ExtResource("50_planks_dark")
+
+[node name="EastCourtSpire_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000147 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(1.05674, 0, 1.33166, 0, 2.80000, 0, -1.33166, 0, 1.05674, 37, 0, 16)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_1" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="EastCourtSpire_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000148 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(-0.38624, 0, 1.65554, 0, 2.50000, 0, -1.65554, 0, -0.38624, 21, 0, 16)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_2" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="EastCourtSpire_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000149 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(-1.53692, 0, 0.72655, 0, 2.60000, 0, -0.72655, 0, -1.53692, 37, 0, 4)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_3" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="TerraceStatue_W" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000150 instance=ExtResource("48_statue")]
+transform = Transform3D(0.98007, 0, 0.19867, 0, 1.00000, 0, -0.19867, 0, 0.98007, -12.0, 0.8, -51.0)
+
+[node name="TerraceStatue_E" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000151 instance=ExtResource("48_statue")]
+transform = Transform3D(0.98007, 0, -0.19867, 0, 1.00000, 0, 0.19867, 0, 0.98007, 12.0, 0.8, -51.0)
+
+[node name="TerraceBrazier_SW" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000152 instance=ExtResource("5_fog43")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -10.0, 0.8, -40.0)
+
+[node name="TerraceBrazier_SE" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000153 instance=ExtResource("5_fog43")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 10.0, 0.8, -40.0)
+
+[node name="TerraceBanner_W" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000154 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -12.0, 0.8, -45.0)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/TerraceBanner_W" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="TerraceBanner_E" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000155 instance=ExtResource("17_m03xo")]
+transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 12.0, 0.8, -45.0)
+
+[node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/TerraceBanner_E" index="0"]
+material_override = ExtResource("49_banner_crim")
+
+[node name="TerraceCandles_W" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000156 instance=ExtResource("53_candles")]
+transform = Transform3D(1.38524, 0, 0.42850, 0, 1.45000, 0, -0.42850, 0, 1.38524, -4.0, 0.8, -42.0)
+
+[node name="candle-multiple" parent="NecropolisArchitecture/NecropolisPass2Dressing/TerraceCandles_W" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="TerraceCandles_E" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000157 instance=ExtResource("53_candles")]
+transform = Transform3D(1.38524, 0, -0.42850, 0, 1.45000, 0, 0.42850, 0, 1.38524, 4.0, 0.8, -42.0)
+
+[node name="candle-multiple" parent="NecropolisArchitecture/NecropolisPass2Dressing/TerraceCandles_E" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="SanctumRampTorch_W" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000158 instance=ExtResource("51_torch")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -5.2, 1.15, -58.0)
+
+[node name="SanctumRampTorch_E" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000159 instance=ExtResource("51_torch")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 5.2, 1.15, -58.0)
+
+[node name="SancSpireIn_NW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000160 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(1.84212, 0, 0.77884, 0, 3.60000, 0, -0.77884, 0, 1.84212, -13.5, 1.5, -68)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_NW" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancSpireIn_NE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000161 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(1.84212, 0, 0.77884, 0, 3.60000, 0, -0.77884, 0, 1.84212, 13.5, 1.5, -68)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_NE" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancSpireIn_SW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000162 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(1.84212, 0, 0.77884, 0, 3.60000, 0, -0.77884, 0, 1.84212, -13.5, 1.5, -88)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_SW" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancSpireIn_SE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000163 instance=ExtResource("18_hl8qr")]
+transform = Transform3D(1.84212, 0, 0.77884, 0, 3.60000, 0, -0.77884, 0, 1.84212, 13.5, 1.5, -88)
+
+[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_SE" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancAltar_W" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000164 instance=ExtResource("52_altar")]
+transform = Transform3D(-0.00000, 0, 1.35000, 0, 1.35000, 0, -1.35000, 0, -0.00000, -14.5, 1.5, -78.0)
+
+[node name="altar-stone" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancAltar_W" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancAltar_E" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000165 instance=ExtResource("52_altar")]
+transform = Transform3D(-0.00000, 0, -1.35000, 0, 1.35000, 0, 1.35000, 0, -0.00000, 14.5, 1.5, -78.0)
+
+[node name="altar-stone" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancAltar_E" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancCandles_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000166 instance=ExtResource("53_candles")]
+transform = Transform3D(1.27249, 0, 0.69517, 0, 1.45000, 0, -0.69517, 0, 1.27249, -13.2, 1.5, -76.5)
+
+[node name="candle-multiple" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_1" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="SancCandles_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000167 instance=ExtResource("53_candles")]
+transform = Transform3D(0.78344, 0, 1.22013, 0, 1.45000, 0, -1.22013, 0, 0.78344, 13.2, 1.5, -76.5)
+
+[node name="candle-multiple" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_2" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="SancCandles_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000168 instance=ExtResource("53_candles")]
+transform = Transform3D(0.10257, 0, 1.44637, 0, 1.45000, 0, -1.44637, 0, 0.10257, -13.2, 1.5, -79.5)
+
+[node name="candle-multiple" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_3" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="SancCandles_4" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000169 instance=ExtResource("53_candles")]
+transform = Transform3D(-0.60341, 0, 1.31848, 0, 1.45000, 0, -1.31848, 0, -0.60341, 13.2, 1.5, -79.5)
+
+[node name="candle-multiple" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_4" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="SancDebris_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000170 instance=ExtResource("56_debris")]
+transform = Transform3D(0.94055, 0, 0.96843, 0, 1.35000, 0, -0.96843, 0, 0.94055, -11.0, 1.5, -70.0)
+
+[node name="debris" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancDebris_1" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancDebris_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000171 instance=ExtResource("56_debris")]
+transform = Transform3D(-0.03942, 0, 1.34942, 0, 1.35000, 0, -1.34942, 0, -0.03942, 11.0, 1.5, -70.0)
+
+[node name="debris" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancDebris_2" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancDebris_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000172 instance=ExtResource("56_debris")]
+transform = Transform3D(-0.99548, 0, 0.91188, 0, 1.35000, 0, -0.91188, 0, -0.99548, -11.0, 1.5, -86.0)
+
+[node name="debris" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancDebris_3" index="0"]
+material_override = ExtResource("10_tt66w")
+
+[node name="SancDebris_4" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000173 instance=ExtResource("56_debris")]
+transform = Transform3D(-1.34770, 0, -0.07881, 0, 1.35000, 0, 0.07881, 0, -1.34770, 11.0, 1.5, -86.0)
+
+[node name="debris" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancDebris_4" index="0"]
+material_override = ExtResource("10_tt66w")
+
 [node name="HeroSpawn" type="Marker3D" parent="." unique_id=905626944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28)
 
@@ -1501,9 +1985,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CylinderShape3D_0j3ne")
 
 [node name="RunicPad" type="MeshInstance3D" parent="OverworldExit" unique_id=1336342462]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 0.14, 0, 0, 0, 1, 0, 0.04, 0)
 cast_shadow = 0
-mesh = SubResource("CylinderMesh_mjhkr")
+mesh = SubResource("TorusMesh_mjhkr")
 
 [node name="EntranceLight" type="OmniLight3D" parent="OverworldExit" unique_id=1049019651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
@@ -1707,6 +2191,148 @@ collision_mask = 2
 script = ExtResource("36_trap_cs")
 Damage = 24.0
 InitialDelay = 1.4
+
+[node name="FloorTrap_3" type="Area3D" parent="." unique_id=1920000174 instance=ExtResource("35_trap_sc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("36_trap_cs")
+Damage = 24.0
+InitialDelay = 0.4
+
+[node name="FloorTrap_4" type="Area3D" parent="." unique_id=1920000175 instance=ExtResource("35_trap_sc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("36_trap_cs")
+Damage = 24.0
+InitialDelay = 1.2
+
+[node name="FloorTrap_5" type="Area3D" parent="." unique_id=1920000176 instance=ExtResource("35_trap_sc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 10)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("36_trap_cs")
+Damage = 24.0
+InitialDelay = 0.8
+
+[node name="FloorTrap_6" type="Area3D" parent="." unique_id=1920000177 instance=ExtResource("35_trap_sc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 10)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("36_trap_cs")
+Damage = 24.0
+InitialDelay = 1.6
+
+[node name="DeathKnight_WestCourt" type="CharacterBody3D" parent="." unique_id=1920000178 instance=ExtResource("24_pqwiw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 12)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "death_knight"
+DisplayName = "Лицар Смерті"
+XpReward = 150
+GoldDropMin = 30
+GoldDropMax = 55
+Armor = 32.0
+CanHitStagger = false
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle_Shield"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "Sword_Regular_A"
+ArmorTint = Color(0.18, 0.14, 0.24, 1)
+EyeGlowColor = Color(1, 0.3, 0.08, 1)
+
+[node name="DeathKnight_EastCourt" type="CharacterBody3D" parent="." unique_id=1920000179 instance=ExtResource("24_pqwiw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 12)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "death_knight"
+DisplayName = "Лицар Смерті"
+XpReward = 150
+GoldDropMin = 30
+GoldDropMax = 55
+Armor = 32.0
+CanHitStagger = false
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle_Shield"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "Sword_Regular_A"
+ArmorTint = Color(0.18, 0.14, 0.24, 1)
+EyeGlowColor = Color(1, 0.3, 0.08, 1)
+
+[node name="SkeletonGuardian_WestCourt" type="CharacterBody3D" parent="." unique_id=1920000180 instance=ExtResource("23_atejf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 14)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Вартовий"
+XpReward = 95
+GoldDropMin = 18
+GoldDropMax = 32
+Armor = 24.0
+MaxHealthOverride = 250.0
+CanHitStagger = false
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+EyeGlowColor = Color(0.95, 0.32, 0.12, 1)
+KayKitTint = Color(0.85, 0.8, 0.85, 1)
+
+[node name="SkeletonGuardian_EastCourt" type="CharacterBody3D" parent="." unique_id=1920000181 instance=ExtResource("23_atejf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 14)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Вартовий"
+XpReward = 95
+GoldDropMin = 18
+GoldDropMax = 32
+Armor = 24.0
+MaxHealthOverride = 250.0
+CanHitStagger = false
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+EyeGlowColor = Color(0.95, 0.32, 0.12, 1)
+KayKitTint = Color(0.85, 0.8, 0.85, 1)
+
+[node name="LorePedestal_7" type="Area3D" parent="." unique_id=1920000182 instance=ExtResource("45_lore_sc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 4)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("46_lore_cs")
+LoreId = "lore_7"
+DisplayTitle = "Останній указ Мор-Гула"
+
+[node name="CacheDrop_NecropolisWest" type="Area3D" parent="." unique_id=1920000183 instance=ExtResource("20_hl8qr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, 12)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("47_world_item_cs")
+Item = ExtResource("59_ring_ember")
+PersistentPickupId = "cache_necropolis_west"
+
+[node name="CacheDrop_NecropolisEast" type="Area3D" parent="." unique_id=1920000184 instance=ExtResource("20_hl8qr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 12)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("47_world_item_cs")
+Item = ExtResource("60_elixir")
+PersistentPickupId = "cache_necropolis_east"
 
 [node name="SkeletonGuardian_2" type="CharacterBody3D" parent="." unique_id=1811578812 instance=ExtResource("23_atejf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 14)
@@ -1937,3 +2563,60 @@ SlotScene = ExtResource("34_u8ssw")
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_110"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_130"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_150"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_NW"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_NE"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_SW"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_SE"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHSpire_W"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHSpire_E"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_3"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_4"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_W_10"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_E_10"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_W_0"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_E_0"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_W_-10"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayPillar_E_-10"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_W_5"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_E_5"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_W_-5"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_E_-5"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayDebris_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayDebris_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayDebris_3"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CausewayDebris_4"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestRitualAltar"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_3"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_3"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCrypt_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCrypt_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_3"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_3"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/TerraceBanner_W"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/TerraceBanner_E"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/TerraceCandles_W"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/TerraceCandles_E"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_NW"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_NE"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_SW"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_SE"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancAltar_W"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancAltar_E"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_3"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_4"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancDebris_1"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancDebris_2"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancDebris_3"]
+[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancDebris_4"]

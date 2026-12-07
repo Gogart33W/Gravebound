@@ -99,11 +99,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.45, 10.8)
 mesh = SubResource("Mesh_pier")
 
 [node name="AbutmentN" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.993572, 0.113203, 0, -0.113203, 0.993572, 0, -0.49, -14.2)
+transform = Transform3D(1, 0, 0, 0, 0.993572, 0.113203, 0, -0.113203, 0.993572, 0, -0.59, -14.7)
 mesh = SubResource("Mesh_ramp")
 
 [node name="AbutmentS" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.993572, -0.113203, 0, 0.113203, 0.993572, 0, -0.49, 14.2)
+transform = Transform3D(1, 0, 0, 0, 0.993572, -0.113203, 0, 0.113203, 0.993572, 0, -0.59, 14.7)
 mesh = SubResource("Mesh_ramp")
 
 [node name="LanternNW" parent="." instance=ExtResource("3_lantern")]

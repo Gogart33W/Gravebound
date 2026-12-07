@@ -38,6 +38,39 @@ public partial class TerrainBuilder : Node3D
         }
     }
 
+    private readonly struct BridgeheadSpec
+    {
+        public readonly float X;
+        public readonly float Z;
+        public readonly float InnerRadius;
+        public readonly float OuterRadius;
+        public readonly float Height;
+
+        public BridgeheadSpec(float x, float z, float innerRadius, float outerRadius, float height)
+        {
+            X = x;
+            Z = z;
+            InnerRadius = innerRadius;
+            OuterRadius = outerRadius;
+            Height = height;
+        }
+    }
+
+    // Stabilize all 6 bridge approach banks after river/creek carving so full bridge width
+    // meets flat, continuous terrain with zero riverbank collapse or approach troughs.
+    private static readonly BridgeheadSpec[] Bridgeheads =
+    {
+        // StoneBridge_West (center (10,22), rot_y=+90deg: W=(-7.5,22.0), E=(27.5,22.0))
+        new(-7.5f, 22.0f, 5.6f, 9.0f, 0.56f),
+        new(27.5f, 22.0f, 5.6f, 9.0f, 0.56f),
+        // StoneBridge_South (center (52,58), rot_y=-24deg: N=(58.7,42.9), S=(45.3,73.1))
+        new(58.7f, 42.9f, 5.6f, 9.0f, 0.68f),
+        new(45.3f, 73.1f, 5.6f, 9.0f, 0.68f),
+        // StoneBridge_AshgravesFord (center (-92,92): W=(-101.7,88.1), E=(-82.3,95.9))
+        new(-101.7f, 88.1f, 4.4f, 7.8f, 0.32f),
+        new(-82.3f, 95.9f, 4.4f, 7.8f, 0.32f),
+    };
+
     private static readonly Vector2[] MainRiverPoints =
     {
         new(-62.0f, -180.0f),
@@ -307,6 +340,18 @@ public partial class TerrainBuilder : Node3D
             float carve = 1.0f - SmoothStep(2.6f, 8.0f, creekDist);
             float bedY = -0.85f;
             h = Mathf.Lerp(h, bedY, carve);
+        }
+
+        // 5b. Stabilize bridgehead banks so full bridge width meets level approach terrain
+        for (int i = 0; i < Bridgeheads.Length; i++)
+        {
+            ref readonly BridgeheadSpec bh = ref Bridgeheads[i];
+            float d = p.DistanceTo(new Vector2(bh.X, bh.Z));
+            if (d < bh.OuterRadius)
+            {
+                float w = 1.0f - SmoothStep(bh.InnerRadius, bh.OuterRadius, d);
+                h = Mathf.Lerp(h, bh.Height, w);
+            }
         }
 
         // 6. Outer world cliff rim (X near +-260, Z near +-180)

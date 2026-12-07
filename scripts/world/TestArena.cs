@@ -109,7 +109,7 @@ public partial class TestArena : Node3D
             : zoneId switch
             {
                 "hub_oakhaven" => "mus_hub",
-                "ashgraves" or "deadwood_road" or "catacombs_foothills" or "test_arena" => "mus_ashgraves",
+                "ashgraves" or "deadwood_road" or "catacombs_foothills" or "rotmire" or "test_arena" => "mus_ashgraves",
                 "necropolis_ridge" => "mus_necropolis",
                 "lost_catacombs" => "mus_catacombs",
                 "obsidian_necropolis" => "mus_necropolis",

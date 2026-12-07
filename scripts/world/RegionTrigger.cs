@@ -135,12 +135,12 @@ public partial class RegionTrigger : Area3D
         return best;
     }
 
-    public static RegionTrigger? ResolveAndApplyAtHero(Node? sceneRoot, HeroController? hero, bool suppressBanner = false)
+    public static RegionTrigger? ResolveAndApplyAtHero(Node? sceneRoot, HeroController? hero, bool suppressBanner = false, bool forceRefreshMusic = false)
     {
         RegionTrigger? best = FindBestTriggerForHero(sceneRoot, hero);
         if (best != null)
         {
-            best.ApplyRegion(suppressBanner);
+            best.ApplyRegion(suppressBanner, forceRefreshMusic);
         }
         return best;
     }
@@ -154,7 +154,7 @@ public partial class RegionTrigger : Area3D
         }
     }
 
-    public void ApplyRegion(bool suppressBanner)
+    public void ApplyRegion(bool suppressBanner, bool forceRefreshMusic = false)
     {
         if (string.IsNullOrEmpty(ZoneId))
         {
@@ -165,6 +165,10 @@ public partial class RegionTrigger : Area3D
         bool changed = gm == null || !string.Equals(gm.CurrentZoneId, ZoneId, System.StringComparison.OrdinalIgnoreCase);
         if (!changed)
         {
+            if (forceRefreshMusic && !string.IsNullOrEmpty(MusicTrack))
+            {
+                AudioManager.Instance?.PlayMusic(MusicTrack, 1.8f);
+            }
             return;
         }
 

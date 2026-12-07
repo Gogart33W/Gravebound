@@ -122,7 +122,7 @@ mesh = SubResource("Mesh_rune_inlay")
 [node name="CyanRuneLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 light_color = Color(0.24, 0.82, 1, 1)
-light_energy = 4.2
+light_energy = 3.2
 omni_range = 15.0
 omni_attenuation = 1.2
 

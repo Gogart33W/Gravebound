@@ -104,7 +104,7 @@ public partial class QuestManager : Node
             IsUnlocked = true,
             RewardGold = 60,
             RewardXp = 120,
-            UnlocksQuestIds = new() { "quest_ashbloom", "quest_steel", "quest_obelisks", "quest_shard1" },
+            UnlocksQuestIds = new() { "quest_ashbloom", "quest_steel", "quest_obelisks", "quest_shard1", "quest_bounty_deadwood", "quest_rotmire_relics" },
             Objectives = new()
             {
                 new QuestObjective
@@ -207,7 +207,7 @@ public partial class QuestManager : Node
             RewardXp = 450,
             RewardItemId = "ring_of_flame",
             RewardItemCount = 1,
-            UnlocksQuestIds = new() { "quest_final" },
+            UnlocksQuestIds = new() { "quest_final", "quest_ridge_vanguard" },
             Objectives = new()
             {
                 new QuestObjective
@@ -243,6 +243,95 @@ public partial class QuestManager : Node
                 {
                     Key = "defeat_morgul",
                     Description = "Знищити Мор-Гула в Некрополі",
+                    TargetAmount = 1
+                }
+            }
+        };
+
+        // 7. Side Quest: Полювання в Мертволіссі (Captain Torin)
+        _quests["quest_bounty_deadwood"] = new QuestEntry
+        {
+            Id = "quest_bounty_deadwood",
+            Title = "Полювання в Мертволіссі",
+            Giver = "Капітан Торін",
+            Description = "«На північ від тракту Мертволісся з'явився ватажок упирів. Знищ Ловця Мертволісся та розжени його зграю, щоб убезпечити дорогу.»",
+            IsUnlocked = false,
+            RewardGold = 180,
+            RewardXp = 320,
+            RewardItemId = "shield_aegis_oakhaven",
+            RewardItemCount = 1,
+            Objectives = new()
+            {
+                new QuestObjective
+                {
+                    Key = "kill_miniboss_deadwood_stalker",
+                    Description = "Знищити Ловця Мертволісся",
+                    TargetAmount = 1
+                },
+                new QuestObjective
+                {
+                    Key = "kill_ghoul",
+                    Description = "Знищити упирів",
+                    TargetAmount = 4
+                }
+            }
+        };
+
+        // 8. Side Quest: Гнилі реліквії (Alchemist Selena)
+        _quests["quest_rotmire_relics"] = new QuestEntry
+        {
+            Id = "quest_rotmire_relics",
+            Title = "Гнилі реліквії",
+            Giver = "Алхімік Селена",
+            Description = "«Східні болота Ротмайру заражені зіпсутим Ефіром. Збери 3 спори Гнилі та здолай Матріарха Боліт, перш ніж морок дістанеться стін.»",
+            IsUnlocked = false,
+            RewardGold = 240,
+            RewardXp = 420,
+            RewardItemId = "amulet_ether_heart",
+            RewardItemCount = 1,
+            Objectives = new()
+            {
+                new QuestObjective
+                {
+                    Key = "collect_rotmire_spore",
+                    Description = "Зібрати спори Гнилі",
+                    TargetAmount = 3,
+                    RequiredItemId = "rotmire_spore",
+                    ConsumeItemOnTurnIn = true
+                },
+                new QuestObjective
+                {
+                    Key = "kill_miniboss_rotmire_matriarch",
+                    Description = "Знищити Матріарха Боліт",
+                    TargetAmount = 1
+                }
+            }
+        };
+
+        // 9. Side Quest: Прорив Обсидіанового Хребта (Captain Torin)
+        _quests["quest_ridge_vanguard"] = new QuestEntry
+        {
+            Id = "quest_ridge_vanguard",
+            Title = "Прорив Обсидіанового Хребта",
+            Giver = "Капітан Торін",
+            Description = "«Печать Хребта впала, та передові загони Мор-Гула тримають перевал. Знищ Капітана Хребта й Попелястого Вартового у військовому таборі.»",
+            IsUnlocked = false,
+            RewardGold = 320,
+            RewardXp = 550,
+            RewardItemId = "sword_soulcleaver",
+            RewardItemCount = 1,
+            Objectives = new()
+            {
+                new QuestObjective
+                {
+                    Key = "kill_miniboss_ridge_captain",
+                    Description = "Знищити Капітана Хребта",
+                    TargetAmount = 1
+                },
+                new QuestObjective
+                {
+                    Key = "kill_miniboss_ashforged_warden",
+                    Description = "Знищити Попелястого Вартового",
                     TargetAmount = 1
                 }
             }
@@ -283,6 +372,30 @@ public partial class QuestManager : Node
             Title = "Щоденник Мор-Гула, ч. 2",
             Location = "Загублені Катакомби (Lost Catacombs)",
             Text = "Печать майже завершена, але мій перший учень відмовився ступити за поріг Врат. Він поклявся зупинити мене, навіть якщо доведеться прив'язати власну душу до каменю обелісків. Нехай іде — попіл розсудить, хто з нас врятує Валґард."
+        });
+
+        _lore.Add(new LoreEntry
+        {
+            Id = "lore_5",
+            Title = "Лист Едріка",
+            Location = "Шепотливі Ліси та Кряж (Whispering Woods & Cragpass)",
+            Text = "Я тримав перевал біля старої вежі сім днів, поки попіл не засипав джерела. Ми надсилали гонців до Оукхейвена, та ворота не відчинилися. Коли сила Ордену згасла в серцях варти, я прийняв Ефір Попелу, щоб хоч так втримати варту на Кряжі."
+        });
+
+        _lore.Add(new LoreEntry
+        {
+            Id = "lore_6",
+            Title = "Нотатки цілителів",
+            Location = "Гниле Болото (The Rotmire)",
+            Text = "Живий Вогонь не вмирає миттєво — без нагляду він загниває. У східних трясовинах іскри Ефіру в'їлися в коріння та гриби, перетворивши цілющу воду на зелений гній. Навіть рунічні камені тут дихають отруйним холодом."
+        });
+
+        _lore.Add(new LoreEntry
+        {
+            Id = "lore_7",
+            Title = "Останній указ Мор-Гула",
+            Location = "Обсидіановий Некрополь (Obsidian Necropolis)",
+            Text = "«Хто увійде в двір Некрополя без Уламка Чаші — хай стане попелом під ногами Лицарів Смерті. Усім гарнізонам Хребта тримати перевал до завершення ритуалу Вічного Полум'я.»"
         });
     }
 
@@ -708,6 +821,30 @@ public partial class QuestManager : Node
         {
             AdvanceObjective("quest_wake", "kill_skeleton", 1);
         }
+
+        if (!string.IsNullOrEmpty(enemyTypeId))
+        {
+            if (enemyTypeId.Contains("ghoul", StringComparison.OrdinalIgnoreCase))
+            {
+                AdvanceObjective("quest_bounty_deadwood", "kill_ghoul", 1);
+            }
+            if (string.Equals(enemyTypeId, "miniboss_deadwood_stalker", StringComparison.OrdinalIgnoreCase))
+            {
+                AdvanceObjective("quest_bounty_deadwood", "kill_miniboss_deadwood_stalker", 1);
+            }
+            if (string.Equals(enemyTypeId, "miniboss_rotmire_matriarch", StringComparison.OrdinalIgnoreCase))
+            {
+                AdvanceObjective("quest_rotmire_relics", "kill_miniboss_rotmire_matriarch", 1);
+            }
+            if (string.Equals(enemyTypeId, "miniboss_ridge_captain", StringComparison.OrdinalIgnoreCase))
+            {
+                AdvanceObjective("quest_ridge_vanguard", "kill_miniboss_ridge_captain", 1);
+            }
+            if (string.Equals(enemyTypeId, "miniboss_ashforged_warden", StringComparison.OrdinalIgnoreCase))
+            {
+                AdvanceObjective("quest_ridge_vanguard", "kill_miniboss_ashforged_warden", 1);
+            }
+        }
     }
 
     public void OnItemPickedUp(string itemId, HeroController? hero = null)
@@ -726,6 +863,11 @@ public partial class QuestManager : Node
         if (string.Equals(bossId, "horn", StringComparison.OrdinalIgnoreCase))
         {
             SetObjectiveProgress("quest_shard1", "defeat_horn", 1);
+            if (_quests.TryGetValue("quest_ridge_vanguard", out var vanguard) && !vanguard.IsUnlocked)
+            {
+                vanguard.IsUnlocked = true;
+                EmitSignal(SignalName.QuestsUpdated);
+            }
         }
         else if (string.Equals(bossId, "morgul", StringComparison.OrdinalIgnoreCase) ||
                  string.Equals(bossId, "mor_gul", StringComparison.OrdinalIgnoreCase))

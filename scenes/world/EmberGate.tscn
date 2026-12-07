@@ -34,7 +34,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 shape = SubResource("Shape_interact")
 
 [node name="GateBarrier" type="StaticBody3D" parent="."]
-collision_layer = 1
+collision_layer = 16
 collision_mask = 0
 
 [node name="BarrierCollision" type="CollisionShape3D" parent="GateBarrier"]
@@ -70,7 +70,7 @@ billboard = 1
 fixed_size = true
 pixel_size = 0.0015
 no_depth_test = true
-text = "🔥 Брама Попелу\n[Потрібен Уламок Чаші: 0/1]"
+text = "Брама Попелу\n[Потрібен Уламок Чаші: 0/1]"
 font_size = 18
 outline_size = 6
 

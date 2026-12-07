@@ -158,6 +158,29 @@
 [ext_resource type="Script" path="res://scripts/combat/Skill_Dash.cs" id="150_giu6m"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_FlameStrike.cs" id="151_o35wc"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_OrdersCry.cs" id="152_mg3ha"]
+[ext_resource type="PackedScene" path="res://scenes/world/EmberGate.tscn" id="153_ember_gate_sc"]
+[ext_resource type="Script" path="res://scripts/world/EmberGate.cs" id="154_ember_gate_cs"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_banner_crimson.tres" id="155_banner_crim"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/candle-multiple.glb" id="156_candles"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-column.glb" id="157_sw_col"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/skull_candle.gltf" id="158_skull_candle"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/stump_old.glb" id="159_stump"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/log.glb" id="160_log"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/tree_oak_dark.glb" id="161_oak_dark"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_ashgraves_dead_trees.res" id="162_mm_ash_trees"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_ashgraves_grave_cluster.res" id="163_mm_ash_graves"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_global_ferns.res" id="164_mm_ferns"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_global_bushes_dense.res" id="165_mm_bushes"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_rotmire_swamp_trees.res" id="166_mm_rot_trees"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_obsidian_volcanic_spikes.res" id="167_mm_obs_spikes"]
+[ext_resource type="Resource" path="res://data/items/boots_steel.tres" id="168_boots_steel"]
+[ext_resource type="Resource" path="res://data/items/ring_iron.tres" id="169_ring_iron"]
+[ext_resource type="Resource" path="res://data/items/amulet_iron.tres" id="170_amulet_iron"]
+[ext_resource type="Resource" path="res://data/items/armor_steel.tres" id="171_armor_steel"]
+[ext_resource type="Resource" path="res://data/items/gloves_steel.tres" id="172_gloves_steel"]
+[ext_resource type="Resource" path="res://data/items/helmet_skull.tres" id="173_helmet_skull"]
+[ext_resource type="Resource" path="res://data/items/armor_ashwarden.tres" id="174_armor_ashwarden"]
+[ext_resource type="Resource" path="res://data/items/potion_health.tres" id="175_potion_health"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3jh06"]
 sky_top_color = Color(0.09, 0.13, 0.21, 1)
@@ -207,46 +230,46 @@ shader_parameter/rock_rough = ExtResource("20_5ko6j")
 shader_parameter/volcanic_ember_color = Color(0.55, 0.14, 0.05, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kpqo7"]
-size = Vector3(5.2, 0.45, 14)
+size = Vector3(5.2, 0.4, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bsgd6"]
-size = Vector3(5.2, 0.45, 5.2)
+size = Vector3(5.2, 0.7, 6.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_duqa3"]
 size = Vector3(0.7, 1.4, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_giu6m"]
-size = Vector3(5.2, 0.45, 5.2)
+size = Vector3(5.2, 0.7, 6.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o35wc"]
 size = Vector3(0.7, 1.4, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mg3ha"]
-size = Vector3(5.8, 0.45, 24)
+size = Vector3(5.8, 0.4, 24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a8nlk"]
-size = Vector3(5.8, 0.45, 5.2)
+size = Vector3(5.8, 0.7, 6.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_86w7q"]
 size = Vector3(0.7, 1.4, 24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fy4is"]
-size = Vector3(5.8, 0.45, 5.2)
+size = Vector3(5.8, 0.7, 6.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kee46"]
 size = Vector3(0.7, 1.4, 24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ein04"]
-size = Vector3(5.8, 0.45, 24)
+size = Vector3(5.8, 0.4, 24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_atuh1"]
-size = Vector3(5.8, 0.45, 5.2)
+size = Vector3(5.8, 0.7, 6.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_diole"]
 size = Vector3(0.7, 1.4, 24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_12xk5"]
-size = Vector3(5.8, 0.45, 5.2)
+size = Vector3(5.8, 0.7, 6.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_amm64"]
 size = Vector3(0.7, 1.4, 24)
@@ -2925,10 +2948,10 @@ mesh = SubResource("ArrayMesh_jiwom")
 buffer = PackedFloat32Array(0.4206, 0, -2.498, 138.727, 0, 1.9425, 0, 0.3249, 2.498, 0, 0.4206, -6.7824, 0.0628, 0, 2.4087, 156.4377, 0, 2.5311, 0, 0.3028, -2.4087, 0, 0.0628, -3.6385, 0.2019, 0, 2.6411, 209.6611, 0, 2.5561, 0, -0.5692, -2.6411, 0, 0.2019, 36.0325, 1.9886, 0, 1.7878, 207.3476, 0, 2.1925, 0, 1.9763, -1.7878, 0, 1.9886, -58.6973, -1.2565, 0, -1.7709, -163.8488, 0, 1.8398, 0, 0.3962, 1.7709, 0, -1.2565, -11.3472, -1.6747, 0, 3.0709, 133.5902, 0, 2.9357, 0, 1.5921, -3.0709, 0, -1.6747, -111.6205, -1.727, 0, -2.4662, 159.8507, 0, 2.4449, 0, 0.402, 2.4662, 0, -1.727, 32.7209, 3.0354, 0, 0.6745, 208.8704, 0, 3.4872, 0, -0.5649, -0.6745, 0, 3.0354, 36.2196, -1.0704, 0, -1.8129, -133.8807, 0, 1.9294, 0, 6.0217, 1.8129, 0, -1.0704, -128.2417, -2.813, 0, -1.9281, -174.6409, 0, 3.7458, 0, 7.3188, 1.9281, 0, -2.813, -102.5835, 1.1458, 0, 2.2116, -61.8041, 0, 2.7191, 0, 1.7379, -2.2116, 0, 1.1458, -127.1329, -1.7665, 0, -1.6309, -209.8818, 0, 2.4241, 0, 1.4542, 1.6309, 0, -1.7665, -26.6662, -2.7849, 0, 0.144, -88.2086, 0, 2.3229, 0, 1.4251, -0.144, 0, -2.7849, 135.1693, 1.9986, 0, -1.595, -130.3177, 0, 2.423, 0, 0.5931, 1.595, 0, 1.9986, 149.0512, 0.0395, 0, 2.0934, 198.4211, 0, 2.5273, 0, 5.3852, -2.0934, 0, 0.0395, -102.3759, -1.8702, 0, -0.8334, -1.6916, 0, 1.9266, 0, 1.3597, 0.8334, 0, -1.8702, 103.0298, -2.7222, 0, -0.6371, 70.0728, 0, 2.3725, 0, 0.2348, 0.6371, 0, -2.7222, 84.6543, -2.7031, 0, -0.7726, 209.8109, 0, 2.6369, 0, 2.4962, 0.7726, 0, -2.7031, -65.243, -0.4066, 0, 3.2914, -141.7018, 0, 3.7365, 0, 1.2117, -3.2914, 0, -0.4066, -52.9158, 1.9497, 0, 1.8729, 104.2563, 0, 2.7202, 0, 0.7348, -1.8729, 0, 1.9497, -61.246, 1.7684, 0, 1.6411, 8.3642, 0, 1.7235, 0, 0.5566, -1.6411, 0, 1.7684, -103.0956, 0.8028, 0, 1.6755, 168.9667, 0, 2.3188, 0, -0.746, -1.6755, 0, 0.8028, 150.1715, 2.2089, 0, 0.0627, 123.7685, 0, 1.7749, 0, 0.939, -0.0627, 0, 2.2089, -96.7804, -2.0533, 0, 1.7395, -47.9834, 0, 2.1082, 0, 2.3696, -1.7395, 0, -2.0533, 111.2549, 2.3645, 0, -1.0878, 193.0914, 0, 3.211, 0, 0.2308, 1.0878, 0, 2.3645, -28.2511, -1.9696, 0, 0.8256, 147.4178, 0, 1.7489, 0, 0.5453, -0.8256, 0, -1.9696, 9.6542, 1.6142, 0, -1.9745, -166.1882, 0, 2.8662, 0, 0.4662, 1.9745, 0, 1.6142, -25.4984, -2.0764, 0, -0.1697, 181.4932, 0, 1.5959, 0, 1.829, 0.1697, 0, -2.0764, -68.8898, 0.6923, 0, 2.0434, 188.9541, 0, 2.4545, 0, -0.6807, -2.0434, 0, 0.6923, 86.1395, -1.3603, 0, 2.0346, 119.8593, 0, 2.7077, 0, 0.5443, -2.0346, 0, -1.3603, -112.3272, -0.1781, 0, -1.8681, -3.4549, 0, 1.6423, 0, 2.523, 1.8681, 0, -0.1781, 144.4325, -0.2773, 0, 1.8975, 123.2523, 0, 1.7517, 0, -0.8418, -1.8975, 0, -0.2773, 151.1195, -1.7595, 0, 2.3902, -91.1815, 0, 3.3037, 0, 2.4878, -2.3902, 0, -1.7595, -76.7823, -2.4328, 0, 1.6499, 67.9472, 0, 3.3015, 0, -0.5222, -1.6499, 0, -2.4328, -87.0346, 1.8964, 0, 0.4486, 169.6317, 0, 2.4034, 0, 0.0944, -0.4486, 0, 1.8964, -19.2153, 1.1626, 0, -2.5333, 210.5519, 0, 2.3165, 0, 7.0555, 2.5333, 0, 1.1626, -152.5877, 2.647, 0, -0.1809, 192.4438, 0, 2.8495, 0, 6.4581, 0.1809, 0, 2.647, -139.0733, -1.5976, 0, -1.4562, -65.8933, 0, 2.6452, 0, 1.5322, 1.4562, 0, -1.5976, 98.2195, 2.9925, 0, -0.1267, 225.8661, 0, 2.2735, 0, 7.0427, 0.1267, 0, 2.9925, -142.4656, -0.294, 0, 2.8154, -70.3572, 0, 2.7449, 0, 1.3168, -2.8154, 0, -0.294, 136.0349, -1.0354, 0, -3.2886, 176.4928, 0, 3.7105, 0, -0.0638, 3.2886, 0, -1.0354, 50.4154, -1.128, 0, -1.7427, 16.3413, 0, 2.5675, 0, -0.0118, 1.7427, 0, -1.128, 72.3329, -1.9554, 0, 1.2562, -229.5236, 0, 2.4336, 0, 1.5952, -1.2562, 0, -1.9554, -12.8866, -2.6556, 0, -0.0731, 206.6187, 0, 2.857, 0, -0.5501, 0.0731, 0, -2.6556, 36.7615, -0.554, 0, -3.3905, -170.9153, 0, 3.3729, 0, 0.6318, 3.3905, 0, -0.554, 15.8997, 0.7878, 0, -2.1474, -66.4233, 0, 2.1715, 0, 0.5531, 2.1474, 0, 0.7878, -51.1607, 1.5613, 0, -1.9633, -52.9386, 0, 1.7713, 0, 2.6847, 1.9633, 0, 1.5613, 145.5122, -2.6647, 0, -0.8134, 170.5168, 0, 3.0328, 0, -0.7369, 0.8134, 0, -2.6647, 153.1065, -1.0637, 0, 1.5599, 112.8506, 0, 2.2309, 0, 0.5188, -1.5599, 0, -1.0637, -87.6784, -1.1949, 0, 2.9763, 161.5967, 0, 3.6704, 0, 0.2638, -2.9763, 0, -1.1949, -43.0032, 2.3913, 0, -0.4732, -52.4856, 0, 2.8553, 0, 2.7626, 0.4732, 0, 2.3913, 137.2555, 2.7224, 0, -0.1128, -224.7344, 0, 2.882, 0, 4.2594, 0.1128, 0, 2.7224, -123.8645, -2.5883, 0, -1.9546, 64.6783, 0, 2.4995, 0, -0.1466, 1.9546, 0, -2.5883, -147.3701, 2.9513, 0, 1.5444, 229.7492, 0, 3.4157, 0, 5.7724, -1.5444, 0, 2.9513, -106.3191, -1.8486, 0, 1.2756, 120.2015, 0, 2.0623, 0, 0.7441, -1.2756, 0, -1.8486, -96.9262, 1.0386, 0, 1.892, 211.1351, 0, 1.8599, 0, -0.5336, -1.892, 0, 1.0386, -3.9878, 0.2541, 0, 2.823, 79.5067, 0, 3.2065, 0, 1.5244, -2.823, 0, 0.2541, 153.8465, 2.5192, 0, -1.6844, 158.67, 0, 2.6756, 0, -0.7821, 1.6844, 0, 2.5192, 86.4344, -0.6008, 0, -3.0419, 195.9991, 0, 3.8618, 0, 0.767, 3.0419, 0, -0.6008, -41.785, 0.8462, 0, 2.3958, -0.9358, 0, 2.8983, 0, 1.4011, -2.3958, 0, 0.8462, 113.797, -0.2101, 0, 1.9704, -8.7468, 0, 1.4001, 0, 0.7278, -1.9704, 0, -0.2101, -120.1655, 1.4011, 0, -2.2438, 14.1299, 0, 2.4727, 0, 0.4447, 2.2438, 0, 1.4011, -110.829, 0.6436, 0, 3.2148, 231.3104, 0, 2.5864, 0, 0.459, -3.2148, 0, 0.6436, 60.0706, 2.7618, 0, 0.5558, -68.9061, 0, 3.2873, 0, 0.9731, -0.5558, 0, 2.7618, 146.8696, 0.2334, 0, 3.2522, -8.6201, 0, 3.6529, 0, 0.7907, -3.2522, 0, 0.2334, -83.4231, 1.0156, 0, 1.7791, -54.859, 0, 2.404, 0, 2.7204, -1.7791, 0, 1.0156, 127.6045, -0.5564, 0, 2.054, -5.7427, 0, 2.6229, 0, 0.4554, -2.054, 0, -0.5564, 73.681, -2.0564, 0, -0.6886, -39.0739, 0, 2.3317, 0, 1.9314, 0.6886, 0, -2.0564, 104.3727, 1.5825, 0, -1.2122, 187.4078, 0, 2.3161, 0, 6.335, 1.2122, 0, 1.5825, -133.3268, 3.2711, 0, -0.8409, -92.8692, 0, 3.5645, 0, 0.1301, 0.8409, 0, 3.2711, -41.7616, 2.6395, 0, -1.3828, -39.1679, 0, 2.1717, 0, 2.6418, 1.3828, 0, 2.6395, 147.8488, 1.6469, 0, 1.8236, 215.8614, 0, 2.8942, 0, -1, -1.8236, 0, 1.6469, 143.3692, -2.0264, 0, 0.6556, 123.3164, 0, 2.5597, 0, 0.9139, -0.6556, 0, -2.0264, -96.8665, -1.81, 0, 0.2743, 65.1841, 0, 2.0975, 0, 0.2243, -0.2743, 0, -1.81, -65.8932, -3.0498, 0, 1.3357, -10.9404, 0, 3.4204, 0, 0.7937, -1.3357, 0, -3.0498, 94.4301, -0.0536, 0, -2.6889, -223.3514, 0, 3.3396, 0, 1.2528, 2.6889, 0, -0.0536, 13.4328, 1.3214, 0, 1.6591, -226.4551, 0, 2.4211, 0, -0.197, -1.6591, 0, 1.3214, 102.6377, -0.2098, 0, 1.8387, -162.6808, 0, 1.4524, 0, 0.3733, -1.8387, 0, -0.2098, -11.8919, -0.7835, 0, 2.0848, -204.0145, 0, 2.0979, 0, 1.1466, -2.0848, 0, -0.7835, 3.3488, -0.4051, 0, 2.6561, 222.4884, 0, 1.9034, 0, 0.0551, -2.6561, 0, -0.4051, -27.6157, 2.3829, 0, 0.5612, -85.0254, 0, 1.8467, 0, 0.139, -0.5612, 0, 2.3829, -37.9754, -2.1975, 0, 1.442, 187.7646, 0, 3.242, 0, -0.1857, -1.442, 0, -2.1975, 51.3014, -1.8137, 0, -1.8678, -170.4879, 0, 2.6391, 0, 0.4018, 1.8678, 0, -1.8137, 80.3379, 0.1754, 0, 3.2855, 38.9747, 0, 3.7873, 0, 0.8006, -3.2855, 0, 0.1754, 108.2969, -1.8429, 0, 2.2045, -143.8972, 0, 3.5539, 0, 0.7595, -2.2045, 0, -1.8429, 41.1734, -1.6571, 0, -1.0079, -212.2059, 0, 2.2995, 0, 3.4542, 1.0079, 0, -1.6571, -82.7803, 1.8993, 0, -1.373, -194.5456, 0, 1.9001, 0, 0.8695, 1.373, 0, 1.8993, 9.3993, 1.9682, 0, -2.6425, -94.246, 0, 3.49, 0, 6.1102, 2.6425, 0, 1.9682, -114.2025, 2.2332, 0, -1.8269, 22.7404, 0, 3.1545, 0, 0.2538, 1.8269, 0, 2.2332, 56.7222, 1.8378, 0, -0.6681, 156.7703, 0, 1.9554, 0, 0.1139, 0.6681, 0, 1.8378, -17.0562, 0.9728, 0, -1.7721, 231.8017, 0, 2.2302, 0, -0.9021, 1.7721, 0, 0.9728, 153.1542, -2.0994, 0, 1.8491, 72.3961, 0, 3.4505, 0, 0.4621, -1.8491, 0, -2.0994, 43.6841, -1.6663, 0, 2.1533, 41.0116, 0, 1.9857, 0, -0.3694, -2.1533, 0, -1.6663, -80.1728, -2.2689, 0, 0.1579, -87.1683, 0, 2.6257, 0, 4.1423, -0.1579, 0, -2.2689, -139.4045, -0.3062, 0, -2.6209, 168.3462, 0, 2.8008, 0, -0.7216, 2.6209, 0, -0.3062, 88.4018, 2.1005, 0, 0.6649, 143.4994, 0, 1.7622, 0, -1.056, -0.6649, 0, 2.1005, 114.2687, -3.3165, 0, -0.0009, -81.8494, 0, 2.7348, 0, 1.1984, 0.0009, 0, -3.3165, 103.9453, -1.9891, 0, -1.0767, -20.7226, 0, 1.9543, 0, 2.0405, 1.0767, 0, -1.9891, 125.6726, -0.4832, 0, 2.1644, -135.1909, 0, 2.6264, 0, 0.4123, -2.1644, 0, -0.4832, 64.4574, 1.1439, 0, 3.0685, -220.9819, 0, 3.9522, 0, 1.5373, -3.0685, 0, 1.1439, -22.1537, -2.3716, 0, 0.1108, 213.244, 0, 2.0544, 0, -0.6937, -0.1108, 0, -2.3716, 3.1553, -1.2374, 0, 2.3629, 49.5106, 0, 2.9667, 0, -0.2404, -2.3629, 0, -1.2374, -131.567, -0.2419, 0, 2.9244, 67.5793, 0, 3.6341, 0, -0.8936, -2.9244, 0, -0.2419, -113.5559, 1.7231, 0, 1.7003, -46.4665, 0, 2.5514, 0, 2.6273, -1.7003, 0, 1.7231, 153.1318, 0.9644, 0, 2.1682, 16.3982, 0, 2.3461, 0, 0.3622, -2.1682, 0, 0.9644, 56.0821)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j4up4"]
-size = Vector3(168, 36, 165)
+size = Vector3(168, 36, 360)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oj6g0"]
-size = Vector3(152, 36, 112)
+size = Vector3(152, 36, 232)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7qq3c"]
 size = Vector3(68, 36, 56)
@@ -2951,20 +2974,54 @@ size = Vector3(226, 40, 136)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mhqqk"]
 size = Vector3(144, 40, 94)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rot0"]
+size = Vector3(142, 40, 134)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bw_deck"]
+size = Vector3(2.4, 0.3, 12.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bw_ramp"]
+size = Vector3(2.4, 0.4, 4.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bw_ramp"]
+material = ExtResource("69_fnh06")
+size = Vector3(2.4, 0.18, 4.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obs_cliff_n"]
+size = Vector3(6, 10, 136)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obs_cliff_e"]
+size = Vector3(142, 10, 6)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_torin"]
+height = 2.4
+radius = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_candle_wax"]
+albedo_color = Color(0.76, 0.7, 0.56, 1)
+roughness = 0.62
+emission_enabled = true
+emission = Color(0.95, 0.64, 0.22, 1)
+emission_energy_multiplier = 0.25
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_la32a"]
 height = 3.0
 radius = 2.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3jp4l"]
 transparency = 1
-shading_mode = 0
-albedo_color = Color(0.28, 0.72, 1, 0.42)
+albedo_color = Color(0.28, 0.72, 1, 0.55)
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.28, 0.72, 1, 1)
+emission_energy_multiplier = 0.9
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_2yyua"]
+[sub_resource type="TorusMesh" id="TorusMesh_2yyua"]
 material = SubResource("StandardMaterial3D_3jp4l")
-top_radius = 2.38
-bottom_radius = 2.66
-height = 0.08
+inner_radius = 2.15
+outer_radius = 2.45
+rings = 24
+ring_segments = 12
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ouita"]
 height = 3.0
@@ -2972,14 +3029,18 @@ radius = 2.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ip4ji"]
 transparency = 1
-shading_mode = 0
-albedo_color = Color(1, 0.34, 0.14, 0.42)
+albedo_color = Color(1, 0.34, 0.14, 0.55)
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.34, 0.14, 1)
+emission_energy_multiplier = 0.9
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_ir23j"]
+[sub_resource type="TorusMesh" id="TorusMesh_ir23j"]
 material = SubResource("StandardMaterial3D_ip4ji")
-top_radius = 2.38
-bottom_radius = 2.66
-height = 0.08
+inner_radius = 2.15
+outer_radius = 2.45
+rings = 24
+ring_segments = 12
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_sorrk"]
 height = 2.4
@@ -3057,11 +3118,11 @@ transform = Transform3D(0.37460664, 0, 0.92718387, 0, 1, 0, -0.92718387, 0, 0.37
 collision_mask = 0
 
 [node name="DeckShape" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable" unique_id=1092738643]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 shape = SubResource("BoxShape3D_kpqo7")
 
 [node name="Ramp_N" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable" unique_id=2001866512]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.44, -9.2)
+transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.738, -10.34)
 shape = SubResource("BoxShape3D_bsgd6")
 
 [node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable" unique_id=1859739297]
@@ -3069,7 +3130,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0.7, 0)
 shape = SubResource("BoxShape3D_duqa3")
 
 [node name="Ramp_S" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable" unique_id=1650371691]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.44, 9.2)
+transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.738, 10.34)
 shape = SubResource("BoxShape3D_giu6m")
 
 [node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable" unique_id=978900261]
@@ -3081,11 +3142,11 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 
 collision_mask = 0
 
 [node name="DeckShape" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable" unique_id=1932679661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 shape = SubResource("BoxShape3D_mg3ha")
 
 [node name="Ramp_N" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable" unique_id=1851378561]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.44, -14.2)
+transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.738, -15.34)
 shape = SubResource("BoxShape3D_a8nlk")
 
 [node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable" unique_id=777264728]
@@ -3093,7 +3154,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 0.7, 0)
 shape = SubResource("BoxShape3D_86w7q")
 
 [node name="Ramp_S" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable" unique_id=1869026579]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.44, 14.2)
+transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.738, 15.34)
 shape = SubResource("BoxShape3D_fy4is")
 
 [node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable" unique_id=1520683760]
@@ -3105,11 +3166,11 @@ transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.913
 collision_mask = 0
 
 [node name="DeckShape" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable" unique_id=661350119]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 shape = SubResource("BoxShape3D_ein04")
 
 [node name="Ramp_N" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable" unique_id=387856779]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.44, -14.2)
+transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.738, -15.34)
 shape = SubResource("BoxShape3D_atuh1")
 
 [node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable" unique_id=415416244]
@@ -3117,7 +3178,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 0.7, 0)
 shape = SubResource("BoxShape3D_diole")
 
 [node name="Ramp_S" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable" unique_id=1965679322]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.44, 14.2)
+transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.738, 15.34)
 shape = SubResource("BoxShape3D_12xk5")
 
 [node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable" unique_id=1760485926]
@@ -3126,6 +3187,7 @@ shape = SubResource("BoxShape3D_amm64")
 
 [node name="HubTowerCol_0" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1647568100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 3, 22)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubTowerCol_0" unique_id=1597633180]
@@ -3133,6 +3195,7 @@ shape = SubResource("CylinderShape3D_7ddra")
 
 [node name="HubTowerCol_1" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1080765717]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 3, -24)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubTowerCol_1" unique_id=1649390831]
@@ -3140,6 +3203,7 @@ shape = SubResource("CylinderShape3D_ee7fl")
 
 [node name="HubTowerCol_2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1693213214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 3, -40)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubTowerCol_2" unique_id=457271539]
@@ -3147,6 +3211,7 @@ shape = SubResource("CylinderShape3D_w7wd2")
 
 [node name="HubTowerCol_3" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1956748925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 3, -24)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubTowerCol_3" unique_id=769057133]
@@ -3154,6 +3219,7 @@ shape = SubResource("CylinderShape3D_3ashc")
 
 [node name="HubTowerCol_4" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2128741021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 3, 20)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubTowerCol_4" unique_id=764018755]
@@ -3161,6 +3227,7 @@ shape = SubResource("CylinderShape3D_1vfnn")
 
 [node name="HubTowerCol_5" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1511622437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 3, 32)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubTowerCol_5" unique_id=1034317943]
@@ -3168,6 +3235,7 @@ shape = SubResource("CylinderShape3D_p6ekd")
 
 [node name="HubWallCol_0" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1127970639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 2.8, -11)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubWallCol_0" unique_id=1112001036]
@@ -3175,6 +3243,7 @@ shape = SubResource("BoxShape3D_g8i08")
 
 [node name="HubWallCol_1" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2106473978]
 transform = Transform3D(-0.44721353, 0, 0.89442724, 0, 1, 0, -0.89442724, 0, -0.44721353, 58, 2.8, -32)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubWallCol_1" unique_id=1737501692]
@@ -3182,6 +3251,7 @@ shape = SubResource("BoxShape3D_rmffo")
 
 [node name="HubWallCol_2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=596864404]
 transform = Transform3D(0.40081885, 0, 0.9161573, 0, 1, 0, -0.9161573, 0, 0.40081885, 85, 2.8, -35)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubWallCol_2" unique_id=1039294052]
@@ -3189,6 +3259,7 @@ shape = SubResource("BoxShape3D_8etg8")
 
 [node name="HubWallCol_3" type="StaticBody3D" parent="NavigationRegion3D" unique_id=761369930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 2.8, -2)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubWallCol_3" unique_id=1662292046]
@@ -3196,6 +3267,7 @@ shape = SubResource("BoxShape3D_juuiq")
 
 [node name="HubWallCol_4" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1739582951]
 transform = Transform3D(0.41036466, 0, -0.9119215, 0, 1, 0, 0.9119215, 0, 0.41036466, 95, 2.8, 26)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubWallCol_4" unique_id=1552742158]
@@ -3203,17 +3275,11 @@ shape = SubResource("BoxShape3D_a0uay")
 
 [node name="HubWallCol_5" type="StaticBody3D" parent="NavigationRegion3D" unique_id=764837488]
 transform = Transform3D(0.33633643, 0, 0.9417419, 0, 1, 0, -0.9417419, 0, 0.33633643, 52, 2.8, 25.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/HubWallCol_5" unique_id=748520889]
 shape = SubResource("BoxShape3D_3o252")
-
-[node name="CenterFountain" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1143325900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 2, -6)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CenterFountain" unique_id=2036800804]
-shape = SubResource("CylinderShape3D_fl01m")
 
 [node name="InnerKeepDais" type="StaticBody3D" parent="NavigationRegion3D" unique_id=779922610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1.2, -26)
@@ -3227,7 +3293,7 @@ material_override = ExtResource("22_ys4yx")
 mesh = SubResource("BoxMesh_c3us1")
 
 [node name="InnerKeepRamp" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1152923874]
-transform = Transform3D(1, 0, 0, 0, 0.99488074, -0.1010563, 0, 0.1010563, 0.99488074, 74, 1.02, -19.2)
+transform = Transform3D(1, 0, 0, 0, 0.99488074, -0.1010563, 0, 0.1010563, 0.99488074, 74, 0.99, -19.2)
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/InnerKeepRamp" unique_id=1678262773]
@@ -3239,6 +3305,7 @@ mesh = SubResource("BoxMesh_i6h6x")
 
 [node name="ChurchSpireBody" type="StaticBody3D" parent="NavigationRegion3D" unique_id=419758527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 2.8, -8)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/ChurchSpireBody" unique_id=1750593824]
@@ -3246,6 +3313,7 @@ shape = SubResource("BoxShape3D_xhbla")
 
 [node name="ForgeBuilding" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1457201048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.5, 2.5, 2)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/ForgeBuilding" unique_id=1668987671]
@@ -3253,6 +3321,7 @@ shape = SubResource("BoxShape3D_q7fot")
 
 [node name="AlchemyBuilding" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1946738627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.5, 2.5, 10)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/AlchemyBuilding" unique_id=1129349589]
@@ -3260,6 +3329,7 @@ shape = SubResource("BoxShape3D_b0y3d")
 
 [node name="AbbeyWallN" type="StaticBody3D" parent="NavigationRegion3D" unique_id=691949704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136, 2, 72)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/AbbeyWallN" unique_id=2110637135]
@@ -3267,6 +3337,7 @@ shape = SubResource("BoxShape3D_ctslk")
 
 [node name="AbbeyWallW" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1603187161]
 transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, -143, 2, 68.5)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/AbbeyWallW" unique_id=682456553]
@@ -3274,6 +3345,7 @@ shape = SubResource("BoxShape3D_0ig76")
 
 [node name="CryptNW_Lg" type="StaticBody3D" parent="NavigationRegion3D" unique_id=97920578]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 2.2, 48)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CryptNW_Lg" unique_id=1356161302]
@@ -3281,6 +3353,7 @@ shape = SubResource("BoxShape3D_iexjt")
 
 [node name="CryptNW_Sm" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1011714892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -179, 2.1, 49)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CryptNW_Sm" unique_id=1420690952]
@@ -3288,6 +3361,7 @@ shape = SubResource("BoxShape3D_pp5nb")
 
 [node name="RoadWatchtowerCol" type="StaticBody3D" parent="NavigationRegion3D" unique_id=998315948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 2.4, 12)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/RoadWatchtowerCol" unique_id=358890893]
@@ -3295,6 +3369,7 @@ shape = SubResource("CylinderShape3D_piumk")
 
 [node name="StandingStoneCol_0" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1706711784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.5, 2.7, 88)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StandingStoneCol_0" unique_id=960897738]
@@ -3302,6 +3377,7 @@ shape = SubResource("CylinderShape3D_2d3ls")
 
 [node name="StandingStoneCol_1" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2029957505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 2.7, 94.49519)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StandingStoneCol_1" unique_id=1530359279]
@@ -3309,6 +3385,7 @@ shape = SubResource("CylinderShape3D_3xjsj")
 
 [node name="StandingStoneCol_2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=319703121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.25, 2.7, 94.49519)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StandingStoneCol_2" unique_id=686839402]
@@ -3316,6 +3393,7 @@ shape = SubResource("CylinderShape3D_qtndl")
 
 [node name="StandingStoneCol_3" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1648686660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 2.7, 88)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StandingStoneCol_3" unique_id=559320630]
@@ -3323,6 +3401,7 @@ shape = SubResource("CylinderShape3D_e7fb2")
 
 [node name="StandingStoneCol_4" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1854743396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.25, 2.7, 81.50481)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StandingStoneCol_4" unique_id=2086473501]
@@ -3330,6 +3409,7 @@ shape = SubResource("CylinderShape3D_vmd4u")
 
 [node name="StandingStoneCol_5" type="StaticBody3D" parent="NavigationRegion3D" unique_id=67232917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 2.7, 81.50481)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StandingStoneCol_5" unique_id=2034685168]
@@ -3337,6 +3417,7 @@ shape = SubResource("CylinderShape3D_72ch3")
 
 [node name="CampHut1" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1495424581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 2.9, -54)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CampHut1" unique_id=1126097309]
@@ -3344,6 +3425,7 @@ shape = SubResource("BoxShape3D_fg1na")
 
 [node name="CampHut2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1303658716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 2.9, -47)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CampHut2" unique_id=1923554353]
@@ -3351,6 +3433,7 @@ shape = SubResource("BoxShape3D_3iapf")
 
 [node name="RidgeWatchCol" type="StaticBody3D" parent="NavigationRegion3D" unique_id=329548919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166, 5.8, -94)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/RidgeWatchCol" unique_id=1593872680]
@@ -3358,6 +3441,7 @@ shape = SubResource("CylinderShape3D_a3iht")
 
 [node name="CliffBaseCol_0" type="StaticBody3D" parent="NavigationRegion3D" unique_id=947789631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.924788, 146)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CliffBaseCol_0" unique_id=229069997]
@@ -3365,6 +3449,7 @@ shape = SubResource("CylinderShape3D_y4lq2")
 
 [node name="CliffBaseCol_1" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1269938308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 3.6050596, 146)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CliffBaseCol_1" unique_id=1571825790]
@@ -3372,6 +3457,7 @@ shape = SubResource("CylinderShape3D_1fkfq")
 
 [node name="CliffBaseCol_2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1737523508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148, 2.6, -61)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CliffBaseCol_2" unique_id=1254578240]
@@ -3379,6 +3465,7 @@ shape = SubResource("CylinderShape3D_cmexf")
 
 [node name="CliffBaseCol_3" type="StaticBody3D" parent="NavigationRegion3D" unique_id=881271949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156, 4.3849673, -86)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CliffBaseCol_3" unique_id=721655429]
@@ -3386,6 +3473,7 @@ shape = SubResource("CylinderShape3D_ou0sl")
 
 [node name="CliffBaseCol_4" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2037691598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198, 8.12382, -148)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CliffBaseCol_4" unique_id=425028617]
@@ -3393,6 +3481,7 @@ shape = SubResource("CylinderShape3D_g6n30")
 
 [node name="CliffBaseCol_5" type="StaticBody3D" parent="NavigationRegion3D" unique_id=18146790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 226, 8.316134, -138)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CliffBaseCol_5" unique_id=766960597]
@@ -3400,6 +3489,7 @@ shape = SubResource("CylinderShape3D_wjupe")
 
 [node name="CliffBaseCol_6" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1042585887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 2.938992, -68)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CliffBaseCol_6" unique_id=1659094878]
@@ -3407,6 +3497,7 @@ shape = SubResource("CylinderShape3D_5w6ui")
 
 [node name="CliffBaseCol_7" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1078695848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, 5.524282, -82)
+collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CliffBaseCol_7" unique_id=799808019]
@@ -3435,6 +3526,67 @@ transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.7660
 
 [node name="AshgravesStatue_Grove" type="Node3D" parent="NavigationRegion3D" unique_id=392068764 instance=ExtResource("27_23fx2")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -136, 0.4, 122)
+
+
+[node name="RotmireBoardwalk_Walkable" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1930000101]
+transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 167.5, -0.34, 111)
+collision_mask = 0
+
+[node name="DeckShape" type="CollisionShape3D" parent="NavigationRegion3D/RotmireBoardwalk_Walkable" unique_id=1930000102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+shape = SubResource("BoxShape3D_bw_deck")
+
+[node name="Ramp_N" type="CollisionShape3D" parent="NavigationRegion3D/RotmireBoardwalk_Walkable" unique_id=1930000103]
+transform = Transform3D(1, 0, 0, 0, 0.987857, 0.155365, 0, -0.155365, 0.987857, 0, -0.415, -8.17)
+shape = SubResource("BoxShape3D_bw_ramp")
+
+[node name="Ramp_S" type="CollisionShape3D" parent="NavigationRegion3D/RotmireBoardwalk_Walkable" unique_id=1930000104]
+transform = Transform3D(1, 0, 0, 0, 0.987857, -0.155365, 0, 0.155365, 0.987857, 0, -0.415, 8.17)
+shape = SubResource("BoxShape3D_bw_ramp")
+
+[node name="ObsidianPassCliff_N" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1930000105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 4, -113.5)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/ObsidianPassCliff_N" unique_id=1930000106]
+shape = SubResource("BoxShape3D_obs_cliff_n")
+
+[node name="ObsidianPassCliff_E" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1930000107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189.5, 4, -43)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/ObsidianPassCliff_E" unique_id=1930000108]
+shape = SubResource("BoxShape3D_obs_cliff_e")
+
+[node name="SouthRimObstacle" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=1930000109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+height = 25.0
+vertices = PackedVector3Array(-260, 0, 158, 260, 0, 158, 260, 0, 185, -260, 0, 185)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[node name="Obs_FordRiverbed" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=1930000110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, -2, 92)
+height = 2.0
+vertices = PackedVector3Array(-12, 0, -12, 12, 0, -12, 12, 0, 12, -12, 0, 12)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[node name="Obs_WestRiverbed" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=1930000111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -2, 22)
+height = 2.0
+vertices = PackedVector3Array(-14, 0, -12, 14, 0, -12, 14, 0, 12, -14, 0, 12)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[node name="Obs_SouthRiverbed" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=1930000112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, -2, 58)
+height = 2.0
+vertices = PackedVector3Array(-12, 0, -14, 12, 0, -14, 12, 0, 14, -12, 0, 14)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
 
 [node name="RiverWater" type="MeshInstance3D" parent="." unique_id=1880238416]
 material_override = SubResource("ShaderMaterial_wqs1f")
@@ -4147,8 +4299,14 @@ transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -72, 0.9
 [node name="WhisperingTowerBase" type="Node3D" parent="WorldArchitecture" unique_id=2031422472 instance=ExtResource("11_y4e0v")]
 transform = Transform3D(4.5, 0, 0, 0, 4.5, 0, 0, 0, 4.5, -145, 5, -115)
 
+[node name="tower-square-base" parent="WorldArchitecture/WhisperingTowerBase" index="0"]
+material_override = ExtResource("53_unu3o")
+
 [node name="WhisperingTowerMid" type="Node3D" parent="WorldArchitecture" unique_id=1149850090 instance=ExtResource("12_m74sr")]
 transform = Transform3D(4.5, 0, 0, 0, 4.5, 0, 0, 0, 4.5, -145, 9.5, -115)
+
+[node name="tower-square-mid" parent="WorldArchitecture/WhisperingTowerMid" index="0"]
+material_override = ExtResource("53_unu3o")
 
 [node name="RotmireRuin1" parent="WorldArchitecture" unique_id=317044370 instance=ExtResource("25_nv6j0")]
 transform = Transform3D(3.5, 0, 0, 0, 4, 0, 0, 0, 3.5, 168, -0.672667, 112)
@@ -4271,6 +4429,9 @@ mesh = SubResource("ArrayMesh_8etg8")
 
 [node name="GladeDebris" type="Node3D" parent="WorldArchitecture" unique_id=1811579006 instance=ExtResource("27_r4qkk")]
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -83, 0.5, -9)
+
+[node name="debris" parent="WorldArchitecture/GladeDebris" index="0"]
+material_override = ExtResource("53_unu3o")
 
 [node name="GladeBrazier" type="Node3D" parent="WorldArchitecture" unique_id=1811579007 instance=ExtResource("17_rholf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0.5, -12)
@@ -5112,6 +5273,14 @@ mesh = SubResource("ArrayMesh_clyb0")
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 167.5, -0.34, 111)
 mesh = SubResource("BoxMesh_a8nlk")
 
+[node name="RotmireBoardwalk_RampN" type="MeshInstance3D" parent="WorldArchitecture/RotmireDressing/RotmireBoardwalk" unique_id=1930000113]
+transform = Transform3D(1, 0, 0, 0, 0.987857, 0.155365, 0, -0.155365, 0.987857, 0, -0.306, -8.17)
+mesh = SubResource("BoxMesh_bw_ramp")
+
+[node name="RotmireBoardwalk_RampS" type="MeshInstance3D" parent="WorldArchitecture/RotmireDressing/RotmireBoardwalk" unique_id=1930000114]
+transform = Transform3D(1, 0, 0, 0, 0.987857, -0.155365, 0, 0.155365, 0.987857, 0, -0.306, 8.17)
+mesh = SubResource("BoxMesh_bw_ramp")
+
 [node name="ObsidianRidgeDressing" type="Node3D" parent="WorldArchitecture" unique_id=1060726529]
 
 [node name="ObsidianSpire_0" parent="WorldArchitecture/ObsidianRidgeDressing" unique_id=1765610954 instance=ExtResource("38_bwsrt")]
@@ -5234,8 +5403,14 @@ transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 128, 1.4
 [node name="RidgeBanner_L" type="Node3D" parent="WorldArchitecture/ObsidianRidgeDressing" unique_id=1269874658 instance=ExtResource("96_86w7q")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 205, 6.6, -138.2)
 
+[node name="banner_red" parent="WorldArchitecture/ObsidianRidgeDressing/RidgeBanner_L" index="0"]
+material_override = ExtResource("155_banner_crim")
+
 [node name="RidgeBanner_R" type="Node3D" parent="WorldArchitecture/ObsidianRidgeDressing" unique_id=931253961 instance=ExtResource("96_86w7q")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 215, 6.6, -138.2)
+
+[node name="banner_red" parent="WorldArchitecture/ObsidianRidgeDressing/RidgeBanner_R" index="0"]
+material_override = ExtResource("155_banner_crim")
 
 [node name="NecroTower_L_B" parent="WorldArchitecture/ObsidianRidgeDressing" unique_id=832398261 instance=ExtResource("11_y4e0v")]
 transform = Transform3D(3.4, 0, 0, 0, 3.6, 0, 0, 0, 3.4, 204.5, 6.2, -140)
@@ -5265,6 +5440,732 @@ transform = Transform3D(3.4, 0, 0, 0, 3.4, 0, 0, 0, 3.4, 215.5, 9.8, -140)
 material_override = ExtResource("69_mg3ha")
 mesh = SubResource("ArrayMesh_amm64")
 
+
+[node name="M3EnrichmentDressing" type="Node3D" parent="WorldArchitecture" unique_id=1930000115]
+
+[node name="Lantern_R2_1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000116 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -174.0, 0.286, 124.8)
+
+[node name="Lantern_R2_2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000117 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -152.0, 0.323, 128.8)
+
+[node name="Lantern_R2_3" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000118 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.00080, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00080, -126.8, 0.376, 114.0)
+
+[node name="Lantern_R0_1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000119 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -10.5, 0.56, 18.8)
+
+[node name="Lantern_R0_2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000120 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 29.5, 0.56, 18.8)
+
+[node name="Lantern_R0_3" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000121 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.82534, 0, 0.56464, 0, 1.00000, 0, -0.56464, 0, 0.82534, 33.0, 0.948, 11.8)
+
+[node name="Lantern_R3_1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000122 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.00080, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00080, 61.8, 0.826, 36.0)
+
+[node name="Lantern_R3_2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000123 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.45360, 0, 0.89121, 0, 1.00000, 0, -0.89121, 0, 0.45360, 41.8, 0.68, 74.0)
+
+[node name="Lantern_R3_3" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000124 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.69671, 0, 0.71736, 0, 1.00000, 0, -0.71736, 0, 0.69671, 13.8, 1.6, 99.5)
+
+[node name="Lantern_R3_4" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000125 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.36236, 0, 0.93204, 0, 1.00000, 0, -0.93204, 0, 0.36236, 15.0, 2.097, 121.8)
+
+[node name="Lantern_R4_1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000126 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.76484, 0, -0.64422, 0, 1.00000, 0, 0.64422, 0, 0.76484, 109.5, 1.12, -42.5)
+
+[node name="Lantern_R4_2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000127 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.76484, 0, -0.64422, 0, 1.00000, 0, 0.64422, 0, 0.76484, 137.5, 2.296, -68.5)
+
+[node name="Lantern_R4_3" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000128 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.76484, 0, -0.64422, 0, 1.00000, 0, 0.64422, 0, 0.76484, 159.5, 3.708, -86.5)
+
+[node name="Lantern_R4_4" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000129 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.76484, 0, -0.64422, 0, 1.00000, 0, 0.64422, 0, 0.76484, 179.5, 4.964, -104.5)
+
+[node name="Clutter_R2_Fence1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000130 instance=ExtResource("65_kwk23")]
+transform = Transform3D(1.14086, 0, 0.62325, 0, 1.30000, 0, -0.62325, 0, 1.14086, -184.0, 0.296, 127.0)
+
+[node name="Clutter_R2_Fence2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000131 instance=ExtResource("66_e54rg")]
+transform = Transform3D(1.29351, 0, 0.12978, 0, 1.30000, 0, -0.12978, 0, 1.29351, -160.0, 0.28, 134.5)
+
+[node name="Clutter_R2_Rock1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000132 instance=ExtResource("101_diole")]
+transform = Transform3D(0.54432, 0, 1.06945, 0, 1.20000, 0, -1.06945, 0, 0.54432, -142.0, 0.4, 126.0)
+
+[node name="Clutter_R2_Branch1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000133 instance=ExtResource("76_23fx2")]
+transform = Transform3D(1.38159, 0, 0.58413, 0, 1.50000, 0, -0.58413, 0, 1.38159, -135.0, 0.392, 118.0)
+
+[node name="Clutter_R0_Wall1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000134 instance=ExtResource("60_niago")]
+transform = Transform3D(0.99500, 0, 0.09983, 0, 1.00000, 0, -0.09983, 0, 0.99500, -28.0, 0.56, 26.5)
+
+[node name="Clutter_R0_Fence1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000135 instance=ExtResource("66_e54rg")]
+transform = Transform3D(0.90572, 0, 0.93256, 0, 1.30000, 0, -0.93256, 0, 0.90572, -54.0, 0.496, 34.0)
+
+[node name="Clutter_R0_Rock1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000136 instance=ExtResource("101_diole")]
+transform = Transform3D(0.96534, 0, 0.52737, 0, 1.10000, 0, -0.52737, 0, 0.96534, 33.5, 0.666, 25.5)
+
+[node name="Clutter_R0_Branch1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000137 instance=ExtResource("76_23fx2")]
+transform = Transform3D(0.57977, 0, 1.49126, 0, 1.60000, 0, -1.49126, 0, 0.57977, -18.0, 0.498, 17.0)
+
+[node name="Clutter_R3_Fence1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000138 instance=ExtResource("65_kwk23")]
+transform = Transform3D(0.09196, 0, 1.29674, 0, 1.30000, 0, -1.29674, 0, 0.09196, 72.5, 1.0, 18.0)
+
+[node name="Clutter_R3_Wall1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000139 instance=ExtResource("60_niago")]
+transform = Transform3D(0.16997, 0, 0.98545, 0, 1.00000, 0, -0.98545, 0, 0.16997, 57.5, 0.737, 36.0)
+
+[node name="Clutter_R3_Rock1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000140 instance=ExtResource("101_diole")]
+transform = Transform3D(0.91781, 0, 0.77306, 0, 1.20000, 0, -0.77306, 0, 0.91781, 32.0, 1.2, 82.0)
+
+[node name="Clutter_R3_Branch1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000141 instance=ExtResource("76_23fx2")]
+transform = Transform3D(-0.62422, 0, 1.36395, 0, 1.50000, 0, -1.36395, 0, -0.62422, 22.0, 1.471, 108.0)
+
+[node name="Clutter_R4_Rock1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000142 instance=ExtResource("105_ee7fl")]
+transform = Transform3D(1.19738, 0, 0.50624, 0, 1.30000, 0, -0.50624, 0, 1.19738, 94.0, 1.0, -20.0)
+
+[node name="Clutter_R4_Wall1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000143 instance=ExtResource("60_niago")]
+transform = Transform3D(0.76484, 0, -0.64422, 0, 1.00000, 0, 0.64422, 0, 0.76484, 134.0, 1.627, -64.0)
+
+[node name="Clutter_R4_Rock2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000144 instance=ExtResource("105_ee7fl")]
+transform = Transform3D(0.50730, 0, 1.30485, 0, 1.40000, 0, -1.30485, 0, 0.50730, 168.0, 3.987, -82.0)
+
+[node name="Clutter_R4_Branch1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000145 instance=ExtResource("76_23fx2")]
+transform = Transform3D(1.04506, 0, 1.07603, 0, 1.50000, 0, -1.07603, 0, 1.04506, 185.0, 5.5, -110.0)
+
+[node name="PassCliffVis_N_0" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000146 instance=ExtResource("41_a07q8")]
+transform = Transform3D(2.50000, 0, 0.00000, 0, 3.20000, 0, -0.00000, 0, 2.50000, 115.1, 1.0819999999999999, -49.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_0" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_1" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000147 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(1.68265, 0, 1.41728, 0, 4.00000, 0, -1.41728, 0, 1.68265, 116.0, 1.02, -59.0)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_1" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_2" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000148 instance=ExtResource("41_a07q8")]
+transform = Transform3D(0.42492, 0, 2.46362, 0, 3.20000, 0, -2.46362, 0, 0.42492, 116.9, 0.536, -69.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_2" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_3" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000149 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(-1.11066, 0, 1.89906, 0, 4.00000, 0, -1.89906, 0, -1.11066, 115.1, 0.468, -79.0)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_3" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_4" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000150 instance=ExtResource("41_a07q8")]
+transform = Transform3D(-2.35556, 0, 0.83747, 0, 3.20000, 0, -0.83747, 0, -2.35556, 116.0, 0.40399999999999997, -89.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_4" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_5" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000151 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(-2.06020, 0, -0.77172, 0, 4.00000, 0, 0.77172, 0, -2.06020, 116.9, 0.322, -99.0)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_5" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_6" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000152 instance=ExtResource("41_a07q8")]
+transform = Transform3D(-1.22565, 0, -2.17894, 0, 3.20000, 0, 2.17894, 0, -1.22565, 115.1, 0.056999999999999995, -109.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_6" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_7" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000153 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(0.41033, 0, -2.16140, 0, 4.00000, 0, 2.16140, 0, 0.41033, 116.0, -0.04099999999999998, -119.0)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_7" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_8" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000154 instance=ExtResource("41_a07q8")]
+transform = Transform3D(1.93891, 0, -1.57817, 0, 3.20000, 0, 1.57817, 0, 1.93891, 116.9, -0.094, -129.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_8" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_9" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000155 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(2.19969, 0, 0.03699, 0, 4.00000, 0, -0.03699, 0, 2.19969, 115.1, -0.264, -139.0)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_9" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_10" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000156 instance=ExtResource("41_a07q8")]
+transform = Transform3D(1.88476, 0, 1.64247, 0, 3.20000, 0, -1.64247, 0, 1.88476, 116.0, -0.174, -149.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_10" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_11" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000157 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(0.33742, 0, 2.17397, 0, 4.00000, 0, -2.17397, 0, 0.33742, 116.9, -0.006000000000000005, -159.0)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_11" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_N_12" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000158 instance=ExtResource("41_a07q8")]
+transform = Transform3D(-1.29822, 0, 2.13650, 0, 3.20000, 0, -2.13650, 0, -1.29822, 115.1, 3.841, -169.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_12" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_0" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000159 instance=ExtResource("41_a07q8")]
+transform = Transform3D(2.50000, 0, 0.00000, 0, 3.20000, 0, -0.00000, 0, 2.50000, 122.0, 1.0999999999999999, -43.9)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_0" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_1" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000160 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(1.36754, 0, 1.72332, 0, 4.00000, 0, -1.72332, 0, 1.36754, 132.0, 1.063, -43.0)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_1" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_2" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000161 instance=ExtResource("41_a07q8")]
+transform = Transform3D(-0.56801, 0, 2.43462, 0, 3.20000, 0, -2.43462, 0, -0.56801, 142.0, 0.030000000000000027, -42.1)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_2" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_3" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000162 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(-1.98896, 0, 0.94024, 0, 4.00000, 0, -0.94024, 0, -1.98896, 152.0, 0.0030000000000000027, -43.9)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_3" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_4" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000163 instance=ExtResource("41_a07q8")]
+transform = Transform3D(-2.24190, 0, -1.10630, 0, 3.20000, 0, 1.10630, 0, -2.24190, 162.0, 0.04799999999999999, -43.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_4" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_5" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000164 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(-0.46375, 0, -2.15057, 0, 4.00000, 0, 2.15057, 0, -0.46375, 172.0, 0.15500000000000003, -42.1)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_5" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_6" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000165 instance=ExtResource("41_a07q8")]
+transform = Transform3D(1.58673, 0, -1.93191, 0, 3.20000, 0, 1.93191, 0, 1.58673, 182.0, 0.38500000000000006, -43.9)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_6" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_7" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000166 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(2.19969, 0, 0.03699, 0, 4.00000, 0, -0.03699, 0, 2.19969, 192.0, 0.536, -43.0)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_7" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_8" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000167 instance=ExtResource("41_a07q8")]
+transform = Transform3D(1.52088, 0, 1.98417, 0, 3.20000, 0, -1.98417, 0, 1.52088, 202.0, 0.645, -42.1)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_8" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_9" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000168 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(-0.53580, 0, 2.13376, 0, 4.00000, 0, -2.13376, 0, -0.53580, 212.0, 0.8519999999999999, -43.9)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_9" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_10" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000169 instance=ExtResource("41_a07q8")]
+transform = Transform3D(-2.27783, 0, 1.03030, 0, 3.20000, 0, -1.03030, 0, -2.27783, 222.0, 0.8240000000000001, -43.0)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_10" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_11" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000170 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(-1.95622, 0, -1.00658, 0, 4.00000, 0, 1.00658, 0, -1.95622, 232.0, 0.71, -42.1)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_11" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="PassCliffVis_E_12" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000171 instance=ExtResource("41_a07q8")]
+transform = Transform3D(-0.48582, 0, -2.45234, 0, 3.20000, 0, 2.45234, 0, -0.48582, 242.0, 0.766, -43.9)
+
+[node name="cliff_large_rock" parent="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_12" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="Ash1_Cart1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000172 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1.00000, 0, -0.38942, 0, 0.92106, -165.5, 0.293, 131.0)
+
+[node name="Ash1_Cart2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000173 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.69671, 0, -0.71736, 0, 1.00000, 0, 0.71736, 0, 0.69671, -161.0, 0.3, 130.5)
+
+[node name="Ash1_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000174 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.98007, 0, 0.19867, 0, 1.00000, 0, -0.19867, 0, 0.98007, -163.5, 0.295, 129.0)
+
+[node name="Ash1_FirePit" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000175 instance=ExtResource("73_onfbh")]
+transform = Transform3D(1.30000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.30000, -164.0, 0.291, 133.2)
+
+[node name="Ash1_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000176 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.14640, 0, 0.35462, 0, 1.20000, 0, -0.35462, 0, 1.14640, -166.5, 0.282, 133.5)
+
+[node name="Ash1_Crate2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000177 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(0.68377, 0, 0.86166, 0, 1.10000, 0, -0.86166, 0, 0.68377, -165.2, 0.252, 134.5)
+
+[node name="Ash1_Crate3" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000178 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.05922, 0, -0.44783, 0, 1.15000, 0, 0.44783, 0, 1.05922, -160.2, 0.301, 132.5)
+
+[node name="Ash1_Barrel1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000179 instance=ExtResource("71_ccfo6")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, -162.5, 0.297, 130.2)
+
+[node name="Ash1_Barrel2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000180 instance=ExtResource("71_ccfo6")]
+transform = Transform3D(1.00922, 0, 0.55134, 0, 1.15000, 0, -0.55134, 0, 1.00922, -161.5, 0.299, 131.0)
+
+[node name="Ash1_Fence1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000181 instance=ExtResource("66_e54rg")]
+transform = Transform3D(1.24194, 0, 0.38418, 0, 1.30000, 0, -0.38418, 0, 1.24194, -167.5, 0.29, 130.5)
+
+[node name="Ash1_Fence2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000182 instance=ExtResource("66_e54rg")]
+transform = Transform3D(1.19738, 0, -0.50624, 0, 1.30000, 0, 0.50624, 0, 1.19738, -159.5, 0.281, 134.5)
+
+[node name="Ash2_Crypt" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000183 instance=ExtResource("26_0ecye")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -222.0, -0.163, 136.5)
+
+[node name="Ash2_Statue" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000184 instance=ExtResource("27_23fx2")]
+transform = Transform3D(0.95534, 0, 0.29552, 0, 1.00000, 0, -0.29552, 0, 0.95534, -226.0, -0.103, 140.0)
+
+[node name="Ash2_Wall1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000185 instance=ExtResource("60_niago")]
+transform = Transform3D(1.01317, 0, 0.42836, 0, 1.10000, 0, -0.42836, 0, 1.01317, -225.5, -0.119, 145.5)
+
+[node name="Ash2_Wall2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000186 instance=ExtResource("60_niago")]
+transform = Transform3D(1.01317, 0, -0.42836, 0, 1.10000, 0, 0.42836, 0, 1.01317, -218.0, -0.263, 145.5)
+
+[node name="Ash2_Brazier" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000187 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -222.0, -0.175, 140.5)
+
+[node name="Ash2_Grave1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000188 instance=ExtResource("69_4d1qd")]
+transform = Transform3D(1.27409, 0, 0.25827, 0, 1.30000, 0, -0.25827, 0, 1.27409, -224.0, -0.145, 143.0)
+
+[node name="Ash2_Grave2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000189 instance=ExtResource("69_4d1qd")]
+transform = Transform3D(1.29351, 0, -0.12978, 0, 1.30000, 0, 0.12978, 0, 1.29351, -219.5, -0.227, 142.5)
+
+[node name="Ash2_Coffin1" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000190 instance=ExtResource("98_kee46")]
+transform = Transform3D(0.76484, 0, 0.64422, 0, 1.00000, 0, -0.64422, 0, 0.76484, -223.5, -0.149, 140.5)
+
+[node name="coffin" parent="WorldArchitecture/M3EnrichmentDressing/Ash2_Coffin1" index="0"]
+material_override = ExtResource("58_o35wc")
+
+[node name="coffin_lid" parent="WorldArchitecture/M3EnrichmentDressing/Ash2_Coffin1/coffin" index="0"]
+material_override = ExtResource("58_o35wc")
+
+[node name="Ash2_Coffin2" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000191 instance=ExtResource("98_kee46")]
+transform = Transform3D(0.87758, 0, -0.47943, 0, 1.00000, 0, 0.47943, 0, 0.87758, -220.0, -0.208, 139.5)
+
+[node name="coffin" parent="WorldArchitecture/M3EnrichmentDressing/Ash2_Coffin2" index="0"]
+material_override = ExtResource("58_o35wc")
+
+[node name="coffin_lid" parent="WorldArchitecture/M3EnrichmentDressing/Ash2_Coffin2/coffin" index="0"]
+material_override = ExtResource("58_o35wc")
+
+[node name="Ash3_Arch" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000192 instance=ExtResource("97_fy4is")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -222.0, 0.132, 60.5)
+
+[node name="Ash3_Altar" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000193 instance=ExtResource("26_r064r")]
+transform = Transform3D(1.35000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.35000, -222.0, 0.083, 64.0)
+
+[node name="altar-stone" parent="WorldArchitecture/M3EnrichmentDressing/Ash3_Altar" index="0"]
+material_override = ExtResource("53_unu3o")
+
+[node name="Ash3_Candles" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000194 instance=ExtResource("156_candles")]
+transform = Transform3D(1.37209, 0, 0.27814, 0, 1.40000, 0, -0.27814, 0, 1.37209, -222.0, 0.069, 65.2)
+
+[node name="candle-multiple" parent="WorldArchitecture/M3EnrichmentDressing/Ash3_Candles" index="0"]
+material_override = SubResource("Mat_candle_wax")
+
+[node name="Ash3_Wall" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000195 instance=ExtResource("60_niago")]
+transform = Transform3D(0.68377, 0, 0.86166, 0, 1.10000, 0, -0.86166, 0, 0.68377, -225.5, 0.078, 62.0)
+
+[node name="Ash3_Rock1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000196 instance=ExtResource("101_diole")]
+transform = Transform3D(1.10527, 0, 0.46730, 0, 1.20000, 0, -0.46730, 0, 1.10527, -218.5, 0.138, 63.0)
+
+[node name="Ash3_Rock2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000197 instance=ExtResource("101_diole")]
+transform = Transform3D(0.39859, 0, 1.02524, 0, 1.10000, 0, -1.02524, 0, 0.39859, -224.5, 0.025, 66.5)
+
+[node name="Ash3_Rock3" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000198 instance=ExtResource("101_diole")]
+transform = Transform3D(0.87758, 0, -0.47943, 0, 1.00000, 0, 0.47943, 0, 0.87758, -219.0, 0.093, 66.5)
+
+[node name="Ash4_Wall1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000199 instance=ExtResource("60_niago")]
+transform = Transform3D(1.05087, 0, 0.32507, 0, 1.10000, 0, -0.32507, 0, 1.05087, -233.0, -0.108, 113.0)
+
+[node name="Ash4_Wall2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000200 instance=ExtResource("60_niago")]
+transform = Transform3D(1.01317, 0, -0.42836, 0, 1.10000, 0, 0.42836, 0, 1.01317, -227.0, -0.086, 118.5)
+
+[node name="Ash4_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000201 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.69671, 0, 0.71736, 0, 1.00000, 0, -0.71736, 0, 0.69671, -232.0, -0.081, 117.5)
+
+[node name="Ash4_Col1" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000202 instance=ExtResource("157_sw_col")]
+transform = Transform3D(1.40000, 0, 0.00000, 0, 1.40000, 0, -0.00000, 0, 1.40000, -228.0, -0.098, 113.0)
+
+[node name="stone-wall-column" parent="WorldArchitecture/M3EnrichmentDressing/Ash4_Col1" index="0"]
+material_override = ExtResource("53_unu3o")
+
+[node name="Ash4_Col2" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000203 instance=ExtResource("157_sw_col")]
+transform = Transform3D(1.22862, 0, 0.67120, 0, 1.40000, 0, -0.67120, 0, 1.22862, -232.5, -0.092, 115.5)
+
+[node name="stone-wall-column" parent="WorldArchitecture/M3EnrichmentDressing/Ash4_Col2" index="0"]
+material_override = ExtResource("53_unu3o")
+
+[node name="Ash4_Brazier" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000204 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -230.0, -0.093, 115.0)
+
+[node name="DW1_WallN" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000205 instance=ExtResource("60_niago")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, -12.0, 0.545, 17.0)
+
+[node name="DW1_WallS" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000206 instance=ExtResource("60_niago")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, -12.0, 0.565, 27.0)
+
+[node name="DW1_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000207 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1.00000, 0, -0.38942, 0, 0.92106, -14.5, 0.573, 25.5)
+
+[node name="DW1_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000208 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -14.5, 0.565, 18.5)
+
+[node name="DW1_Brazier" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000209 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -10.0, 0.56, 18.2)
+
+[node name="DW1_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000210 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.17608, 0, 0.23840, 0, 1.20000, 0, -0.23840, 0, 1.17608, -15.5, 0.541, 17.5)
+
+[node name="DW1_Crate2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000211 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(0.76638, 0, 0.78909, 0, 1.10000, 0, -0.78909, 0, 0.76638, -16.5, 0.558, 18.2)
+
+[node name="DW2_Altar" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000212 instance=ExtResource("26_r064r")]
+transform = Transform3D(1.40000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.40000, -62.0, 0.718, -54.0)
+
+[node name="altar-stone" parent="WorldArchitecture/M3EnrichmentDressing/DW2_Altar" index="0"]
+material_override = ExtResource("53_unu3o")
+
+[node name="DW2_Skull1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000213 instance=ExtResource("158_skull_candle")]
+transform = Transform3D(1.28949, 0, 0.54519, 0, 1.40000, 0, -0.54519, 0, 1.28949, -60.5, 0.72, -54.0)
+
+[node name="DW2_Skull2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000214 instance=ExtResource("158_skull_candle")]
+transform = Transform3D(1.28949, 0, -0.54519, 0, 1.40000, 0, 0.54519, 0, 1.28949, -63.5, 0.714, -54.0)
+
+[node name="DW2_FirePit" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000215 instance=ExtResource("73_onfbh")]
+transform = Transform3D(1.30000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.30000, -62.0, 0.657, -51.5)
+
+[node name="DW2_Brazier1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000216 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -64.5, 0.76, -56.0)
+
+[node name="DW2_Brazier2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000217 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -59.5, 0.767, -56.0)
+
+[node name="DW2_Statue" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000218 instance=ExtResource("27_23fx2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -62.0, 0.837, -59.0)
+
+[node name="DW2_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000219 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.14640, 0, 0.35462, 0, 1.20000, 0, -0.35462, 0, 1.14640, -65.5, 0.682, -53.0)
+
+[node name="DW2_Barrel1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000220 instance=ExtResource("71_ccfo6")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, -58.5, 0.684, -52.5)
+
+[node name="DW3_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000221 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1.00000, 0, -0.38942, 0, 0.92106, -68.0, 2.185, -92.0)
+
+[node name="DW3_WallS" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000222 instance=ExtResource("60_niago")]
+transform = Transform3D(0.90787, 0, 0.62111, 0, 1.10000, 0, -0.62111, 0, 0.90787, -71.0, 2.393, -90.0)
+
+[node name="DW3_Brazier1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000223 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -135.5, 4.833, -108.0)
+
+[node name="DW3_Brazier2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000224 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -140.5, 5.0, -108.0)
+
+[node name="DW3_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000225 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.87758, 0, -0.47943, 0, 1.00000, 0, 0.47943, 0, 0.87758, -134.5, 4.922, -111.5)
+
+[node name="DW3_Wall1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000226 instance=ExtResource("60_niago")]
+transform = Transform3D(1.01317, 0, 0.42836, 0, 1.10000, 0, -0.42836, 0, 1.01317, -142.0, 4.953, -105.0)
+
+[node name="DW3_Wall2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000227 instance=ExtResource("60_niago")]
+transform = Transform3D(1.01317, 0, -0.42836, 0, 1.10000, 0, 0.42836, 0, 1.01317, -134.0, 4.415, -105.0)
+
+[node name="DW3_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000228 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.14640, 0, 0.35462, 0, 1.20000, 0, -0.35462, 0, 1.14640, -139.0, 5.0, -112.0)
+
+[node name="DW3_Barrel1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000229 instance=ExtResource("71_ccfo6")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, -137.8, 5.0, -112.5)
+
+[node name="DW4_Stump1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000230 instance=ExtResource("159_stump")]
+transform = Transform3D(1.37209, 0, 0.27814, 0, 1.40000, 0, -0.27814, 0, 1.37209, -120.0, 0.425, 20.0)
+
+[node name="DW4_Stump2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000231 instance=ExtResource("159_stump")]
+transform = Transform3D(0.58967, 0, 1.15857, 0, 1.30000, 0, -1.15857, 0, 0.58967, -115.5, 0.332, 19.5)
+
+[node name="DW4_Stump3" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000232 instance=ExtResource("159_stump")]
+transform = Transform3D(-0.62422, 0, 1.36395, 0, 1.50000, 0, -1.36395, 0, -0.62422, -121.0, 0.452, 24.5)
+
+[node name="DW4_Log1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000233 instance=ExtResource("160_log")]
+transform = Transform3D(1.19738, 0, 0.50624, 0, 1.30000, 0, -0.50624, 0, 1.19738, -116.0, 0.34, 24.5)
+
+[node name="DW4_Log2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000234 instance=ExtResource("160_log")]
+transform = Transform3D(-0.16750, 0, 1.28916, 0, 1.30000, 0, -1.28916, 0, -0.16750, -119.5, 0.419, 22.5)
+
+[node name="DW4_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000235 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.92106, 0, -0.38942, 0, 1.00000, 0, 0.38942, 0, 0.92106, -118.0, 0.385, 20.0)
+
+[node name="DW4_FirePit" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000236 instance=ExtResource("73_onfbh")]
+transform = Transform3D(1.30000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.30000, -118.0, 0.387, 22.5)
+
+[node name="DW4_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000237 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -115.0, 0.32, 21.5)
+
+[node name="DW4_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000238 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.00922, 0, 0.55134, 0, 1.15000, 0, -0.55134, 0, 1.00922, -119.8, 0.423, 21.2)
+
+[node name="Oak1_Stall" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000239 instance=ExtResource("45_duqa3")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1.00000, 0, -0.38942, 0, 0.92106, 61.5, 1.0, 16.0)
+
+[node name="Oak1_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000240 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.12708, 0, 0.22847, 0, 1.15000, 0, -0.22847, 0, 1.12708, 60.5, 1.0, 13.8)
+
+[node name="Oak1_Crate2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000241 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(0.84133, 0, 0.70864, 0, 1.10000, 0, -0.70864, 0, 0.84133, 61.8, 1.0, 13.5)
+
+[node name="Oak1_Barrel1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000242 instance=ExtResource("71_ccfo6")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, 63.0, 1.0, 13.8)
+
+[node name="Oak1_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000243 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 66.0, 1.0, 15.0)
+
+[node name="OakW_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000244 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.87758, 0, 0.47943, 0, 1.00000, 0, -0.47943, 0, 0.87758, 44.0, 1.056, -34.0)
+
+[node name="OakW_Wall" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000245 instance=ExtResource("60_niago")]
+transform = Transform3D(1.05087, 0, 0.32507, 0, 1.10000, 0, -0.32507, 0, 1.05087, 41.0, 0.964, -36.5)
+
+[node name="OakW_Oak1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000246 instance=ExtResource("161_oak_dark")]
+transform = Transform3D(2.54817, 0, 0.51654, 0, 2.60000, 0, -0.51654, 0, 2.54817, 38.0, 0.995, -33.0)
+
+[node name="OakW_Oak2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000247 instance=ExtResource("161_oak_dark")]
+transform = Transform3D(0.47591, 0, 2.75926, 0, 2.80000, 0, -2.75926, 0, 0.47591, 46.5, 1.001, -39.0)
+
+[node name="Foo1_Wall" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000248 instance=ExtResource("60_niago")]
+transform = Transform3D(1.01317, 0, 0.42836, 0, 1.10000, 0, -0.42836, 0, 1.01317, 61.0, 0.68, 41.0)
+
+[node name="Foo1_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000249 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.95534, 0, -0.29552, 0, 1.00000, 0, 0.29552, 0, 0.95534, 62.5, 0.68, 44.0)
+
+[node name="Foo1_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000250 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.12708, 0, 0.22847, 0, 1.15000, 0, -0.22847, 0, 1.12708, 60.5, 0.68, 43.2)
+
+[node name="Foo1_Barrel1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000251 instance=ExtResource("71_ccfo6")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, 61.5, 0.68, 42.2)
+
+[node name="Foo2_Arch" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000252 instance=ExtResource("97_fy4is")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1.00000, 0, -0.38942, 0, 0.92106, 8.0, 1.6, 103.5)
+
+[node name="Foo2_Altar" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000253 instance=ExtResource("26_r064r")]
+transform = Transform3D(1.18474, 0, 0.64722, 0, 1.25000, 0, -0.64722, 0, 1.18474, 7.5, 1.6, 106.5)
+
+[node name="altar-stone" parent="WorldArchitecture/M3EnrichmentDressing/Foo2_Altar" index="0"]
+material_override = ExtResource("53_unu3o")
+
+[node name="Foo2_Brazier" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000254 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 9.5, 1.6, 104.5)
+
+[node name="Foo2_Rock1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000255 instance=ExtResource("101_diole")]
+transform = Transform3D(1.17608, 0, 0.23840, 0, 1.20000, 0, -0.23840, 0, 1.17608, 6.0, 1.6, 108.5)
+
+[node name="Foo2_Rock2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000256 instance=ExtResource("101_diole")]
+transform = Transform3D(0.49896, 0, 0.98033, 0, 1.10000, 0, -0.98033, 0, 0.49896, 12.5, 1.6, 108.5)
+
+[node name="Foo3_Crypt" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000257 instance=ExtResource("26_0ecye")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -8.0, 1.401, 113.0)
+
+[node name="Foo3_Statue" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000258 instance=ExtResource("27_23fx2")]
+transform = Transform3D(0.95534, 0, 0.29552, 0, 1.00000, 0, -0.29552, 0, 0.95534, -11.5, 1.571, 115.5)
+
+[node name="Foo3_Fence1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000259 instance=ExtResource("65_kwk23")]
+transform = Transform3D(1.27409, 0, 0.25827, 0, 1.30000, 0, -0.25827, 0, 1.27409, -12.0, 1.777, 120.5)
+
+[node name="Foo3_Fence2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000260 instance=ExtResource("65_kwk23")]
+transform = Transform3D(1.27409, 0, -0.25827, 0, 1.30000, 0, 0.25827, 0, 1.27409, -4.0, 1.66, 120.5)
+
+[node name="Foo3_Grave1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000261 instance=ExtResource("68_cahw7")]
+transform = Transform3D(1.34326, 0, 0.13478, 0, 1.35000, 0, -0.13478, 0, 1.34326, -10.0, 1.662, 118.5)
+
+[node name="Foo3_Grave2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000262 instance=ExtResource("68_cahw7")]
+transform = Transform3D(1.34326, 0, -0.13478, 0, 1.35000, 0, 0.13478, 0, 1.34326, -6.0, 1.598, 118.5)
+
+[node name="Foo3_Brazier" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000263 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -8.0, 1.524, 116.0)
+
+[node name="Foo3_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000264 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -5.0, 1.466, 115.5)
+
+[node name="Rot1_Lantern1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000265 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 116.0, -1.34, 86.0)
+
+[node name="Rot1_Lantern2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000266 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1.00000, 0, -0.38942, 0, 0.92106, 121.0, -1.417, 91.0)
+
+[node name="Rot1_Mush1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000267 instance=ExtResource("103_amm64")]
+transform = Transform3D(1.24194, 0, 0.38418, 0, 1.30000, 0, -0.38418, 0, 1.24194, 115.0, -1.345, 90.0)
+
+[node name="Rot1_Mush2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000268 instance=ExtResource("103_amm64")]
+transform = Transform3D(0.20396, 0, 1.18254, 0, 1.20000, 0, -1.18254, 0, 0.20396, 120.5, -1.362, 86.0)
+
+[node name="Rot1_Rune1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000269 instance=ExtResource("104_7ddra")]
+transform = Transform3D(1.17608, 0, 0.23840, 0, 1.20000, 0, -0.23840, 0, 1.17608, 118.0, -1.341, 84.5)
+
+[node name="Rot1_Trunk1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000270 instance=ExtResource("75_0ecye")]
+transform = Transform3D(1.15547, 0, 0.79050, 0, 1.40000, 0, -0.79050, 0, 1.15547, 114.5, -1.341, 88.5)
+
+[node name="Rot2_Statue" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000271 instance=ExtResource("27_23fx2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 168.0, -0.673, 106.5)
+
+[node name="Rot2_Altar" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000272 instance=ExtResource("26_r064r")]
+transform = Transform3D(1.35000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.35000, 169.5, -0.663, 112.0)
+
+[node name="altar-stone" parent="WorldArchitecture/M3EnrichmentDressing/Rot2_Altar" index="0"]
+material_override = ExtResource("83_kpqo7")
+
+[node name="Rot2_Brazier1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000273 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 165.5, -0.693, 110.0)
+
+[node name="Rot2_Brazier2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000274 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 171.5, -0.652, 114.0)
+
+[node name="Rot2_Coffin1" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000275 instance=ExtResource("31_2phs3")]
+transform = Transform3D(1.05922, 0, 0.44783, 0, 1.15000, 0, -0.44783, 0, 1.05922, 164.5, -0.702, 114.0)
+
+[node name="coffin-old" parent="WorldArchitecture/M3EnrichmentDressing/Rot2_Coffin1" index="0"]
+material_override = ExtResource("58_o35wc")
+
+[node name="Rot2_Coffin2" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000276 instance=ExtResource("31_2phs3")]
+transform = Transform3D(1.00922, 0, -0.55134, 0, 1.15000, 0, 0.55134, 0, 1.00922, 172.0, -0.65, 108.5)
+
+[node name="coffin-old" parent="WorldArchitecture/M3EnrichmentDressing/Rot2_Coffin2" index="0"]
+material_override = ExtResource("58_o35wc")
+
+[node name="Rot2_Mush1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000277 instance=ExtResource("103_amm64")]
+transform = Transform3D(1.22862, 0, 0.67120, 0, 1.40000, 0, -0.67120, 0, 1.22862, 166.0, -0.688, 108.0)
+
+[node name="Rot2_Mush2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000278 instance=ExtResource("103_amm64")]
+transform = Transform3D(0.48918, 0, 1.25825, 0, 1.35000, 0, -1.25825, 0, 0.48918, 173.0, -0.647, 112.5)
+
+[node name="Rot2_Rune1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000279 instance=ExtResource("104_7ddra")]
+transform = Transform3D(1.27409, 0, 0.25827, 0, 1.30000, 0, -0.25827, 0, 1.27409, 164.0, -0.706, 109.0)
+
+[node name="Rot2_Rune2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000280 instance=ExtResource("104_7ddra")]
+transform = Transform3D(1.24194, 0, -0.38418, 0, 1.30000, 0, 0.38418, 0, 1.24194, 173.5, -0.645, 115.0)
+
+[node name="Rot3_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000281 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.87758, 0, 0.47943, 0, 1.00000, 0, -0.47943, 0, 0.87758, 203.0, -0.851, 133.0)
+
+[node name="Rot3_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000282 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.14640, 0, 0.35462, 0, 1.20000, 0, -0.35462, 0, 1.14640, 205.5, -0.873, 132.5)
+
+[node name="Rot3_Crate2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000283 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(0.76638, 0, 0.78909, 0, 1.10000, 0, -0.78909, 0, 0.76638, 206.5, -0.881, 133.5)
+
+[node name="Rot3_Barrel1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000284 instance=ExtResource("71_ccfo6")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, 202.0, -0.841, 135.2)
+
+[node name="Rot3_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000285 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 201.5, -0.836, 132.0)
+
+[node name="Rot3_Mush1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000286 instance=ExtResource("103_amm64")]
+transform = Transform3D(0.99429, 0, 0.83748, 0, 1.30000, 0, -0.83748, 0, 0.99429, 206.5, -0.881, 136.0)
+
+[node name="Rot3_Rune1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000287 instance=ExtResource("104_7ddra")]
+transform = Transform3D(1.22508, 0, 0.24834, 0, 1.25000, 0, -0.24834, 0, 1.22508, 201.0, -0.831, 137.0)
+
+[node name="Rid1_Wall" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000288 instance=ExtResource("60_niago")]
+transform = Transform3D(0.84133, 0, 0.70864, 0, 1.10000, 0, -0.70864, 0, 0.84133, 105.0, 1.001, -34.0)
+
+[node name="Rid1_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000289 instance=ExtResource("62_5w68e")]
+transform = Transform3D(0.82534, 0, -0.56464, 0, 1.00000, 0, 0.56464, 0, 0.82534, 109.5, 1.075, -38.5)
+
+[node name="Rid1_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000290 instance=ExtResource("61_w7o3s")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 106.5, 1.043, -38.0)
+
+[node name="Rid1_Brazier" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000291 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 110.0, 1.04, -34.5)
+
+[node name="Rid1_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000292 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.05922, 0, 0.44783, 0, 1.15000, 0, -0.44783, 0, 1.05922, 106.0, 1.001, -33.0)
+
+[node name="Rid1_Rock" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000293 instance=ExtResource("105_ee7fl")]
+transform = Transform3D(0.80809, 0, 1.01832, 0, 1.30000, 0, -1.01832, 0, 0.80809, 111.0, 0.979, -32.5)
+
+[node name="Rid2_Tower" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000294 instance=ExtResource("59_g770x")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 188.0, 1.584, -60.0)
+
+[node name="Rid2_FirePit" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000295 instance=ExtResource("73_onfbh")]
+transform = Transform3D(1.35000, 0, 0.00000, 0, 1.35000, 0, -0.00000, 0, 1.35000, 188.0, 1.262, -54.0)
+
+[node name="Rid2_Brazier1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000296 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 185.0, 1.282, -56.0)
+
+[node name="Rid2_Brazier2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000297 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 191.0, 1.45, -56.0)
+
+[node name="Rid2_Banner1" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000298 instance=ExtResource("96_86w7q")]
+transform = Transform3D(1.20000, 0, 0.00000, 0, 1.20000, 0, -0.00000, 0, 1.20000, 185.5, 1.455, -59.0)
+
+[node name="banner_red" parent="WorldArchitecture/M3EnrichmentDressing/Rid2_Banner1" index="0"]
+material_override = ExtResource("155_banner_crim")
+
+[node name="Rid2_Banner2" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000299 instance=ExtResource("96_86w7q")]
+transform = Transform3D(1.20000, 0, 0.00000, 0, 1.20000, 0, -0.00000, 0, 1.20000, 190.5, 1.603, -59.0)
+
+[node name="banner_red" parent="WorldArchitecture/M3EnrichmentDressing/Rid2_Banner2" index="0"]
+material_override = ExtResource("155_banner_crim")
+
+[node name="Rid2_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000300 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(1.17608, 0, 0.23840, 0, 1.20000, 0, -0.23840, 0, 1.17608, 184.5, 1.098, -52.5)
+
+[node name="Rid2_Crate2" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000301 instance=ExtResource("72_ys4yx")]
+transform = Transform3D(0.84133, 0, 0.70864, 0, 1.10000, 0, -0.70864, 0, 0.84133, 185.8, 1.083, -51.5)
+
+[node name="Rid2_Barrel1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000302 instance=ExtResource("71_ccfo6")]
+transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000, 191.0, 1.265, -52.5)
+
+[node name="Rid3_Arch" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000303 instance=ExtResource("97_fy4is")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 144.0, 2.619, -125.0)
+
+[node name="Rid3_Altar" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000304 instance=ExtResource("26_r064r")]
+transform = Transform3D(1.40000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.40000, 144.0, 2.608, -122.0)
+
+[node name="altar-stone" parent="WorldArchitecture/M3EnrichmentDressing/Rid3_Altar" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="Rid3_Statue" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000305 instance=ExtResource("27_23fx2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 144.0, 2.622, -127.0)
+
+[node name="Rid3_Brazier" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000306 instance=ExtResource("17_rholf")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 141.5, 2.378, -122.0)
+
+[node name="Rid3_Spire1" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000307 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(1.71961, 0, 0.53194, 0, 3.00000, 0, -0.53194, 0, 1.71961, 139.0, 2.144, -125.5)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/Rid3_Spire1" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="Rid3_Spire2" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000308 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(1.71961, 0, -0.53194, 0, 3.00000, 0, 0.53194, 0, 1.71961, 149.0, 3.097, -125.5)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/Rid3_Spire2" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="Rid3_Spire3" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000309 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(0.72575, 0, 1.42593, 0, 2.50000, 0, -1.42593, 0, 0.72575, 139.5, 2.186, -118.5)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/Rid3_Spire3" index="0"]
+material_override = ExtResource("69_mg3ha")
+
+[node name="Rid3_Spire4" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000310 instance=ExtResource("38_bwsrt")]
+transform = Transform3D(0.72575, 0, -1.42593, 0, 2.50000, 0, 1.42593, 0, 0.72575, 148.5, 2.974, -118.5)
+
+[node name="rock_tallA" parent="WorldArchitecture/M3EnrichmentDressing/Rid3_Spire4" index="0"]
+material_override = ExtResource("69_mg3ha")
+
 [node name="FoliageMultiMeshes" type="Node3D" parent="." unique_id=1843792121]
 
 [node name="MM_DeadwoodOak" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=922462310]
@@ -5291,6 +6192,24 @@ multimesh = SubResource("MultiMesh_rmffo")
 [node name="MM_ScatteredBoulders" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=812906684]
 multimesh = SubResource("MultiMesh_bylxr")
 
+[node name="MM_AshgravesDeadTrees" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000311]
+multimesh = ExtResource("162_mm_ash_trees")
+
+[node name="MM_AshgravesGraveCluster" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000312]
+multimesh = ExtResource("163_mm_ash_graves")
+
+[node name="MM_GlobalFerns" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000313]
+multimesh = ExtResource("164_mm_ferns")
+
+[node name="MM_GlobalBushes_Dense" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000314]
+multimesh = ExtResource("165_mm_bushes")
+
+[node name="MM_RotmireSwampTrees" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000315]
+multimesh = ExtResource("166_mm_rot_trees")
+
+[node name="MM_ObsidianVolcanicSpikes" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000316]
+multimesh = ExtResource("167_mm_obs_spikes")
+
 [node name="RegionTriggers" type="Node3D" parent="." unique_id=822774081]
 
 [node name="Region_Ashgraves" type="Area3D" parent="RegionTriggers" unique_id=1569508156]
@@ -5303,7 +6222,7 @@ BannerSubtitle = "Ashen burial wastes where the Graveborn awaken"
 RegionPriority = 1
 
 [node name="Box_0" type="CollisionShape3D" parent="RegionTriggers/Region_Ashgraves" unique_id=218794127]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176, 6, 97.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176, 6, 0)
 shape = SubResource("BoxShape3D_j4up4")
 
 [node name="Region_DeadwoodRoad" type="Area3D" parent="RegionTriggers" unique_id=1948488148]
@@ -5318,7 +6237,7 @@ BannerSubtitle = "Charred timberland road to Oakhaven Bastion"
 RegionPriority = 2
 
 [node name="Box_0" type="CollisionShape3D" parent="RegionTriggers/Region_DeadwoodRoad" unique_id=479738433]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 6, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 6, -64)
 shape = SubResource("BoxShape3D_oj6g0")
 
 [node name="Box_1" type="CollisionShape3D" parent="RegionTriggers/Region_DeadwoodRoad" unique_id=1627563377]
@@ -5385,6 +6304,22 @@ shape = SubResource("BoxShape3D_076jl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188, 8, 1)
 shape = SubResource("BoxShape3D_mhqqk")
 
+[node name="Region_Rotmire" type="Area3D" parent="RegionTriggers" unique_id=1930000317]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("44_jr0n6")
+ZoneId = "rotmire"
+DisplayName = "The Rotmire"
+MusicTrack = "mus_ashgraves"
+BannerTitle = "THE ROTMIRE"
+BannerSubtitle = "Plague-soaked eastern fens beyond the bastion walls"
+RegionPriority = 2
+
+[node name="Box_0" type="CollisionShape3D" parent="RegionTriggers/Region_Rotmire" unique_id=1930000318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189, 8, 113)
+shape = SubResource("BoxShape3D_rot0")
+
 [node name="HeroSpawn" type="Marker3D" parent="." unique_id=1578668706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198, 0.3, 118)
 
@@ -5421,9 +6356,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CylinderShape3D_la32a")
 
 [node name="RunicPad" type="MeshInstance3D" parent="CatacombsEntrance" unique_id=1192386605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 0.14, 0, 0, 0, 1, 0, 0.04, 0)
 cast_shadow = 0
-mesh = SubResource("CylinderMesh_2yyua")
+mesh = SubResource("TorusMesh_2yyua")
 
 [node name="EntranceLight" type="OmniLight3D" parent="CatacombsEntrance" unique_id=1884566366]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
@@ -5451,15 +6386,17 @@ script = ExtResource("45_ycnjm")
 TargetScenePath = "res://scenes/world/ObsidianNecropolis.tscn"
 TargetSpawnMarker = "SpawnFromOverworld"
 EntranceTitle = "The Obsidian Necropolis"
+RequiredDefeatedBossId = "horn"
+RequiredChaliceShards = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NecropolisEntrance" unique_id=762089479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CylinderShape3D_ouita")
 
 [node name="RunicPad" type="MeshInstance3D" parent="NecropolisEntrance" unique_id=1275636601]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 0.14, 0, 0, 0, 1, 0, 0.04, 0)
 cast_shadow = 0
-mesh = SubResource("CylinderMesh_ir23j")
+mesh = SubResource("TorusMesh_ir23j")
 
 [node name="EntranceLight" type="OmniLight3D" parent="NecropolisEntrance" unique_id=423701929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
@@ -5552,7 +6489,7 @@ script = ExtResource("46_asjav")
 NpcName = "Alchemist Selena"
 NpcRole = "Apothecary"
 Greeting = "\"Dead Ash poisons all living things. My draughts and rings will keep you standing.\""
-QuestIds = PackedStringArray("quest_ashbloom")
+QuestIds = PackedStringArray("quest_ashbloom", "quest_rotmire_relics")
 WarePaths = Array[String](["res://data/items/potion_health.tres", "res://data/items/potion_mana.tres", "res://data/items/potion_greater_elixir.tres", "res://data/items/ring_iron.tres", "res://data/items/gloves_steel.tres", "res://data/items/boots_steel.tres"])
 Portrait = ExtResource("50_unu3o")
 PortraitPath = "res://assets/ui/portraits/portrait_selena.svg"
@@ -5632,6 +6569,97 @@ collision_mask = 2
 script = ExtResource("56_jiwom")
 LoreId = "lore_2"
 DisplayTitle = "Oath of the Order"
+
+[node name="ObsidianPassGate" type="Area3D" parent="." unique_id=1930000319 instance=ExtResource("153_ember_gate_sc")]
+transform = Transform3D(1.02502, 0, -0.87855, 0, 1.00000, 0, 0.87855, 0, 1.02502, 116.0, 1.334, -43.0)
+script = ExtResource("154_ember_gate_cs")
+GateId = "obsidian_ridge_ward"
+RequiredShards = 1
+RequiredBossId = "horn"
+AutoOpenWhenUnlocked = true
+LockedBannerTitle = "Obsidian Ridge Ward"
+LockedBannerFormat = "Прохід запечатано — Переможіть Хорна в Загублених Катакомбах та здобудьте Уламок Чаші ({0}/{1})."
+UnlockedBannerTitle = "Печать Хребта впала"
+UnlockedBannerSubtitle = "Уламок Чаші та перемога над Хорном відкрили шлях на Обсидіановий Хребет."
+LockedLabelFormat = "Бар'єр Хребта [Потрібен Хорн / {0}/{1} Уламок Чаші]"
+UnlockedReadyLabel = "Прохід Хребта [Відчиняється]"
+OpenedLabelText = "Шлях на Обсидіановий Хребет"
+
+[node name="CaptainTorin" type="Area3D" parent="." unique_id=1930000320]
+transform = Transform3D(0.92718387, 0, 0.3746066, 0, 1, 0, -0.3746066, 0, 0.92718387, 64, 1.0, 16)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("46_asjav")
+NpcName = "Captain Torin"
+NpcRole = "Bastion Commander"
+Greeting = "\"Hold the line, Graveborn. Bring me heads from the Deadwood and the Obsidian Ridge.\""
+QuestIds = PackedStringArray("quest_bounty_deadwood", "quest_ridge_vanguard")
+HasShop = false
+Portrait = ExtResource("49_smyag")
+PortraitPath = "res://assets/ui/portraits/portrait_brann.svg"
+NpcVisualPreset = "torin"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CaptainTorin" unique_id=1930000321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_torin")
+
+[node name="Model" type="Node3D" parent="CaptainTorin" unique_id=1930000322 instance=ExtResource("48_4obc0")]
+transform = Transform3D(1.06, 0, 0, 0, 1.02, 0, 0, 0, 1.06, 0, 0, 0)
+
+[node name="Label3D" type="Label3D" parent="CaptainTorin" unique_id=1930000323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+pixel_size = 0.0014
+billboard = 1
+no_depth_test = true
+fixed_size = true
+modulate = Color(1, 0.88, 0.45, 1)
+text = "Captain Torin
+[ЛКМ / F: Квест]"
+font_size = 18
+outline_size = 6
+
+[node name="LorePedestal_5" type="Area3D" parent="." unique_id=1930000324 instance=ExtResource("55_qgjiv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141, 5.0, -110.5)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("56_jiwom")
+LoreId = "lore_5"
+DisplayTitle = "Лист Едріка"
+
+[node name="LorePedestal_6" type="Area3D" parent="." unique_id=1930000325 instance=ExtResource("55_qgjiv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172, -0.65, 110.5)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("56_jiwom")
+LoreId = "lore_6"
+DisplayTitle = "Нотатки цілителів"
+
+[node name="RotmireSpore_1" type="Area3D" parent="." unique_id=1930000326 instance=ExtResource("57_cxire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, -1.106, 98)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("58_rjyqd")
+PickupId = "rotmire_spore_1"
+ItemId = "rotmire_spore"
+PromptTitle = "Гнила Спора (1)"
+
+[node name="RotmireSpore_2" type="Area3D" parent="." unique_id=1930000327 instance=ExtResource("57_cxire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184, -0.663, 114)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("58_rjyqd")
+PickupId = "rotmire_spore_2"
+ItemId = "rotmire_spore"
+PromptTitle = "Гнила Спора (2)"
+
+[node name="RotmireSpore_3" type="Area3D" parent="." unique_id=1930000328 instance=ExtResource("57_cxire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198, -0.798, 142)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("58_rjyqd")
+PickupId = "rotmire_spore_3"
+ItemId = "rotmire_spore"
+PromptTitle = "Гнила Спора (3)"
 
 [node name="Ashbloom_1" type="Area3D" parent="." unique_id=1515760329 instance=ExtResource("57_cxire")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -188, 0.18571502, 132)
@@ -6378,6 +7406,1515 @@ script = ExtResource("110_bsgd6")
 Item = ExtResource("82_sword_obsidian")
 PersistentPickupId = "cache_ridge_camp"
 
+[node name="CacheDrop_AshgravesCaravan" type="Area3D" parent="." unique_id=1930000329 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -162.2, 0.295, 133.4)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("168_boots_steel")
+PersistentPickupId = "cache_ashgraves_caravan"
+
+[node name="CacheDrop_AshgravesHollow" type="Area3D" parent="." unique_id=1930000330 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.5, -0.213, 144.2)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("169_ring_iron")
+PersistentPickupId = "cache_ashgraves_hollow"
+
+[node name="CacheDrop_AshgravesWestCairn" type="Area3D" parent="." unique_id=1930000331 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.8, 0.116, 62.5)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("170_amulet_iron")
+PersistentPickupId = "cache_ashgraves_west_cairn"
+
+[node name="Ashgraves_Loot_West" type="Area3D" parent="." unique_id=1930000332 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229.0, -0.085, 117.0)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("175_potion_health")
+PersistentPickupId = "cache_ashgraves_west_ruins"
+
+[node name="CacheDrop_DeadwoodCultCamp" type="Area3D" parent="." unique_id=1930000333 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.2, 0.763, -55.8)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("171_armor_steel")
+PersistentPickupId = "cache_deadwood_cult_camp"
+
+[node name="CacheDrop_WhisperingTower" type="Area3D" parent="." unique_id=1930000334 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136.5, 4.8, -106.5)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("81_amulet_silver")
+PersistentPickupId = "cache_whispering_tower"
+
+[node name="CacheDrop_DeadwoodLumber" type="Area3D" parent="." unique_id=1930000335 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.5, 0.353, 23.2)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("172_gloves_steel")
+PersistentPickupId = "cache_deadwood_lumber"
+
+[node name="CacheDrop_FoothillsCrypt" type="Area3D" parent="." unique_id=1930000336 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 1.675, 120.2)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("79_ring_ember")
+PersistentPickupId = "cache_foothills_crypt"
+
+[node name="CacheDrop_RotmireWreck" type="Area3D" parent="." unique_id=1930000337 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.5, -0.873, 135.2)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("173_helmet_skull")
+PersistentPickupId = "cache_rotmire_wreck"
+
+[node name="CacheDrop_RidgeWarCamp" type="Area3D" parent="." unique_id=1930000338 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.2, 1.141, -52.5)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("174_armor_ashwarden")
+PersistentPickupId = "cache_ridge_warcamp"
+
+[node name="CacheDrop_RidgeAshShrine" type="Area3D" parent="." unique_id=1930000339 instance=ExtResource("62_w7o3s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.8, 2.765, -121.0)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("110_bsgd6")
+Item = ExtResource("82_sword_obsidian")
+PersistentPickupId = "cache_ridge_ash_shrine"
+
+[node name="SkeletonWarrior_Ash1_1" type="CharacterBody3D" parent="." unique_id=1930000340 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -166.0, 0.217, 135.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_Ash1_2" type="CharacterBody3D" parent="." unique_id=1930000341 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -161.5, 0.271, 134.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonArcher_Ash1_1" type="CharacterBody3D" parent="." unique_id=1930000342 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -164.0, 0.128, 136.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="MiniBoss_GraveDigger" type="CharacterBody3D" parent="." unique_id=1930000343 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.18000, 0, 0.00000, 0, 1.18000, 0, -0.00000, 0, 1.18000, -222.0, -0.18, 142.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "miniboss_gravedigger"
+DisplayName = "Гробокоп"
+XpReward = 120
+GoldDropMin = 35
+GoldDropMax = 65
+Armor = 12.0
+MaxHealthOverride = 240.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_Ash2_1" type="CharacterBody3D" parent="." unique_id=1930000344 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -224.5, -0.136, 143.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_Ash2_2" type="CharacterBody3D" parent="." unique_id=1930000345 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -219.0, -0.237, 143.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="SkeletonWarrior_Ash3_1" type="CharacterBody3D" parent="." unique_id=1930000346 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -224.0, 0.043, 65.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_Ash3_2" type="CharacterBody3D" parent="." unique_id=1930000347 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -220.0, 0.09, 65.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonArcher_Ash3_1" type="CharacterBody3D" parent="." unique_id=1930000348 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -222.0, 0.043, 67.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="Ghoul_Ash4_1" type="CharacterBody3D" parent="." unique_id=1930000349 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -232.0, -0.097, 114.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_Ash4_2" type="CharacterBody3D" parent="." unique_id=1930000350 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -228.5, -0.085, 117.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="SkeletonWarrior_Ash4_1" type="CharacterBody3D" parent="." unique_id=1930000351 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -230.0, -0.077, 119.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("61_niago")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonGuardian_DW1_1" type="CharacterBody3D" parent="." unique_id=1930000352 instance=ExtResource("65_mfkc2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -12.0, 0.56, 22.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Вартовий"
+XpReward = 75
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 20.0
+MaxHealthOverride = 220.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+KayKitTint = Color(0.85, 0.82, 0.86, 1)
+EyeGlowColor = Color(0.95, 0.4, 0.15, 1)
+
+[node name="SkeletonWarrior_DW1_1" type="CharacterBody3D" parent="." unique_id=1930000353 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -14.0, 0.564, 20.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_DW1_2" type="CharacterBody3D" parent="." unique_id=1930000354 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -14.0, 0.566, 23.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonArcher_DW1_1" type="CharacterBody3D" parent="." unique_id=1930000355 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -16.5, 0.572, 22.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="NecromancerMage_DW2_1" type="CharacterBody3D" parent="." unique_id=1930000356 instance=ExtResource("67_e54rg")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -62.0, 0.778, -56.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант"
+XpReward = 85
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 10.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 10.0
+ProjectileSpeed = 11.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.75, 0.65, 0.85, 1)
+EyeGlowColor = Color(0.85, 0.25, 1, 1)
+
+[node name="Ghoul_DW2_1" type="CharacterBody3D" parent="." unique_id=1930000357 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -64.5, 0.686, -53.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_DW2_2" type="CharacterBody3D" parent="." unique_id=1930000358 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -59.5, 0.696, -53.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="SkeletonWarrior_DW2_1" type="CharacterBody3D" parent="." unique_id=1930000359 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -62.0, 0.632, -50.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_DW3_S1" type="CharacterBody3D" parent="." unique_id=1930000360 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -69.5, 2.264, -90.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_DW3_S2" type="CharacterBody3D" parent="." unique_id=1930000361 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -66.5, 2.055, -93.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="MiniBoss_CragpassSentinel" type="CharacterBody3D" parent="." unique_id=1930000362 instance=ExtResource("68_m34m6")]
+transform = Transform3D(1.18000, 0, 0.00000, 0, 1.18000, 0, -0.00000, 0, 1.18000, -138.0, 4.982, -108.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "miniboss_cragpass"
+DisplayName = "Вартовий Перевалу"
+XpReward = 180
+GoldDropMin = 35
+GoldDropMax = 65
+Armor = 26.0
+MaxHealthOverride = 360.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Jump_Chop"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+KayKitTint = Color(0.82, 0.78, 0.85, 1)
+EyeGlowColor = Color(1, 0.3, 0.1, 1)
+
+[node name="SkeletonArcher_DW3_1" type="CharacterBody3D" parent="." unique_id=1930000363 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -141.0, 4.981, -106.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonArcher_DW3_2" type="CharacterBody3D" parent="." unique_id=1930000364 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -135.0, 4.617, -106.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="NecromancerMage_DW3_1" type="CharacterBody3D" parent="." unique_id=1930000365 instance=ExtResource("67_e54rg")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -138.0, 5.0, -112.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант"
+XpReward = 85
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 10.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 10.0
+ProjectileSpeed = 11.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.75, 0.65, 0.85, 1)
+EyeGlowColor = Color(0.85, 0.25, 1, 1)
+
+[node name="Ghoul_DW4_1" type="CharacterBody3D" parent="." unique_id=1930000366 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -120.5, 0.438, 21.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_DW4_2" type="CharacterBody3D" parent="." unique_id=1930000367 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -116.0, 0.343, 21.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_DW4_3" type="CharacterBody3D" parent="." unique_id=1930000368 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -118.0, 0.386, 25.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="SkeletonWarrior_Foo1_1" type="CharacterBody3D" parent="." unique_id=1930000369 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 65.0, 0.75, 41.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_Foo1_2" type="CharacterBody3D" parent="." unique_id=1930000370 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 63.0, 0.68, 44.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonArcher_Foo1_1" type="CharacterBody3D" parent="." unique_id=1930000371 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 66.5, 0.716, 44.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonGuardian_Foo2_1" type="CharacterBody3D" parent="." unique_id=1930000372 instance=ExtResource("65_mfkc2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 10.0, 1.6, 106.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Вартовий"
+XpReward = 75
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 20.0
+MaxHealthOverride = 220.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+KayKitTint = Color(0.85, 0.82, 0.86, 1)
+EyeGlowColor = Color(0.95, 0.4, 0.15, 1)
+
+[node name="SkeletonArcher_Foo2_1" type="CharacterBody3D" parent="." unique_id=1930000373 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 7.5, 1.6, 108.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="Ghoul_Foo2_1" type="CharacterBody3D" parent="." unique_id=1930000374 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 12.0, 1.6, 104.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="MiniBoss_FoothillsCryptkeeper" type="CharacterBody3D" parent="." unique_id=1930000375 instance=ExtResource("65_mfkc2")]
+transform = Transform3D(1.18000, 0, 0.00000, 0, 1.18000, 0, -0.00000, 0, 1.18000, -8.0, 1.607, 118.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "miniboss_cryptkeeper"
+DisplayName = "Хранитель Склепу"
+XpReward = 150
+GoldDropMin = 35
+GoldDropMax = 65
+Armor = 24.0
+MaxHealthOverride = 320.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+KayKitTint = Color(0.85, 0.82, 0.86, 1)
+EyeGlowColor = Color(0.95, 0.4, 0.15, 1)
+
+[node name="SkeletonWarrior_Foo3_1" type="CharacterBody3D" parent="." unique_id=1930000376 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -10.5, 1.712, 119.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_Foo3_2" type="CharacterBody3D" parent="." unique_id=1930000377 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -5.5, 1.634, 119.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="NecromancerMage_Foo3_1" type="CharacterBody3D" parent="." unique_id=1930000378 instance=ExtResource("67_e54rg")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, -8.0, 1.503, 115.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант"
+XpReward = 85
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 10.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 10.0
+ProjectileSpeed = 11.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.75, 0.65, 0.85, 1)
+EyeGlowColor = Color(0.85, 0.25, 1, 1)
+
+[node name="Ghoul_Rot1_1" type="CharacterBody3D" parent="." unique_id=1930000379 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 118.0, -1.353, 88.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Болотний Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_Rot1_2" type="CharacterBody3D" parent="." unique_id=1930000380 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 121.0, -1.401, 89.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Болотний Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_Rot1_3" type="CharacterBody3D" parent="." unique_id=1930000381 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 116.5, -1.361, 91.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Болотний Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="SkeletonArcher_Rot1_1" type="CharacterBody3D" parent="." unique_id=1930000382 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 122.0, -1.373, 85.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="MiniBoss_RotmireMatriarch" type="CharacterBody3D" parent="." unique_id=1930000383 instance=ExtResource("67_e54rg")]
+transform = Transform3D(1.20000, 0, 0.00000, 0, 1.20000, 0, -0.00000, 0, 1.20000, 168.0, -0.673, 112.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "miniboss_rotmire_matriarch"
+DisplayName = "Матріарх Гнилолісся"
+XpReward = 220
+GoldDropMin = 35
+GoldDropMax = 65
+Armor = 18.0
+MaxHealthOverride = 420.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 10.0
+ProjectileSpeed = 11.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.75, 0.65, 0.85, 1)
+EyeGlowColor = Color(0.85, 0.25, 1, 1)
+
+[node name="Ghoul_Rot2_1" type="CharacterBody3D" parent="." unique_id=1930000384 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 164.5, -0.702, 111.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Болотний Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_Rot2_2" type="CharacterBody3D" parent="." unique_id=1930000385 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 171.5, -0.652, 112.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Болотний Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="NecromancerMage_Rot2_1" type="CharacterBody3D" parent="." unique_id=1930000386 instance=ExtResource("67_e54rg")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 168.0, -0.673, 115.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант"
+XpReward = 85
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 10.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 10.0
+ProjectileSpeed = 11.0
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.75, 0.65, 0.85, 1)
+EyeGlowColor = Color(0.85, 0.25, 1, 1)
+
+[node name="SkeletonWarrior_Rot3_1" type="CharacterBody3D" parent="." unique_id=1930000387 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 202.0, -0.841, 134.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_Rot3_2" type="CharacterBody3D" parent="." unique_id=1930000388 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 206.0, -0.878, 134.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="Ghoul_Rot3_1" type="CharacterBody3D" parent="." unique_id=1930000389 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 204.0, -0.86, 137.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Болотний Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="Ghoul_Rot3_2" type="CharacterBody3D" parent="." unique_id=1930000390 instance=ExtResource("64_y5a1g")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 200.5, -0.826, 136.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Болотний Упир"
+XpReward = 48
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("66_kwk23")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="SkeletonWarrior_Rid1_1" type="CharacterBody3D" parent="." unique_id=1930000391 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 107.0, 1.022, -35.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonWarrior_Rid1_2" type="CharacterBody3D" parent="." unique_id=1930000392 instance=ExtResource("59_5ko6j")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 109.0, 1.056, -37.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Воїн-Скелет"
+XpReward = 40
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 8.0
+CanHitStagger = false
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.88, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="SkeletonArcher_Rid1_1" type="CharacterBody3D" parent="." unique_id=1930000393 instance=ExtResource("63_5w68e")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 106.0, 1.034, -37.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 42
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 6.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 9.0
+ProjectileSpeed = 13.0
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "2H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.84, 0.86, 0.82, 1)
+EyeGlowColor = Color(0.35, 0.85, 1, 1)
+
+[node name="MiniBoss_AshforgedWarden" type="CharacterBody3D" parent="." unique_id=1930000394 instance=ExtResource("70_4d1qd")]
+transform = Transform3D(1.18000, 0, 0.00000, 0, 1.18000, 0, -0.00000, 0, 1.18000, 188.0, 1.262, -54.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "miniboss_ashforged_warden"
+DisplayName = "Попелястий Страж"
+XpReward = 210
+GoldDropMin = 35
+GoldDropMax = 65
+Armor = 38.0
+MaxHealthOverride = 480.0
+CanHitStagger = false
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Shield"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "Sword_Regular_A"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+ArmorTint = Color(0.18, 0.14, 0.24, 1)
+EyeGlowColor = Color(1, 0.3, 0.08, 1)
+
+[node name="EliteSkeleton_Rid2_1" type="CharacterBody3D" parent="." unique_id=1930000395 instance=ExtResource("68_m34m6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 185.0, 1.134, -53.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Елітний Кістяк"
+XpReward = 110
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 24.0
+MaxHealthOverride = 280.0
+CanHitStagger = false
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Jump_Chop"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+KayKitTint = Color(0.82, 0.78, 0.85, 1)
+EyeGlowColor = Color(1, 0.3, 0.1, 1)
+
+[node name="EliteSkeleton_Rid2_2" type="CharacterBody3D" parent="." unique_id=1930000396 instance=ExtResource("68_m34m6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 191.0, 1.291, -53.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Елітний Кістяк"
+XpReward = 110
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 24.0
+MaxHealthOverride = 280.0
+CanHitStagger = false
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Jump_Chop"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+KayKitTint = Color(0.82, 0.78, 0.85, 1)
+EyeGlowColor = Color(1, 0.3, 0.1, 1)
+
+[node name="NecromancerMage_Rid2_1" type="CharacterBody3D" parent="." unique_id=1930000397 instance=ExtResource("67_e54rg")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 188.0, 1.446, -57.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант"
+XpReward = 85
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 10.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 10.0
+ProjectileSpeed = 11.0
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.75, 0.65, 0.85, 1)
+EyeGlowColor = Color(0.85, 0.25, 1, 1)
+
+[node name="DeathKnight_Rid3_1" type="CharacterBody3D" parent="." unique_id=1930000398 instance=ExtResource("70_4d1qd")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 144.0, 2.601, -121.0)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "death_knight"
+DisplayName = "Лицар Смерті"
+XpReward = 160
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 34.0
+MaxHealthOverride = 380.0
+CanHitStagger = false
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Shield"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "Sword_Regular_A"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+ArmorTint = Color(0.18, 0.14, 0.24, 1)
+EyeGlowColor = Color(1, 0.3, 0.08, 1)
+
+[node name="NecromancerMage_Rid3_1" type="CharacterBody3D" parent="." unique_id=1930000399 instance=ExtResource("67_e54rg")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 141.0, 2.334, -123.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант"
+XpReward = 85
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 10.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 10.0
+ProjectileSpeed = 11.0
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.75, 0.65, 0.85, 1)
+EyeGlowColor = Color(0.85, 0.25, 1, 1)
+
+[node name="NecromancerMage_Rid3_2" type="CharacterBody3D" parent="." unique_id=1930000400 instance=ExtResource("67_e54rg")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 147.0, 2.895, -123.5)
+collision_layer = 4
+script = ExtResource("60_g770x")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант"
+XpReward = 85
+GoldDropMin = 10
+GoldDropMax = 22
+Armor = 10.0
+CanHitStagger = false
+IsRanged = true
+PreferredRange = 10.0
+ProjectileSpeed = 11.0
+DropTable = ExtResource("69_cahw7")
+WorldItemScene = ExtResource("62_w7o3s")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+KayKitTint = Color(0.75, 0.65, 0.85, 1)
+EyeGlowColor = Color(0.85, 0.25, 1, 1)
+
 [node name="MiniBoss_AbbeyWarden" type="CharacterBody3D" parent="." unique_id=1811579105 instance=ExtResource("68_m34m6")]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -134, 0.5, 84)
 collision_layer = 4
@@ -6525,7 +9062,7 @@ transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, -91, 0.5, -15)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
-EnemyTypeId = "skeleton"
+EnemyTypeId = "miniboss_deadwood_stalker"
 DisplayName = "Deadwood Stalker"
 XpReward = 175
 GoldDropMin = 35
@@ -6836,7 +9373,7 @@ transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 176, 4, -88)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
-EnemyTypeId = "death_knight"
+EnemyTypeId = "miniboss_ridge_captain"
 DisplayName = "Ridge Captain"
 XpReward = 240
 GoldDropMin = 50
@@ -7107,3 +9644,52 @@ SlotScene = ExtResource("78_lrsjk")
 [editable path="WorldArchitecture/ObsidianRidgeDressing/NecroTower_L_T"]
 [editable path="WorldArchitecture/ObsidianRidgeDressing/NecroTower_R_B"]
 [editable path="WorldArchitecture/ObsidianRidgeDressing/NecroTower_R_T"]
+[editable path="WorldArchitecture/WhisperingTowerBase"]
+[editable path="WorldArchitecture/WhisperingTowerMid"]
+[editable path="WorldArchitecture/GladeDebris"]
+[editable path="WorldArchitecture/ObsidianRidgeDressing/RidgeBanner_L"]
+[editable path="WorldArchitecture/ObsidianRidgeDressing/RidgeBanner_R"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_0"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_1"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_2"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_3"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_4"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_5"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_6"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_7"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_8"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_9"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_10"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_11"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_N_12"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_0"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_1"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_2"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_3"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_4"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_5"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_6"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_7"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_8"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_9"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_10"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_11"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/PassCliffVis_E_12"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Ash2_Coffin1"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Ash2_Coffin2"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Ash3_Altar"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Ash3_Candles"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Ash4_Col1"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Ash4_Col2"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/DW2_Altar"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Foo2_Altar"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rot2_Altar"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rot2_Coffin1"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rot2_Coffin2"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rid2_Banner1"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rid2_Banner2"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rid3_Altar"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rid3_Spire1"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rid3_Spire2"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rid3_Spire3"]
+[editable path="WorldArchitecture/M3EnrichmentDressing/Rid3_Spire4"]
