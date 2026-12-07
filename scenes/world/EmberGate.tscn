@@ -1,8 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/EmberGate.cs" id="1_gate"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/castle/gate.glb" id="2_arch"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/castle/metal-gate.glb" id="3_metal_gate"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_obsidian.tres" id="4_obsidian"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="5_iron"]
 
 [sub_resource type="BoxShape3D" id="Shape_interact"]
 size = Vector3(5.2, 3.4, 3.0)
@@ -42,8 +44,14 @@ shape = SubResource("Shape_barrier")
 [node name="GateArch" parent="." instance=ExtResource("2_arch")]
 transform = Transform3D(0, 0, 6.2, 0, 3.8, 0, -4.0, 0, 0, 0, 0, 0)
 
+[node name="gate" parent="GateArch" index="0"]
+material_override = ExtResource("4_obsidian")
+
 [node name="MetalGate" parent="." instance=ExtResource("3_metal_gate")]
 transform = Transform3D(0, 0, 5.8, 0, 3.6, 0, -3.8, 0, 0, 0, 0, 0)
+
+[node name="metal-gate" parent="MetalGate" index="0"]
+material_override = ExtResource("5_iron")
 
 [node name="SealBarrier" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
@@ -65,3 +73,6 @@ no_depth_test = true
 text = "🔥 Брама Попелу\n[Потрібен Уламок Чаші: 0/1]"
 font_size = 18
 outline_size = 6
+
+[editable path="GateArch"]
+[editable path="MetalGate"]

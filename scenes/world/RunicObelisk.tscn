@@ -1,8 +1,10 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/RunicObelisk.cs" id="1_obelisk"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/pillar-obelisk.glb" id="2_pillar"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/altar-stone.glb" id="3_altar"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="4_bricks"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_dark.tres" id="5_bricks_dark"]
 
 [sub_resource type="CylinderShape3D" id="Shape_interact"]
 height = 3.2
@@ -59,8 +61,14 @@ shape = SubResource("Shape_solid")
 [node name="BaseAltar" parent="." instance=ExtResource("3_altar")]
 transform = Transform3D(1.5, 0, 0, 0, 0.8, 0, 0, 0, 1.6, 0, 0, 0)
 
+[node name="altar-stone" parent="BaseAltar" index="0"]
+material_override = ExtResource("5_bricks_dark")
+
 [node name="PillarMesh" parent="." instance=ExtResource("2_pillar")]
 transform = Transform3D(2.6, 0, 0, 0, 2.8, 0, 0, 0, 2.6, 0, 0.28, 0)
+
+[node name="pillar-obelisk" parent="PillarMesh" index="0"]
+material_override = ExtResource("4_bricks")
 
 [node name="RuneCrystal" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.707107, -0.5, 0.5, 0.707107, 0.5, -0.5, 0, 0.707107, 0.707107, 0, 3.25, 0)
@@ -90,3 +98,6 @@ no_depth_test = true
 text = "✦ Рунічний Обеліск ✦"
 font_size = 18
 outline_size = 6
+
+[editable path="BaseAltar"]
+[editable path="PillarMesh"]
