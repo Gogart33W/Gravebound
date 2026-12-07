@@ -108,8 +108,9 @@ void fragment() {
 	vec3 cobble_col = sample_pbr_albedo(road_albedo, wp, 0.58, n_macro) * vec3(0.95, 0.94, 0.92);
 	vec2 cobble_n = sample_pbr_normal_xz(road_normal, wp, 0.58, n_macro);
 	float cobble_r = sample_pbr_rough(road_rough, wp, 0.58, n_macro);
-	// Blend cobbles cleanly in center of road, muddy verge on shoulders
+	// Blend cobbles cleanly in center of road, muddy verge on shoulders; full cobbles in Oakhaven hub (v_splat.r > 0.88)
 	float cobble_patch = smoothstep(0.22, 0.62, n_med * 0.55 + n_detail * 0.45) * smoothstep(0.22, 0.72, v_splat.r);
+	cobble_patch = max(cobble_patch, smoothstep(0.87, 0.96, v_splat.r));
 	vec3 road_col = mix(mud_col * 0.96, cobble_col, cobble_patch * 0.90);
 	vec2 road_n_xz = mix(mud_n, cobble_n, cobble_patch * 0.90);
 	float road_r_val = mix(mud_r, cobble_r, cobble_patch * 0.90);

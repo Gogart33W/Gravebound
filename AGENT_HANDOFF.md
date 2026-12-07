@@ -34,6 +34,14 @@
 
 ## 3. Handoff Log (Newest First)
 
+### [2026-12-07] Antigravity (`o4_worker_m3b_pass2` — M3B Pass 2 on `feat/m5-seamless-world`)
+- **Branch**: `feat/m5-seamless-world` (M3B Pass 2 visual overhaul complete; ready for M3 Gate, NOT merged to `main`).
+- **Completed**:
+  - Created 12 reusable PBR prop/building scenes in `scenes/world/props/` (`RunicFountain`, `OakhavenKeep`, `OakhavenHouse`, `BlacksmithForge`, `MarketStall`, `WoodenStoneBridge14`, `WoodenStoneBridge24`, `AshgravesLanternArch`, `RotmireMushroomCluster`, `RotmireRunestone`, `WeatheredCrypt`, `GothicStatuePlinth`).
+  - Overhauled **Oakhaven Bastion Hub** (full `PavingStones141` cobblestone courtyard via `TerrainBuilder.cs` + `terrain_overworld.gdshader`, `mat_pbr_bricks_dark` perimeter walls/towers/wall torches, `OakhavenKeep` half-timbered keep with dark slate roof & lit amber windows, `BlacksmithForge`, `MarketStall`s, `OakhavenHouse`s, crimson banners, cyan `RunicFountain`), **The Ashgraves** (iron-spike fences, `AshgravesLanternArch`s, `WeatheredCrypt`s, `GothicStatuePlinth`s, coffins, gravestones, wrecked carts, dead trees), **Bridges/Foothills/Rotmire** (straight aligned plank/stone bridges with piers/abutments & approach lanterns replacing all flat cream slabs, gnarled roots, ruined arches, glowing teal mushrooms & runestones, mossy mud mounds/boardwalk), **Obsidian Ridge** (`mat_pbr_obsidian` spires, flanking gate towers, volcanic boulders, braziers), and **`LostCatacombs.tscn` & `ObsidianNecropolis.tscn`** (wired `stone_arena_floor.gdshader` to `PavingStones141`/`Bricks008` PBR maps, dark PBR pillars/towers, northern sanctum vault arches, balanced warm/cool lighting).
+  - Re-baked `nav_valgard_overworld.res` (`3,757` polys), `nav_lost_catacombs.res` (`186` polys), `nav_obsidian_necropolis.res` (`203` polys) and `terrain_valgard_overworld.res`.
+- **Verification**: `dotnet build Gravebound.sln --no-restore` (`0W/0E`), `dotnet test` (`120/120`), headless M3B verification (`TOTAL_FAILURES=0`: continuous `NavigationServer3D` paths, `0` Layer-1 camera occlusion hits, `0` `RegionTrigger` gaps across 22 landmarks, `ZoneEntrance` transitions & `0` `ZonePortal`s), and 7 `1600x900` rendered AFTER screenshots inspected via `view_file`.
+
 ### [2026-12-07] Antigravity (`o3_worker_m3_visual_base` — M3A + M3B Pass 1 on `feat/m5-seamless-world`)
 - **Branch**: `feat/m5-seamless-world` (Pass 1 visual & functional checkpoint; NOT merged to `main`).
 - **Completed (M3A Functional & Spatial Fixes)**:

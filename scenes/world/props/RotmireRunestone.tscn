@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/pillar-obelisk.glb" id="1_obelisk"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="2_rock"]
+[ext_resource type="Material" path="res://assets/materials/mat_emissive_teal_mushroom.tres" id="3_teal"]
+
+[sub_resource type="BoxMesh" id="Mesh_rune_strip"]
+material = ExtResource("3_teal")
+size = Vector3(0.22, 1.35, 0.56)
+
+[node name="RotmireRunestone" type="Node3D"]
+
+[node name="Stone" parent="." instance=ExtResource("1_obelisk")]
+transform = Transform3D(2.4, 0, 0, 0, 2.8, 0, 0, 0, 2.4, 0, 0, 0)
+
+[node name="pillar-obelisk" parent="Stone" index="0"]
+material_override = ExtResource("2_rock")
+
+[node name="RuneBand1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_rune_strip")
+
+[node name="RuneBand2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.45, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_rune_strip")
+
+[node name="RuneLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+light_color = Color(0.22, 0.95, 0.74, 1)
+light_energy = 2.6
+omni_range = 10.0
+omni_attenuation = 1.25
+
+[editable path="Stone"]

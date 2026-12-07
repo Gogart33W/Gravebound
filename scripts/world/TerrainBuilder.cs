@@ -329,14 +329,14 @@ public partial class TerrainBuilder : Node3D
     {
         Vector2 p = new(x, z);
 
-        // R = road/cobble, G = moss/forest, B = volcanic ash, A = riverbank gravel
+        // R = road/cobble (roads max 0.85 for cobble+mud ruts, Oakhaven courtyard 1.0 for full cobble paving)
         float roadDist = NearestRoadDistanceAndHeight(p, out _);
-        float roadW = 1.0f - SmoothStep(2.4f, 5.2f, roadDist);
+        float roadW = (1.0f - SmoothStep(2.4f, 5.2f, roadDist)) * 0.85f;
 
         // Oakhaven courtyard cobble boost
         float hubDist = p.DistanceTo(new Vector2(74.0f, -6.0f));
-        float hubCobble = 1.0f - SmoothStep(26.0f, 34.0f, hubDist);
-        roadW = Mathf.Max(roadW, hubCobble * 0.85f);
+        float hubCobble = 1.0f - SmoothStep(25.0f, 33.0f, hubDist);
+        roadW = Mathf.Max(roadW, hubCobble);
 
         // Moss/forest floor: Deadwood Forest, Whispering Woods, Rotmire, Oakhaven grassy verge
         float deadwoodW = 1.0f - SmoothStep(38.0f, 68.0f, p.DistanceTo(new Vector2(-78.0f, -4.0f)));

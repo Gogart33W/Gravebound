@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="1_stem"]
+[ext_resource type="Material" path="res://assets/materials/mat_emissive_teal_mushroom.tres" id="2_teal"]
+
+[sub_resource type="CylinderMesh" id="Mesh_stem_lg"]
+material = ExtResource("1_stem")
+top_radius = 0.06
+bottom_radius = 0.09
+height = 0.42
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_cap_lg"]
+material = ExtResource("2_teal")
+top_radius = 0.06
+bottom_radius = 0.34
+height = 0.18
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_stem_sm"]
+material = ExtResource("1_stem")
+top_radius = 0.04
+bottom_radius = 0.06
+height = 0.26
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_cap_sm"]
+material = ExtResource("2_teal")
+top_radius = 0.04
+bottom_radius = 0.22
+height = 0.12
+radial_segments = 10
+
+[node name="RotmireMushroomCluster" type="Node3D"]
+
+[node name="Stem1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0.21, 0)
+mesh = SubResource("Mesh_stem_lg")
+
+[node name="Cap1" type="MeshInstance3D" parent="Stem1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_cap_lg")
+
+[node name="Stem2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.32, 0.13, 0.18)
+mesh = SubResource("Mesh_stem_sm")
+
+[node name="Cap2" type="MeshInstance3D" parent="Stem2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_cap_sm")
+
+[node name="Stem3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, -0.28, 0.11, -0.15)
+mesh = SubResource("Mesh_stem_sm")
+
+[node name="Cap3" type="MeshInstance3D" parent="Stem3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_cap_sm")
+
+[node name="TealGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+light_color = Color(0.22, 0.95, 0.74, 1)
+light_energy = 2.2
+omni_range = 8.5
+omni_attenuation = 1.3

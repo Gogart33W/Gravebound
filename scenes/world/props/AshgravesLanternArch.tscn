@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/arch.gltf" id="1_arch"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/lantern_hanging.gltf" id="2_lantern"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="3_bricks"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="4_iron"]
+[ext_resource type="Material" path="res://assets/materials/mat_emissive_window_amber.tres" id="5_amber"]
+
+[sub_resource type="SphereMesh" id="Mesh_glow"]
+material = ExtResource("5_amber")
+radius = 0.16
+height = 0.26
+radial_segments = 10
+rings = 6
+
+[node name="AshgravesLanternArch" type="Node3D"]
+
+[node name="ArchModel" parent="." instance=ExtResource("1_arch")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+
+[node name="arch" parent="ArchModel" index="0"]
+material_override = ExtResource("3_bricks")
+
+[node name="LanternL" parent="." instance=ExtResource("2_lantern")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, -1.85, 3.15, 0.45)
+
+[node name="lantern_hanging" parent="LanternL" index="0"]
+material_override = ExtResource("4_iron")
+
+[node name="GlowL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.24, 0.56)
+cast_shadow = 0
+mesh = SubResource("Mesh_glow")
+
+[node name="LanternR" parent="." instance=ExtResource("2_lantern")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 1.85, 3.15, -0.45)
+
+[node name="lantern_hanging" parent="LanternR" index="0"]
+material_override = ExtResource("4_iron")
+
+[node name="GlowR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.24, -0.56)
+cast_shadow = 0
+mesh = SubResource("Mesh_glow")
+
+[node name="ArchWarmLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0.35)
+light_color = Color(1, 0.56, 0.18, 1)
+light_energy = 3.4
+omni_range = 13.5
+omni_attenuation = 1.25
+
+[editable path="ArchModel"]
+[editable path="LanternL"]
+[editable path="LanternR"]
