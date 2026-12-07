@@ -1,5 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
 using System.Text.Json;
 using Godot;
 using Gravebound.Actors;
@@ -7,67 +11,320 @@ using Gravebound.Quests;
 
 namespace Gravebound.Core;
 
-public partial class SaveSystem : Node
+public sealed class QuestSaveEntry
 {
-    public const string DefaultSavePath = "user://save.json";
+    public string Id { get; set; } = "";
+    public bool IsUnlocked { get; set; }
+    public bool IsAccepted { get; set; }
+    public bool IsCompleted { get; set; }
+    public Dictionary<string, int> ObjectiveProgress { get; set; } = new();
+}
 
-    public static SaveSystem? Instance { get; private set; }
+public sealed class SaveData
+{
+    public int SchemaVersion { get; set; }
+    public int Version { get; set; }
+    public string SlotId { get; set; } = "";
+    public string SlotName { get; set; } = "";
+    public string SavedAtUtc { get; set; } = "";
 
-    private static readonly JsonSerializerOptions JsonOptions = new()
+    public int Level { get; set; } = 1;
+    public int Xp { get; set; }
+    public int AttributePoints { get; set; }
+    public int Strength { get; set; } = 10;
+    public int Dexterity { get; set; } = 10;
+    public int Intelligence { get; set; } = 10;
+    public int Vitality { get; set; } = 10;
+    public float CurrentHealth { get; set; } = 100.0f;
+    public float CurrentMana { get; set; } = 100.0f;
+    public int Gold { get; set; } = 100;
+
+    public List<string?> InventoryItemIds { get; set; } = new();
+    public Dictionary<int, string> EquippedItemIds { get; set; } = new();
+    public List<string?> StashItemIds { get; set; } = new();
+
+    public List<string> ActivatedObelisks { get; set; } = new();
+    public List<string> ActivatedRegions { get; set; } = new();
+    public List<string> VisitedZones { get; set; } = new();
+    public string LastRespawnObeliskId { get; set; } = "";
+    public string LastRespawnZonePath { get; set; } = SaveSerializationHelper.DefaultStartZonePath;
+
+    public List<string> DefeatedBosses { get; set; } = new();
+    public int OwnedChaliceShards { get; set; }
+    public List<string> CollectedLore { get; set; } = new();
+    public List<string> CollectedWorldPickups { get; set; } = new();
+    public List<string> OpenedGates { get; set; } = new();
+
+    public string CurrentZonePath { get; set; } = "";
+    public string CurrentZoneId { get; set; } = "";
+    public bool HasHeroPosition { get; set; }
+    public float HeroPosX { get; set; }
+    public float HeroPosY { get; set; }
+    public float HeroPosZ { get; set; }
+
+    public List<QuestSaveEntry> Quests { get; set; } = new();
+}
+
+public sealed class SaveSlotMetadata
+{
+    public string SlotId { get; set; } = "";
+    public string SlotName { get; set; } = "";
+    public int SchemaVersion { get; set; }
+    public string SavedAtUtc { get; set; } = "";
+    public int Level { get; set; } = 1;
+    public string CurrentZoneId { get; set; } = "";
+    public string CurrentZoneDisplayName { get; set; } = "";
+    public int ActivatedObeliskCount { get; set; }
+    public int DefeatedBossCount { get; set; }
+    public bool IsValid { get; set; }
+    public bool IsCorrupt { get; set; }
+    public string FilePath { get; set; } = "";
+}
+
+public static class SaveSerializationHelper
+{
+    public const int CurrentSchemaVersion = 2;
+    public const string SavesDirectory = "user://saves";
+    public const string LegacySavePath = "user://save.json";
+    public const string DefaultFirstSlotId = "slot_1";
+    public const string DefaultStartZonePath = "res://scenes/world/Ashgraves.tscn";
+
+    public static readonly JsonSerializerOptions JsonOptions = new()
     {
         WriteIndented = true
     };
 
-    public sealed class QuestSaveEntry
+    public static string NormalizeSlotId(string? rawSlotId)
     {
-        public string Id { get; set; } = "";
-        public bool IsUnlocked { get; set; }
-        public bool IsAccepted { get; set; }
-        public bool IsCompleted { get; set; }
-        public Dictionary<string, int> ObjectiveProgress { get; set; } = new();
+        if (string.IsNullOrWhiteSpace(rawSlotId))
+        {
+            return DefaultFirstSlotId;
+        }
+
+        string trimmed = rawSlotId.Trim().ToLowerInvariant();
+        var sb = new StringBuilder(trimmed.Length);
+        foreach (char c in trimmed)
+        {
+            if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-')
+            {
+                sb.Append(c);
+            }
+            else if (c == ' ')
+            {
+                sb.Append('_');
+            }
+        }
+
+        string clean = sb.ToString().Trim('_', '-');
+        if (string.IsNullOrEmpty(clean))
+        {
+            return DefaultFirstSlotId;
+        }
+
+        return clean.StartsWith("slot_", StringComparison.Ordinal) ? clean : $"slot_{clean}";
     }
 
-    public sealed class SaveData
+    public static string GetSlotFilePath(string? slotId)
     {
-        public int Version { get; set; } = 1;
-        public int Level { get; set; } = 1;
-        public int Xp { get; set; } = 0;
-        public int AttributePoints { get; set; } = 0;
-        public int Strength { get; set; } = 10;
-        public int Dexterity { get; set; } = 10;
-        public int Intelligence { get; set; } = 10;
-        public int Vitality { get; set; } = 10;
-        public float CurrentHealth { get; set; } = 100.0f;
-        public float CurrentMana { get; set; } = 100.0f;
-        public int Gold { get; set; } = 100;
-
-        public List<string?> InventoryItemIds { get; set; } = new();
-        public Dictionary<int, string> EquippedItemIds { get; set; } = new();
-        public List<string?> StashItemIds { get; set; } = new();
-
-        public List<string> ActivatedObelisks { get; set; } = new();
-        public List<string> ActivatedRegions { get; set; } = new();
-        public List<string> VisitedZones { get; set; } = new();
-        public string LastRespawnObeliskId { get; set; } = "";
-        public string LastRespawnZonePath { get; set; } = "res://scenes/world/HubOakhaven.tscn";
-
-        public List<string> DefeatedBosses { get; set; } = new();
-        public int OwnedChaliceShards { get; set; } = 0;
-        public List<string> CollectedLore { get; set; } = new();
-        public List<string> CollectedWorldPickups { get; set; } = new();
-
-        public string CurrentZonePath { get; set; } = "";
-        public string CurrentZoneId { get; set; } = "";
-        public float HeroPosX { get; set; }
-        public float HeroPosY { get; set; }
-        public float HeroPosZ { get; set; }
-
-        public List<QuestSaveEntry> Quests { get; set; } = new();
+        return $"{SavesDirectory}/{NormalizeSlotId(slotId)}.json";
     }
+
+    public static string SerializeSaveData(SaveData data)
+    {
+        data.SchemaVersion = CurrentSchemaVersion;
+        data.Version = CurrentSchemaVersion;
+        if (string.IsNullOrWhiteSpace(data.SavedAtUtc))
+        {
+            data.SavedAtUtc = DateTime.UtcNow.ToString("O");
+        }
+        return JsonSerializer.Serialize(data, JsonOptions);
+    }
+
+    public static bool TryParseSaveData(string? json, out SaveData? data)
+    {
+        data = null;
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return false;
+        }
+
+        SaveData? parsed;
+        try
+        {
+            parsed = JsonSerializer.Deserialize<SaveData>(json, JsonOptions);
+        }
+        catch
+        {
+            return false;
+        }
+
+        if (parsed == null)
+        {
+            return false;
+        }
+
+        int schema = parsed.SchemaVersion > 0 ? parsed.SchemaVersion : parsed.Version;
+        if (schema != CurrentSchemaVersion)
+        {
+            return false;
+        }
+
+        if (!float.IsFinite(parsed.CurrentHealth) ||
+            !float.IsFinite(parsed.CurrentMana) ||
+            !float.IsFinite(parsed.HeroPosX) ||
+            !float.IsFinite(parsed.HeroPosY) ||
+            !float.IsFinite(parsed.HeroPosZ))
+        {
+            return false;
+        }
+
+        parsed.SchemaVersion = CurrentSchemaVersion;
+        parsed.Version = CurrentSchemaVersion;
+        parsed.InventoryItemIds ??= new List<string?>();
+        parsed.EquippedItemIds ??= new Dictionary<int, string>();
+        parsed.StashItemIds ??= new List<string?>();
+        parsed.ActivatedObelisks ??= new List<string>();
+        parsed.ActivatedRegions ??= new List<string>();
+        parsed.VisitedZones ??= new List<string>();
+        parsed.DefeatedBosses ??= new List<string>();
+        parsed.CollectedLore ??= new List<string>();
+        parsed.CollectedWorldPickups ??= new List<string>();
+        parsed.OpenedGates ??= new List<string>();
+        parsed.Quests ??= new List<QuestSaveEntry>();
+
+        data = parsed;
+        return true;
+    }
+
+    public static SaveSlotMetadata ExtractMetadata(string slotId, string filePath, string? json)
+    {
+        string normalizedId = NormalizeSlotId(slotId);
+        if (!TryParseSaveData(json, out SaveData? data) || data == null)
+        {
+            return new SaveSlotMetadata
+            {
+                SlotId = normalizedId,
+                SlotName = normalizedId,
+                SchemaVersion = 0,
+                SavedAtUtc = "",
+                Level = 1,
+                CurrentZoneId = "",
+                CurrentZoneDisplayName = "Corrupted Save",
+                ActivatedObeliskCount = 0,
+                DefeatedBossCount = 0,
+                IsValid = false,
+                IsCorrupt = true,
+                FilePath = filePath
+            };
+        }
+
+        string effectiveId = string.IsNullOrWhiteSpace(data.SlotId) ? normalizedId : NormalizeSlotId(data.SlotId);
+        string displayName = string.IsNullOrWhiteSpace(data.SlotName) ? effectiveId : data.SlotName.Trim();
+
+        return new SaveSlotMetadata
+        {
+            SlotId = effectiveId,
+            SlotName = displayName,
+            SchemaVersion = data.SchemaVersion,
+            SavedAtUtc = data.SavedAtUtc ?? "",
+            Level = Math.Max(1, data.Level),
+            CurrentZoneId = data.CurrentZoneId ?? "",
+            CurrentZoneDisplayName = GetZoneDisplayName(data.CurrentZoneId, data.CurrentZonePath),
+            ActivatedObeliskCount = data.ActivatedObelisks.Count,
+            DefeatedBossCount = CountDefeatedBosses(data.DefeatedBosses),
+            IsValid = true,
+            IsCorrupt = false,
+            FilePath = filePath
+        };
+    }
+
+    public static int CountDefeatedBosses(IEnumerable<string>? defeatedBosses)
+    {
+        if (defeatedBosses == null)
+        {
+            return 0;
+        }
+
+        bool horn = false;
+        bool morgul = false;
+        int otherCount = 0;
+        var seenOthers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (string boss in defeatedBosses)
+        {
+            if (string.IsNullOrWhiteSpace(boss)) continue;
+            if (string.Equals(boss, "horn", StringComparison.OrdinalIgnoreCase))
+            {
+                horn = true;
+            }
+            else if (string.Equals(boss, "mor_gul", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(boss, "morgul", StringComparison.OrdinalIgnoreCase))
+            {
+                morgul = true;
+            }
+            else if (seenOthers.Add(boss))
+            {
+                otherCount++;
+            }
+        }
+
+        return (horn ? 1 : 0) + (morgul ? 1 : 0) + otherCount;
+    }
+
+    public static string GetZoneDisplayName(string? zoneId, string? zonePath)
+    {
+        string id = zoneId?.Trim().ToLowerInvariant() ?? "";
+        if (string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(zonePath))
+        {
+            if (zonePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase)) id = "hub_oakhaven";
+            else if (zonePath.EndsWith("Ashgraves.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
+            else if (zonePath.EndsWith("LostCatacombs.tscn", StringComparison.OrdinalIgnoreCase)) id = "lost_catacombs";
+            else if (zonePath.EndsWith("ObsidianNecropolis.tscn", StringComparison.OrdinalIgnoreCase)) id = "obsidian_necropolis";
+            else if (zonePath.EndsWith("TestArena.tscn", StringComparison.OrdinalIgnoreCase)) id = "test_arena";
+        }
+
+        return id switch
+        {
+            "hub_oakhaven" => "Oakhaven Bastion",
+            "ashgraves" => "The Ashgraves",
+            "lost_catacombs" => "The Lost Catacombs",
+            "obsidian_necropolis" => "The Obsidian Necropolis",
+            "test_arena" => "Training Arena",
+            _ => string.IsNullOrEmpty(id) ? "Valgard" : id
+        };
+    }
+
+    public static DateTime ParseSavedAtUtc(string? savedAtUtc)
+    {
+        if (!string.IsNullOrWhiteSpace(savedAtUtc) &&
+            DateTime.TryParse(savedAtUtc, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out DateTime parsed))
+        {
+            return parsed;
+        }
+        return DateTime.MinValue;
+    }
+}
+
+public partial class SaveSystem : Node
+{
+    public const int CurrentSchemaVersion = SaveSerializationHelper.CurrentSchemaVersion;
+    public const string SavesDirectory = SaveSerializationHelper.SavesDirectory;
+    public const string DefaultSavePath = SaveSerializationHelper.LegacySavePath;
+
+    public static SaveSystem? Instance { get; private set; }
+
+    public string ActiveSlotId { get; private set; } = "";
+    public string ActiveSlotName { get; private set; } = "";
 
     public override void _EnterTree()
     {
         Instance = this;
+    }
+
+    public override void _Ready()
+    {
+        EnsureSavesDirectory();
+        CleanupLegacySaveFile();
     }
 
     public override void _ExitTree()
@@ -78,42 +335,315 @@ public partial class SaveSystem : Node
         }
     }
 
-    public bool HasSaveFile() => HasSaveFile(DefaultSavePath);
+    private static void EnsureSavesDirectory()
+    {
+        string absDir = ProjectSettings.GlobalizePath(SavesDirectory);
+        if (!Directory.Exists(absDir))
+        {
+            Directory.CreateDirectory(absDir);
+        }
+    }
+
+    public bool CleanupLegacySaveFile()
+    {
+        if (!Godot.FileAccess.FileExists(DefaultSavePath))
+        {
+            return false;
+        }
+
+        string absPath = ProjectSettings.GlobalizePath(DefaultSavePath);
+        try
+        {
+            if (File.Exists(absPath))
+            {
+                File.Delete(absPath);
+                return true;
+            }
+        }
+        catch (Exception ex)
+        {
+            GD.PushWarning($"[SaveSystem] Failed to remove legacy save {absPath}: {ex.Message}");
+        }
+        return false;
+    }
+
+    public bool HasValidSaveSlot()
+    {
+        return GetMostRecentValidSlot() != null;
+    }
+
+    public bool HasSaveFile() => HasValidSaveSlot();
 
     public bool HasSaveFile(string path)
     {
-        return FileAccess.FileExists(path);
+        if (string.IsNullOrWhiteSpace(path) || path == DefaultSavePath)
+        {
+            return HasValidSaveSlot();
+        }
+        if (!Godot.FileAccess.FileExists(path))
+        {
+            return false;
+        }
+        using var file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
+        if (file == null) return false;
+        return SaveSerializationHelper.TryParseSaveData(file.GetAsText(), out _);
     }
 
-    public bool DeleteSaveFile() => DeleteSaveFile(DefaultSavePath);
+    public List<SaveSlotMetadata> ListSaveSlots()
+    {
+        EnsureSavesDirectory();
+        CleanupLegacySaveFile();
+
+        var slots = new List<SaveSlotMetadata>();
+        string absDir = ProjectSettings.GlobalizePath(SavesDirectory);
+        if (!Directory.Exists(absDir))
+        {
+            return slots;
+        }
+
+        foreach (string absFile in Directory.GetFiles(absDir, "slot_*.json", SearchOption.TopDirectoryOnly))
+        {
+            string fileName = Path.GetFileName(absFile);
+            string slotId = Path.GetFileNameWithoutExtension(fileName);
+            string resPath = $"{SavesDirectory}/{fileName}";
+
+            string? json = null;
+            try
+            {
+                json = File.ReadAllText(absFile, Encoding.UTF8);
+            }
+            catch (Exception ex)
+            {
+                GD.PushWarning($"[SaveSystem] Could not read slot {absFile}: {ex.Message}");
+            }
+
+            slots.Add(SaveSerializationHelper.ExtractMetadata(slotId, resPath, json));
+        }
+
+        slots.Sort((a, b) =>
+        {
+            if (a.IsValid != b.IsValid)
+            {
+                return a.IsValid ? -1 : 1;
+            }
+            int dateCmp = SaveSerializationHelper.ParseSavedAtUtc(b.SavedAtUtc)
+                .CompareTo(SaveSerializationHelper.ParseSavedAtUtc(a.SavedAtUtc));
+            if (dateCmp != 0)
+            {
+                return dateCmp;
+            }
+            return string.Compare(a.SlotId, b.SlotId, StringComparison.OrdinalIgnoreCase);
+        });
+
+        return slots;
+    }
+
+    public Godot.Collections.Array<Godot.Collections.Dictionary> ListSaveSlotsAsDicts()
+    {
+        var result = new Godot.Collections.Array<Godot.Collections.Dictionary>();
+        foreach (var s in ListSaveSlots())
+        {
+            result.Add(new Godot.Collections.Dictionary
+            {
+                ["SlotId"] = s.SlotId,
+                ["SlotName"] = s.SlotName,
+                ["SchemaVersion"] = s.SchemaVersion,
+                ["SavedAtUtc"] = s.SavedAtUtc,
+                ["Level"] = s.Level,
+                ["CurrentZoneId"] = s.CurrentZoneId,
+                ["CurrentZoneDisplayName"] = s.CurrentZoneDisplayName,
+                ["ActivatedObeliskCount"] = s.ActivatedObeliskCount,
+                ["DefeatedBossCount"] = s.DefeatedBossCount,
+                ["IsValid"] = s.IsValid,
+                ["IsCorrupt"] = s.IsCorrupt,
+                ["FilePath"] = s.FilePath
+            });
+        }
+        return result;
+    }
+
+    public string CreateNewSlotId(string slotName, bool resetGameState = false)
+    {
+        return CreateNewSlot(slotName, resetGameState).SlotId;
+    }
+
+    public SaveSlotMetadata? GetMostRecentValidSlot()
+    {
+        foreach (var slot in ListSaveSlots())
+        {
+            if (slot.IsValid && !slot.IsCorrupt)
+            {
+                return slot;
+            }
+        }
+        return null;
+    }
+
+    public SaveSlotMetadata CreateNewSlot(string? slotName, bool resetGameState = false, string? targetSlotId = null)
+    {
+        EnsureSavesDirectory();
+        CleanupLegacySaveFile();
+
+        string newSlotId;
+        int index = 1;
+        if (!string.IsNullOrWhiteSpace(targetSlotId))
+        {
+            newSlotId = SaveSerializationHelper.NormalizeSlotId(targetSlotId);
+        }
+        else
+        {
+            while (true)
+            {
+                string candidateId = $"slot_{index}";
+                string candidateAbs = ProjectSettings.GlobalizePath(SaveSerializationHelper.GetSlotFilePath(candidateId));
+                if (!File.Exists(candidateAbs))
+                {
+                    break;
+                }
+                index++;
+            }
+            newSlotId = $"slot_{index}";
+        }
+
+        string resolvedName = string.IsNullOrWhiteSpace(slotName) ? $"Graveborn {index}" : slotName.Trim();
+
+        if (resetGameState)
+        {
+            GameManager.Instance?.ResetNewGame();
+        }
+
+        ActiveSlotId = newSlotId;
+        ActiveSlotName = resolvedName;
+
+        var initialData = new SaveData
+        {
+            SchemaVersion = CurrentSchemaVersion,
+            Version = CurrentSchemaVersion,
+            SlotId = newSlotId,
+            SlotName = resolvedName,
+            SavedAtUtc = DateTime.UtcNow.ToString("O"),
+            LastRespawnZonePath = SaveSerializationHelper.DefaultStartZonePath,
+            CurrentZonePath = SaveSerializationHelper.DefaultStartZonePath,
+            CurrentZoneId = "ashgraves",
+            HasHeroPosition = false
+        };
+
+        string json = SaveSerializationHelper.SerializeSaveData(initialData);
+        string slotPath = SaveSerializationHelper.GetSlotFilePath(newSlotId);
+        WriteJsonAtomically(slotPath, json);
+        return SaveSerializationHelper.ExtractMetadata(newSlotId, slotPath, json);
+    }
+
+    public bool DeleteSlot(string slotId)
+    {
+        if (string.IsNullOrWhiteSpace(slotId))
+        {
+            return false;
+        }
+
+        string normalized = SaveSerializationHelper.NormalizeSlotId(slotId);
+        string slotPath = SaveSerializationHelper.GetSlotFilePath(normalized);
+        string absPath = ProjectSettings.GlobalizePath(slotPath);
+        string absTmp = absPath + ".tmp";
+
+        bool deleted = false;
+        try
+        {
+            if (File.Exists(absTmp))
+            {
+                File.Delete(absTmp);
+            }
+            if (File.Exists(absPath))
+            {
+                File.Delete(absPath);
+                deleted = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            GD.PushWarning($"[SaveSystem] Failed to delete slot {normalized}: {ex.Message}");
+            return false;
+        }
+
+        if (string.Equals(ActiveSlotId, normalized, StringComparison.OrdinalIgnoreCase))
+        {
+            ActiveSlotId = "";
+            ActiveSlotName = "";
+        }
+
+        return deleted;
+    }
+
+    public bool DeleteSaveFile()
+    {
+        bool any = CleanupLegacySaveFile();
+        if (!string.IsNullOrWhiteSpace(ActiveSlotId))
+        {
+            any |= DeleteSlot(ActiveSlotId);
+        }
+        return any;
+    }
 
     public bool DeleteSaveFile(string path)
     {
-        if (!FileAccess.FileExists(path))
+        if (string.IsNullOrWhiteSpace(path))
         {
             return false;
+        }
+        if (path == DefaultSavePath)
+        {
+            return CleanupLegacySaveFile();
+        }
+        if (!path.StartsWith("user://", StringComparison.OrdinalIgnoreCase) && !path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+        {
+            return DeleteSlot(path);
         }
 
         string absPath = ProjectSettings.GlobalizePath(path);
-        Error err = DirAccess.RemoveAbsolute(absPath);
-        if (err != Error.Ok)
+        if (!File.Exists(absPath))
         {
-            GD.PushWarning($"[SaveSystem] Failed to delete save file {absPath}: {err}");
             return false;
         }
-        return true;
+        try
+        {
+            File.Delete(absPath);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            GD.PushWarning($"[SaveSystem] Failed to delete save file {absPath}: {ex.Message}");
+            return false;
+        }
     }
 
     public string SerializeToJson()
     {
+        string targetId = string.IsNullOrWhiteSpace(ActiveSlotId)
+            ? SaveSerializationHelper.DefaultFirstSlotId
+            : SaveSerializationHelper.NormalizeSlotId(ActiveSlotId);
+        string targetName = string.IsNullOrWhiteSpace(ActiveSlotName) ? "Graveborn 1" : ActiveSlotName;
+        var data = BuildSaveData(targetId, targetName);
+        return SaveSerializationHelper.SerializeSaveData(data);
+    }
+
+    private SaveData BuildSaveData(string slotId, string slotName)
+    {
         var gm = GameManager.Instance;
-        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as HeroController;
+        var hero = IsInsideTree() ? GetTree()?.GetFirstNodeInGroup("Hero") as HeroController : null;
         if (gm != null && hero != null && IsInstanceValid(hero))
         {
             gm.CaptureHeroState(hero);
         }
 
-        var data = new SaveData();
+        var data = new SaveData
+        {
+            SchemaVersion = CurrentSchemaVersion,
+            Version = CurrentSchemaVersion,
+            SlotId = slotId,
+            SlotName = slotName,
+            SavedAtUtc = DateTime.UtcNow.ToString("O")
+        };
+
         if (gm != null)
         {
             data.Level = gm.Level;
@@ -135,26 +665,50 @@ public partial class SaveSystem : Node
             data.ActivatedRegions = new List<string>(gm.ActivatedRegions);
             data.VisitedZones = new List<string>(gm.VisitedZones);
             data.LastRespawnObeliskId = gm.LastRespawnObeliskId;
-            data.LastRespawnZonePath = gm.LastRespawnZonePath;
+            data.LastRespawnZonePath = string.IsNullOrEmpty(gm.LastRespawnZonePath)
+                ? SaveSerializationHelper.DefaultStartZonePath
+                : gm.LastRespawnZonePath;
 
             data.DefeatedBosses = new List<string>(gm.DefeatedBosses);
             data.OwnedChaliceShards = gm.OwnedChaliceShards;
             data.CollectedLore = new List<string>(gm.CollectedLore);
-            data.CollectedWorldPickups = new List<string>(gm.CollectedWorldPickups);
 
-            string liveScenePath = GetTree()?.CurrentScene?.SceneFilePath ?? "";
-            bool isWorldScene = !string.IsNullOrEmpty(liveScenePath) && liveScenePath.Contains("/world/");
+            var pickupSet = new HashSet<string>(gm.CollectedWorldPickups, StringComparer.Ordinal);
+            var gateSet = new HashSet<string>(gm.OpenedGates, StringComparer.Ordinal);
+            foreach (string pickup in pickupSet)
+            {
+                if (pickup.StartsWith("gate:", StringComparison.Ordinal) && pickup.Length > 5)
+                {
+                    gateSet.Add(pickup[5..]);
+                }
+            }
+            foreach (string gate in gateSet)
+            {
+                pickupSet.Add($"gate:{gate}");
+            }
+            data.CollectedWorldPickups = new List<string>(pickupSet);
+            data.OpenedGates = new List<string>(gateSet);
+
+            string liveScenePath = IsInsideTree() ? (GetTree()?.CurrentScene?.SceneFilePath ?? "") : "";
+            bool isWorldScene = !string.IsNullOrEmpty(liveScenePath) && liveScenePath.Contains("/world/", StringComparison.OrdinalIgnoreCase);
             data.CurrentZonePath = isWorldScene
                 ? liveScenePath
-                : (!string.IsNullOrEmpty(gm.CurrentZonePath) ? gm.CurrentZonePath : "res://scenes/world/HubOakhaven.tscn");
-            data.CurrentZoneId = gm.CurrentZoneId;
+                : (!string.IsNullOrEmpty(gm.CurrentZonePath) ? gm.CurrentZonePath : SaveSerializationHelper.DefaultStartZonePath);
+            data.CurrentZoneId = !string.IsNullOrEmpty(gm.CurrentZoneId)
+                ? gm.CurrentZoneId
+                : (data.CurrentZonePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase) ? "hub_oakhaven" : "ashgraves");
         }
 
         if (hero != null && IsInstanceValid(hero))
         {
+            data.HasHeroPosition = true;
             data.HeroPosX = hero.GlobalPosition.X;
             data.HeroPosY = hero.GlobalPosition.Y;
             data.HeroPosZ = hero.GlobalPosition.Z;
+        }
+        else
+        {
+            data.HasHeroPosition = false;
         }
 
         var qm = QuestManager.Instance;
@@ -177,22 +731,40 @@ public partial class SaveSystem : Node
             }
         }
 
-        return JsonSerializer.Serialize(data, JsonOptions);
+        return data;
     }
 
-    public bool SaveGame(string path = DefaultSavePath)
+    public bool SaveActiveSlot() => SaveGame(null);
+
+    public bool SaveGame(string? slotId = null)
     {
         try
         {
-            string json = SerializeToJson();
-            using var file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
-            if (file == null)
+            EnsureSavesDirectory();
+            CleanupLegacySaveFile();
+
+            string targetSlotId;
+            if (!string.IsNullOrWhiteSpace(slotId))
             {
-                GD.PushWarning($"[SaveSystem] Failed to open {path} for writing: {FileAccess.GetOpenError()}");
-                return false;
+                targetSlotId = SaveSerializationHelper.NormalizeSlotId(slotId);
             }
-            file.StoreString(json);
-            return true;
+            else if (!string.IsNullOrWhiteSpace(ActiveSlotId))
+            {
+                targetSlotId = SaveSerializationHelper.NormalizeSlotId(ActiveSlotId);
+            }
+            else
+            {
+                targetSlotId = SaveSerializationHelper.DefaultFirstSlotId;
+            }
+
+            string targetName = ResolveSlotNameForSave(targetSlotId);
+            ActiveSlotId = targetSlotId;
+            ActiveSlotName = targetName;
+
+            var data = BuildSaveData(targetSlotId, targetName);
+            string json = SaveSerializationHelper.SerializeSaveData(data);
+            string slotPath = SaveSerializationHelper.GetSlotFilePath(targetSlotId);
+            return WriteJsonAtomically(slotPath, json);
         }
         catch (Exception ex)
         {
@@ -201,29 +773,75 @@ public partial class SaveSystem : Node
         }
     }
 
+    private string ResolveSlotNameForSave(string normalizedSlotId)
+    {
+        if (string.Equals(ActiveSlotId, normalizedSlotId, StringComparison.OrdinalIgnoreCase) &&
+            !string.IsNullOrWhiteSpace(ActiveSlotName))
+        {
+            return ActiveSlotName;
+        }
+
+        string slotPath = SaveSerializationHelper.GetSlotFilePath(normalizedSlotId);
+        string absPath = ProjectSettings.GlobalizePath(slotPath);
+        if (File.Exists(absPath))
+        {
+            try
+            {
+                string existingJson = File.ReadAllText(absPath, Encoding.UTF8);
+                var meta = SaveSerializationHelper.ExtractMetadata(normalizedSlotId, slotPath, existingJson);
+                if (meta.IsValid && !string.IsNullOrWhiteSpace(meta.SlotName))
+                {
+                    return meta.SlotName;
+                }
+            }
+            catch
+            {
+                // fallback below
+            }
+        }
+
+        if (normalizedSlotId.StartsWith("slot_", StringComparison.Ordinal) &&
+            int.TryParse(normalizedSlotId[5..], out int num) && num > 0)
+        {
+            return $"Graveborn {num}";
+        }
+        return normalizedSlotId;
+    }
+
+    private static bool WriteJsonAtomically(string resPath, string json)
+    {
+        string absPath = ProjectSettings.GlobalizePath(resPath);
+        string? dir = Path.GetDirectoryName(absPath);
+        if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+        {
+            Directory.CreateDirectory(dir);
+        }
+
+        string tmpPath = absPath + ".tmp";
+        File.WriteAllText(tmpPath, json, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        File.Move(tmpPath, absPath, overwrite: true);
+        return true;
+    }
+
     public bool DeserializeFromJson(string json, bool changeScene = true)
     {
-        if (string.IsNullOrWhiteSpace(json))
+        if (!SaveSerializationHelper.TryParseSaveData(json, out SaveData? data) || data == null)
         {
+            GD.PushWarning("[SaveSystem] Rejected invalid or incompatible save JSON.");
             return false;
         }
 
-        SaveData? data;
-        try
+        if (!string.IsNullOrWhiteSpace(data.SlotId))
         {
-            data = JsonSerializer.Deserialize<SaveData>(json, JsonOptions);
-        }
-        catch (Exception ex)
-        {
-            GD.PushWarning($"[SaveSystem] Invalid save JSON: {ex.Message}");
-            return false;
+            ActiveSlotId = SaveSerializationHelper.NormalizeSlotId(data.SlotId);
+            ActiveSlotName = string.IsNullOrWhiteSpace(data.SlotName) ? ActiveSlotId : data.SlotName.Trim();
         }
 
-        if (data == null)
-        {
-            return false;
-        }
+        return ApplySaveData(data, changeScene);
+    }
 
+    private bool ApplySaveData(SaveData data, bool changeScene)
+    {
         bool willChangeScene = changeScene && !string.IsNullOrEmpty(data.CurrentZonePath) && ResourceLoader.Exists(data.CurrentZonePath);
 
         var gm = GameManager.Instance;
@@ -259,23 +877,62 @@ public partial class SaveSystem : Node
                 gm.StashItemIds[i] = i < data.StashItemIds.Count ? data.StashItemIds[i] : null;
             }
 
-            foreach (string s in data.ActivatedObelisks) gm.ActivatedObelisks.Add(s);
-            foreach (string s in data.ActivatedRegions) gm.ActivatedRegions.Add(s);
-            foreach (string s in data.VisitedZones) gm.VisitedZones.Add(s);
+            foreach (string s in data.ActivatedObelisks)
+            {
+                if (!string.IsNullOrEmpty(s)) gm.ActivatedObelisks.Add(s);
+            }
+            foreach (string s in data.ActivatedRegions)
+            {
+                if (!string.IsNullOrEmpty(s)) gm.ActivatedRegions.Add(s);
+            }
+            foreach (string s in data.VisitedZones)
+            {
+                if (!string.IsNullOrEmpty(s)) gm.VisitedZones.Add(s);
+            }
             gm.LastRespawnObeliskId = data.LastRespawnObeliskId ?? "";
             gm.LastRespawnZonePath = string.IsNullOrEmpty(data.LastRespawnZonePath)
-                ? "res://scenes/world/HubOakhaven.tscn"
+                ? SaveSerializationHelper.DefaultStartZonePath
                 : data.LastRespawnZonePath;
 
-            foreach (string s in data.DefeatedBosses) gm.DefeatedBosses.Add(s);
+            foreach (string s in data.DefeatedBosses)
+            {
+                if (!string.IsNullOrEmpty(s)) gm.DefeatedBosses.Add(s);
+            }
             gm.OwnedChaliceShards = Math.Max(0, data.OwnedChaliceShards);
-            foreach (string s in data.CollectedLore) gm.CollectedLore.Add(s);
-            foreach (string s in data.CollectedWorldPickups) gm.CollectedWorldPickups.Add(s);
+            foreach (string s in data.CollectedLore)
+            {
+                if (!string.IsNullOrEmpty(s)) gm.CollectedLore.Add(s);
+            }
+            foreach (string s in data.CollectedWorldPickups)
+            {
+                if (string.IsNullOrEmpty(s)) continue;
+                gm.CollectedWorldPickups.Add(s);
+                if (s.StartsWith("gate:", StringComparison.Ordinal) && s.Length > 5)
+                {
+                    gm.OpenedGates.Add(s[5..]);
+                }
+            }
+            foreach (string gateId in data.OpenedGates)
+            {
+                if (string.IsNullOrEmpty(gateId)) continue;
+                gm.OpenedGates.Add(gateId);
+                gm.CollectedWorldPickups.Add($"gate:{gateId}");
+            }
 
             gm.CurrentZonePath = data.CurrentZonePath ?? "";
             gm.CurrentZoneId = data.CurrentZoneId ?? "";
-            gm.PendingSpawnPosition = new Vector3(data.HeroPosX, data.HeroPosY, data.HeroPosZ);
-            gm.PendingSpawnMarker = "";
+
+            if (data.HasHeroPosition)
+            {
+                gm.PendingSpawnPosition = new Vector3(data.HeroPosX, data.HeroPosY, data.HeroPosZ);
+                gm.PendingSpawnMarker = "";
+            }
+            else
+            {
+                gm.PendingSpawnPosition = null;
+                gm.PendingSpawnMarker = "HeroSpawn";
+            }
+
             gm.HasActiveHeroState = true;
             gm.SuppressNextAutoSave = willChangeScene;
         }
@@ -290,46 +947,110 @@ public partial class SaveSystem : Node
             qm.EmitSignal(QuestManager.SignalName.QuestsUpdated);
         }
 
+        SceneTree? tree = IsInsideTree() ? GetTree() : null;
+        if (tree != null)
+        {
+            tree.Paused = false;
+        }
+
         if (willChangeScene)
         {
             if (gm != null)
             {
                 gm.ChangeSceneDeferred(data.CurrentZonePath!);
             }
-            else
+            else if (tree != null)
             {
                 var packed = GameManager.GetOrLoadPinnedScene(data.CurrentZonePath!);
                 if (packed != null)
                 {
-                    GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+                    tree.CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
                 }
                 else
                 {
-                    GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, data.CurrentZonePath!);
+                    tree.CallDeferred(SceneTree.MethodName.ChangeSceneToFile, data.CurrentZonePath!);
                 }
             }
         }
-        else
+        else if (tree != null)
         {
-            var hero = GetTree()?.GetFirstNodeInGroup("Hero") as HeroController;
+            var hero = tree.GetFirstNodeInGroup("Hero") as HeroController;
             if (hero != null && IsInstanceValid(hero) && gm != null)
             {
                 gm.RestoreHeroState(hero);
                 gm.ApplyPendingSpawn(hero);
+            }
+            else if (gm != null)
+            {
+                gm.EnsureHornShardPreserved(null);
+                QuestManager.Instance?.SyncRetroactiveProgress(null);
             }
         }
 
         return true;
     }
 
-    public bool LoadGame(string path = DefaultSavePath, bool changeScene = true)
+    public bool LoadSlot(string slotId, bool changeScene = true)
     {
-        if (!FileAccess.FileExists(path))
+        if (string.IsNullOrWhiteSpace(slotId))
         {
             return false;
         }
 
-        using var file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
+        string normalized = SaveSerializationHelper.NormalizeSlotId(slotId);
+        string slotPath = SaveSerializationHelper.GetSlotFilePath(normalized);
+        string absPath = ProjectSettings.GlobalizePath(slotPath);
+        if (!File.Exists(absPath))
+        {
+            return false;
+        }
+
+        string json;
+        try
+        {
+            json = File.ReadAllText(absPath, Encoding.UTF8);
+        }
+        catch (Exception ex)
+        {
+            GD.PushWarning($"[SaveSystem] Failed to read slot {normalized}: {ex.Message}");
+            return false;
+        }
+
+        if (!SaveSerializationHelper.TryParseSaveData(json, out SaveData? data) || data == null)
+        {
+            GD.PushWarning($"[SaveSystem] Corrupt or incompatible save in slot {normalized}; load aborted without altering state.");
+            return false;
+        }
+
+        ActiveSlotId = normalized;
+        ActiveSlotName = string.IsNullOrWhiteSpace(data.SlotName) ? normalized : data.SlotName.Trim();
+        return ApplySaveData(data, changeScene);
+    }
+
+    public bool LoadGame(string? slotOrPath = null, bool changeScene = true)
+    {
+        if (string.IsNullOrWhiteSpace(slotOrPath) || slotOrPath == DefaultSavePath)
+        {
+            var recent = GetMostRecentValidSlot();
+            if (recent == null)
+            {
+                return false;
+            }
+            return LoadSlot(recent.SlotId, changeScene);
+        }
+
+        if (!slotOrPath.StartsWith("user://", StringComparison.OrdinalIgnoreCase) &&
+            !slotOrPath.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+        {
+            return LoadSlot(slotOrPath, changeScene);
+        }
+
+        if (!Godot.FileAccess.FileExists(slotOrPath))
+        {
+            return false;
+        }
+
+        using var file = Godot.FileAccess.Open(slotOrPath, Godot.FileAccess.ModeFlags.Read);
         if (file == null)
         {
             return false;
@@ -339,3 +1060,4 @@ public partial class SaveSystem : Node
         return DeserializeFromJson(json, changeScene);
     }
 }
+

@@ -471,9 +471,10 @@ public partial class QuestManager : Node
 
     private static int CountItemForHeroOrState(string itemId, HeroController? hero, GameManager? gm)
     {
+        int count = 0;
         if (hero != null)
         {
-            int count = hero.Inventory?.CountItemById(itemId) ?? 0;
+            count += hero.Inventory?.CountItemById(itemId) ?? 0;
             if (hero.Equipment != null)
             {
                 foreach (var kvp in hero.Equipment.GetAllEquipped())
@@ -484,12 +485,9 @@ public partial class QuestManager : Node
                     }
                 }
             }
-            return count;
         }
-
-        if (gm != null)
+        else if (gm != null)
         {
-            int count = 0;
             foreach (string? id in gm.InventoryItemIds)
             {
                 if (id == itemId) count++;
@@ -498,10 +496,21 @@ public partial class QuestManager : Node
             {
                 if (id == itemId) count++;
             }
-            return count;
         }
 
-        return 0;
+        if (gm != null && itemId == "chalice_shard_1")
+        {
+            foreach (string? id in gm.StashItemIds)
+            {
+                if (id == itemId) count++;
+            }
+            if (count == 0 && (gm.OwnedChaliceShards >= 1 || gm.DefeatedBosses.Contains("horn")))
+            {
+                count = Math.Max(count, 1);
+            }
+        }
+
+        return count;
     }
 
     public bool CompleteQuest(string id, HeroController? hero)
@@ -568,8 +577,6 @@ public partial class QuestManager : Node
                         }
                     }
                 }
-
-                if (remaining > 0) return false;
             }
             else if (gm != null)
             {
@@ -594,8 +601,25 @@ public partial class QuestManager : Node
                         }
                     }
                 }
-                if (remaining > 0) return false;
             }
+
+            if (remaining > 0 && gm != null && obj.RequiredItemId == "chalice_shard_1")
+            {
+                for (int i = 0; i < gm.StashItemIds.Length && remaining > 0; i++)
+                {
+                    if (gm.StashItemIds[i] == obj.RequiredItemId)
+                    {
+                        gm.SetStashItem(i, null);
+                        remaining--;
+                    }
+                }
+                if (remaining > 0 && (gm.OwnedChaliceShards >= 1 || gm.DefeatedBosses.Contains("horn")))
+                {
+                    remaining = 0;
+                }
+            }
+
+            if (remaining > 0) return false;
         }
 
         q.IsCompleted = true;
@@ -650,6 +674,11 @@ public partial class QuestManager : Node
         if (hero != null)
         {
             gm?.CaptureHeroState(hero);
+        }
+
+        if (IsInsideTree() && q.Id != "quest_final")
+        {
+            SaveSystem.Instance?.SaveGame();
         }
 
         EmitSignal(SignalName.QuestsUpdated);

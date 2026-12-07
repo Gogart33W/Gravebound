@@ -21,6 +21,22 @@ content_margin_top = 24.0
 content_margin_right = 28.0
 content_margin_bottom = 24.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subcard"]
+bg_color = Color(0.038, 0.038, 0.052, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.27, 0.20, 0.85)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -62,7 +78,7 @@ theme_override_constants/separation = 24
 alignment = 1
 
 [node name="MenuCard" type="PanelContainer" parent="CenterContainer/HBox"]
-custom_minimum_size = Vector2(440, 470)
+custom_minimum_size = Vector2(440, 500)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
@@ -84,35 +100,41 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.72, 0.68, 0.95)
 theme_override_fonts/font = ExtResource("4_sans_bold")
 theme_override_font_sizes/font_size = 13
-text = "Валґард у Попелі • Орден Могилонароджених"
+text = "Valgard in Ashes  •  Order of the Graveborn"
 horizontal_alignment = 1
 
 [node name="Sep1" type="HSeparator" parent="CenterContainer/HBox/MenuCard/VBox"]
 layout_mode = 2
 
-[node name="NewGameButton" type="Button" parent="CenterContainer/HBox/MenuCard/VBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "Нова гра (New Game)"
-
 [node name="ContinueButton" type="Button" parent="CenterContainer/HBox/MenuCard/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "Продовжити (Continue)"
+text = "Continue"
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/HBox/MenuCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "New Game"
+
+[node name="ManageSavesButton" type="Button" parent="CenterContainer/HBox/MenuCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Load / Manage Saves"
 
 [node name="SettingsButton" type="Button" parent="CenterContainer/HBox/MenuCard/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
-text = "Налаштування (Settings)"
+text = "Settings"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/HBox/MenuCard/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
-text = "Вихід (Quit)"
+text = "Quit"
 
 [node name="Sep2" type="HSeparator" parent="CenterContainer/HBox/MenuCard/VBox"]
 layout_mode = 2
@@ -120,16 +142,132 @@ layout_mode = 2
 [node name="StatusLabel" type="Label" parent="CenterContainer/HBox/MenuCard/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.78, 0.84, 0.92)
+theme_override_colors/font_color = Color(0.76, 0.80, 0.86, 0.94)
 theme_override_font_sizes/font_size = 12
-text = "Почніть новий шлях Могилонародженого."
+text = "Begin a new journey in The Ashgraves."
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="NewGamePanel" type="PanelContainer" parent="CenterContainer/HBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/HBox/NewGamePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NewGameTitle" type="Label" parent="CenterContainer/HBox/NewGamePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.80, 0.42, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 22
+text = "NEW JOURNEY"
+horizontal_alignment = 1
+
+[node name="Sep" type="HSeparator" parent="CenterContainer/HBox/NewGamePanel/VBox"]
+layout_mode = 2
+
+[node name="CreateCard" type="PanelContainer" parent="CenterContainer/HBox/NewGamePanel/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subcard")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/HBox/NewGamePanel/VBox/CreateCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NamePrompt" type="Label" parent="CenterContainer/HBox/NewGamePanel/VBox/CreateCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Save Slot Name:"
+
+[node name="NewSlotNameEdit" type="LineEdit" parent="CenterContainer/HBox/NewGamePanel/VBox/CreateCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+placeholder_text = "Enter character or slot name..."
+max_length = 32
+
+[node name="CreateStartButton" type="Button" parent="CenterContainer/HBox/NewGamePanel/VBox/CreateCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "Create New Slot & Begin"
+
+[node name="OverwriteHintLabel" type="Label" parent="CenterContainer/HBox/NewGamePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.72, 0.66, 0.92)
+theme_override_font_sizes/font_size = 12
+text = "Or overwrite an existing save slot (requires confirmation):"
+
+[node name="NewGameOverwriteScroll" type="ScrollContainer" parent="CenterContainer/HBox/NewGamePanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NewGameOverwriteList" type="VBoxContainer" parent="CenterContainer/HBox/NewGamePanel/VBox/NewGameOverwriteScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="NewGameCloseButton" type="Button" parent="CenterContainer/HBox/NewGamePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Back"
+
+[node name="SlotsPanel" type="PanelContainer" parent="CenterContainer/HBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(560, 500)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/HBox/SlotsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SlotsTitle" type="Label" parent="CenterContainer/HBox/SlotsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.80, 0.42, 1)
+theme_override_fonts/font = ExtResource("3_serif_bold")
+theme_override_font_sizes/font_size = 22
+text = "LOAD / MANAGE SAVES"
+horizontal_alignment = 1
+
+[node name="Sep" type="HSeparator" parent="CenterContainer/HBox/SlotsPanel/VBox"]
+layout_mode = 2
+
+[node name="SlotsStatusLabel" type="Label" parent="CenterContainer/HBox/SlotsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.80, 0.84, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "Select a save slot to load or delete."
+autowrap_mode = 2
+
+[node name="SlotsScroll" type="ScrollContainer" parent="CenterContainer/HBox/SlotsPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SlotsList" type="VBoxContainer" parent="CenterContainer/HBox/SlotsPanel/VBox/SlotsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SlotsCloseButton" type="Button" parent="CenterContainer/HBox/SlotsPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Back"
 
 [node name="SettingsPanel" type="PanelContainer" parent="CenterContainer/HBox"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(360, 340)
+custom_minimum_size = Vector2(380, 360)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
@@ -143,7 +281,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.80, 0.42, 1)
 theme_override_fonts/font = ExtResource("3_serif_bold")
 theme_override_font_sizes/font_size = 22
-text = "НАЛАШТУВАННЯ"
+text = "SETTINGS"
 horizontal_alignment = 1
 
 [node name="Sep" type="HSeparator" parent="CenterContainer/HBox/SettingsPanel/VBox"]
@@ -203,10 +341,10 @@ value = 0.85
 [node name="FullscreenCheck" type="CheckButton" parent="CenterContainer/HBox/SettingsPanel/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Повноекранний режим (Fullscreen)"
+text = "Fullscreen Mode"
 
 [node name="SettingsCloseButton" type="Button" parent="CenterContainer/HBox/SettingsPanel/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
-text = "Назад"
+text = "Back"
