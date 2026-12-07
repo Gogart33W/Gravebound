@@ -42,7 +42,7 @@ public partial class EmberGate : Area3D, IInteractable
         BodyEntered += OnBodyEntered;
         BodyExited += OnBodyExited;
 
-        bool alreadyOpened = GameManager.Instance?.CollectedWorldPickups.Contains($"gate:{GateId}") == true;
+        bool alreadyOpened = GameManager.Instance?.IsGateOpened(GateId) == true;
         if (alreadyOpened)
         {
             SetOpenedState(immediate: true);
@@ -107,17 +107,17 @@ public partial class EmberGate : Area3D, IInteractable
         {
             AudioManager.Instance?.PlaySfx("sfx_ui_click");
             string msg = $"Sealed by the Ember Gate — Requires {RequiredShards} Chalice Shard ({owned}/{RequiredShards})";
-            DebugCombatUI.ShowGlobalBanner("🔥 Брама запечатана", msg, 3.2f);
+            DebugCombatUI.ShowGlobalBanner("Ember Gate Sealed", msg, 3.2f);
             UpdateLockedLabel();
             return;
         }
 
-        GameManager.Instance?.CollectedWorldPickups.Add($"gate:{GateId}");
+        GameManager.Instance?.MarkGateOpened(GateId, autoSave: true);
         AudioManager.Instance?.PlaySfx("sfx_obelisk");
         SetOpenedState(immediate: false);
         DebugCombatUI.ShowGlobalBanner(
-            "✦ Печать Вогню знято! ✦",
-            "Шлях до святилища Мор-Гула відкрито.",
+            "Ember Seal Shattered",
+            "The path to Mor-Gul's sanctum lies open.",
             3.5f);
     }
 

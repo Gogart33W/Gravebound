@@ -81,9 +81,11 @@ public partial class DebugCombatUI : CanvasLayer
 
     // Pause Overlay
     private Control _pauseOverlay = null!;
+    private PanelContainer? _pausePanel;
     private Label _pauseSubtitle = null!;
     private Button _resumeButton = null!;
     private Button _saveButton = null!;
+    private Button _slotsButton = null!;
     private Button _mainMenuButton = null!;
     private Button _quitButton = null!;
     private CheckButton _fullscreenCheck = null!;
@@ -91,6 +93,15 @@ public partial class DebugCombatUI : CanvasLayer
     private HSlider? _masterSlider;
     private HSlider? _musicSlider;
     private HSlider? _sfxSlider;
+
+    private CenterContainer? _pauseSlotsOverlay;
+    private Label? _pauseSlotsStatusLabel;
+    private VBoxContainer? _pauseSlotsList;
+    private LineEdit? _pauseNewSlotEdit;
+    private Button? _pauseCreateSaveBtn;
+    private Button? _pauseSlotsCloseBtn;
+    private string _pausePendingDeleteSlotId = "";
+    private string _pausePendingOverwriteSlotId = "";
 
     private HeroController? _hero;
     private HealthComponent? _heroHealth;
@@ -153,6 +164,7 @@ public partial class DebugCombatUI : CanvasLayer
         _pauseOverlay.AddToGroup("ModalUI");
         _pauseOverlay.Visible = false;
 
+        _pausePanel = _pauseOverlay.GetNodeOrNull<PanelContainer>("CenterContainer/PausePanel");
         _pauseSubtitle = _pauseOverlay.GetNode<Label>("CenterContainer/PausePanel/VBox/PauseSubtitle");
         _resumeButton = GetNode<Button>("%ResumeButton");
         _quitButton = GetNode<Button>("%QuitButton");
@@ -346,10 +358,20 @@ public partial class DebugCombatUI : CanvasLayer
             int resumeIdx = _resumeButton.GetIndex();
             pauseVBox.MoveChild(_saveButton, resumeIdx + 1);
 
+            _slotsButton = new Button
+            {
+                Name = "SlotsButton",
+                Text = "Save / Load Slots",
+                CustomMinimumSize = new Vector2(0, 36)
+            };
+            _slotsButton.Pressed += OnSlotsButtonPressed;
+            pauseVBox.AddChild(_slotsButton);
+            pauseVBox.MoveChild(_slotsButton, resumeIdx + 2);
+
             _mainMenuButton = new Button
             {
                 Name = "MainMenuButton",
-                Text = "Main Menu",
+                Text = "Return to Main Menu",
                 CustomMinimumSize = new Vector2(0, 36)
             };
             _mainMenuButton.Pressed += OnMainMenuButtonPressed;
@@ -367,8 +389,116 @@ public partial class DebugCombatUI : CanvasLayer
             _sfxSlider = AddVolumeSliderRow(settingsVBox, "SFX Vol", audio?.SfxVolume ?? 0.85f, OnSfxVolumeChanged);
         }
 
+        BuildPauseSlotsOverlay();
         BuildBossHudPanel();
         BuildBannerAndDeathOverlay();
+    }
+
+    private void BuildPauseSlotsOverlay()
+    {
+        if (_pauseOverlay == null) return;
+
+        FontFile? serifBold = Core.GameManager.GetOrLoadPinnedResource<FontFile>("res://assets/ui/fonts/LiberationSerif-Bold.ttf");
+
+        _pauseSlotsOverlay = new CenterContainer
+        {
+            Name = "PauseSlotsOverlay",
+            Visible = false,
+            AnchorRight = 1.0f,
+            AnchorBottom = 1.0f,
+            MouseFilter = Control.MouseFilterEnum.Stop
+        };
+        _pauseOverlay.AddChild(_pauseSlotsOverlay);
+
+        var panel = new PanelContainer
+        {
+            CustomMinimumSize = new Vector2(560, 500)
+        };
+        _pauseSlotsOverlay.AddChild(panel);
+
+        var vbox = new VBoxContainer();
+        vbox.AddThemeConstantOverride("separation", 10);
+        panel.AddChild(vbox);
+
+        var title = new Label
+        {
+            Text = "SAVE & LOAD SLOTS",
+            HorizontalAlignment = HorizontalAlignment.Center
+        };
+        if (serifBold != null)
+        {
+            title.AddThemeFontOverride("font", serifBold);
+        }
+        title.AddThemeFontSizeOverride("font_size", 22);
+        title.AddThemeColorOverride("font_color", new Color(0.95f, 0.80f, 0.42f));
+        vbox.AddChild(title);
+
+        vbox.AddChild(new HSeparator());
+
+        var createRow = new HBoxContainer();
+        createRow.AddThemeConstantOverride("separation", 8);
+        vbox.AddChild(createRow);
+
+        _pauseNewSlotEdit = new LineEdit
+        {
+            PlaceholderText = "New save slot name...",
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            CustomMinimumSize = new Vector2(0, 34),
+            MaxLength = 32
+        };
+        var editNormal = new StyleBoxFlat
+        {
+            BgColor = new Color(0.03f, 0.032f, 0.045f, 0.96f),
+            BorderWidthLeft = 1,
+            BorderWidthTop = 1,
+            BorderWidthRight = 1,
+            BorderWidthBottom = 1,
+            BorderColor = new Color(0.48f, 0.39f, 0.24f, 0.9f),
+            CornerRadiusTopLeft = 4,
+            CornerRadiusTopRight = 4,
+            CornerRadiusBottomRight = 4,
+            CornerRadiusBottomLeft = 4,
+            ContentMarginLeft = 10.0f,
+            ContentMarginRight = 10.0f,
+            ContentMarginTop = 6.0f,
+            ContentMarginBottom = 6.0f
+        };
+        _pauseNewSlotEdit.AddThemeStyleboxOverride("normal", editNormal);
+        _pauseNewSlotEdit.AddThemeStyleboxOverride("focus", editNormal);
+        _pauseNewSlotEdit.AddThemeColorOverride("font_color", new Color(0.93f, 0.91f, 0.86f));
+        createRow.AddChild(_pauseNewSlotEdit);
+
+        _pauseCreateSaveBtn = new Button
+        {
+            Text = "Save New Slot",
+            CustomMinimumSize = new Vector2(130, 34)
+        };
+        _pauseCreateSaveBtn.Pressed += OnPauseCreateSavePressed;
+        createRow.AddChild(_pauseCreateSaveBtn);
+
+        _pauseSlotsStatusLabel = new Label
+        {
+            Text = "Save to a slot, load a saved adventure, or delete old slots.",
+            AutowrapMode = TextServer.AutowrapMode.WordSmart
+        };
+        _pauseSlotsStatusLabel.AddThemeFontSizeOverride("font_size", 12);
+        _pauseSlotsStatusLabel.AddThemeColorOverride("font_color", new Color(0.78f, 0.80f, 0.86f));
+        vbox.AddChild(_pauseSlotsStatusLabel);
+
+        var scroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        vbox.AddChild(scroll);
+
+        _pauseSlotsList = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _pauseSlotsList.AddThemeConstantOverride("separation", 8);
+        scroll.AddChild(_pauseSlotsList);
+
+        _pauseSlotsCloseBtn = new Button
+        {
+            Text = "Back to Pause Menu",
+            CustomMinimumSize = new Vector2(0, 36)
+        };
+        _pauseSlotsCloseBtn.Pressed += ClosePauseSlotsOverlay;
+        vbox.AddChild(_pauseSlotsCloseBtn);
     }
 
     private void BuildBannerAndDeathOverlay()
@@ -803,9 +933,19 @@ public partial class DebugCombatUI : CanvasLayer
         }
         else if (!string.IsNullOrEmpty(Core.GameManager.Instance?.CurrentZoneId))
         {
-            zoneName = Core.GameManager.Instance.CurrentZoneId;
+            zoneName = Core.SaveSerializationHelper.GetZoneDisplayName(
+                Core.GameManager.Instance.CurrentZoneId,
+                Core.GameManager.Instance.CurrentZonePath);
         }
-        _pauseSubtitle.Text = $"Gravebound — {zoneName}";
+
+        string slotName = Core.SaveSystem.Instance?.ActiveSlotName ?? "";
+        if (string.IsNullOrWhiteSpace(slotName))
+        {
+            slotName = !string.IsNullOrWhiteSpace(Core.SaveSystem.Instance?.ActiveSlotId)
+                ? Core.SaveSystem.Instance.ActiveSlotId
+                : "Slot 1 (Auto)";
+        }
+        _pauseSubtitle.Text = $"Gravebound — {zoneName}  |  Slot: {slotName}";
     }
 
     public override void _ExitTree()
@@ -829,6 +969,9 @@ public partial class DebugCombatUI : CanvasLayer
         if (_lootToggleBtn != null) _lootToggleBtn.Pressed -= OnLootToggleButtonPressed;
         if (_resumeButton != null) _resumeButton.Pressed -= OnResumeButtonPressed;
         if (_saveButton != null) _saveButton.Pressed -= OnSaveButtonPressed;
+        if (_slotsButton != null) _slotsButton.Pressed -= OnSlotsButtonPressed;
+        if (_pauseCreateSaveBtn != null) _pauseCreateSaveBtn.Pressed -= OnPauseCreateSavePressed;
+        if (_pauseSlotsCloseBtn != null) _pauseSlotsCloseBtn.Pressed -= ClosePauseSlotsOverlay;
         if (_mainMenuButton != null) _mainMenuButton.Pressed -= OnMainMenuButtonPressed;
         if (_quitButton != null) _quitButton.Pressed -= OnQuitButtonPressed;
         if (_fullscreenCheck != null) _fullscreenCheck.Toggled -= OnFullscreenToggled;
@@ -945,7 +1088,12 @@ public partial class DebugCombatUI : CanvasLayer
             (@event is InputEventKey escKey && escKey.Pressed && !escKey.Echo &&
              (escKey.Keycode == Key.Escape || escKey.PhysicalKeycode == Key.Escape)))
         {
-            if (_pauseOverlay.Visible)
+            if (_pauseSlotsOverlay != null && _pauseSlotsOverlay.Visible)
+            {
+                ClosePauseSlotsOverlay();
+                GetViewport().SetInputAsHandled();
+            }
+            else if (_pauseOverlay.Visible)
             {
                 SetPaused(false);
                 GetViewport().SetInputAsHandled();
@@ -974,6 +1122,10 @@ public partial class DebugCombatUI : CanvasLayer
     {
         _pauseOverlay.Visible = paused;
         GetTree().Paused = paused;
+        _pausePendingDeleteSlotId = "";
+        _pausePendingOverwriteSlotId = "";
+        if (_pauseSlotsOverlay != null) _pauseSlotsOverlay.Visible = false;
+        if (_pausePanel != null) _pausePanel.Visible = true;
 
         if (paused)
         {
@@ -1028,10 +1180,242 @@ public partial class DebugCombatUI : CanvasLayer
     {
         Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         bool ok = Core.SaveSystem.Instance?.SaveGame() == true;
+        UpdatePauseSubtitle();
         if (_saveButton != null)
         {
-            _saveButton.Text = ok ? "Game Saved! ✓" : "Save Failed";
+            _saveButton.Text = ok ? "Game Saved!" : "Save Failed";
             _saveBtnTimer = 2.0;
+        }
+    }
+
+    private void OnSlotsButtonPressed()
+    {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        _pausePendingDeleteSlotId = "";
+        _pausePendingOverwriteSlotId = "";
+        if (_pausePanel != null) _pausePanel.Visible = false;
+        if (_pauseSlotsOverlay != null) _pauseSlotsOverlay.Visible = true;
+        if (_pauseNewSlotEdit != null)
+        {
+            int nextIdx = (Core.SaveSystem.Instance?.ListSaveSlots().Count ?? 0) + 1;
+            _pauseNewSlotEdit.Text = $"Graveborn {nextIdx}";
+        }
+        RefreshPauseSlotsList();
+    }
+
+    private void ClosePauseSlotsOverlay()
+    {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        _pausePendingDeleteSlotId = "";
+        _pausePendingOverwriteSlotId = "";
+        if (_pauseSlotsOverlay != null) _pauseSlotsOverlay.Visible = false;
+        if (_pausePanel != null) _pausePanel.Visible = true;
+        UpdatePauseSubtitle();
+    }
+
+    private void OnPauseCreateSavePressed()
+    {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        var ss = Core.SaveSystem.Instance;
+        if (ss == null) return;
+
+        string chosenName = _pauseNewSlotEdit?.Text.Trim() ?? "";
+        var created = ss.CreateNewSlot(chosenName, resetGameState: false);
+        bool ok = ss.SaveGame(created.SlotId);
+        if (_pauseSlotsStatusLabel != null)
+        {
+            _pauseSlotsStatusLabel.Text = ok
+                ? $"Saved progress to new slot '{created.SlotName}'."
+                : "Failed to save new slot!";
+        }
+        UpdatePauseSubtitle();
+        RefreshPauseSlotsList();
+    }
+
+    private void RefreshPauseSlotsList()
+    {
+        if (_pauseSlotsList == null) return;
+        foreach (Node child in _pauseSlotsList.GetChildren())
+        {
+            child.QueueFree();
+        }
+
+        var ss = Core.SaveSystem.Instance;
+        var slots = ss?.ListSaveSlots() ?? new System.Collections.Generic.List<Core.SaveSlotMetadata>();
+        if (slots.Count == 0)
+        {
+            if (_pauseSlotsStatusLabel != null)
+            {
+                _pauseSlotsStatusLabel.Text = "No save slots yet. Enter a name above and click 'Save New Slot'.";
+            }
+            return;
+        }
+
+        foreach (var slot in slots)
+        {
+            bool isActive = string.Equals(ss?.ActiveSlotId, slot.SlotId, System.StringComparison.OrdinalIgnoreCase);
+            var card = new PanelContainer();
+            var cardStyle = new StyleBoxFlat
+            {
+                BgColor = new Color(0.04f, 0.042f, 0.058f, 0.94f),
+                BorderWidthLeft = 1,
+                BorderWidthTop = 1,
+                BorderWidthRight = 1,
+                BorderWidthBottom = 1,
+                BorderColor = slot.IsCorrupt
+                    ? new Color(0.75f, 0.28f, 0.24f, 0.85f)
+                    : (isActive ? new Color(0.86f, 0.70f, 0.32f, 0.95f) : new Color(0.38f, 0.31f, 0.21f, 0.85f)),
+                CornerRadiusTopLeft = 5,
+                CornerRadiusTopRight = 5,
+                CornerRadiusBottomRight = 5,
+                CornerRadiusBottomLeft = 5,
+                ContentMarginLeft = 10.0f,
+                ContentMarginRight = 10.0f,
+                ContentMarginTop = 7.0f,
+                ContentMarginBottom = 7.0f
+            };
+            card.AddThemeStyleboxOverride("panel", cardStyle);
+            _pauseSlotsList.AddChild(card);
+
+            var hbox = new HBoxContainer();
+            hbox.AddThemeConstantOverride("separation", 8);
+            card.AddChild(hbox);
+
+            var infoCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            infoCol.AddThemeConstantOverride("separation", 2);
+            hbox.AddChild(infoCol);
+
+            string activeTag = isActive ? "  [Active]" : "";
+            var titleLbl = new Label
+            {
+                Text = slot.IsCorrupt
+                    ? $"{slot.SlotName}  [Corrupted]"
+                    : $"{slot.SlotName}  (Lv {slot.Level}){activeTag}"
+            };
+            titleLbl.AddThemeFontSizeOverride("font_size", 13);
+            titleLbl.AddThemeColorOverride("font_color", slot.IsCorrupt
+                ? new Color(0.95f, 0.42f, 0.36f)
+                : new Color(0.95f, 0.82f, 0.44f));
+            infoCol.AddChild(titleLbl);
+
+            string detailText = slot.IsCorrupt
+                ? $"File: {slot.SlotId}.json — Corrupted"
+                : $"{slot.CurrentZoneDisplayName}  •  Obelisks: {slot.ActivatedObeliskCount}/4  •  Bosses: {slot.DefeatedBossCount}/2";
+            var detailLbl = new Label { Text = detailText };
+            detailLbl.AddThemeFontSizeOverride("font_size", 11);
+            detailLbl.AddThemeColorOverride("font_color", new Color(0.82f, 0.84f, 0.88f));
+            infoCol.AddChild(detailLbl);
+
+            var btnBox = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.End };
+            btnBox.AddThemeConstantOverride("separation", 5);
+            hbox.AddChild(btnBox);
+
+            string slotId = slot.SlotId;
+            bool confirmingOverwrite = string.Equals(_pausePendingOverwriteSlotId, slotId, System.StringComparison.OrdinalIgnoreCase);
+            bool confirmingDelete = string.Equals(_pausePendingDeleteSlotId, slotId, System.StringComparison.OrdinalIgnoreCase);
+
+            if (confirmingOverwrite)
+            {
+                var confirmSave = new Button { Text = "Confirm Save", CustomMinimumSize = new Vector2(96, 30) };
+                confirmSave.Pressed += () =>
+                {
+                    _pausePendingOverwriteSlotId = "";
+                    bool ok = ss?.SaveGame(slotId) == true;
+                    if (_pauseSlotsStatusLabel != null)
+                    {
+                        _pauseSlotsStatusLabel.Text = ok ? $"Overwrote slot '{slot.SlotName}'." : "Save failed!";
+                    }
+                    UpdatePauseSubtitle();
+                    RefreshPauseSlotsList();
+                };
+                btnBox.AddChild(confirmSave);
+
+                var cancelSave = new Button { Text = "Cancel", CustomMinimumSize = new Vector2(62, 30) };
+                cancelSave.Pressed += () =>
+                {
+                    _pausePendingOverwriteSlotId = "";
+                    RefreshPauseSlotsList();
+                };
+                btnBox.AddChild(cancelSave);
+            }
+            else if (confirmingDelete)
+            {
+                var confirmDel = new Button { Text = "Confirm Del", CustomMinimumSize = new Vector2(92, 30) };
+                confirmDel.AddThemeColorOverride("font_color", new Color(1.0f, 0.42f, 0.34f));
+                confirmDel.Pressed += () =>
+                {
+                    _pausePendingDeleteSlotId = "";
+                    ss?.DeleteSlot(slotId);
+                    if (_pauseSlotsStatusLabel != null)
+                    {
+                        _pauseSlotsStatusLabel.Text = $"Deleted slot '{slot.SlotName}'.";
+                    }
+                    UpdatePauseSubtitle();
+                    RefreshPauseSlotsList();
+                };
+                btnBox.AddChild(confirmDel);
+
+                var cancelDel = new Button { Text = "Cancel", CustomMinimumSize = new Vector2(62, 30) };
+                cancelDel.Pressed += () =>
+                {
+                    _pausePendingDeleteSlotId = "";
+                    RefreshPauseSlotsList();
+                };
+                btnBox.AddChild(cancelDel);
+            }
+            else
+            {
+                var saveBtn = new Button { Text = "Save", CustomMinimumSize = new Vector2(58, 30) };
+                saveBtn.Pressed += () =>
+                {
+                    if (isActive)
+                    {
+                        bool ok = ss?.SaveGame(slotId) == true;
+                        if (_pauseSlotsStatusLabel != null)
+                        {
+                            _pauseSlotsStatusLabel.Text = ok ? $"Saved '{slot.SlotName}'." : "Save failed!";
+                        }
+                        RefreshPauseSlotsList();
+                    }
+                    else
+                    {
+                        _pausePendingOverwriteSlotId = slotId;
+                        _pausePendingDeleteSlotId = "";
+                        RefreshPauseSlotsList();
+                    }
+                };
+                btnBox.AddChild(saveBtn);
+
+                var loadBtn = new Button { Text = "Load", CustomMinimumSize = new Vector2(58, 30), Disabled = slot.IsCorrupt };
+                loadBtn.Pressed += () =>
+                {
+                    Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
+                    if (ss?.LoadSlot(slotId) != true)
+                    {
+                        if (_pauseSlotsStatusLabel != null)
+                        {
+                            _pauseSlotsStatusLabel.Text = $"Failed to load '{slot.SlotName}'.";
+                        }
+                        RefreshPauseSlotsList();
+                    }
+                };
+                btnBox.AddChild(loadBtn);
+
+                var delBtn = new Button
+                {
+                    Text = "Delete",
+                    CustomMinimumSize = new Vector2(64, 30),
+                    Disabled = isActive,
+                    TooltipText = isActive ? "Cannot delete the currently active save slot." : ""
+                };
+                delBtn.Pressed += () =>
+                {
+                    _pausePendingDeleteSlotId = slotId;
+                    _pausePendingOverwriteSlotId = "";
+                    RefreshPauseSlotsList();
+                };
+                btnBox.AddChild(delBtn);
+            }
         }
     }
 

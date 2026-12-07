@@ -42,11 +42,13 @@ public partial class GameManager : Node
     public string CurrentZonePath { get; set; } = "";
     public string CurrentZoneId { get; set; } = "";
     public bool SuppressNextAutoSave { get; set; }
+    public bool PendingAutoSaveOnZoneEntered { get; set; }
 
     public HashSet<string> DefeatedBosses { get; } = new();
     public int OwnedChaliceShards { get; set; } = 0;
     public HashSet<string> CollectedLore { get; } = new();
     public HashSet<string> CollectedWorldPickups { get; } = new();
+    public HashSet<string> OpenedGates { get; } = new();
 
     private static readonly Dictionary<string, Resource> _pinnedResources = new(StringComparer.Ordinal);
 
@@ -521,8 +523,92 @@ public partial class GameManager : Node
             hero.ResourceComp.SetCurrentResource(mp);
         }
 
+        EnsureHornShardPreserved(hero);
         QuestManager.Instance?.SyncRetroactiveProgress(hero);
         return true;
+    }
+
+    public bool IsGateOpened(string? gateId)
+    {
+        if (string.IsNullOrEmpty(gateId))
+        {
+            return false;
+        }
+        return OpenedGates.Contains(gateId) || CollectedWorldPickups.Contains($"gate:{gateId}");
+    }
+
+    public void MarkGateOpened(string gateId, bool autoSave = true)
+    {
+        if (string.IsNullOrEmpty(gateId))
+        {
+            return;
+        }
+        OpenedGates.Add(gateId);
+        CollectedWorldPickups.Add($"gate:{gateId}");
+        if (autoSave && IsInsideTree())
+        {
+            SaveSystem.Instance?.SaveGame();
+        }
+    }
+
+    public void EnsureHornShardPreserved(HeroController? hero)
+    {
+        if (OwnedChaliceShards < 1 && !DefeatedBosses.Contains("horn"))
+        {
+            return;
+        }
+
+        if (OwnedChaliceShards < 1)
+        {
+            OwnedChaliceShards = 1;
+        }
+
+        if (QuestManager.Instance?.IsQuestCompleted("quest_shard1") == true)
+        {
+            return;
+        }
+
+        bool hasInInv = (hero?.Inventory?.CountItemById("chalice_shard_1") ?? 0) > 0;
+        if (!hasInInv)
+        {
+            foreach (string? id in InventoryItemIds)
+            {
+                if (id == "chalice_shard_1")
+                {
+                    hasInInv = true;
+                    break;
+                }
+            }
+        }
+        if (!hasInInv)
+        {
+            foreach (string? id in StashItemIds)
+            {
+                if (id == "chalice_shard_1")
+                {
+                    hasInInv = true;
+                    break;
+                }
+            }
+        }
+        if (hasInInv)
+        {
+            return;
+        }
+
+        var shard = ResolveItemById("chalice_shard_1");
+        if (shard == null)
+        {
+            return;
+        }
+
+        if (hero?.Inventory != null && hero.Inventory.TryAddItem(shard))
+        {
+            CaptureHeroState(hero);
+            return;
+        }
+
+        TryAddStashItem(shard);
     }
 
     public void ApplyPendingSpawn(HeroController hero)
@@ -610,11 +696,13 @@ public partial class GameManager : Node
         CurrentZonePath = "";
         CurrentZoneId = "";
         SuppressNextAutoSave = false;
+        PendingAutoSaveOnZoneEntered = false;
 
         DefeatedBosses.Clear();
         OwnedChaliceShards = 0;
         CollectedLore.Clear();
         CollectedWorldPickups.Clear();
+        OpenedGates.Clear();
 
         QuestManager.Instance?.ResetAllQuests();
         EmitSignal(SignalName.StashUpdated);
@@ -637,6 +725,7 @@ public partial class GameManager : Node
             !string.Equals(currentPath, LastRespawnZonePath, StringComparison.OrdinalIgnoreCase) &&
             ResourceLoader.Exists(LastRespawnZonePath))
         {
+            PendingAutoSaveOnZoneEntered = true;
             TransitionToZone(LastRespawnZonePath, LastRespawnObeliskId, hero);
             return;
         }
@@ -647,12 +736,14 @@ public partial class GameManager : Node
             if (anchor != null && IsInstanceValid(anchor))
             {
                 hero.GlobalPosition = anchor.GlobalPosition + new Vector3(0.0f, 0.0f, 2.2f);
+                SaveSystem.Instance?.SaveGame();
                 return;
             }
         }
 
         Node3D? defaultSpawn = GetTree().CurrentScene?.FindChild("HeroSpawn", true, false) as Node3D;
         hero.GlobalPosition = defaultSpawn != null ? defaultSpawn.GlobalPosition : new Vector3(0.0f, 0.0f, 4.0f);
+        SaveSystem.Instance?.SaveGame();
     }
 
     public bool IsAnyModalUiOpen() => HeroController.IsModalUiOpen(GetTree());
@@ -742,6 +833,10 @@ public partial class GameManager : Node
 
         hero.Inventory.RemoveItem(invSlot);
         CaptureHeroState(hero);
+        if (IsInsideTree())
+        {
+            SaveSystem.Instance?.SaveGame();
+        }
         return true;
     }
 
@@ -760,6 +855,10 @@ public partial class GameManager : Node
 
         RemoveStashItem(stashSlot);
         CaptureHeroState(hero);
+        if (IsInsideTree())
+        {
+            SaveSystem.Instance?.SaveGame();
+        }
         return true;
     }
 
@@ -803,25 +902,21 @@ public partial class GameManager : Node
 
         bool isHub = string.Equals(zoneId, "hub_oakhaven", StringComparison.OrdinalIgnoreCase) ||
                      scenePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase);
-        if (isHub)
+        if (isHub && string.IsNullOrEmpty(LastRespawnObeliskId))
         {
-            if (string.IsNullOrEmpty(LastRespawnObeliskId))
-            {
-                LastRespawnZonePath = "res://scenes/world/HubOakhaven.tscn";
-            }
-
-            if (SuppressNextAutoSave)
-            {
-                SuppressNextAutoSave = false;
-            }
-            else
-            {
-                SaveSystem.Instance?.SaveGame();
-            }
+            LastRespawnZonePath = "res://scenes/world/HubOakhaven.tscn";
         }
-        else if (SuppressNextAutoSave)
+
+        bool shouldAutoSave = isHub || PendingAutoSaveOnZoneEntered;
+        PendingAutoSaveOnZoneEntered = false;
+
+        if (SuppressNextAutoSave)
         {
             SuppressNextAutoSave = false;
+        }
+        else if (shouldAutoSave)
+        {
+            SaveSystem.Instance?.SaveGame();
         }
     }
 
