@@ -50,6 +50,23 @@ public partial class EnemyHealthBar3D : Node3D
         UpdateDisplay();
     }
 
+    public void SetEnemyName(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            return;
+        }
+        EnemyName = name;
+        if (_nameLabel != null && IsInstanceValid(_nameLabel))
+        {
+            _nameLabel.Text = name;
+        }
+        if (_subViewport != null && IsInstanceValid(_subViewport))
+        {
+            _subViewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
+        }
+    }
+
     public override void _ExitTree()
     {
         if (_health != null && IsInstanceValid(_health))

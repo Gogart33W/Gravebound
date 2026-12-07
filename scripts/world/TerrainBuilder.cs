@@ -111,6 +111,13 @@ public partial class TerrainBuilder : Node3D
             new Vector2(172.0f, -92.0f),
             new Vector2(192.0f, -112.0f),
             new Vector2(210.0f, -136.0f)
+        },
+        // Deadwood Watchtower -> Deadwood Hunter Camp / Ruined Glade (off-road exploration route)
+        new[]
+        {
+            new Vector2(-42.0f, 22.0f),
+            new Vector2(-64.0f, 6.0f),
+            new Vector2(-86.0f, -12.0f)
         }
     };
 
@@ -123,9 +130,10 @@ public partial class TerrainBuilder : Node3D
         new(-136.0f, 82.0f, 13.0f, 23.0f, 0.50f),   // Ruined Abbey
         new(-185.0f, 52.0f, 12.0f, 22.0f, 0.80f),   // NW Forgotten Crypts
         new(-132.0f, 132.0f, 12.0f, 22.0f, 0.40f),  // SE Old Cemetery Grove
-        // Deadwood Road
+        // Deadwood Road & Ruined Glade
         new(-72.0f, 54.0f, 8.0f, 16.0f, 0.50f),     // Roadside Shrine
         new(-42.0f, 18.0f, 12.0f, 22.0f, 0.60f),    // Roadside Watchtower
+        new(-86.0f, -12.0f, 13.0f, 23.0f, 0.50f),   // Deadwood Hunter Camp / Ruined Glade
         // Oakhaven Bastion (large raised plateau)
         new(74.0f, -6.0f, 34.0f, 48.0f, 1.00f),
         // Catacombs Foothills
@@ -215,6 +223,7 @@ public partial class TerrainBuilder : Node3D
         if (pt.X > 18.0f && pt.X < 38.0f && pt.Y > 125.0f) return 2.2f;
         if (pt.X > 2.0f && pt.X < 18.0f && pt.Y > 14.0f && pt.Y < 30.0f) return 0.60f;  // West bridge approach
         if (pt.X < -30.0f && pt.X > -55.0f && pt.Y > 10.0f && pt.Y < 35.0f) return 0.60f;
+        if (pt.X < -55.0f && pt.X > -98.0f && pt.Y > -22.0f && pt.Y < 18.0f) return 0.50f; // Deadwood Glade side road
         if (pt.X < -60.0f && pt.X > -85.0f && pt.Y > 42.0f && pt.Y < 66.0f) return 0.50f;
         if (pt.X < -82.0f && pt.X > -102.0f && pt.Y > 82.0f && pt.Y < 102.0f) return 0.30f; // Ford approach
         if (pt.X < -175.0f && pt.Y < 65.0f) return 0.80f;

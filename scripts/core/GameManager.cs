@@ -58,6 +58,7 @@ public partial class GameManager : Node
     private bool _questManagerConnected;
     private bool _finaleTransitionPending;
     private bool _sceneChangePending;
+    public bool IsSceneChangePending => _sceneChangePending;
 
     public override void _EnterTree()
     {
@@ -621,6 +622,7 @@ public partial class GameManager : Node
         if (PendingSpawnPosition.HasValue)
         {
             hero.GlobalPosition = PendingSpawnPosition.Value;
+            hero.ResetPhysicsInterpolation();
             PendingSpawnPosition = null;
             PendingSpawnMarker = "";
             return;
@@ -641,6 +643,7 @@ public partial class GameManager : Node
                     Vector3 offset = marker.GlobalTransform.Basis.Z.Normalized() * 2.4f;
                     hero.GlobalPosition = marker.GlobalPosition + offset;
                 }
+                hero.ResetPhysicsInterpolation();
             }
             PendingSpawnMarker = "";
         }
@@ -684,6 +687,7 @@ public partial class GameManager : Node
                         Vector3 offset = marker.GlobalTransform.Basis.Z.Normalized() * 2.4f;
                         hero.GlobalPosition = marker.GlobalPosition + offset;
                     }
+                    hero.ResetPhysicsInterpolation();
                 }
             }
 
@@ -776,6 +780,7 @@ public partial class GameManager : Node
                 hero.GlobalPosition = anchor is Marker3D
                     ? anchor.GlobalPosition
                     : anchor.GlobalPosition + new Vector3(0.0f, 0.0f, 2.2f);
+                hero.ResetPhysicsInterpolation();
                 hero.CancelNavigation();
                 if (currentScene?.FindChild("IsoCameraRig", true, false) is IsoCamera isoCam)
                 {
@@ -789,6 +794,7 @@ public partial class GameManager : Node
 
         Node3D? defaultSpawn = currentScene?.FindChild("HeroSpawn", true, false) as Node3D;
         hero.GlobalPosition = defaultSpawn != null ? defaultSpawn.GlobalPosition : new Vector3(0.0f, 0.0f, 4.0f);
+        hero.ResetPhysicsInterpolation();
         hero.CancelNavigation();
         if (currentScene?.FindChild("IsoCameraRig", true, false) is IsoCamera isoCamFallback)
         {

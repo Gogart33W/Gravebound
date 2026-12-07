@@ -311,7 +311,7 @@ shape = SubResource("BoxShape3D_o2dam")
 mesh = SubResource("BoxMesh_jwfdg")
 
 [node name="FloorSanctumRamp" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1006841651]
-transform = Transform3D(1, 0, 0, 0, 0.9971851, -0.07497873, 0, 0.07497873, 0.9971851, 0, -1.25, -28)
+transform = Transform3D(1, 0, 0, 0, 0.9971851, 0.07497873, 0, -0.07497873, 0.9971851, 0, -1.25, -28)
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/FloorSanctumRamp" unique_id=1426821201]
@@ -1018,6 +1018,126 @@ WorldItemScene = ExtResource("21_6h70l")
 IdleAnimName = "Idle"
 WalkAnimName = "Walking_A"
 AttackAnimName = "1H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+
+[node name="SkeletonWarrior_2" type="CharacterBody3D" parent="." unique_id=1811578781 instance=ExtResource("22_rm8uq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -13)
+collision_layer = 4
+script = ExtResource("19_aque5")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Воїн"
+XpReward = 55
+GoldDropMin = 8
+GoldDropMax = 18
+Armor = 10.0
+MaxHealthOverride = 140.0
+DropTable = ExtResource("20_rmpw0")
+WorldItemScene = ExtResource("21_6h70l")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+
+[node name="SkeletonArcher_3" type="CharacterBody3D" parent="." unique_id=1811578782 instance=ExtResource("24_nys6x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -13)
+collision_layer = 4
+script = ExtResource("19_aque5")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 58
+GoldDropMin = 8
+GoldDropMax = 18
+Armor = 5.0
+MaxHealthOverride = 110.0
+DropTable = ExtResource("20_rmpw0")
+WorldItemScene = ExtResource("21_6h70l")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "1H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+
+[node name="SkeletonWarrior_3" type="CharacterBody3D" parent="." unique_id=1811578783 instance=ExtResource("22_rm8uq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, 5)
+collision_layer = 4
+script = ExtResource("19_aque5")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Воїн"
+XpReward = 55
+GoldDropMin = 8
+GoldDropMax = 18
+Armor = 10.0
+MaxHealthOverride = 140.0
+DropTable = ExtResource("20_rmpw0")
+WorldItemScene = ExtResource("21_6h70l")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+
+[node name="SkeletonArcher_4" type="CharacterBody3D" parent="." unique_id=1811578784 instance=ExtResource("24_nys6x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, -9)
+collision_layer = 4
+script = ExtResource("19_aque5")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Лучник"
+XpReward = 58
+GoldDropMin = 8
+GoldDropMax = 18
+Armor = 5.0
+MaxHealthOverride = 110.0
+DropTable = ExtResource("20_rmpw0")
+WorldItemScene = ExtResource("21_6h70l")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "1H_Ranged_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+
+[node name="Ghoul_2" type="CharacterBody3D" parent="." unique_id=1811578785 instance=ExtResource("26_vjvcq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, 4)
+collision_layer = 4
+script = ExtResource("19_aque5")
+ResetsOnDeath = false
+EnemyTypeId = "ghoul"
+DisplayName = "Упир"
+XpReward = 60
+GoldDropMin = 8
+GoldDropMax = 20
+Armor = 6.0
+MaxHealthOverride = 150.0
+DropTable = ExtResource("20_rmpw0")
+WorldItemScene = ExtResource("21_6h70l")
+AttackAnimName = "Zombie_Scratch"
+AttachUndeadModularArmor = false
+AttachTatteredClothOnly = true
+BodyTint = Color(0.36, 0.45, 0.34, 1)
+EyeGlowColor = Color(0.65, 1, 0.25, 1)
+
+[node name="SkeletonWarrior_4" type="CharacterBody3D" parent="." unique_id=1811578786 instance=ExtResource("22_rm8uq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, -11)
+collision_layer = 4
+script = ExtResource("19_aque5")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Воїн"
+XpReward = 55
+GoldDropMin = 8
+GoldDropMax = 18
+Armor = 10.0
+MaxHealthOverride = 140.0
+DropTable = ExtResource("20_rmpw0")
+WorldItemScene = ExtResource("21_6h70l")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "1H_Melee_Attack_Chop"
 HitAnimName = "Hit_A"
 DeathAnimName = "Death_A"
 

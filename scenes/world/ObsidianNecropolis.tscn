@@ -34,6 +34,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="32_nevh8"]
 [ext_resource type="Script" path="res://scripts/ui/InventoryUI.cs" id="33_7r61h"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ItemSlotUI.tscn" id="34_u8ssw"]
+[ext_resource type="PackedScene" path="res://scenes/world/FloorTrap.tscn" id="35_trap_sc"]
+[ext_resource type="Script" path="res://scripts/world/FloorTrap.cs" id="36_trap_cs"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ggi7u"]
 sky_top_color = Color(0.05, 0.02, 0.07, 1)
@@ -257,7 +259,7 @@ bottom_radius = 2.375
 height = 0.08
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mka21"]
-size = Vector3(14, 4, 5)
+size = Vector3(32, 4, 5)
 
 [node name="ObsidianNecropolis" type="Node3D" unique_id=505939630]
 script = ExtResource("1_j3kdr")
@@ -297,7 +299,7 @@ shape = SubResource("BoxShape3D_oa5a2")
 mesh = SubResource("BoxMesh_38jb0")
 
 [node name="FloorEmberBridge" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1290594948]
-transform = Transform3D(1, 0, 0, 0, 0.99871933, 0.050592944, 0, -0.050592944, 0.99871933, 0, -0.1, -28)
+transform = Transform3D(1, 0, 0, 0, 0.99871933, -0.050592944, 0, 0.050592944, 0.99871933, 0, -0.1, -28)
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/FloorEmberBridge" unique_id=55858944]
@@ -317,7 +319,7 @@ shape = SubResource("BoxShape3D_tbmtu")
 mesh = SubResource("BoxMesh_6x7np")
 
 [node name="FloorSanctumRamp" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1486980910]
-transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0.65, -58)
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0.65, -58)
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/FloorSanctumRamp" unique_id=1571208475]
@@ -698,6 +700,24 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+[node name="Brazier_-28_0" type="Node3D" parent="NecropolisArchitecture" unique_id=1811578801 instance=ExtResource("5_fog43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 0)
+
+[node name="CrimsonLight_-28_0" type="OmniLight3D" parent="NecropolisArchitecture" unique_id=1811578802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 2.2, 0)
+light_color = Color(1, 0.3, 0.14, 1)
+light_energy = 2.5
+omni_range = 15.0
+
+[node name="Brazier_28_0" type="Node3D" parent="NecropolisArchitecture" unique_id=1811578803 instance=ExtResource("5_fog43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
+
+[node name="CrimsonLight_28_0" type="OmniLight3D" parent="NecropolisArchitecture" unique_id=1811578804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.2, 0)
+light_color = Color(1, 0.3, 0.14, 1)
+light_energy = 2.5
+omni_range = 15.0
+
 [node name="SanctumVioletLight" type="OmniLight3D" parent="NecropolisArchitecture" unique_id=1319471164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -78)
 light_color = Color(0.75, 0.24, 0.85, 1)
@@ -987,6 +1007,153 @@ XpReward = 110
 GoldDropMin = 22
 GoldDropMax = 40
 Armor = 22.0
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Running_A"
+AttackAnimName = "1H_Melee_Attack_Jump_Chop"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_C_Skeletons"
+EyeGlowColor = Color(1, 0.25, 0.08, 1)
+KayKitTint = Color(0.95, 0.65, 0.58, 1)
+
+[node name="FloorTrap_1" type="Area3D" parent="." unique_id=1811578810 instance=ExtResource("35_trap_sc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -6)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("36_trap_cs")
+Damage = 24.0
+InitialDelay = 0.6
+
+[node name="FloorTrap_2" type="Area3D" parent="." unique_id=1811578811 instance=ExtResource("35_trap_sc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -6)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("36_trap_cs")
+Damage = 24.0
+InitialDelay = 1.4
+
+[node name="SkeletonGuardian_2" type="CharacterBody3D" parent="." unique_id=1811578812 instance=ExtResource("23_atejf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 14)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Вартовий"
+XpReward = 95
+GoldDropMin = 18
+GoldDropMax = 32
+Armor = 24.0
+MaxHealthOverride = 250.0
+CanHitStagger = false
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Walking_B"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_B"
+EyeGlowColor = Color(0.28, 0.72, 1, 1)
+KayKitTint = Color(0.75, 0.82, 0.96, 1)
+
+[node name="NecromancerMage_2" type="CharacterBody3D" parent="." unique_id=1811578813 instance=ExtResource("21_m3pnt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 14)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант-Маг"
+XpReward = 105
+GoldDropMin = 20
+GoldDropMax = 36
+Armor = 10.0
+MaxHealthOverride = 195.0
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+EyeGlowColor = Color(0.75, 0.25, 1, 1)
+
+[node name="DeathKnight_2" type="CharacterBody3D" parent="." unique_id=1811578814 instance=ExtResource("24_pqwiw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -12)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "death_knight"
+DisplayName = "Лицар Смерті"
+XpReward = 175
+GoldDropMin = 35
+GoldDropMax = 65
+Armor = 34.0
+MaxHealthOverride = 400.0
+CanHitStagger = false
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle_Shield"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "Sword_Regular_A"
+ArmorTint = Color(0.18, 0.14, 0.24, 1)
+EyeGlowColor = Color(1, 0.3, 0.08, 1)
+
+[node name="SkeletonGuardian_3" type="CharacterBody3D" parent="." unique_id=1811578815 instance=ExtResource("23_atejf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -14)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Скелет-Вартовий"
+XpReward = 95
+GoldDropMin = 18
+GoldDropMax = 32
+Armor = 24.0
+MaxHealthOverride = 250.0
+CanHitStagger = false
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle_Combat"
+WalkAnimName = "Walking_B"
+AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
+HitAnimName = "Hit_B"
+DeathAnimName = "Death_B"
+EyeGlowColor = Color(0.28, 0.72, 1, 1)
+KayKitTint = Color(0.75, 0.82, 0.96, 1)
+
+[node name="NecromancerMage_3" type="CharacterBody3D" parent="." unique_id=1811578816 instance=ExtResource("21_m3pnt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -12)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "necromancer"
+DisplayName = "Некромант-Маг"
+XpReward = 105
+GoldDropMin = 20
+GoldDropMax = 36
+Armor = 10.0
+MaxHealthOverride = 195.0
+DropTable = ExtResource("19_m03xo")
+WorldItemScene = ExtResource("20_hl8qr")
+IdleAnimName = "Idle"
+WalkAnimName = "Walking_A"
+AttackAnimName = "Spellcast_Shoot"
+HitAnimName = "Hit_A"
+DeathAnimName = "Death_A"
+EyeGlowColor = Color(0.75, 0.25, 1, 1)
+
+[node name="EliteSkeleton_4" type="CharacterBody3D" parent="." unique_id=1811578817 instance=ExtResource("17_5vpot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -14)
+collision_layer = 4
+script = ExtResource("18_y2kph")
+ResetsOnDeath = false
+EnemyTypeId = "skeleton"
+DisplayName = "Елітний Кістяк"
+XpReward = 130
+GoldDropMin = 25
+GoldDropMax = 45
+Armor = 25.0
+MaxHealthOverride = 300.0
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
 IdleAnimName = "Idle_Combat"

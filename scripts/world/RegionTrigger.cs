@@ -78,7 +78,10 @@ public partial class RegionTrigger : Area3D
 
     private void OnBodyEntered(Node3D body)
     {
-        if (body is not HeroController hero || hero.IsDead)
+        if (!IsInsideTree() || IsQueuedForDeletion() ||
+            body is not HeroController hero || hero.IsDead ||
+            hero.IsQueuedForDeletion() || !hero.IsInsideTree() ||
+            GameManager.Instance?.IsSceneChangePending == true)
         {
             return;
         }
@@ -88,7 +91,10 @@ public partial class RegionTrigger : Area3D
 
     private void OnBodyExited(Node3D body)
     {
-        if (body is not HeroController hero)
+        if (!IsInsideTree() || IsQueuedForDeletion() ||
+            body is not HeroController hero ||
+            hero.IsQueuedForDeletion() || !hero.IsInsideTree() ||
+            GameManager.Instance?.IsSceneChangePending == true)
         {
             return;
         }
@@ -110,11 +116,14 @@ public partial class RegionTrigger : Area3D
         RegionTrigger? best = null;
         foreach (var trig in triggers)
         {
-            if (!IsInstanceValid(trig))
+            if (!IsInstanceValid(trig) || !trig.IsInsideTree() || trig.IsQueuedForDeletion())
             {
                 continue;
             }
-            if (trig._heroInside || trig.ContainsWorldPoint(pos))
+
+            bool inside = trig.ContainsWorldPoint(pos);
+            trig._heroInside = inside;
+            if (inside)
             {
                 if (best == null || trig.RegionPriority > best.RegionPriority)
                 {

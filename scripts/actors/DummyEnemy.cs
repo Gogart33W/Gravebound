@@ -58,6 +58,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     [Export] public int GoldDropMin { get; set; } = 0;
     [Export] public int GoldDropMax { get; set; } = 0;
     [Export] public float Armor { get; set; } = 0.0f;
+    [Export] public float MaxHealthOverride { get; set; } = -1.0f;
     [Export] public bool CanHitStagger { get; set; } = true;
     [Export] public float HitStaggerDuration { get; set; } = 0.18f;
     [Export] public LootTable? DropTable { get; set; }
@@ -97,7 +98,17 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     {
         AddToGroup("Enemies");
         _health = GetNode<HealthComponent>("HealthComponent");
+        if (MaxHealthOverride > 0.0f)
+        {
+            _health.SetMaxHealth(MaxHealthOverride, preserveRatio: false);
+            _health.ResetHealth();
+        }
         _health.Died += OnDied;
+
+        if (!string.IsNullOrEmpty(DisplayName) && GetNodeOrNull<UI.EnemyHealthBar3D>("EnemyHealthBar3D") is UI.EnemyHealthBar3D bar)
+        {
+            bar.SetEnemyName(DisplayName);
+        }
 
         if (DropTable == null)
         {
