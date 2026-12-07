@@ -99,14 +99,30 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         _health = GetNode<HealthComponent>("HealthComponent");
         _health.Died += OnDied;
 
-        if (DropTable == null && ResourceLoader.Exists("res://data/loot/dummy_loot_table.tres"))
+        if (DropTable == null)
         {
-            DropTable = GD.Load<LootTable>("res://data/loot/dummy_loot_table.tres");
+            DropTable = Core.GameManager.LoadLootTable("res://data/loot/dummy_loot_table.tres");
         }
 
         SetupHitFlashMaterial();
         SetupEnemyVisuals();
         SetupAnimations();
+    }
+
+    private static readonly Dictionary<(string Key, int R, int G, int B), ArrayMesh> _cachedCustomBodyMeshes = new();
+
+    public static void ClearStaticCaches()
+    {
+        _hitImpactVfxScene = null;
+        _enemyDeathVfxScene = null;
+        _hitFlashShader = null;
+        _cachedBodySubsetMesh = null;
+        _cachedCustomBodyMeshes.Clear();
+        _cachedEyesMat = null;
+        _cachedHelmetDomeMat = null;
+        _cachedHelmetTrimMat = null;
+        _cachedArmorTemplates = null;
+        _cachedEnemyAnims = null;
     }
 
     public override void _ExitTree()
@@ -193,6 +209,16 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         _burnDps = Mathf.Max(_burnDps, dps);
         _burnTimer = Mathf.Max(_burnTimer, duration);
         GD.Print($"[DummyEnemy] {Name} burning ({dps:0} dps for {duration:0.0}s)");
+    }
+
+    public void ClearStatusEffects()
+    {
+        _stunTimer = 0.0f;
+        _burnTimer = 0.0f;
+        _burnDps = 0.0f;
+        _burnTickAccum = 0.0f;
+        _hitFlashTimer = 0.0;
+        ClearHitFlashOverlay();
     }
 
     private void TriggerHitFlash(float initialStrength = 1.0f)
@@ -294,10 +320,9 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
     private void SetupHitFlashMaterial()
     {
-        if ((_hitFlashShader == null || !IsInstanceValid(_hitFlashShader)) &&
-            ResourceLoader.Exists(HitFlashShaderPath))
+        if (_hitFlashShader == null || !IsInstanceValid(_hitFlashShader))
         {
-            _hitFlashShader = GD.Load<Shader>(HitFlashShaderPath);
+            _hitFlashShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(HitFlashShaderPath);
         }
 
         if (_hitFlashShader != null)
@@ -339,14 +364,15 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
-        // 1. Subset SuperHero_Male strictly to [0:head_neck, 4:hands] (or keep full torso for bare Ghoul)
+        // 1. Subset SuperHero_Male strictly to [0:head_neck, 4:hands] (or keep torso+feet [0,1,4,6] for tattered Ghoul, full for bare Ghoul)
         var bodyMesh = _skeleton.GetNodeOrNull<MeshInstance3D>("SuperHero_Male");
         if (bodyMesh?.Mesh != null)
         {
             bool useCustomBodyTint = !BodyTint.IsEqualApprox(new Color(0.42f, 0.45f, 0.44f));
             bool isGhoulBareBody = !AttachUndeadModularArmor && !AttachTatteredClothOnly;
+            bool isGhoulTattered = !AttachUndeadModularArmor && AttachTatteredClothOnly;
 
-            if (!isGhoulBareBody && !useCustomBodyTint)
+            if (!isGhoulBareBody && !isGhoulTattered && !useCustomBodyTint)
             {
                 if (_cachedBodySubsetMesh == null || !IsInstanceValid(_cachedBodySubsetMesh))
                 {
@@ -359,8 +385,23 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             }
             else
             {
-                int[] kept = isGhoulBareBody ? new[] { 0, 1, 2, 3, 4, 5, 6 } : new[] { 0, 4 };
-                var customMesh = BuildBodySubsetMesh(bodyMesh.Mesh, kept, BodyTint);
+                string subsetKey = isGhoulBareBody ? "bare" : (isGhoulTattered ? "tattered" : "armored");
+                var cacheKey = (
+                    subsetKey,
+                    Mathf.RoundToInt(BodyTint.R * 255.0f),
+                    Mathf.RoundToInt(BodyTint.G * 255.0f),
+                    Mathf.RoundToInt(BodyTint.B * 255.0f));
+                if (!_cachedCustomBodyMeshes.TryGetValue(cacheKey, out var customMesh) || !IsInstanceValid(customMesh))
+                {
+                    int[] kept = isGhoulBareBody
+                        ? new[] { 0, 1, 2, 3, 4, 5, 6 }
+                        : (isGhoulTattered ? new[] { 0, 1, 4, 6 } : new[] { 0, 4 });
+                    customMesh = BuildBodySubsetMesh(bodyMesh.Mesh, kept, BodyTint);
+                    if (customMesh != null)
+                    {
+                        _cachedCustomBodyMeshes[cacheKey] = customMesh;
+                    }
+                }
                 if (customMesh != null)
                 {
                     bodyMesh.Mesh = customMesh;
@@ -595,12 +636,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         var list = new List<UndeadArmorTemplate>();
         foreach (string partPath in UndeadArmorPartPaths)
         {
-            if (!ResourceLoader.Exists(partPath))
-            {
-                continue;
-            }
-
-            var partScene = GD.Load<PackedScene>(partPath);
+            var partScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(partPath);
             if (partScene == null)
             {
                 continue;
@@ -649,7 +685,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
                 });
             }
 
-            tempRoot.Free();
+            tempRoot.QueueFree();
         }
 
         _cachedArmorTemplates = list;
@@ -767,12 +803,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         bool isFbx,
         bool loop)
     {
-        if (!ResourceLoader.Exists(scenePath))
-        {
-            return null;
-        }
-
-        var sourceScene = GD.Load<PackedScene>(scenePath);
+        var sourceScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(scenePath);
         if (sourceScene == null)
         {
             return null;
@@ -825,7 +856,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             }
         }
 
-        animInst.Free();
+        animInst.QueueFree();
         return extracted;
     }
 
@@ -873,10 +904,9 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
-        if ((_hitImpactVfxScene == null || !GodotObject.IsInstanceValid(_hitImpactVfxScene)) &&
-            ResourceLoader.Exists(HitImpactVfxPath))
+        if (_hitImpactVfxScene == null || !GodotObject.IsInstanceValid(_hitImpactVfxScene))
         {
-            _hitImpactVfxScene = GD.Load<PackedScene>(HitImpactVfxPath);
+            _hitImpactVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(HitImpactVfxPath);
         }
 
         if (_hitImpactVfxScene == null)
@@ -941,10 +971,9 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
-        if ((_enemyDeathVfxScene == null || !GodotObject.IsInstanceValid(_enemyDeathVfxScene)) &&
-            ResourceLoader.Exists(EnemyDeathVfxPath))
+        if (_enemyDeathVfxScene == null || !GodotObject.IsInstanceValid(_enemyDeathVfxScene))
         {
-            _enemyDeathVfxScene = GD.Load<PackedScene>(EnemyDeathVfxPath);
+            _enemyDeathVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(EnemyDeathVfxPath);
         }
 
         if (_enemyDeathVfxScene == null)
@@ -1046,7 +1075,13 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             if (IsInsideTree())
             {
                 var timer = GetTree().CreateTimer(Mathf.Max(0.05f, ResetDelay));
-                timer.Timeout += OnRespawnTimeout;
+                timer.Timeout += () =>
+                {
+                    if (IsInstanceValid(this))
+                    {
+                        OnRespawnTimeout();
+                    }
+                };
             }
         }
         else if ((GetNodeOrNull<EnemyAI>("EnemyAI") != null || bossCtrl != null) && IsInsideTree())
@@ -1172,7 +1207,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
-        var itemScene = WorldItemScene ?? GD.Load<PackedScene>("res://scenes/items/WorldItem.tscn");
+        var itemScene = WorldItemScene ?? Core.GameManager.GetOrLoadPinnedResource<PackedScene>("res://scenes/items/WorldItem.tscn");
         if (itemScene == null)
         {
             return;

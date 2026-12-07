@@ -119,7 +119,7 @@ public partial class ItemSlotUI : PanelContainer
             {
                 string? iconPath = GetPlaceholderIconPath(EquipmentSlotType);
                 _placeholderIcon.Texture = !string.IsNullOrEmpty(iconPath)
-                    ? ResourceLoader.Load<Texture2D>(iconPath)
+                    ? Core.GameManager.GetOrLoadPinnedResource<Texture2D>(iconPath)
                     : null;
                 _placeholderIcon.Visible = _placeholderIcon.Texture != null;
 

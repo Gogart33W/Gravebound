@@ -13,6 +13,11 @@ public partial class Skill_OrdersCry : SkillBase
     private const string OrderCryVfxPath = "res://scenes/vfx/OrderCryVFX.tscn";
     private static PackedScene? _cryVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _cryVfxScene = null;
+    }
+
     public Skill_OrdersCry()
     {
         SkillName = "Order's Cry";
@@ -45,7 +50,7 @@ public partial class Skill_OrdersCry : SkillBase
         if ((_cryVfxScene == null || !GodotObject.IsInstanceValid(_cryVfxScene)) &&
             ResourceLoader.Exists(OrderCryVfxPath))
         {
-            _cryVfxScene = GD.Load<PackedScene>(OrderCryVfxPath);
+            _cryVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(OrderCryVfxPath);
         }
 
         if (_cryVfxScene == null)

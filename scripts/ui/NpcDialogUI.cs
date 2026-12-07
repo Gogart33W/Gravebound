@@ -107,9 +107,7 @@ public partial class NpcDialogUI : CanvasLayer
 
     private void BuildUI()
     {
-        Theme? theme = ResourceLoader.Exists("res://assets/ui/themes/gravebound_theme.tres")
-            ? GD.Load<Theme>("res://assets/ui/themes/gravebound_theme.tres")
-            : null;
+        Theme? theme = Core.GameManager.GetOrLoadPinnedResource<Theme>("res://assets/ui/themes/gravebound_theme.tres");
 
         _modalRoot = new Control
         {
@@ -263,9 +261,9 @@ public partial class NpcDialogUI : CanvasLayer
         _closeBtn.Pressed += Close;
         vbox.AddChild(_closeBtn);
 
-        if (ResourceLoader.Exists("res://scenes/ui/ItemTooltipUI.tscn"))
+        var tooltipScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>("res://scenes/ui/ItemTooltipUI.tscn");
+        if (tooltipScene != null)
         {
-            var tooltipScene = GD.Load<PackedScene>("res://scenes/ui/ItemTooltipUI.tscn");
             _tooltip = tooltipScene.Instantiate<ItemTooltipUI>();
         }
         else

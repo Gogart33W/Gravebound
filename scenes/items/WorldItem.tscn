@@ -26,6 +26,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_label"]
+resource_local_to_scene = true
 viewport_path = NodePath("LabelViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pillar"]

@@ -229,7 +229,7 @@ public partial class BossController : Node
             return;
         }
 
-        var addPacked = GD.Load<PackedScene>(AddScenePath);
+        var addPacked = GameManager.GetOrLoadPinnedResource<PackedScene>(AddScenePath);
         if (addPacked == null)
         {
             return;
@@ -439,7 +439,7 @@ public partial class BossController : Node
                 _hero.TakeDamage(AttackDamage, DamageType.Physical);
                 AudioManager.Instance?.PlaySfx("sfx_swing", -13.0f);
             }
-            else
+            else if (!IsAttackAnimationPlaying("Sword_Regular_A", "Sword_Regular_B"))
             {
                 _dummy?.PlayAnimation(_dummy.IdleAnimName);
             }
@@ -493,10 +493,28 @@ public partial class BossController : Node
             _dummy?.PlayAnimation("OverhandThrow", force: true);
             FireMorGulSoulVolley();
         }
-        else
+        else if (!IsAttackAnimationPlaying("OverhandThrow"))
         {
             _dummy?.PlayAnimation(_dummy.IdleAnimName);
         }
+    }
+
+    private bool IsAttackAnimationPlaying(params string[] animNames)
+    {
+        var player = _dummy?.AnimPlayer;
+        if (player == null || !IsInstanceValid(player) || !player.IsPlaying())
+        {
+            return false;
+        }
+        string current = player.CurrentAnimation;
+        foreach (string name in animNames)
+        {
+            if (current == name)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void PerformMorGulTeleport()
@@ -531,7 +549,7 @@ public partial class BossController : Node
         if (_body == null || _hero == null || !IsInsideTree()) return;
         if (!ResourceLoader.Exists(EnemyProjectilePath)) return;
 
-        var packed = GD.Load<PackedScene>(EnemyProjectilePath);
+        var packed = GameManager.GetOrLoadPinnedResource<PackedScene>(EnemyProjectilePath);
         if (packed == null) return;
 
         Vector3 toHero = _hero.GlobalPosition - _body.GlobalPosition;
@@ -694,7 +712,10 @@ public partial class BossController : Node
         var timer = GetTree().CreateTimer(duration);
         timer.Timeout += () =>
         {
-            _activeTelegraphs.Remove(node);
+            if (IsInstanceValid(this))
+            {
+                _activeTelegraphs.Remove(node);
+            }
             if (IsInstanceValid(node))
             {
                 node.QueueFree();
@@ -705,7 +726,7 @@ public partial class BossController : Node
     private void SpawnBurstVfx(string path, Vector3 pos, float scale)
     {
         if (!IsInsideTree() || !ResourceLoader.Exists(path)) return;
-        var packed = GD.Load<PackedScene>(path);
+        var packed = GameManager.GetOrLoadPinnedResource<PackedScene>(path);
         if (packed == null) return;
 
         Node parent = GetTree().CurrentScene ?? GetTree().Root;
@@ -765,12 +786,7 @@ public partial class BossController : Node
         }
 
         const string shardPath = "res://data/items/chalice_shard_1.tres";
-        if (!ResourceLoader.Exists(shardPath))
-        {
-            return;
-        }
-
-        var shard = GD.Load<ItemData>(shardPath);
+        var shard = GameManager.GetOrLoadPinnedResource<ItemData>(shardPath);
         if (shard == null)
         {
             return;
@@ -803,12 +819,12 @@ public partial class BossController : Node
 
     private void SpawnShardWorldItem(ItemData shard)
     {
-        if (_body == null || !IsInsideTree() || !ResourceLoader.Exists("res://scenes/items/WorldItem.tscn"))
+        if (_body == null || !IsInsideTree())
         {
             return;
         }
 
-        var wiPacked = GD.Load<PackedScene>("res://scenes/items/WorldItem.tscn");
+        var wiPacked = GameManager.GetOrLoadPinnedResource<PackedScene>("res://scenes/items/WorldItem.tscn");
         if (wiPacked == null) return;
 
         var worldItem = wiPacked.Instantiate<WorldItem>();
@@ -846,6 +862,7 @@ public partial class BossController : Node
         CleanupHazards();
         CleanupSummonedAdds();
 
+        _dummy?.ClearStatusEffects();
         _health?.ResetHealth();
         _body.GlobalPosition = _spawnPosition;
         _body.Velocity = Vector3.Zero;

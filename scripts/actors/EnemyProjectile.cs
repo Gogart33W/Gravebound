@@ -15,6 +15,11 @@ public partial class EnemyProjectile : Area3D
     private const string HitImpactVfxPath = "res://scenes/vfx/HitImpactVFX.tscn";
     private static PackedScene? _impactVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _impactVfxScene = null;
+    }
+
     private Node3D? _caster;
     private Vector3 _direction = Vector3.Forward;
     private float _distanceTraveled;
@@ -24,6 +29,7 @@ public partial class EnemyProjectile : Area3D
     private MeshInstance3D? _orbVisual;
     private OmniLight3D? _light;
     private GpuParticles3D? _trailParticles;
+    private bool _initialized;
 
     public void Initialize(
         Node3D caster,
@@ -44,6 +50,7 @@ public partial class EnemyProjectile : Area3D
         ProjectileColor = color;
         IsArrow = isArrow;
         MaxRange = Mathf.Max(2.0f, maxRange);
+        _initialized = true;
 
         Rotation = new Vector3(0.0f, Mathf.Atan2(_direction.X, _direction.Z), 0.0f);
         ApplyVisualStyle();
@@ -60,7 +67,22 @@ public partial class EnemyProjectile : Area3D
         _light = GetNodeOrNull<OmniLight3D>("GlowLight");
         _trailParticles = GetNodeOrNull<GpuParticles3D>("TrailParticles");
 
-        ApplyVisualStyle();
+        if (_initialized)
+        {
+            ApplyVisualStyle();
+        }
+        else
+        {
+            CallDeferred(nameof(ApplyDefaultVisualIfUninitialized));
+        }
+    }
+
+    private void ApplyDefaultVisualIfUninitialized()
+    {
+        if (!_initialized && IsInsideTree())
+        {
+            ApplyVisualStyle();
+        }
     }
 
     public override void _ExitTree()
@@ -185,7 +207,7 @@ public partial class EnemyProjectile : Area3D
         if ((_impactVfxScene == null || !IsInstanceValid(_impactVfxScene)) &&
             ResourceLoader.Exists(HitImpactVfxPath))
         {
-            _impactVfxScene = GD.Load<PackedScene>(HitImpactVfxPath);
+            _impactVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(HitImpactVfxPath);
         }
 
         if (_impactVfxScene == null)

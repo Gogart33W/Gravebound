@@ -14,14 +14,22 @@ public partial class TestArena : Node3D
     private const string FlameProjectilePath = "res://scenes/vfx/FlameProjectile.tscn";
     private const string OrderCryVfxPath = "res://scenes/vfx/OrderCryVFX.tscn";
     private const string WorldItemPath = "res://scenes/items/WorldItem.tscn";
+    private const string LootPillarShaderPath = "res://assets/shaders/loot_pillar.gdshader";
     private const string ArmorShaderPath = "res://scenes/items/visuals/armor_metal_variant.gdshader";
     private const string HitFlashShaderPath = "res://assets/shaders/hit_flash_overlay.gdshader";
     private const string RangerAlbedoPath = "res://assets/models/equipment/modular_outfits/T_Ranger_BaseColor.png";
     private const string RangerNormalPath = "res://assets/models/equipment/modular_outfits/T_Ranger_Normal.png";
     private const string RangerOrmPath = "res://assets/models/equipment/modular_outfits/T_Ranger_ORM.png";
 
+    private static bool _resourcesPrewarmed;
+
     private Node3D? _prewarmRoot;
     private int _prewarmFramesRemaining;
+
+    public static void ClearStaticCaches()
+    {
+        _resourcesPrewarmed = false;
+    }
 
     public string GetEffectiveZoneId()
     {
@@ -64,7 +72,7 @@ public partial class TestArena : Node3D
 
             if (navRegion.NavigationMesh.GetPolygonCount() == 0)
             {
-                navRegion.BakeNavigationMesh(onThread: true);
+                navRegion.BakeNavigationMesh(onThread: false);
             }
         }
 
@@ -83,6 +91,16 @@ public partial class TestArena : Node3D
         CallDeferred(nameof(NotifyZoneEntered));
     }
 
+    public override void _ExitTree()
+    {
+        if (_prewarmRoot != null && IsInstanceValid(_prewarmRoot))
+        {
+            _prewarmRoot.QueueFree();
+        }
+        _prewarmRoot = null;
+        SetProcess(false);
+    }
+
     private void NotifyZoneEntered()
     {
         string zoneId = GetEffectiveZoneId();
@@ -96,6 +114,20 @@ public partial class TestArena : Node3D
             _ => $"mus_{zoneId}"
         };
         Core.AudioManager.Instance?.PlayMusic(trackName);
+
+        if (zoneId == "ashgraves" && Quests.QuestManager.Instance != null)
+        {
+            var qm = Quests.QuestManager.Instance;
+            if (!qm.IsQuestStarted("quest_wake") && !qm.IsQuestCompleted("quest_wake"))
+            {
+                qm.AcceptQuest("quest_wake");
+                Core.AudioManager.Instance?.PlayVo("vo_olgerd_wake");
+                UI.DebugCombatUI.ShowGlobalBanner(
+                    "ПРОБУДЖЕННЯ В ПОПЕЛІ",
+                    "Ольгерд: «Якщо чуєш мене — ти ще належиш Ордену. Знищ 5 скелетів і йди на схід, до Оукхейвена.»",
+                    5.0f);
+            }
+        }
     }
 
     public override void _Process(double delta)
@@ -120,8 +152,14 @@ public partial class TestArena : Node3D
 
     private void PrewarmResources()
     {
-        // Spawn a microscopic batch inside the camera frustum for 3 frames so Vulkan Forward+
-        // compiles all combat VFX, GPUParticles3D, armor, hit-flash, and WorldItem pipelines on load.
+        if (_resourcesPrewarmed)
+        {
+            return;
+        }
+        _resourcesPrewarmed = true;
+
+        // Spawn a microscopic batch inside the camera frustum once per session so Vulkan Forward+
+        // compiles all combat VFX, GPUParticles3D, armor, hit-flash, and loot-pillar pipelines on load.
         _prewarmRoot = new Node3D
         {
             Name = "PrewarmBatch",
@@ -139,45 +177,27 @@ public partial class TestArena : Node3D
         SpawnPrewarmVfx(FlameProjectilePath, "EmberParticles");
         SpawnPrewarmVfx(OrderCryVfxPath, "AuraSparks");
 
-        if (ResourceLoader.Exists(WorldItemPath))
+        // Pin WorldItem.tscn and prewarm loot_pillar shader without SubViewport/ViewportTexture/Tween churn.
+        Core.GameManager.GetOrLoadPinnedResource<PackedScene>(WorldItemPath);
+
+        var pillarShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(LootPillarShaderPath);
+        if (pillarShader != null)
         {
-            var wiPacked = GD.Load<PackedScene>(WorldItemPath);
-            if (wiPacked != null)
+            var pillarMat = new ShaderMaterial { Shader = pillarShader };
+            var pillarBox = new MeshInstance3D
             {
-                var wi = wiPacked.Instantiate();
-                _prewarmRoot.AddChild(wi);
-                string sampleItemPath = ResourceLoader.Exists("res://data/items/ring_of_flame.tres")
-                    ? "res://data/items/ring_of_flame.tres"
-                    : "res://data/items/sword_rusty.tres";
-                if (wi is Gravebound.Items.WorldItem worldItem &&
-                    ResourceLoader.Exists(sampleItemPath))
+                Mesh = new CylinderMesh
                 {
-                    var sampleItem = GD.Load<Gravebound.Items.ItemData>(sampleItemPath);
-                    if (sampleItem != null)
-                    {
-                        worldItem.Initialize(sampleItem);
-                    }
-                }
-                if (wi is Area3D wiArea)
-                {
-                    wiArea.Monitoring = false;
-                    wiArea.Monitorable = false;
-                }
-                if (wi.IsInGroup("WorldItems"))
-                {
-                    wi.RemoveFromGroup("WorldItems");
-                }
-                var labelSprite = wi.GetNodeOrNull<Sprite3D>("LabelSprite");
-                if (labelSprite != null)
-                {
-                    labelSprite.PixelSize = 0.00001f;
-                }
-                var glow = wi.GetNodeOrNull<OmniLight3D>("GlowLight");
-                if (glow != null)
-                {
-                    glow.LightEnergy = 0.001f;
-                }
-            }
+                    TopRadius = 0.02f,
+                    BottomRadius = 0.05f,
+                    Height = 0.1f,
+                    RadialSegments = 8,
+                    Rings = 1
+                },
+                MaterialOverride = pillarMat,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+            };
+            _prewarmRoot.AddChild(pillarBox);
         }
 
         var shaderBox = new MeshInstance3D
@@ -186,31 +206,25 @@ public partial class TestArena : Node3D
             CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
         };
 
-        if (ResourceLoader.Exists(ArmorShaderPath))
+        var armorShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(ArmorShaderPath);
+        if (armorShader != null)
         {
-            var armorShader = GD.Load<Shader>(ArmorShaderPath);
-            if (armorShader != null)
-            {
-                var armorMat = new ShaderMaterial { Shader = armorShader };
-                if (ResourceLoader.Exists(RangerAlbedoPath))
-                    armorMat.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(RangerAlbedoPath));
-                if (ResourceLoader.Exists(RangerNormalPath))
-                    armorMat.SetShaderParameter("normal_tex", GD.Load<Texture2D>(RangerNormalPath));
-                if (ResourceLoader.Exists(RangerOrmPath))
-                    armorMat.SetShaderParameter("orm_tex", GD.Load<Texture2D>(RangerOrmPath));
-                shaderBox.MaterialOverride = armorMat;
-            }
+            var armorMat = new ShaderMaterial { Shader = armorShader };
+            var albedoTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerAlbedoPath);
+            if (albedoTex != null) armorMat.SetShaderParameter("albedo_tex", albedoTex);
+            var normalTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerNormalPath);
+            if (normalTex != null) armorMat.SetShaderParameter("normal_tex", normalTex);
+            var ormTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerOrmPath);
+            if (ormTex != null) armorMat.SetShaderParameter("orm_tex", ormTex);
+            shaderBox.MaterialOverride = armorMat;
         }
 
-        if (ResourceLoader.Exists(HitFlashShaderPath))
+        var flashShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(HitFlashShaderPath);
+        if (flashShader != null)
         {
-            var flashShader = GD.Load<Shader>(HitFlashShaderPath);
-            if (flashShader != null)
-            {
-                var flashMat = new ShaderMaterial { Shader = flashShader };
-                flashMat.SetShaderParameter("flash_amount", 0.5f);
-                shaderBox.MaterialOverlay = flashMat;
-            }
+            var flashMat = new ShaderMaterial { Shader = flashShader };
+            flashMat.SetShaderParameter("flash_amount", 0.5f);
+            shaderBox.MaterialOverlay = flashMat;
         }
 
         _prewarmRoot.AddChild(shaderBox);
@@ -218,12 +232,12 @@ public partial class TestArena : Node3D
 
     private void SpawnPrewarmVfx(string scenePath, string particlesNodeName)
     {
-        if (_prewarmRoot == null || !ResourceLoader.Exists(scenePath))
+        if (_prewarmRoot == null)
         {
             return;
         }
 
-        var packed = GD.Load<PackedScene>(scenePath);
+        var packed = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(scenePath);
         if (packed == null)
         {
             return;

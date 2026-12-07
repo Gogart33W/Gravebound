@@ -13,6 +13,11 @@ public partial class Skill_MeleeCleave : SkillBase
     private const string CleaveVfxPath = "res://scenes/vfx/CleaveSlashVFX.tscn";
     private static PackedScene? _cleaveVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _cleaveVfxScene = null;
+    }
+
     public Skill_MeleeCleave()
     {
         SkillName = "Cleave";
@@ -142,7 +147,7 @@ public partial class Skill_MeleeCleave : SkillBase
         if ((_cleaveVfxScene == null || !GodotObject.IsInstanceValid(_cleaveVfxScene)) &&
             ResourceLoader.Exists(CleaveVfxPath))
         {
-            _cleaveVfxScene = GD.Load<PackedScene>(CleaveVfxPath);
+            _cleaveVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(CleaveVfxPath);
         }
 
         if (_cleaveVfxScene == null)

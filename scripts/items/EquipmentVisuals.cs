@@ -139,6 +139,13 @@ public partial class EquipmentVisuals : Node
         }
     }
 
+    public static void ClearStaticCaches()
+    {
+        _armorShader = null;
+        _skinnedTemplateCache.Clear();
+        _armorMaterialCache.Clear();
+    }
+
     public override void _ExitTree()
     {
         if (_equipment != null && IsInstanceValid(_equipment))
@@ -561,7 +568,7 @@ public partial class EquipmentVisuals : Node
             return cached;
         }
 
-        var scene = GD.Load<PackedScene>(scenePath);
+        var scene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(scenePath);
         if (scene == null)
         {
             return null;
@@ -904,7 +911,7 @@ public partial class EquipmentVisuals : Node
     {
         if (_armorShader == null || !GodotObject.IsInstanceValid(_armorShader))
         {
-            _armorShader = ResourceLoader.Load<Shader>(ArmorShaderPath);
+            _armorShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(ArmorShaderPath);
         }
         return _armorShader;
     }

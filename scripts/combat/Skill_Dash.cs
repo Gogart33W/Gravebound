@@ -16,6 +16,11 @@ public partial class Skill_Dash : SkillBase
     private const string DashVfxPath = "res://scenes/vfx/DashTrailVFX.tscn";
     private static PackedScene? _dashVfxScene;
 
+    public static void ClearStaticCaches()
+    {
+        _dashVfxScene = null;
+    }
+
     public Skill_Dash()
     {
         SkillName = "Shield Dash";
@@ -86,7 +91,7 @@ public partial class Skill_Dash : SkillBase
         if ((_dashVfxScene == null || !GodotObject.IsInstanceValid(_dashVfxScene)) &&
             ResourceLoader.Exists(DashVfxPath))
         {
-            _dashVfxScene = GD.Load<PackedScene>(DashVfxPath);
+            _dashVfxScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(DashVfxPath);
         }
 
         SceneTree tree = caster.GetTree();

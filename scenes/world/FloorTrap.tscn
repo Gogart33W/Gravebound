@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/FloorTrap.cs" id="1_trap"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/floor_tile_big_spikes.glb" id="2_spikes"]
+
+[sub_resource type="BoxShape3D" id="Shape_trap"]
+size = Vector3(3.2, 1.4, 3.2)
+
+[sub_resource type="BoxMesh" id="Mesh_warning"]
+size = Vector3(3.4, 0.04, 3.4)
+
+[node name="FloorTrap" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_trap")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("Shape_trap")
+
+[node name="TrapModel" parent="." instance=ExtResource("2_spikes")]
+
+[node name="WarningPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_warning")
+
+[node name="GlowLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+light_color = Color(1, 0.32, 0.12, 1)
+light_energy = 0.25
+omni_range = 4.2

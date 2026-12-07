@@ -109,9 +109,7 @@ public partial class StashUI : CanvasLayer
 
     private void BuildUI()
     {
-        Theme? theme = ResourceLoader.Exists("res://assets/ui/themes/gravebound_theme.tres")
-            ? GD.Load<Theme>("res://assets/ui/themes/gravebound_theme.tres")
-            : null;
+        Theme? theme = GameManager.GetOrLoadPinnedResource<Theme>("res://assets/ui/themes/gravebound_theme.tres");
 
         _modalRoot = new Control
         {
@@ -187,9 +185,7 @@ public partial class StashUI : CanvasLayer
         bagScroll.AddChild(_bagGrid);
         split.AddChild(bagCol);
 
-        var slotScene = ResourceLoader.Exists("res://scenes/ui/ItemSlotUI.tscn")
-            ? GD.Load<PackedScene>("res://scenes/ui/ItemSlotUI.tscn")
-            : null;
+        var slotScene = GameManager.GetOrLoadPinnedResource<PackedScene>("res://scenes/ui/ItemSlotUI.tscn");
 
         if (slotScene != null)
         {
@@ -245,9 +241,9 @@ public partial class StashUI : CanvasLayer
         _closeBtn.Pressed += Close;
         vbox.AddChild(_closeBtn);
 
-        if (ResourceLoader.Exists("res://scenes/ui/ItemTooltipUI.tscn"))
+        var tooltipScene = GameManager.GetOrLoadPinnedResource<PackedScene>("res://scenes/ui/ItemTooltipUI.tscn");
+        if (tooltipScene != null)
         {
-            var tooltipScene = GD.Load<PackedScene>("res://scenes/ui/ItemTooltipUI.tscn");
             _tooltip = tooltipScene.Instantiate<ItemTooltipUI>();
         }
         else

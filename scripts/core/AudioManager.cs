@@ -90,6 +90,34 @@ public partial class AudioManager : Node
 
     public override void _ExitTree()
     {
+        if (_musicTween != null && IsInstanceValid(_musicTween))
+        {
+            _musicTween.Kill();
+            _musicTween = null;
+        }
+        if (_musicA != null && IsInstanceValid(_musicA))
+        {
+            _musicA.Stop();
+            _musicA.Stream = null;
+        }
+        if (_musicB != null && IsInstanceValid(_musicB))
+        {
+            _musicB.Stop();
+            _musicB.Stream = null;
+        }
+        if (_voPlayer != null && IsInstanceValid(_voPlayer))
+        {
+            _voPlayer.Stop();
+            _voPlayer.Stream = null;
+        }
+        foreach (var p in _sfxPool)
+        {
+            if (IsInstanceValid(p))
+            {
+                p.Stop();
+                p.Stream = null;
+            }
+        }
         if (Instance == this)
         {
             Instance = null;
@@ -101,12 +129,7 @@ public partial class AudioManager : Node
     public void PlaySfx(string nameOrPath, float volumeDbOffset)
     {
         string path = ResolveAudioPath(nameOrPath, "sfx");
-        if (!ResourceLoader.Exists(path))
-        {
-            return;
-        }
-
-        var stream = GD.Load<AudioStream>(path);
+        var stream = GameManager.GetOrLoadPinnedResource<AudioStream>(path);
         if (stream == null || _sfxPool.Count == 0)
         {
             return;
@@ -129,12 +152,7 @@ public partial class AudioManager : Node
             return;
         }
 
-        if (!ResourceLoader.Exists(path))
-        {
-            return;
-        }
-
-        var stream = GD.Load<AudioStream>(path);
+        var stream = GameManager.GetOrLoadPinnedResource<AudioStream>(path);
         if (stream == null)
         {
             return;
@@ -170,7 +188,13 @@ public partial class AudioManager : Node
             if (prevPlayer.Playing)
             {
                 tween.TweenProperty(prevPlayer, "volume_db", -60.0f, fadeSeconds);
-                tween.Chain().TweenCallback(Callable.From(() => prevPlayer.Stop()));
+                tween.Chain().TweenCallback(Callable.From(() =>
+                {
+                    if (IsInstanceValid(prevPlayer))
+                    {
+                        prevPlayer.Stop();
+                    }
+                }));
             }
         }
         else if (prevPlayer.Playing)
@@ -182,12 +206,7 @@ public partial class AudioManager : Node
     public void PlayVo(string voIdOrPath)
     {
         string path = ResolveAudioPath(voIdOrPath, "vo");
-        if (!ResourceLoader.Exists(path))
-        {
-            return;
-        }
-
-        var stream = GD.Load<AudioStream>(path);
+        var stream = GameManager.GetOrLoadPinnedResource<AudioStream>(path);
         if (stream == null)
         {
             return;

@@ -198,6 +198,11 @@ public partial class HeroAnimator : Node
         PlayAnimation(IdleAnim);
     }
 
+    public static void ClearStaticCaches()
+    {
+        SourceAnimationCache.Clear();
+    }
+
     public override void _ExitTree()
     {
         if (_animPlayer != null && IsInstanceValid(_animPlayer))
