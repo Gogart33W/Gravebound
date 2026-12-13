@@ -35,6 +35,22 @@
 
 ## 3. Handoff Log (Newest First)
 
+### [2026-12-13] Antigravity (`o5_worker_m3b_world_assembly` — M3B Major Visual Leap Phase 2 + Playtest Remediation on `feat/m5-seamless-world`)
+- **Branch**: `feat/m5-seamless-world` (M3B Phase 2 World & Dungeon Assembly complete; ready for M3B Gate verification, NOT merged to `main`).
+- **Completed**:
+  - **Terrain & Water (`scripts/world/TerrainBuilder.cs`, `terrain_valgard_overworld.res`, `terrain_shape_valgard.res`, `water_valgard_overworld.res`)**: Upgraded terrain grid to `GridStep = 1.25f` (`416x288`, `120,513` verts), added `0.12m` road crown/rut + `0.10m` grassy verge, sharper `25–35°` rocky river/creek banks, terraced rocky escarpments outside roads/plateaus/bridgeheads, early Obsidian Ridge volcanic splat mask transition before `ObsidianPassGate`, preserved all 6 `Bridgeheads` untouched, and subdivided Rotmire water grid (`67x45`, `3,434` verts).
+  - **Overworld Visual Leap, Ashgraves Layout & Solid Colliders (`ValgardOverworld.tscn`, `mm_*.res`, `props/*.tscn`, `EmberGate.tscn`)**:
+    - Wired Poly Haven/ambientCG PBR maps (`cobblestone_floor_001`, `brown_mud_leaves_01`, `Ground037`, `Moss002`, `Rock059`, `burned_ground_01`), enabled SSAO + AgX/ACES + tuned Glow + `RimDirectionalLight`, and eliminated `24 -> 0` `colormap.png` leaks & `0` Kenney low-poly cone pines.
+    - Reorganized **The Ashgraves** into a coherent **SE Fenced Cemetery Compound** (`x ∈ [-142,-122], z ∈ [122,142]`) with road-aligned entrance gate arch, connected iron fence perimeter, central `GothicStatuePlinth` shrine, `WeatheredCrypt`, and orderly gravestones; framed **NW Forgotten Crypts** forecourt and **Ruined Abbey** alcove clear of crossroads; framed `Ashbloom_1..5` and `LorePedestal_1` inside story vignettes; darkened `Camp` outpost (`WeatheredWatchtower` + stone wall + fire pit), `ObsidianPassGate` (`mat_dark_iron` + `mat_pbr_obsidian` + flanking spires), `SwampTreeGnarled`, `FallenLog_*`, and jagged `RuinedStoneWall.tscn`.
+    - Built 18 composite CC0 Poly Haven `mm_*.res` MultiMeshes on `DISPLAY=:0` (`SurfaceTool` welded trunk+branches+roots + shrubs/ferns/reeds/moss/boulders/obsidian spikes) with footprint min-Y grounding (`0` floaters), plus added Layer-5 (`16`) `StaticBody3D` colliders across all prop scenes, `131` inline prop shapes, and `1,345` tree/boulder colliders (`0` walk-through solid obstacles).
+  - **Dungeon Enclosure & Portal/Ramp Fixes (`LostCatacombs.tscn`, `ObsidianNecropolis.tscn`)**: Added `background_mode = 1`, SSAO/AgX/Glow/`RimDirectionalLight`, `220x220` Abyssal Chasm Floor (`y = -6.5m`) + rising chasm pillars/rocks, continuous vaulted NW/N/NE masonry, `1.15m` cutaway SE parapets, replaced closed `wall_doorway.glb` portals on all dungeon stairs/bridges with open `FortWallGate.tscn` archways, and aligned `ObsidianNecropolis/FloorSanctumRamp` (`z = -54..-58.5`, `y = 0.80->1.51m`) flush with `FloorRiftSanctum`.
+  - **NavMesh Rebakes**: Re-baked `nav_valgard_overworld.res` (`17,419` polys), `nav_lost_catacombs.res` (`186` polys), and `nav_obsidian_necropolis.res` (`203` polys).
+- **Verification**:
+  - `dotnet build Gravebound.sln --no-restore`: `Build succeeded. 0 Warning(s), 0 Error(s)`.
+  - `dotnet test tests/unit/Gravebound.Tests.csproj --no-build --verbosity minimal`: `120/120` passed (`158 ms`).
+  - Phase 6 Headless E2E & Audits: `SUMMARY: fails=0`, `0` `GCHandle` errors — physical `CharacterBody3D` traversal across all 6 bridgeheads, `InnerKeepRamp`, `RotmireBoardwalk_Walkable`, `LostCatacombs/FloorSanctumRamp`, `ObsidianNecropolis/FloorEmberBridge` + `FloorSanctumRamp`, `Cemetery Gate Arch`, blocked collision checks, `0` floating ground props/MMs, `0` `colormap.png` leaks, `0` Kenney cone pines, Layer-5 camera occlusion raycasts, `Region_Rotmire`, `ObsidianPassGate` / `NecropolisEntrance` gating, multi-slot `SaveSystem`, and `EndingScreen.ContinueExploring()`.
+  - Captured & inspected all 7 `1600x900` `after2_*.png` screenshots on `DISPLAY=:0` via `view_file`.
+
 ### [2026-12-07] Antigravity (`o4_worker_m3_remediation` + `o4_worker_checkpoint` — M3 Iter 3 Remediation Checkpoint on `feat/m5-seamless-world`)
 - **Branch**: `feat/m5-seamless-world` (WIP checkpoint committed & pushed; `main` untouched at `4555497`).
 - **Completed (M3 Iter 3 Remediation Phases 1–5)**:

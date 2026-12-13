@@ -61,7 +61,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 shape = SubResource("Shape_interact")
 
 [node name="SolidBody" type="StaticBody3D" parent="."]
-collision_layer = 1
+collision_layer = 16
 collision_mask = 0
 
 [node name="SolidCollision" type="CollisionShape3D" parent="SolidBody"]

@@ -67,6 +67,32 @@
 [ext_resource type="Script" path="res://scripts/combat/Skill_FlameStrike.cs" id="43_m3pnt"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_OrdersCry.cs" id="44_v4l0k"]
 
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/wall_pillar.gltf.glb" id="m3b_d_pillar"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/wall_archedwindow_gated.gltf.glb" id="m3b_d_win"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/wall_doorway.glb" id="m3b_d_door"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/stairs.gltf.glb" id="m3b_d_stairs"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/floor_tile_large_rocks.gltf.glb" id="m3b_d_rocks"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall.glb" id="m3b_g_parapet"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-column.glb" id="m3b_g_col"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/column-large.glb" id="m3b_g_collarge"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/rock_face_01/rock_face_01_1k.gltf" id="m3b_rock1"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/rock_face_02/rock_face_02_1k.gltf" id="m3b_rock2"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="m3b_lantern_hang"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/single_root/single_root_1k.gltf" id="m3b_root"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="m3b_moss"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortTowerRound.tscn" id="m3b_fort_tower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortWallGate.tscn" id="m3b_fort_gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ObsidianSpireRock.tscn" id="m3b_obs_spire"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="m3b_mat_broken"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="m3b_mat_mossy"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_obsidian.tres" id="m3b_mat_obs"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_diff_1k.jpg" id="m3b_mon_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_nor_gl_1k.jpg" id="m3b_mon_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_rough_1k.jpg" id="m3b_mon_rgh"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/castle_brick_broken_06/castle_brick_broken_06_diff_1k.jpg" id="m3b_cb_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/castle_brick_broken_06/castle_brick_broken_06_nor_gl_1k.jpg" id="m3b_cb_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/castle_brick_broken_06/castle_brick_broken_06_rough_1k.jpg" id="m3b_cb_rgh"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ggi7u"]
 sky_top_color = Color(0.05, 0.02, 0.07, 1)
 sky_horizon_color = Color(0.18, 0.06, 0.08, 1)
@@ -78,20 +104,30 @@ energy_multiplier = 1.05
 sky_material = SubResource("ProceduralSkyMaterial_ggi7u")
 
 [sub_resource type="Environment" id="Environment_rk4va"]
-background_mode = 2
-sky = SubResource("Sky_r8h5l")
+background_mode = 1
+background_color = Color(0.022, 0.010, 0.018, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.32, 0.19, 0.28, 1)
-ambient_light_energy = 0.86
-tonemap_mode = 3
-tonemap_exposure = 1.08
+ambient_light_color = Color(0.28, 0.16, 0.24, 1)
+ambient_light_energy = 0.52
+tonemap_mode = 4
+tonemap_exposure = 1.0
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.35
+ssao_intensity = 1.85
+ssao_power = 1.5
+ssao_detail = 0.45
+ssao_horizon = 0.06
 glow_enabled = true
-glow_intensity = 0.68
+glow_intensity = 0.35
+glow_strength = 0.72
+glow_bloom = 0.08
+glow_hdr_threshold = 1.35
+glow_hdr_scale = 1.5
 fog_enabled = true
-fog_light_color = Color(0.16, 0.08, 0.12, 1)
+fog_light_color = Color(0.14, 0.06, 0.10, 1)
 fog_light_energy = 0.75
-fog_density = 0.008
-
+fog_density = 0.012
 [sub_resource type="BoxShape3D" id="BoxShape3D_k5qdo"]
 size = Vector3(28, 1, 18)
 
@@ -99,11 +135,11 @@ size = Vector3(28, 1, 18)
 render_priority = 0
 shader = ExtResource("3_6txe0")
 shader_parameter/noise_tex = ExtResource("4_q7jlc")
-shader_parameter/stone_albedo = ExtResource("5_grh0p")
-shader_parameter/stone_normal = ExtResource("6_nb7vn")
-shader_parameter/stone_rough = ExtResource("7_mvahb")
-shader_parameter/pbr_blend = 0.75
-shader_parameter/pbr_scale = 0.38
+shader_parameter/stone_albedo = ExtResource("m3b_cb_diff")
+shader_parameter/stone_normal = ExtResource("m3b_cb_nor")
+shader_parameter/stone_rough = ExtResource("m3b_cb_rgh")
+shader_parameter/pbr_blend = 0.92
+shader_parameter/pbr_scale = 0.32
 shader_parameter/stone_dark = Color(0.18, 0.15, 0.22, 1)
 shader_parameter/stone_light = Color(0.3, 0.25, 0.35, 1)
 shader_parameter/mortar_color = Color(0.08, 0.06, 0.1, 1)
@@ -139,11 +175,11 @@ material = SubResource("ShaderMaterial_3d6gf")
 size = Vector3(32, 1, 18)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cx4yy"]
-size = Vector3(12, 1, 8.2)
+size = Vector3(12, 1, 6.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_dd7ki"]
 material = SubResource("ShaderMaterial_3d6gf")
-size = Vector3(12, 1, 8.2)
+size = Vector3(12, 1, 6.2)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ap7u8"]
 height = 1.0
@@ -668,6 +704,10 @@ Cooldown = 14.0
 ResourceCost = 30.0
 Range = 0.0
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_m3b_chasm"]
+material = ExtResource("m3b_mat_obs")
+size = Vector2(220, 220)
+
 [node name="ObsidianNecropolis" type="Node3D" unique_id=505939630]
 script = ExtResource("1_j3kdr")
 ZoneId = "obsidian_necropolis"
@@ -676,12 +716,23 @@ ZoneDisplayName = "The Obsidian Necropolis"
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=924402319]
 environment = SubResource("Environment_rk4va")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=205103552]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
-light_color = Color(0.95, 0.64, 0.7, 1)
-light_energy = 0.84
+light_color = Color(0.95, 0.66, 0.72, 1)
+light_energy = 0.98
 shadow_enabled = true
+shadow_bias = 0.025
+shadow_normal_bias = 0.65
+shadow_blur = 1.15
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 80.0
 
+[node name="RimDirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.70710677, -0.3802483, 0.59616387, 0, 0.8433914, 0.53729963, -0.70710677, 0.3802483, -0.59616387, 0, 0, 0)
+light_color = Color(0.54, 0.66, 0.98, 1)
+light_energy = 0.62
+shadow_enabled = false
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2033001294]
 navigation_mesh = ExtResource("2_sktjl")
 
@@ -726,7 +777,7 @@ shape = SubResource("BoxShape3D_tbmtu")
 mesh = SubResource("BoxMesh_6x7np")
 
 [node name="FloorSanctumRamp" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1486980910]
-transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0.65, -58)
+transform = Transform3D(1, 0, 0, 0, 0.988686, -0.150000, 0, 0.150000, 0.988686, 0, 0.68, -56.25)
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/FloorSanctumRamp" unique_id=1571208475]
@@ -1035,6 +1086,1431 @@ shape = SubResource("CylinderShape3D_gpkkc")
 
 [node name="NecropolisArchitecture" type="Node3D" parent="." unique_id=742926140]
 
+
+[node name="GateW_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 22.2500)
+
+[node name="wall_arched" parent="NecropolisArchitecture/GateW_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateW_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 20.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/GateW_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateW_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 26.7500)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/GateW_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateW_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 24.5000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/GateW_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateW_W2" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 31.2500)
+
+[node name="wall_arched" parent="NecropolisArchitecture/GateW_W2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateW_P2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 29.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/GateW_P2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateW_W3" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 35.7500)
+
+[node name="wall_arched" parent="NecropolisArchitecture/GateW_W3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateW_P3" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 33.5000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/GateW_P3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -12.6000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -14.0000, 0.0000, 37.8000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/GateS_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -9.8000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -7.0000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -8.4000, 0.0000, 37.8000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/GateS_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -4.2000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -1.4000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Col4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -2.8000, 0.0000, 37.8000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/GateS_Col4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 1.4000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 4.2000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Col6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 2.8000, 0.0000, 37.8000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/GateS_Col6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par7" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 7.0000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 9.8000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Col8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 8.4000, 0.0000, 37.8000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/GateS_Col8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateS_Par9" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 12.6000, 0.0000, 37.8000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateS_Par9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 21.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 14.0000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/GateE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 24.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 27.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 14.0000, 0.0000, 26.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/GateE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 30.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Par4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 33.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateE_Par4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Col4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 14.0000, 0.0000, 32.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/GateE_Col4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="GateE_Par5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 36.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/GateE_Par5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, -18.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtW_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, -20.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, -14.0000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtW_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, -16.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W2" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, -10.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtW_W2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, -12.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W3" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, -6.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtW_W3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P3" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, -8.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W4" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, -2.0000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtW_W4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P4" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, -4.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W5" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, 2.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtW_W5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P5" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, 0.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W6" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, 6.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtW_W6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P6" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, 4.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W7" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, 10.0000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtW_W7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P7" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, 8.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W8" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, 14.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtW_W8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P8" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, 12.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_W9" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -42.1000, 0.0000, 18.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtW_W9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtW_P9" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -42.1000, 0.0000, 16.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtW_P9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -40.0111, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNW_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -42.0000, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -36.0333, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtNW_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -38.0222, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W2" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -32.0556, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNW_W2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -34.0444, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W3" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -28.0778, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNW_W3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P3" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -30.0667, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W4" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -24.1000, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtNW_W4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P4" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -26.0889, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W5" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -20.1222, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNW_W5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P5" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -22.1111, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W6" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -16.1444, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNW_W6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P6" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -18.1333, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W7" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -12.1667, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtNW_W7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P7" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -14.1556, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_W8" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -8.1889, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNW_W8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNW_P8" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -10.1778, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNW_P8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 8.1889, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNE_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 6.2000, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 12.1667, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtNE_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 10.1778, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W2" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 16.1444, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNE_W2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 14.1556, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W3" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 20.1222, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNE_W3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P3" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 18.1333, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W4" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 24.1000, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtNE_W4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P4" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 22.1111, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W5" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 28.0778, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNE_W5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P5" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 26.0889, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W6" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 32.0556, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNE_W6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P6" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 30.0667, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W7" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 36.0333, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/CourtNE_W7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P7" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 34.0444, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_W8" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 40.0111, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/CourtNE_W8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtNE_P8" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 38.0222, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/CourtNE_P8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -40.6000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -42.0000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSW_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -37.8000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -35.0000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -36.4000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSW_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -32.2000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -29.4000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Col4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -30.8000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSW_Col4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -26.6000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -23.8000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Col6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -25.2000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSW_Col6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par7" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -21.0000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -18.2000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Col8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -19.6000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSW_Col8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSW_Par9" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -15.4000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSW_Par9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 15.4000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 14.0000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 18.2000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 21.0000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 19.6000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 23.8000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 26.6000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Col4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 25.2000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSE_Col4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 29.4000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 32.2000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Col6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 30.8000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSE_Col6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par7" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 35.0000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 37.8000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Col8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 36.4000, 0.0000, 20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtSE_Col8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtSE_Par9" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 40.6000, 0.0000, 20.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtSE_Par9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, -18.5714)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 42.0000, 0.0000, -20.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, -15.7143)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, -12.8571)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 42.0000, 0.0000, -14.2857)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, -10.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, -7.1429)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Col4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 42.0000, 0.0000, -8.5714)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtE_Col4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, -4.2857)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, -1.4286)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Col6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 42.0000, 0.0000, -2.8571)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtE_Col6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par7" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, 1.4286)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, 4.2857)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Col8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 42.0000, 0.0000, 2.8571)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtE_Col8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par9" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, 7.1429)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par10" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, 10.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par10" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Col10" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 42.0000, 0.0000, 8.5714)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtE_Col10" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par11" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, 12.8571)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par11" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par12" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, 15.7143)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par12" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Col12" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 42.0000, 0.0000, 14.2857)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/CourtE_Col12" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CourtE_Par13" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 42.0000, 0.0000, 18.5714)
+
+[node name="stone-wall" parent="NecropolisArchitecture/CourtE_Par13" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeW_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, 0.0000, -34.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/BridgeW_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeW_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, 0.0000, -36.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/BridgeW_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeW_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, 0.0000, -30.0000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/BridgeW_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeW_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, 0.0000, -32.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/BridgeW_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeW_W2" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, 0.0000, -26.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/BridgeW_W2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeW_P2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, 0.0000, -28.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/BridgeW_P2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeW_W3" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, 0.0000, -22.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/BridgeW_W3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeW_P3" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, 0.0000, -24.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/BridgeW_P3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.0000, -34.6667)
+
+[node name="stone-wall" parent="NecropolisArchitecture/BridgeE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, 0.0000, -36.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/BridgeE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.0000, -32.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/BridgeE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.0000, -29.3333)
+
+[node name="stone-wall" parent="NecropolisArchitecture/BridgeE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, 0.0000, -30.6667)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/BridgeE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.0000, -26.6667)
+
+[node name="stone-wall" parent="NecropolisArchitecture/BridgeE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Par4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.0000, -24.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/BridgeE_Par4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Col4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, 0.0000, -25.3333)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/BridgeE_Col4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="BridgeE_Par5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.0000, -21.3333)
+
+[node name="stone-wall" parent="NecropolisArchitecture/BridgeE_Par5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrW_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -16.1000, 0.8000, -51.7500)
+
+[node name="wall_arched" parent="NecropolisArchitecture/TerrW_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrW_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -16.1000, 0.8000, -54.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/TerrW_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrW_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -16.1000, 0.8000, -47.2500)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/TerrW_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrW_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -16.1000, 0.8000, -49.5000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/TerrW_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrW_W2" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -16.1000, 0.8000, -42.7500)
+
+[node name="wall_arched" parent="NecropolisArchitecture/TerrW_W2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrW_P2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -16.1000, 0.8000, -45.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/TerrW_P2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrW_W3" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -16.1000, 0.8000, -38.2500)
+
+[node name="wall_arched" parent="NecropolisArchitecture/TerrW_W3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrW_P3" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -16.1000, 0.8000, -40.5000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/TerrW_P3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrNW_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -13.5500, 0.8000, -54.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/TerrNW_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrNW_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -16.0000, 0.8000, -54.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/TerrNW_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrNW_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -8.6500, 0.8000, -54.2000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/TerrNW_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrNW_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -11.1000, 0.8000, -54.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/TerrNW_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrNE_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 8.6500, 0.8000, -54.2000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/TerrNE_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrNE_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 6.2000, 0.8000, -54.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/TerrNE_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrNE_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 13.5500, 0.8000, -54.2000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/TerrNE_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrNE_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 11.1000, 0.8000, -54.2000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/TerrNE_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 16.0000, 0.8000, -52.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 16.0000, 0.8000, -54.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/TerrE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 16.0000, 0.8000, -49.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 16.0000, 0.8000, -46.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 16.0000, 0.8000, -48.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/TerrE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 16.0000, 0.8000, -43.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Par4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 16.0000, 0.8000, -40.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrE_Par4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Col4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 16.0000, 0.8000, -42.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/TerrE_Col4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrE_Par5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 16.0000, 0.8000, -37.5000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrE_Par5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSW_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -14.7750, 0.8000, -36.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrSW_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSW_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -16.0000, 0.8000, -36.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/TerrSW_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSW_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -12.3250, 0.8000, -36.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrSW_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSW_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -9.8750, 0.8000, -36.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrSW_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSW_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -11.1000, 0.8000, -36.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/TerrSW_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSW_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -7.4250, 0.8000, -36.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrSW_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSE_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 7.4250, 0.8000, -36.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrSE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSE_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 6.2000, 0.8000, -36.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/TerrSE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSE_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 9.8750, 0.8000, -36.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrSE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSE_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 12.3250, 0.8000, -36.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrSE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSE_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 11.1000, 0.8000, -36.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/TerrSE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="TerrSE_Par3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 14.7750, 0.8000, -36.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/TerrSE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampW_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, 0.8000, -60.0000)
+
+[node name="wall_arched" parent="NecropolisArchitecture/RampW_W0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampW_P0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, 0.8000, -62.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/RampW_P0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampW_W1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, 0.8000, -56.0000)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/RampW_W1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampW_P1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, 0.8000, -58.0000)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/RampW_P1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampE_Par0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.8000, -60.6667)
+
+[node name="stone-wall" parent="NecropolisArchitecture/RampE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampE_Col0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, 0.8000, -62.0000)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/RampE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampE_Par1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.8000, -58.0000)
+
+[node name="stone-wall" parent="NecropolisArchitecture/RampE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampE_Par2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, 0.8000, -55.3333)
+
+[node name="stone-wall" parent="NecropolisArchitecture/RampE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="RampE_Col2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, 0.8000, -56.6667)
+
+[node name="stone-wall-column" parent="NecropolisArchitecture/RampE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-1.017658, 0.000000, 0.582911, 0.000000, 1.420000, -0.000000, -0.635903, -0.000000, -0.932853, -10.5719, 1.5000, -61.0814)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-0.842275, 0.000000, 0.675997, 0.000000, 1.480000, -0.000000, -0.675997, -0.000000, -0.842275, -12.3933, 1.5000, -62.5583)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_0" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(-1.865706, 0.000000, 1.165822, 0.000000, 2.500000, -0.000000, -1.165822, -0.000000, -1.865706, -11.8702, 1.0000, -59.0037)
+[node name="SanctumVault_1" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-0.841091, 0.000000, 0.784575, 0.000000, 1.420000, -0.000000, -0.855901, -0.000000, -0.771000, -14.2293, 1.5000, -64.0169)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-0.661195, 0.000000, 0.853945, 0.000000, 1.480000, -0.000000, -0.853945, -0.000000, -0.661195, -15.6557, 1.5000, -65.8781)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-0.618046, 0.000000, 0.942884, 0.000000, 1.420000, -0.000000, -1.028601, -0.000000, -0.566542, -17.1005, 1.5000, -67.7250)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/SanctumVault_2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-0.443576, 0.000000, 0.984703, 0.000000, 1.480000, -0.000000, -0.984703, -0.000000, -0.443576, -18.0529, 1.5000, -69.8678)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_2" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(-1.133084, 0.000000, 1.885768, 0.000000, 2.500000, -0.000000, -1.885768, -0.000000, -1.133084, -19.2005, 1.0000, -66.4631)
+[node name="SanctumVault_3" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-0.360847, 0.000000, 1.049089, 0.000000, 1.420000, -0.000000, -1.144460, -0.000000, -0.330776, -19.0267, 1.5000, -72.0009)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_3" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-0.201446, 0.000000, 1.061046, 0.000000, 1.480000, -0.000000, -1.061046, -0.000000, -0.201446, -19.4525, 1.5000, -74.3068)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_4" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(-0.083708, 0.000000, 1.097320, 0.000000, 1.420000, -0.000000, -1.197077, -0.000000, -0.076732, -19.9014, 1.5000, -76.6084)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_4" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.051816, 0.000000, 1.078756, 0.000000, 1.480000, -0.000000, -1.078756, 0.000000, 0.051816, -19.7772, 1.5000, -78.9500)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_4" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(-0.153464, 0.000000, 2.194641, 0.000000, 2.500000, -0.000000, -2.194641, -0.000000, -0.153464, -22.3454, 1.0000, -76.4375)
+[node name="SanctumVault_5" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.198057, 0.000000, 1.084914, 0.000000, 1.420000, -0.000000, -1.183543, 0.000000, 0.181552, -19.6764, 1.5000, -81.2927)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_5" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.302215, 0.000000, 1.036854, 0.000000, 1.480000, -0.000000, -1.036854, 0.000000, 0.302215, -19.0090, 1.5000, -83.5406)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_6" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.468877, 0.000000, 1.012555, 0.000000, 1.420000, -0.000000, -1.104606, 0.000000, 0.429804, -18.3641, 1.5000, -85.7951)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/SanctumVault_6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_6" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.535914, 0.000000, 0.937655, 0.000000, 1.480000, -0.000000, -0.937655, 0.000000, 0.535914, -17.1903, 1.5000, -87.8251)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_6" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(0.859608, 0.000000, 2.025111, 0.000000, 2.500000, -0.000000, -2.025111, 0.000000, 0.859608, -20.6193, 1.0000, -86.7524)
+[node name="SanctumVault_7" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.713787, 0.000000, 0.884243, 0.000000, 1.420000, -0.000000, -0.964628, 0.000000, 0.654305, -16.0369, 1.5000, -89.8667)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_7" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.739998, 0.000000, 0.786641, 0.000000, 1.480000, -0.000000, -0.786641, 0.000000, 0.739998, -14.4217, 1.5000, -91.5666)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_8" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.919253, 0.000000, 0.707066, 0.000000, 1.420000, -0.000000, -0.771345, 0.000000, 0.842649, -12.8236, 1.5000, -93.2826)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_8" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.903189, 0.000000, 0.592157, 0.000000, 1.480000, -0.000000, -0.592157, 0.000000, 0.903189, -10.8562, 1.5000, -94.5585)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_8" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(1.685298, 0.000000, 1.414133, 0.000000, 2.500000, -0.000000, -1.414133, 0.000000, 1.685298, -14.3984, 1.0000, -95.1594)
+[node name="SanctumVault_9" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(1.073921, 0.000000, 0.490818, 0.000000, 1.420000, -0.000000, -0.535437, 0.000000, 0.984428, -8.9016, 1.5000, -95.8539)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_9" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(1.016470, 0.000000, 0.364950, 0.000000, 1.480000, -0.000000, -0.364950, 0.000000, 1.016470, -6.6908, 1.5000, -96.6353)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_10" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(1.169244, 0.000000, 0.247446, 0.000000, 1.420000, -0.000000, -0.269941, 0.000000, 1.071807, -4.4878, 1.5000, -97.4387)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/SanctumVault_10" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_10" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(1.073581, 0.000000, 0.117576, 0.000000, 1.480000, -0.000000, -0.117576, 0.000000, 1.073581, -2.1556, 1.5000, -97.6823)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_10" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_10" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(2.143614, 0.000000, 0.494892, 0.000000, 2.500000, -0.000000, -0.494892, 0.000000, 2.143614, -5.0389, 1.0000, -99.8259)
+[node name="SanctumVault_11" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(1.199954, -0.000000, -0.009599, 0.000000, 1.420000, -0.000000, 0.010472, 0.000000, 1.099958, 0.1741, 1.5000, -97.9492)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_11" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_11" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(1.071365, -0.000000, -0.136295, 0.000000, 1.480000, -0.000000, 0.136295, 0.000000, 1.071365, 2.4987, 1.5000, -97.6417)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_11" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_12" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(1.164355, -0.000000, -0.266114, 0.000000, 1.420000, -0.000000, 0.290306, 0.000000, 1.067325, 4.8263, 1.5000, -97.3574)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_12" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_12" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(1.009946, -0.000000, -0.382634, 0.000000, 1.480000, -0.000000, 0.382634, 0.000000, 1.009946, 7.0150, 1.5000, -96.5157)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_12" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_12" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(2.134651, -0.000000, -0.532228, 0.000000, 2.500000, -0.000000, 0.532228, 0.000000, 2.134651, 5.4191, 1.0000, -99.7346)
+[node name="SanctumVault_13" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(1.064413, -0.000000, -0.507923, 0.000000, 1.420000, -0.000000, 0.554098, 0.000000, 0.975712, 9.2119, 1.5000, -95.6959)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_13" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_13" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.892717, -0.000000, -0.607829, 0.000000, 1.480000, -0.000000, 0.607829, 0.000000, 0.892717, 11.1435, 1.5000, -94.3665)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_13" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_14" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.905651, -0.000000, -0.721665, 0.000000, 1.420000, -0.000000, 0.787271, 0.000000, 0.830181, 13.0884, 1.5000, -93.0565)
+
+[node name="wall_archedwindow_gated" parent="NecropolisArchitecture/SanctumVault_14" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_14" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.726156, -0.000000, -0.799436, 0.000000, 1.480000, -0.000000, 0.799436, 0.000000, 0.726156, 14.6563, 1.5000, -91.3129)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_14" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_14" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(1.660361, -0.000000, -1.443330, 0.000000, 2.500000, -0.000000, 1.443330, 0.000000, 1.660361, 14.6957, 1.0000, -94.9055)
+[node name="SanctumVault_15" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.696844, -0.000000, -0.895527, 0.000000, 1.420000, -0.000000, 0.976939, 0.000000, 0.638773, 16.2416, 1.5000, -89.5850)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_15" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumSeamPillar_15" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.519468, -0.000000, -0.946865, 0.000000, 1.480000, -0.000000, 0.946865, 0.000000, 0.519468, 17.3592, 1.5000, -87.5236)
+
+[node name="wall_pillar" parent="NecropolisArchitecture/SanctumSeamPillar_15" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumVault_16" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
+transform = Transform3D(0.449528, -0.000000, -1.019902, 0.000000, 1.420000, -0.000000, 1.112621, 0.000000, 0.412067, 18.4973, 1.5000, -85.4734)
+
+[node name="wall_arched" parent="NecropolisArchitecture/SanctumVault_16" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumBackRock_16" parent="NecropolisArchitecture" instance=ExtResource("m3b_obs_spire")]
+transform = Transform3D(0.824135, -0.000000, -2.039804, 0.000000, 2.500000, -0.000000, 2.039804, 0.000000, 0.824135, 20.7689, 1.0000, -86.3912)
+[node name="SanctumParapet_0_0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.933273, -0.000000, -1.520608, 0.000000, 1.580000, -0.000000, 2.851140, 0.000000, 0.497746, 18.5324, 1.5000, -84.0663)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.540270, -0.000000, -1.573840, 0.000000, 1.580000, -0.000000, 2.950950, 0.000000, 0.288144, 19.1812, 1.5000, -81.5118)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.137397, -0.000000, -1.598321, 0.000000, 1.580000, -0.000000, 2.996852, 0.000000, 0.073278, 19.4795, 1.5000, -78.8931)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-0.267987, -0.000000, -1.593603, 0.000000, 1.580000, -0.000000, 2.988007, -0.000000, -0.142926, 19.4220, 1.5000, -76.2581)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_4" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-0.668474, -0.000000, -1.559774, 0.000000, 1.580000, -0.000000, 2.924576, -0.000000, -0.356520, 19.0097, 1.5000, -73.6549)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_4" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-1.056750, -0.000000, -1.497449, 0.000000, 1.580000, -0.000000, 2.807718, -0.000000, -0.563600, 18.2502, 1.5000, -71.1311)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-1.425721, -0.000000, -1.407770, 0.000000, 1.580000, -0.000000, 2.639568, -0.000000, -0.760385, 17.1572, 1.5000, -68.7328)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_7" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-1.768647, -0.000000, -1.292372, 0.000000, 1.580000, -0.000000, 2.423198, -0.000000, -0.943278, 15.7508, 1.5000, -66.5038)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.079262, -0.000000, -1.153366, 0.000000, 1.580000, -0.000000, 2.162561, -0.000000, -1.108940, 14.0566, 1.5000, -64.4848)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_9" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.351893, -0.000000, -0.993289, 0.000000, 1.580000, -0.000000, 1.862417, -0.000000, -1.254343, 12.1057, 1.5000, -62.7127)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_10" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.581560, -0.000000, -0.815067, 0.000000, 1.580000, -0.000000, 1.528251, -0.000000, -1.376832, 9.9336, 1.5000, -61.2199)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_10" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_0_11" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.764065, -0.000000, -0.621955, 0.000000, 1.580000, -0.000000, 1.166166, -0.000000, -1.474168, 7.5801, 1.5000, -60.0336)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_0_11" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_1_0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.776622, 0.000000, 0.605838, 0.000000, 1.580000, -0.000000, -1.135946, -0.000000, -1.480865, -7.3836, 1.5000, -59.9520)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_1_0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="SanctumParapet_1_1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.630180, 0.000000, 0.769582, 0.000000, 1.580000, -0.000000, -1.442966, -0.000000, -1.402763, -9.3793, 1.5000, -60.9038)
+
+[node name="stone-wall" parent="NecropolisArchitecture/SanctumParapet_1_1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="AbyssalChasmFloor" type="MeshInstance3D" parent="NecropolisArchitecture"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -0.000000, -0.000000, 0.000000, 1.000000, 0.0000, -6.5000, -28.0000)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_m3b_chasm")
+[node name="ChasmPillar_0" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(5.500000, 0.000000, 0.000000, 0.000000, 5.200000, -0.000000, -0.000000, 0.000000, 5.500000, 26.1000, -6.5000, -78.0000)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_1" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(4.505336, 0.000000, 3.154670, 0.000000, 6.600000, -0.000000, -3.154670, 0.000000, 4.505336, 27.3468, -6.5000, -66.6726)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_2" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(1.881111, 0.000000, 5.168309, 0.000000, 8.000000, -0.000000, -5.168309, 0.000000, 1.881111, 23.4052, -6.5000, -54.5948)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_3" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-1.423505, 0.000000, 5.312592, 0.000000, 5.200000, -0.000000, -5.312592, -0.000000, -1.423505, 9.9880, -6.5000, -53.8867)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_5" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-5.479071, 0.000000, 0.479357, 0.000000, 8.000000, -0.000000, -0.479357, -0.000000, -5.479071, -12.6668, -6.5000, -47.4196)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_5" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_6" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-4.763140, -0.000000, -2.750000, 0.000000, 5.200000, -0.000000, 2.750000, -0.000000, -4.763140, -18.4555, -6.5000, -59.5445)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_6" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_7" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-2.324400, -0.000000, -4.984693, 0.000000, 6.600000, -0.000000, 4.984693, -0.000000, -2.324400, -27.3468, -6.5000, -66.6726)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_7" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_8" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(0.955065, -0.000000, -5.416443, 0.000000, 8.000000, -0.000000, 5.416443, 0.000000, 0.955065, -33.1000, -6.5000, -78.0000)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_8" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_9" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(3.889087, -0.000000, -3.889087, 0.000000, 5.200000, -0.000000, 3.889087, 0.000000, 3.889087, -24.1133, -6.5000, -87.9880)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_9" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_10" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(5.416443, -0.000000, -0.955065, 0.000000, 6.600000, -0.000000, 0.955065, 0.000000, 5.416443, -20.9304, -6.5000, -98.9304)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_10" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_11" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(4.984693, 0.000000, 2.324400, 0.000000, 8.000000, -0.000000, -2.324400, 0.000000, 4.984693, -12.6668, -6.5000, -108.5804)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_11" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_12" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(2.750000, 0.000000, 4.763140, 0.000000, 5.200000, -0.000000, -4.763140, 0.000000, 2.750000, -0.0000, -6.5000, -104.1000)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_12" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_13" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-0.479357, 0.000000, 5.479071, 0.000000, 6.600000, -0.000000, -5.479071, -0.000000, -0.479357, 11.3274, -6.5000, -105.3468)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_13" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_14" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-3.535332, 0.000000, 4.213244, 0.000000, 8.000000, -0.000000, -4.213244, -0.000000, -3.535332, 23.4052, -6.5000, -101.4052)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_14" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="ChasmPillar_15" parent="NecropolisArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-5.312592, 0.000000, 1.423505, 0.000000, 5.200000, -0.000000, -1.423505, -0.000000, -5.312592, 24.1133, -6.5000, -87.9880)
+
+[node name="column-large" parent="NecropolisArchitecture/ChasmPillar_15" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="NecBridge_Stair_0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(-2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, -0.000000, -1.012500, 0.0000, -0.1800, -22.0250)
+
+[node name="stairs" parent="NecropolisArchitecture/NecBridge_Stair_0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="NecBridge_Stair_1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(-2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, -0.000000, -1.012500, 0.0000, 0.0200, -26.0750)
+
+[node name="stairs" parent="NecropolisArchitecture/NecBridge_Stair_1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="NecBridge_Stair_2" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(-2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, -0.000000, -1.012500, 0.0000, 0.2200, -30.1250)
+
+[node name="stairs" parent="NecropolisArchitecture/NecBridge_Stair_2" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="NecBridge_Stair_3" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(-2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, -0.000000, -1.012500, 0.0000, 0.4200, -34.1750)
+
+[node name="stairs" parent="NecropolisArchitecture/NecBridge_Stair_3" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="NecBridge_Portal_Bot" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_gate")]
+transform = Transform3D(1.120000, 0.000000, 0.000000, 0.000000, 0.920000, -0.000000, -0.000000, 0.000000, 0.950000, 0.0000, 0.0000, -20.0000)
+
+[node name="GateMesh" parent="NecropolisArchitecture/NecBridge_Portal_Bot" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+
+[node name="NecBridge_Portal_Top" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_gate")]
+transform = Transform3D(1.120000, 0.000000, 0.000000, 0.000000, 0.920000, -0.000000, -0.000000, 0.000000, 0.950000, 0.0000, 0.3000, -36.2000)
+
+[node name="GateMesh" parent="NecropolisArchitecture/NecBridge_Portal_Top" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="NecRamp_Stair_0" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(-2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, -0.000000, -0.800000, 0.0000, 0.6500, -55.2000)
+
+[node name="stairs" parent="NecropolisArchitecture/NecRamp_Stair_0" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="NecRamp_Stair_1" parent="NecropolisArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(-2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, -0.000000, -0.800000, 0.0000, 1.0000, -57.4000)
+
+[node name="stairs" parent="NecropolisArchitecture/NecRamp_Stair_1" index="0"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="NecRamp_Portal_Bot" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_gate")]
+transform = Transform3D(1.120000, 0.000000, 0.000000, 0.000000, 0.920000, -0.000000, -0.000000, 0.000000, 0.950000, 0.0000, 0.3000, -53.8000)
+
+[node name="GateMesh" parent="NecropolisArchitecture/NecRamp_Portal_Bot" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+
+[node name="NecRamp_Portal_Top" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_gate")]
+transform = Transform3D(1.120000, 0.000000, 0.000000, 0.000000, 0.920000, -0.000000, -0.000000, 0.000000, 0.950000, 0.0000, 1.0000, -58.8000)
+
+[node name="GateMesh" parent="NecropolisArchitecture/NecRamp_Portal_Top" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CitadelFortTower_m40_18" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_tower")]
+transform = Transform3D(0.833803, 0.000000, 0.388809, 0.000000, 1.150000, -0.000000, -0.388809, 0.000000, 0.833803, -40.0000, 0.0000, 18.0000)
+
+[node name="TowerMesh" parent="NecropolisArchitecture/CitadelFortTower_m40_18" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CitadelFortTower_40_18" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_tower")]
+transform = Transform3D(0.833803, 0.000000, 0.388809, 0.000000, 1.150000, -0.000000, -0.388809, 0.000000, 0.833803, 40.0000, 0.0000, 18.0000)
+
+[node name="TowerMesh" parent="NecropolisArchitecture/CitadelFortTower_40_18" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CitadelFortTower_m40_m18" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_tower")]
+transform = Transform3D(0.833803, 0.000000, 0.388809, 0.000000, 1.150000, -0.000000, -0.388809, 0.000000, 0.833803, -40.0000, 0.0000, -18.0000)
+
+[node name="TowerMesh" parent="NecropolisArchitecture/CitadelFortTower_m40_m18" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CitadelFortTower_40_m18" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_tower")]
+transform = Transform3D(0.833803, 0.000000, 0.388809, 0.000000, 1.150000, -0.000000, -0.388809, 0.000000, 0.833803, 40.0000, 0.0000, -18.0000)
+
+[node name="TowerMesh" parent="NecropolisArchitecture/CitadelFortTower_40_m18" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CitadelFortTower_m7_5_m24" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_tower")]
+transform = Transform3D(0.833803, 0.000000, 0.388809, 0.000000, 1.150000, -0.000000, -0.388809, 0.000000, 0.833803, -7.5000, 0.0000, -24.0000)
+
+[node name="TowerMesh" parent="NecropolisArchitecture/CitadelFortTower_m7_5_m24" index="1"]
+material_override = ExtResource("m3b_mat_obs")
+[node name="CitadelFortTower_7_5_m24" parent="NecropolisArchitecture" instance=ExtResource("m3b_fort_tower")]
+transform = Transform3D(0.833803, 0.000000, 0.388809, 0.000000, 1.150000, -0.000000, -0.388809, 0.000000, 0.833803, 7.5000, 0.0000, -24.0000)
+
+[node name="TowerMesh" parent="NecropolisArchitecture/CitadelFortTower_7_5_m24" index="1"]
+material_override = ExtResource("m3b_mat_obs")
 [node name="Brazier_-6_22" type="Node3D" parent="NecropolisArchitecture" unique_id=1858992501 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 22)
 
@@ -1167,132 +2643,6 @@ light_color = Color(0.75, 0.24, 0.85, 1)
 light_energy = 4.4
 omni_range = 28.0
 
-[node name="CitadelTowerB_-40_18" parent="NecropolisArchitecture" unique_id=1035889043 instance=ExtResource("6_k3a12")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -40, 0, 18)
-
-[node name="tower-square-base" parent="NecropolisArchitecture/CitadelTowerB_-40_18" index="0" unique_id=299032623]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_iid5u")
-
-[node name="CitadelTowerM_-40_18" parent="NecropolisArchitecture" unique_id=876427404 instance=ExtResource("7_dqh7p")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -40, 3.8, 18)
-
-[node name="tower-square-mid" parent="NecropolisArchitecture/CitadelTowerM_-40_18" index="0" unique_id=410603483]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_3mh71")
-
-[node name="CitadelTowerT_-40_18" parent="NecropolisArchitecture" unique_id=2092515587 instance=ExtResource("8_y0dhv")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -40, 7.6, 18)
-
-[node name="tower-square-top" parent="NecropolisArchitecture/CitadelTowerT_-40_18" index="0" unique_id=1556712404]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_r1vtl")
-
-[node name="CitadelTowerB_40_18" parent="NecropolisArchitecture" unique_id=369369392 instance=ExtResource("6_k3a12")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 40, 0, 18)
-
-[node name="tower-square-base" parent="NecropolisArchitecture/CitadelTowerB_40_18" index="0" unique_id=299032623]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_iid5u")
-
-[node name="CitadelTowerM_40_18" parent="NecropolisArchitecture" unique_id=174640620 instance=ExtResource("7_dqh7p")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 40, 3.8, 18)
-
-[node name="tower-square-mid" parent="NecropolisArchitecture/CitadelTowerM_40_18" index="0" unique_id=410603483]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_3mh71")
-
-[node name="CitadelTowerT_40_18" parent="NecropolisArchitecture" unique_id=1963596216 instance=ExtResource("8_y0dhv")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 40, 7.6, 18)
-
-[node name="tower-square-top" parent="NecropolisArchitecture/CitadelTowerT_40_18" index="0" unique_id=1556712404]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_r1vtl")
-
-[node name="CitadelTowerB_-40_-18" parent="NecropolisArchitecture" unique_id=844728652 instance=ExtResource("6_k3a12")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -40, 0, -18)
-
-[node name="tower-square-base" parent="NecropolisArchitecture/CitadelTowerB_-40_-18" index="0" unique_id=299032623]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_iid5u")
-
-[node name="CitadelTowerM_-40_-18" parent="NecropolisArchitecture" unique_id=346965242 instance=ExtResource("7_dqh7p")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -40, 3.8, -18)
-
-[node name="tower-square-mid" parent="NecropolisArchitecture/CitadelTowerM_-40_-18" index="0" unique_id=410603483]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_3mh71")
-
-[node name="CitadelTowerT_-40_-18" parent="NecropolisArchitecture" unique_id=1045887570 instance=ExtResource("8_y0dhv")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -40, 7.6, -18)
-
-[node name="tower-square-top" parent="NecropolisArchitecture/CitadelTowerT_-40_-18" index="0" unique_id=1556712404]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_r1vtl")
-
-[node name="CitadelTowerB_40_-18" parent="NecropolisArchitecture" unique_id=1238498227 instance=ExtResource("6_k3a12")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 40, 0, -18)
-
-[node name="tower-square-base" parent="NecropolisArchitecture/CitadelTowerB_40_-18" index="0" unique_id=299032623]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_iid5u")
-
-[node name="CitadelTowerM_40_-18" parent="NecropolisArchitecture" unique_id=331491695 instance=ExtResource("7_dqh7p")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 40, 3.8, -18)
-
-[node name="tower-square-mid" parent="NecropolisArchitecture/CitadelTowerM_40_-18" index="0" unique_id=410603483]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_3mh71")
-
-[node name="CitadelTowerT_40_-18" parent="NecropolisArchitecture" unique_id=2024865955 instance=ExtResource("8_y0dhv")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 40, 7.6, -18)
-
-[node name="tower-square-top" parent="NecropolisArchitecture/CitadelTowerT_40_-18" index="0" unique_id=1556712404]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_r1vtl")
-
-[node name="CitadelTowerB_-6_-26" parent="NecropolisArchitecture" unique_id=1469495977 instance=ExtResource("6_k3a12")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -6.5, 0, -26)
-
-[node name="tower-square-base" parent="NecropolisArchitecture/CitadelTowerB_-6_-26" index="0" unique_id=299032623]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_iid5u")
-
-[node name="CitadelTowerM_-6_-26" parent="NecropolisArchitecture" unique_id=1136101787 instance=ExtResource("7_dqh7p")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -6.5, 3.8, -26)
-
-[node name="tower-square-mid" parent="NecropolisArchitecture/CitadelTowerM_-6_-26" index="0" unique_id=410603483]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_3mh71")
-
-[node name="CitadelTowerT_-6_-26" parent="NecropolisArchitecture" unique_id=416045819 instance=ExtResource("8_y0dhv")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, -6.5, 7.6, -26)
-
-[node name="tower-square-top" parent="NecropolisArchitecture/CitadelTowerT_-6_-26" index="0" unique_id=1556712404]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_r1vtl")
-
-[node name="CitadelTowerB_6_-26" parent="NecropolisArchitecture" unique_id=969538828 instance=ExtResource("6_k3a12")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 6.5, 0, -26)
-
-[node name="tower-square-base" parent="NecropolisArchitecture/CitadelTowerB_6_-26" index="0" unique_id=299032623]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_iid5u")
-
-[node name="CitadelTowerM_6_-26" parent="NecropolisArchitecture" unique_id=1233797767 instance=ExtResource("7_dqh7p")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 6.5, 3.8, -26)
-
-[node name="tower-square-mid" parent="NecropolisArchitecture/CitadelTowerM_6_-26" index="0" unique_id=410603483]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_3mh71")
-
-[node name="CitadelTowerT_6_-26" parent="NecropolisArchitecture" unique_id=972186538 instance=ExtResource("8_y0dhv")]
-transform = Transform3D(3.6, 0, 0, 0, 3.8, 0, 0, 0, 3.6, 6.5, 7.6, -26)
-
-[node name="tower-square-top" parent="NecropolisArchitecture/CitadelTowerT_6_-26" index="0" unique_id=1556712404]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_r1vtl")
-
 [node name="SanctumVisPillar_0" parent="NecropolisArchitecture" unique_id=872256460 instance=ExtResource("9_girek")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 1.5, -62.844555)
 
@@ -1337,90 +2687,6 @@ mesh = SubResource("ArrayMesh_25r3k")
 
 [node name="NecropolisPass2Dressing" type="Node3D" parent="NecropolisArchitecture" unique_id=1322946097]
 
-[node name="CourtyardWallN_-32" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=842245502 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-32" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_-28" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=973000171 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-28" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_-24" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=697983738 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-24" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_-20" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=2069725617 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-20" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_-16" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=32642086 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-16" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_-12" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1684147084 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-12" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_12" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=226894906 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_12" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_16" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1166884364 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_16" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_20" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=687414402 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_20" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_24" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=2139079334 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_24" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_28" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=609200405 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_28" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="CourtyardWallN_32" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1211382118 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -20.2)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_32" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_qt0pl")
-
 [node name="TerraceBanner_-6" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=659011999 instance=ExtResource("17_m03xo")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -6.2, 0.8, -36.5)
 
@@ -1444,96 +2710,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 1.5, -67)
 
 [node name="NecBrazier_SancSE" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=561023713 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.5, -67)
-
-[node name="SanctumSpire_N" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1688296570 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(2.7189233, 0, 1.2678548, 0, 5.5, 0, -1.2678548, 0, 2.7189233, 0, 1.5, -96.5)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumSpire_N" index="0" unique_id=2042704941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_2w3ev")
-
-[node name="SanctumSpire_NW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1314785164 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(2.5376618, 0, 1.1833311, 0, 5, 0, -1.1833311, 0, 2.5376618, -17.5, 1.5, -88)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumSpire_NW" index="0" unique_id=2042704941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_2w3ev")
-
-[node name="SanctumSpire_NE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1026124050 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(2.5376618, 0, 1.1833311, 0, 5, 0, -1.1833311, 0, 2.5376618, 17.5, 1.5, -88)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumSpire_NE" index="0" unique_id=2042704941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_2w3ev")
-
-[node name="CourtyardSpire_W" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1421861374 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(2.5376618, 0, 1.1833311, 0, 5, 0, -1.1833311, 0, 2.5376618, -38, 0, -8)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardSpire_W" index="0" unique_id=2042704941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_2w3ev")
-
-[node name="CourtyardSpire_E" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=567160870 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(2.5376618, 0, 1.1833311, 0, 5, 0, -1.1833311, 0, 2.5376618, 38, 0, -8)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardSpire_E" index="0" unique_id=2042704941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_2w3ev")
-
-[node name="SanctumVault_30" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=2007894708 instance=ExtResource("15_5vpot")]
-transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -16.974098, 1.5, -87.8)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_30" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_57ywt")
-
-[node name="SanctumVault_50" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1675902646 instance=ExtResource("15_5vpot")]
-transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -12.598638, 1.5, -93.01447)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_50" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_57ywt")
-
-[node name="SanctumVault_70" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1337271894 instance=ExtResource("15_5vpot")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -6.7035947, 1.5, -96.41798)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_70" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_57ywt")
-
-[node name="SanctumVault_90" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1976665064 instance=ExtResource("15_5vpot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -97.6)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_90" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_57ywt")
-
-[node name="SanctumVault_110" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=639772459 instance=ExtResource("15_5vpot")]
-transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 6.7035947, 1.5, -96.41798)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_110" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_57ywt")
-
-[node name="SanctumVault_130" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=957377029 instance=ExtResource("15_5vpot")]
-transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 12.598638, 1.5, -93.01447)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_130" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_57ywt")
-
-[node name="SanctumVault_150" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=293126443 instance=ExtResource("15_5vpot")]
-transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 16.974098, 1.5, -87.8)
-
-[node name="wall_arched" parent="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_150" index="0" unique_id=1358574832]
-material_override = ExtResource("10_tt66w")
-mesh = SubResource("ArrayMesh_57ywt")
-
 
 [node name="GHBanner_NW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000101 instance=ExtResource("17_m03xo")]
 transform = Transform3D(-0.00000, 0, 1.25000, 0, 1.25000, 0, -1.25000, 0, -0.00000, -10, 0, 24)
@@ -1564,18 +2740,6 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000
 
 [node name="GHBrazier_E" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000106 instance=ExtResource("5_fog43")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 9.0, 0, 32.0)
-
-[node name="GHSpire_W" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000107 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(1.71961, 0, 0.53194, 0, 3.00000, 0, -0.53194, 0, 1.71961, -12.5, 0, 25.0)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHSpire_W" index="0"]
-material_override = ExtResource("10_tt66w")
-
-[node name="GHSpire_E" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000108 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(1.71961, 0, -0.53194, 0, 3.00000, 0, 0.53194, 0, 1.71961, 12.5, 0, 25.0)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHSpire_E" index="0"]
-material_override = ExtResource("10_tt66w")
 
 [node name="GHCrate_1" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000109 instance=ExtResource("58_crate")]
 transform = Transform3D(1.12708, 0, 0.22847, 0, 1.15000, 0, -0.22847, 0, 1.12708, 9.5, 0, 33.5)
@@ -1748,24 +2912,6 @@ material_override = ExtResource("50_planks_dark")
 [node name="coffin_lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_3/coffin" index="0"]
 material_override = ExtResource("50_planks_dark")
 
-[node name="WestCourtSpire_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000137 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(1.18440, 0, 1.21951, 0, 2.80000, 0, -1.21951, 0, 1.18440, -37, 0, 16)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_1" index="0"]
-material_override = ExtResource("10_tt66w")
-
-[node name="WestCourtSpire_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000138 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(-0.04964, 0, 1.69928, 0, 2.50000, 0, -1.69928, 0, -0.04964, -21, 0, 16)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_2" index="0"]
-material_override = ExtResource("10_tt66w")
-
-[node name="WestCourtSpire_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000139 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(-1.25357, 0, 1.14829, 0, 2.60000, 0, -1.14829, 0, -1.25357, -37, 0, 4)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_3" index="0"]
-material_override = ExtResource("10_tt66w")
-
 [node name="EastCrypt_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000140 instance=ExtResource("55_crypt_sm")]
 transform = Transform3D(1.35000, 0, 0.00000, 0, 1.35000, 0, -0.00000, 0, 1.35000, 26.0, 0, -15.0)
 
@@ -1811,24 +2957,6 @@ material_override = ExtResource("50_planks_dark")
 [node name="coffin_lid" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_3/coffin" index="0"]
 material_override = ExtResource("50_planks_dark")
 
-[node name="EastCourtSpire_1" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000147 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(1.05674, 0, 1.33166, 0, 2.80000, 0, -1.33166, 0, 1.05674, 37, 0, 16)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_1" index="0"]
-material_override = ExtResource("10_tt66w")
-
-[node name="EastCourtSpire_2" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000148 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(-0.38624, 0, 1.65554, 0, 2.50000, 0, -1.65554, 0, -0.38624, 21, 0, 16)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_2" index="0"]
-material_override = ExtResource("10_tt66w")
-
-[node name="EastCourtSpire_3" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000149 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(-1.53692, 0, 0.72655, 0, 2.60000, 0, -0.72655, 0, -1.53692, 37, 0, 4)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_3" index="0"]
-material_override = ExtResource("10_tt66w")
-
 [node name="TerraceStatue_W" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000150 instance=ExtResource("48_statue")]
 transform = Transform3D(0.98007, 0, 0.19867, 0, 1.00000, 0, -0.19867, 0, 0.98007, -12.0, 0.8, -51.0)
 
@@ -1870,30 +2998,6 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000
 
 [node name="SanctumRampTorch_E" type="Node3D" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000159 instance=ExtResource("51_torch")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 5.2, 1.15, -58.0)
-
-[node name="SancSpireIn_NW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000160 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(1.84212, 0, 0.77884, 0, 3.60000, 0, -0.77884, 0, 1.84212, -13.5, 1.5, -68)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_NW" index="0"]
-material_override = ExtResource("10_tt66w")
-
-[node name="SancSpireIn_NE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000161 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(1.84212, 0, 0.77884, 0, 3.60000, 0, -0.77884, 0, 1.84212, 13.5, 1.5, -68)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_NE" index="0"]
-material_override = ExtResource("10_tt66w")
-
-[node name="SancSpireIn_SW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000162 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(1.84212, 0, 0.77884, 0, 3.60000, 0, -0.77884, 0, 1.84212, -13.5, 1.5, -88)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_SW" index="0"]
-material_override = ExtResource("10_tt66w")
-
-[node name="SancSpireIn_SE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000163 instance=ExtResource("18_hl8qr")]
-transform = Transform3D(1.84212, 0, 0.77884, 0, 3.60000, 0, -0.77884, 0, 1.84212, 13.5, 1.5, -88)
-
-[node name="rock_tallA" parent="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_SE" index="0"]
-material_override = ExtResource("10_tt66w")
 
 [node name="SancAltar_W" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000164 instance=ExtResource("52_altar")]
 transform = Transform3D(-0.00000, 0, 1.35000, 0, 1.35000, 0, -1.35000, 0, -0.00000, -14.5, 1.5, -78.0)
@@ -1999,7 +3103,7 @@ omni_range = 11.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 pixel_size = 0.0014
 billboard = 1
-no_depth_test = true
+no_depth_test = false
 fixed_size = true
 modulate = Color(0.5775, 0.922, 1, 1)
 text = "Valgard Overworld"
@@ -2044,7 +3148,7 @@ omni_range = 5.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.35, 0)
 pixel_size = 0.0012
 billboard = 1
-no_depth_test = true
+no_depth_test = false
 fixed_size = true
 modulate = Color(0.55, 0.88, 1, 0.9)
 text = "Apparition of Elder Olgerd"
@@ -2515,60 +3619,16 @@ layer = 20
 script = ExtResource("33_7r61h")
 SlotScene = ExtResource("34_u8ssw")
 
-[editable path="NecropolisArchitecture/CitadelTowerB_-40_18"]
-[editable path="NecropolisArchitecture/CitadelTowerM_-40_18"]
-[editable path="NecropolisArchitecture/CitadelTowerT_-40_18"]
-[editable path="NecropolisArchitecture/CitadelTowerB_40_18"]
-[editable path="NecropolisArchitecture/CitadelTowerM_40_18"]
-[editable path="NecropolisArchitecture/CitadelTowerT_40_18"]
-[editable path="NecropolisArchitecture/CitadelTowerB_-40_-18"]
-[editable path="NecropolisArchitecture/CitadelTowerM_-40_-18"]
-[editable path="NecropolisArchitecture/CitadelTowerT_-40_-18"]
-[editable path="NecropolisArchitecture/CitadelTowerB_40_-18"]
-[editable path="NecropolisArchitecture/CitadelTowerM_40_-18"]
-[editable path="NecropolisArchitecture/CitadelTowerT_40_-18"]
-[editable path="NecropolisArchitecture/CitadelTowerB_-6_-26"]
-[editable path="NecropolisArchitecture/CitadelTowerM_-6_-26"]
-[editable path="NecropolisArchitecture/CitadelTowerT_-6_-26"]
-[editable path="NecropolisArchitecture/CitadelTowerB_6_-26"]
-[editable path="NecropolisArchitecture/CitadelTowerM_6_-26"]
-[editable path="NecropolisArchitecture/CitadelTowerT_6_-26"]
 [editable path="NecropolisArchitecture/SanctumVisPillar_0"]
 [editable path="NecropolisArchitecture/SanctumVisPillar_1"]
 [editable path="NecropolisArchitecture/SanctumVisPillar_2"]
 [editable path="NecropolisArchitecture/SanctumVisPillar_3"]
 [editable path="NecropolisArchitecture/SanctumVisPillar_4"]
 [editable path="NecropolisArchitecture/SanctumVisPillar_5"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-32"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-28"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-24"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-20"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-16"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_-12"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_12"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_16"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_20"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_24"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_28"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardWallN_32"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumSpire_N"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumSpire_NW"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumSpire_NE"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardSpire_W"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/CourtyardSpire_E"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_30"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_50"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_70"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_90"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_110"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_130"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SanctumVault_150"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_NW"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_NE"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_SW"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_SE"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHSpire_W"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHSpire_E"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_1"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_2"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/GHUrn_3"]
@@ -2591,25 +3651,15 @@ SlotScene = ExtResource("34_u8ssw")
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_1"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_2"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtCoffin_3"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_1"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_2"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/WestCourtSpire_3"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCrypt_1"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCrypt_2"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_1"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_2"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtCoffin_3"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_1"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_2"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/EastCourtSpire_3"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/TerraceBanner_W"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/TerraceBanner_E"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/TerraceCandles_W"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/TerraceCandles_E"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_NW"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_NE"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_SW"]
-[editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancSpireIn_SE"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancAltar_W"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancAltar_E"]
 [editable path="NecropolisArchitecture/NecropolisPass2Dressing/SancCandles_1"]

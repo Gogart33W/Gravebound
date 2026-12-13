@@ -1,9 +1,12 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_wall_thin_gate_01.res" id="1_gate_arch"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="2_lantern"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="3_moss"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="4_mossy_stone"]
+
+[sub_resource type="BoxShape3D" id="Shape_arch_pier"]
+size = Vector3(1.25, 4.4, 1.35)
 
 [sub_resource type="StandardMaterial3D" id="Mat_ember_core"]
 albedo_color = Color(0.95, 0.56, 0.22, 1)
@@ -20,13 +23,25 @@ rings = 4
 
 [node name="AshgravesLanternArch" type="Node3D"]
 
+[node name="SolidBody" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="PierL" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2.2, 0)
+shape = SubResource("Shape_arch_pier")
+
+[node name="PierR" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2.2, 0)
+shape = SubResource("Shape_arch_pier")
+
 [node name="StoneArch" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, -0.58, 0, 0.54, 0, 0.58, 0, 0, -2.15, 0, 0.74)
+transform = Transform3D(0, 0, -0.58, 0, 0.54, 0, 0.58, 0, 0, 2.15, 0, -0.70)
 material_override = ExtResource("4_mossy_stone")
 mesh = ExtResource("1_gate_arch")
 
 [node name="LanternL" parent="." instance=ExtResource("2_lantern")]
-transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -1.65, 3.05, 0.45)
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -1.55, 2.85, 0.65)
 
 [node name="EmberL" type="MeshInstance3D" parent="LanternL"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
@@ -34,7 +49,7 @@ cast_shadow = 0
 mesh = SubResource("Mesh_ember")
 
 [node name="LanternR" parent="." instance=ExtResource("2_lantern")]
-transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 1.65, 3.05, -0.45)
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 1.55, 2.85, 0.65)
 
 [node name="EmberR" type="MeshInstance3D" parent="LanternR"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
@@ -42,7 +57,7 @@ cast_shadow = 0
 mesh = SubResource("Mesh_ember")
 
 [node name="Moss_0" type="MeshInstance3D" parent="."]
-transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, -1.2, 3.8, 0.1)
+transform = Transform3D(20, 0, 0, 0, 15, 0, 0, 0, 20, -1.1, 3.6, 0.05)
 mesh = ExtResource("3_moss")
 
 [node name="ArchWarmLight" type="OmniLight3D" parent="."]

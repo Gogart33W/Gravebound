@@ -67,6 +67,32 @@
 [ext_resource type="Script" path="res://scripts/combat/Skill_FlameStrike.cs" id="45_nys6x"]
 [ext_resource type="Script" path="res://scripts/combat/Skill_OrdersCry.cs" id="46_8ds7q"]
 
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/wall_pillar.gltf.glb" id="m3b_d_pillar"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/wall_archedwindow_gated.gltf.glb" id="m3b_d_win"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/wall_doorway.glb" id="m3b_d_door"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/stairs.gltf.glb" id="m3b_d_stairs"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/floor_tile_large_rocks.gltf.glb" id="m3b_d_rocks"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall.glb" id="m3b_g_parapet"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-column.glb" id="m3b_g_col"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/column-large.glb" id="m3b_g_collarge"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/rock_face_01/rock_face_01_1k.gltf" id="m3b_rock1"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/rock_face_02/rock_face_02_1k.gltf" id="m3b_rock2"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="m3b_lantern_hang"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/single_root/single_root_1k.gltf" id="m3b_root"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="m3b_moss"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortTowerRound.tscn" id="m3b_fort_tower"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/FortWallGate.tscn" id="m3b_fort_gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/ObsidianSpireRock.tscn" id="m3b_obs_spire"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="m3b_mat_broken"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="m3b_mat_mossy"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_obsidian.tres" id="m3b_mat_obs"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_diff_1k.jpg" id="m3b_mon_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_nor_gl_1k.jpg" id="m3b_mon_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_rough_1k.jpg" id="m3b_mon_rgh"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/castle_brick_broken_06/castle_brick_broken_06_diff_1k.jpg" id="m3b_cb_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/castle_brick_broken_06/castle_brick_broken_06_nor_gl_1k.jpg" id="m3b_cb_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/castle_brick_broken_06/castle_brick_broken_06_rough_1k.jpg" id="m3b_cb_rgh"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1jeg"]
 sky_top_color = Color(0.02, 0.04, 0.08, 1)
 sky_horizon_color = Color(0.05, 0.09, 0.16, 1)
@@ -78,20 +104,30 @@ energy_multiplier = 0.85
 sky_material = SubResource("ProceduralSkyMaterial_u1jeg")
 
 [sub_resource type="Environment" id="Environment_0d385"]
-background_mode = 2
-sky = SubResource("Sky_84m40")
+background_mode = 1
+background_color = Color(0.012, 0.015, 0.022, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.24, 0.34, 0.5, 1)
-ambient_light_energy = 0.88
-tonemap_mode = 3
-tonemap_exposure = 1.05
+ambient_light_color = Color(0.20, 0.28, 0.44, 1)
+ambient_light_energy = 0.52
+tonemap_mode = 4
+tonemap_exposure = 1.0
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.35
+ssao_intensity = 1.85
+ssao_power = 1.5
+ssao_detail = 0.45
+ssao_horizon = 0.06
 glow_enabled = true
-glow_intensity = 0.65
+glow_intensity = 0.35
+glow_strength = 0.72
+glow_bloom = 0.08
+glow_hdr_threshold = 1.35
+glow_hdr_scale = 1.5
 fog_enabled = true
-fog_light_color = Color(0.11, 0.16, 0.26, 1)
-fog_light_energy = 0.7
-fog_density = 0.0085
-
+fog_light_color = Color(0.08, 0.12, 0.20, 1)
+fog_light_energy = 0.75
+fog_density = 0.012
 [sub_resource type="BoxShape3D" id="BoxShape3D_h8nq4"]
 size = Vector3(28, 1, 22)
 
@@ -99,11 +135,11 @@ size = Vector3(28, 1, 22)
 render_priority = 0
 shader = ExtResource("3_tmf1m")
 shader_parameter/noise_tex = ExtResource("4_v4dh2")
-shader_parameter/stone_albedo = ExtResource("5_m2se8")
-shader_parameter/stone_normal = ExtResource("6_nq8bw")
-shader_parameter/stone_rough = ExtResource("7_syt37")
-shader_parameter/pbr_blend = 0.74
-shader_parameter/pbr_scale = 0.44
+shader_parameter/stone_albedo = ExtResource("m3b_mon_diff")
+shader_parameter/stone_normal = ExtResource("m3b_mon_nor")
+shader_parameter/stone_rough = ExtResource("m3b_mon_rgh")
+shader_parameter/pbr_blend = 0.92
+shader_parameter/pbr_scale = 0.32
 shader_parameter/stone_dark = Color(0.18, 0.21, 0.27, 1)
 shader_parameter/stone_light = Color(0.32, 0.36, 0.44, 1)
 shader_parameter/mortar_color = Color(0.08, 0.09, 0.12, 1)
@@ -482,6 +518,10 @@ Cooldown = 14.0
 ResourceCost = 30.0
 Range = 0.0
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_m3b_chasm"]
+material = ExtResource("m3b_mat_broken")
+size = Vector2(220, 220)
+
 [node name="LostCatacombs" type="Node3D" unique_id=97130277]
 script = ExtResource("1_gi237")
 ZoneId = "lost_catacombs"
@@ -490,12 +530,23 @@ ZoneDisplayName = "The Lost Catacombs"
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=639467690]
 environment = SubResource("Environment_0d385")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=979519663]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
-light_color = Color(0.56, 0.74, 1, 1)
-light_energy = 0.74
+light_color = Color(0.66, 0.78, 0.96, 1)
+light_energy = 0.92
 shadow_enabled = true
+shadow_bias = 0.025
+shadow_normal_bias = 0.65
+shadow_blur = 1.15
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 80.0
 
+[node name="RimDirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.70710677, -0.3802483, 0.59616387, 0, 0.8433914, 0.53729963, -0.70710677, 0.3802483, -0.59616387, 0, 0, 0)
+light_color = Color(0.45, 0.70, 1.0, 1)
+light_energy = 0.62
+shadow_enabled = false
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=534368678]
 navigation_mesh = ExtResource("2_0ty2h")
 
@@ -833,6 +884,1287 @@ shape = SubResource("CylinderShape3D_3auvb")
 
 [node name="DungeonArchitecture" type="Node3D" parent="." unique_id=1768321464]
 
+
+[node name="VestW_W0" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 13.8333)
+
+[node name="wall_arched" parent="DungeonArchitecture/VestW_W0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_P0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 12.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/VestW_P0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_W1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 17.5000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/VestW_W1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_P1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 15.6667)
+
+[node name="wall_pillar" parent="DungeonArchitecture/VestW_P1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_W2" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 21.1667)
+
+[node name="wall_arched" parent="DungeonArchitecture/VestW_W2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_P2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 19.3333)
+
+[node name="wall_pillar" parent="DungeonArchitecture/VestW_P2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_W3" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 24.8333)
+
+[node name="wall_arched" parent="DungeonArchitecture/VestW_W3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_P3" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 23.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/VestW_P3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_W4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 28.5000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/VestW_W4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_P4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 26.6667)
+
+[node name="wall_pillar" parent="DungeonArchitecture/VestW_P4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_W5" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -14.1000, 0.0000, 32.1667)
+
+[node name="wall_arched" parent="DungeonArchitecture/VestW_W5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestW_P5" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -14.1000, 0.0000, 30.3333)
+
+[node name="wall_pillar" parent="DungeonArchitecture/VestW_P5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -12.6000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Col0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -14.0000, 0.0000, 33.8000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestS_Col0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -9.8000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -7.0000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Col2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -8.4000, 0.0000, 33.8000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestS_Col2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par3" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -4.2000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -1.4000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Col4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -2.8000, 0.0000, 33.8000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestS_Col4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par5" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 1.4000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 4.2000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Col6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 2.8000, 0.0000, 33.8000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestS_Col6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par7" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 7.0000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 9.8000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Col8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 8.4000, 0.0000, 33.8000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestS_Col8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestS_Par9" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 12.6000, 0.0000, 33.8000)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestS_Par9" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Par0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 13.3750)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Col0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 14.0000, 0.0000, 12.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Par1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 16.1250)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Par2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 18.8750)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Col2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 14.0000, 0.0000, 17.5000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Par3" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 21.6250)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Par4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 24.3750)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestE_Par4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Col4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 14.0000, 0.0000, 23.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestE_Col4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Par5" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 27.1250)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestE_Par5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Par6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 29.8750)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestE_Par6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Col6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 14.0000, 0.0000, 28.5000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/VestE_Col6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="VestE_Par7" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 14.0000, 0.0000, 32.6250)
+
+[node name="stone-wall" parent="DungeonArchitecture/VestE_Par7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_W0" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -52.1000, 0.0000, -16.0000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestW_W0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_P0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -52.1000, 0.0000, -18.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestW_P0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_W1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -52.1000, 0.0000, -12.0000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/WestW_W1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_P1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -52.1000, 0.0000, -14.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestW_P1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_W2" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -52.1000, 0.0000, -8.0000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestW_W2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_P2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -52.1000, 0.0000, -10.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestW_P2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_W3" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -52.1000, 0.0000, -4.0000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestW_W3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_P3" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -52.1000, 0.0000, -6.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestW_P3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_W4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -52.1000, 0.0000, 0.0000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/WestW_W4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_P4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -52.1000, 0.0000, -2.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestW_P4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_W5" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -52.1000, 0.0000, 4.0000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestW_W5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_P5" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -52.1000, 0.0000, 2.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestW_P5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_W6" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -52.1000, 0.0000, 8.0000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestW_W6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_P6" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -52.1000, 0.0000, 6.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestW_P6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_W7" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -52.1000, 0.0000, 12.0000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/WestW_W7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestW_P7" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -52.1000, 0.0000, 10.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestW_P7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_W0" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -49.8750, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestN_W0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_P0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -52.0000, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestN_P0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_W1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -45.6250, 0.0000, -18.2000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/WestN_W1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_P1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -47.7500, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestN_P1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_W2" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -41.3750, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestN_W2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_P2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -43.5000, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestN_P2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_W3" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -37.1250, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestN_W3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_P3" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -39.2500, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestN_P3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_W4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -32.8750, 0.0000, -18.2000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/WestN_W4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_P4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -35.0000, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestN_P4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_W5" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -28.6250, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestN_W5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_P5" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -30.7500, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestN_P5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_W6" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -24.3750, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/WestN_W6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_P6" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -26.5000, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestN_P6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_W7" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -20.1250, 0.0000, -18.2000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/WestN_W7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestN_P7" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -22.2500, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/WestN_P7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -50.5833, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Col0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -52.0000, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/WestS_Col0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -47.7500, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -44.9167, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Col2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -46.3333, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/WestS_Col2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par3" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -42.0833, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -39.2500, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Col4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -40.6667, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/WestS_Col4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par5" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -36.4167, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -33.5833, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Col6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -35.0000, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/WestS_Col6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par7" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -30.7500, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -27.9167, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Col8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -29.3333, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/WestS_Col8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par9" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -25.0833, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par9" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par10" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -22.2500, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Col10" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, -23.6667, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/WestS_Col10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="WestS_Par11" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, -19.4167, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/WestS_Par11" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_W0" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 20.1250, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/EastN_W0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_P0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 18.0000, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/EastN_P0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_W1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 24.3750, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/EastN_W1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_P1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 22.2500, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/EastN_P1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_W2" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 28.6250, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/EastN_W2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_P2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 26.5000, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/EastN_P2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_W3" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 32.8750, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/EastN_W3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_P3" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 30.7500, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/EastN_P3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_W4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 37.1250, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/EastN_W4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_P4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 35.0000, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/EastN_P4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_W5" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 41.3750, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/EastN_W5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_P5" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 39.2500, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/EastN_P5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_W6" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 45.6250, 0.0000, -20.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/EastN_W6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_P6" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 43.5000, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/EastN_P6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_W7" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 49.8750, 0.0000, -20.2000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/EastN_W7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastN_P7" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 47.7500, 0.0000, -20.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/EastN_P7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, -18.5833)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Col0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 52.0000, 0.0000, -20.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, -15.7500)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, -12.9167)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Col2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 52.0000, 0.0000, -14.3333)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par3" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, -10.0833)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, -7.2500)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Col4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 52.0000, 0.0000, -8.6667)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastE_Col4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par5" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, -4.4167)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, -1.5833)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Col6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 52.0000, 0.0000, -3.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastE_Col6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par7" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, 1.2500)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, 4.0833)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Col8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 52.0000, 0.0000, 2.6667)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastE_Col8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par9" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, 6.9167)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par9" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par10" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, 9.7500)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Col10" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 52.0000, 0.0000, 8.3333)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastE_Col10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastE_Par11" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 52.0000, 0.0000, 12.5833)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastE_Par11" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 19.4167, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Col0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 18.0000, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastS_Col0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 22.2500, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 25.0833, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Col2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 23.6667, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastS_Col2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par3" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 27.9167, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 30.7500, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Col4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 29.3333, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastS_Col4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par5" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 33.5833, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 36.4167, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Col6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 35.0000, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastS_Col6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par7" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 39.2500, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 42.0833, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Col8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 40.6667, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastS_Col8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par9" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 44.9167, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par9" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par10" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 47.7500, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Col10" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(-1.500000, 0.000000, 0.000000, 0.000000, 1.550000, -0.000000, -0.000000, -0.000000, -1.500000, 46.3333, 0.0000, 14.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/EastS_Col10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="EastS_Par11" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.900000, 0.000000, 0.000000, 0.000000, 1.580000, -0.000000, -0.000000, -0.000000, -1.600000, 50.5833, 0.0000, 14.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/EastS_Par11" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNW_W0" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -16.0333, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/OssNW_W0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNW_P0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -18.0000, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/OssNW_P0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNW_W1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -12.1000, 0.0000, -18.2000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/OssNW_W1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNW_P1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -14.0667, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/OssNW_P1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNW_W2" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, -8.1667, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/OssNW_W2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNW_P2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, -10.1333, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/OssNW_P2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNE_W0" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 8.1667, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/OssNE_W0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNE_P0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 6.2000, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/OssNE_P0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNE_W1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 12.1000, 0.0000, -18.2000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/OssNE_W1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNE_P1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 10.1333, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/OssNE_P1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNE_W2" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.040000, 0.000000, 0.000000, 0.000000, 1.250000, -0.000000, -0.000000, -0.000000, -1.050000, 16.0333, 0.0000, -18.2000)
+
+[node name="wall_arched" parent="DungeonArchitecture/OssNE_W2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="OssNE_P2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-1.020000, 0.000000, 0.000000, 0.000000, 1.320000, -0.000000, -0.000000, -0.000000, -1.020000, 14.0667, 0.0000, -18.2000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/OssNE_P2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_W0" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, -1.5000, -36.0000)
+
+[node name="wall_arched" parent="DungeonArchitecture/RampW_W0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_P0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, -1.5000, -38.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/RampW_P0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_W1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, -1.5000, -32.0000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/RampW_W1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_P1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, -1.5000, -34.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/RampW_P1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_W2" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, -1.5000, -28.0000)
+
+[node name="wall_arched" parent="DungeonArchitecture/RampW_W2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_P2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, -1.5000, -30.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/RampW_P2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_W3" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, -1.5000, -24.0000)
+
+[node name="wall_arched" parent="DungeonArchitecture/RampW_W3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_P3" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, -1.5000, -26.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/RampW_P3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_W4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.250000, -0.000000, -1.040000, 0.000000, 0.000000, -6.2000, -1.5000, -20.0000)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/RampW_W4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampW_P4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.000000, 0.000000, 1.020000, 0.000000, 1.320000, -0.000000, -1.020000, 0.000000, 0.000000, -6.2000, -1.5000, -22.0000)
+
+[node name="wall_pillar" parent="DungeonArchitecture/RampW_P4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Par0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, -1.5000, -36.5714)
+
+[node name="stone-wall" parent="DungeonArchitecture/RampE_Par0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Col0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, -1.5000, -38.0000)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/RampE_Col0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Par1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, -1.5000, -33.7143)
+
+[node name="stone-wall" parent="DungeonArchitecture/RampE_Par1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Par2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, -1.5000, -30.8571)
+
+[node name="stone-wall" parent="DungeonArchitecture/RampE_Par2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Col2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, -1.5000, -32.2857)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/RampE_Col2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Par3" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, -1.5000, -28.0000)
+
+[node name="stone-wall" parent="DungeonArchitecture/RampE_Par3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Par4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, -1.5000, -25.1429)
+
+[node name="stone-wall" parent="DungeonArchitecture/RampE_Par4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Col4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, -1.5000, -26.5714)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/RampE_Col4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Par5" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, -1.5000, -22.2857)
+
+[node name="stone-wall" parent="DungeonArchitecture/RampE_Par5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Par6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.000000, 0.000000, 1.600000, 0.000000, 1.580000, -0.000000, -2.900000, 0.000000, 0.000000, 6.2000, -1.5000, -19.4286)
+
+[node name="stone-wall" parent="DungeonArchitecture/RampE_Par6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="RampE_Col6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_col")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.550000, -0.000000, -1.500000, 0.000000, 0.000000, 6.2000, -1.5000, -20.8571)
+
+[node name="stone-wall-column" parent="DungeonArchitecture/RampE_Col6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_0" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-1.017658, 0.000000, 0.582911, 0.000000, 1.420000, -0.000000, -0.635903, -0.000000, -0.932853, -10.3069, -1.5000, -39.5055)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-0.842275, 0.000000, 0.675997, 0.000000, 1.480000, -0.000000, -0.675997, -0.000000, -0.842275, -12.0803, -1.5000, -40.9482)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_0" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(-1.865706, 0.000000, 1.165822, 0.000000, 2.600000, -0.000000, -1.165822, -0.000000, -1.865706, -11.6052, -2.5000, -37.4277)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_0" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumVault_1" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-0.841091, 0.000000, 0.784575, 0.000000, 1.420000, -0.000000, -0.855901, -0.000000, -0.771000, -13.8727, -1.5000, -42.3673)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-0.661195, 0.000000, 0.853945, 0.000000, 1.480000, -0.000000, -0.853945, -0.000000, -0.661195, -15.2603, -1.5000, -44.1842)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(-0.618046, 0.000000, 0.942884, 0.000000, 1.420000, -0.000000, -1.028601, -0.000000, -0.566542, -16.6719, -1.5000, -45.9825)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/SanctumVault_2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-0.443576, 0.000000, 0.984703, 0.000000, 1.480000, -0.000000, -0.984703, -0.000000, -0.443576, -17.5970, -1.5000, -48.0731)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_2" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(-1.133084, 0.000000, 1.885768, 0.000000, 2.600000, -0.000000, -1.885768, -0.000000, -1.133084, -18.7720, -2.5000, -44.7207)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_2" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumVault_3" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-0.360847, 0.000000, 1.049089, 0.000000, 1.420000, -0.000000, -1.144460, -0.000000, -0.330776, -18.5498, -1.5000, -50.1513)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_3" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(-0.201446, 0.000000, 1.061046, 0.000000, 1.480000, -0.000000, -1.061046, -0.000000, -0.201446, -18.9613, -1.5000, -52.4001)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_4" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(-0.083708, 0.000000, 1.097320, 0.000000, 1.420000, -0.000000, -1.197077, -0.000000, -0.076732, -19.4026, -1.5000, -54.6432)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_4" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.051816, 0.000000, 1.078756, 0.000000, 1.480000, -0.000000, -1.078756, 0.000000, 0.051816, -19.2778, -1.5000, -56.9260)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_4" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(-0.153464, 0.000000, 2.194641, 0.000000, 2.600000, -0.000000, -2.194641, -0.000000, -0.153464, -21.8467, -2.5000, -54.4723)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_4" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumVault_5" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.198057, 0.000000, 1.084914, 0.000000, 1.420000, -0.000000, -1.183543, 0.000000, 0.181552, -19.1833, -1.5000, -59.2102)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_5" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.302215, 0.000000, 1.036854, 0.000000, 1.480000, -0.000000, -1.036854, 0.000000, 0.302215, -18.5290, -1.5000, -61.4007)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_6" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.468877, 0.000000, 1.012555, 0.000000, 1.420000, -0.000000, -1.104606, 0.000000, 0.429804, -17.9038, -1.5000, -63.5997)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/SanctumVault_6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_6" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.535914, 0.000000, 0.937655, 0.000000, 1.480000, -0.000000, -0.937655, 0.000000, 0.535914, -16.7562, -1.5000, -65.5770)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_6" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(0.859608, 0.000000, 2.025111, 0.000000, 2.600000, -0.000000, -2.025111, 0.000000, 0.859608, -20.1591, -2.5000, -64.5570)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_6" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumVault_7" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.713787, 0.000000, 0.884243, 0.000000, 1.420000, -0.000000, -0.964628, 0.000000, 0.654305, -15.6350, -1.5000, -67.5693)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_7" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.739998, 0.000000, 0.786641, 0.000000, 1.480000, -0.000000, -0.786641, 0.000000, 0.739998, -14.0576, -1.5000, -69.2240)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_8" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.919253, 0.000000, 0.707066, 0.000000, 1.420000, -0.000000, -0.771345, 0.000000, 0.842649, -12.5022, -1.5000, -70.8996)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_8" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.903189, 0.000000, 0.592157, 0.000000, 1.480000, -0.000000, -0.592157, 0.000000, 0.903189, -10.5821, -1.5000, -72.1403)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_8" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(1.685298, 0.000000, 1.414133, 0.000000, 2.600000, -0.000000, -1.414133, 0.000000, 1.685298, -14.0770, -2.5000, -72.7764)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_8" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumVault_9" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(1.073921, 0.000000, 0.490818, 0.000000, 1.420000, -0.000000, -0.535437, 0.000000, 0.984428, -8.6785, -1.5000, -73.4065)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_9" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_9" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(1.016470, 0.000000, 0.364950, 0.000000, 1.480000, -0.000000, -0.364950, 0.000000, 1.016470, -6.5218, -1.5000, -74.1647)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_9" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_10" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(1.169244, 0.000000, 0.247446, 0.000000, 1.420000, -0.000000, -0.269941, 0.000000, 1.071807, -4.3753, -1.5000, -74.9515)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/SanctumVault_10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_10" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(1.073581, 0.000000, 0.117576, 0.000000, 1.480000, -0.000000, -0.117576, 0.000000, 1.073581, -2.1011, -1.5000, -75.1853)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_10" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(2.143614, 0.000000, 0.494892, 0.000000, 2.600000, -0.000000, -0.494892, 0.000000, 2.143614, -4.9264, -2.5000, -77.3387)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_10" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumVault_11" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(1.199954, -0.000000, -0.009599, 0.000000, 1.420000, -0.000000, 0.010472, 0.000000, 1.099958, 0.1697, -1.5000, -75.4493)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_11" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_11" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(1.071365, -0.000000, -0.136295, 0.000000, 1.480000, -0.000000, 0.136295, 0.000000, 1.071365, 2.4356, -1.5000, -75.1457)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_11" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_12" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(1.164355, -0.000000, -0.266114, 0.000000, 1.420000, -0.000000, 0.290306, 0.000000, 1.067325, 4.7054, -1.5000, -74.8723)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_12" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_12" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(1.009946, -0.000000, -0.382634, 0.000000, 1.480000, -0.000000, 0.382634, 0.000000, 1.009946, 6.8378, -1.5000, -74.0481)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_12" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_12" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(2.134651, -0.000000, -0.532228, 0.000000, 2.600000, -0.000000, 0.532228, 0.000000, 2.134651, 5.2981, -2.5000, -77.2495)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_12" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumVault_13" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(1.064413, -0.000000, -0.507923, 0.000000, 1.420000, -0.000000, 0.554098, 0.000000, 0.975712, 8.9810, -1.5000, -73.2524)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_13" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_13" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.892717, -0.000000, -0.607829, 0.000000, 1.480000, -0.000000, 0.607829, 0.000000, 0.892717, 10.8621, -1.5000, -71.9532)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_13" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_14" parent="DungeonArchitecture" instance=ExtResource("m3b_d_win")]
+transform = Transform3D(0.905651, -0.000000, -0.721665, 0.000000, 1.420000, -0.000000, 0.787271, 0.000000, 0.830181, 12.7603, -1.5000, -70.6791)
+
+[node name="wall_archedwindow_gated" parent="DungeonArchitecture/SanctumVault_14" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_14" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.726156, -0.000000, -0.799436, 0.000000, 1.480000, -0.000000, 0.799436, 0.000000, 0.726156, 14.2862, -1.5000, -68.9767)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_14" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_14" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(1.660361, -0.000000, -1.443330, 0.000000, 2.600000, -0.000000, 1.443330, 0.000000, 1.660361, 14.3677, -2.5000, -72.5281)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_14" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumVault_15" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.696844, -0.000000, -0.895527, 0.000000, 1.420000, -0.000000, 0.976939, 0.000000, 0.638773, 15.8345, -1.5000, -67.2947)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_15" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumSeamPillar_15" parent="DungeonArchitecture" instance=ExtResource("m3b_d_pillar")]
+transform = Transform3D(0.519468, -0.000000, -0.946865, 0.000000, 1.480000, -0.000000, 0.946865, 0.000000, 0.519468, 16.9208, -1.5000, -65.2831)
+
+[node name="wall_pillar" parent="DungeonArchitecture/SanctumSeamPillar_15" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumVault_16" parent="DungeonArchitecture" instance=ExtResource("7_fwn42")]
+transform = Transform3D(0.449528, -0.000000, -1.019902, 0.000000, 1.420000, -0.000000, 1.112621, 0.000000, 0.412067, 18.0337, -1.5000, -63.2861)
+
+[node name="wall_arched" parent="DungeonArchitecture/SanctumVault_16" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumBackRock_16" parent="DungeonArchitecture" instance=ExtResource("m3b_rock1")]
+transform = Transform3D(0.824135, -0.000000, -2.039804, 0.000000, 2.600000, -0.000000, 2.039804, 0.000000, 0.824135, 20.3053, -2.5000, -64.2039)
+
+[node name="rock_face_01" parent="DungeonArchitecture/SanctumBackRock_16" index="0"]
+material_override = ExtResource("m3b_mat_mossy")
+[node name="SanctumParapet_0_0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.933273, -0.000000, -1.520608, 0.000000, 1.580000, -0.000000, 2.851140, 0.000000, 0.497746, 18.0572, -1.5000, -61.9107)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.540270, -0.000000, -1.573840, 0.000000, 1.580000, -0.000000, 2.950950, 0.000000, 0.288144, 18.6894, -1.5000, -59.4217)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(0.137397, -0.000000, -1.598321, 0.000000, 1.580000, -0.000000, 2.996852, 0.000000, 0.073278, 18.9801, -1.5000, -56.8702)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_3" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-0.267987, -0.000000, -1.593603, 0.000000, 1.580000, -0.000000, 2.988007, -0.000000, -0.142926, 18.9240, -1.5000, -54.3028)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_4" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-0.668474, -0.000000, -1.559774, 0.000000, 1.580000, -0.000000, 2.924576, -0.000000, -0.356520, 18.5223, -1.5000, -51.7663)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_4" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_5" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-1.056750, -0.000000, -1.497449, 0.000000, 1.580000, -0.000000, 2.807718, -0.000000, -0.563600, 17.7822, -1.5000, -49.3072)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-1.425721, -0.000000, -1.407770, 0.000000, 1.580000, -0.000000, 2.639568, -0.000000, -0.760385, 16.7173, -1.5000, -46.9704)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_7" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-1.768647, -0.000000, -1.292372, 0.000000, 1.580000, -0.000000, 2.423198, -0.000000, -0.943278, 15.3469, -1.5000, -44.7986)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.079262, -0.000000, -1.153366, 0.000000, 1.580000, -0.000000, 2.162561, -0.000000, -1.108940, 13.6962, -1.5000, -42.8313)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_9" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.351893, -0.000000, -0.993289, 0.000000, 1.580000, -0.000000, 1.862417, -0.000000, -1.254343, 11.7953, -1.5000, -41.1047)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_9" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_10" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.581560, -0.000000, -0.815067, 0.000000, 1.580000, -0.000000, 1.528251, -0.000000, -1.376832, 9.6789, -1.5000, -39.6501)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_0_11" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.764065, -0.000000, -0.621955, 0.000000, 1.580000, -0.000000, 1.166166, -0.000000, -1.474168, 7.3857, -1.5000, -38.4943)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_0_11" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_1_0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.776622, 0.000000, 0.605838, 0.000000, 1.580000, -0.000000, -1.135946, -0.000000, -1.480865, -7.1943, -1.5000, -38.4147)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_1_0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="SanctumParapet_1_1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_parapet")]
+transform = Transform3D(-2.630180, 0.000000, 0.769582, 0.000000, 1.580000, -0.000000, -1.442966, -0.000000, -1.402763, -9.1388, -1.5000, -39.3422)
+
+[node name="stone-wall" parent="DungeonArchitecture/SanctumParapet_1_1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="AbyssalChasmFloor" type="MeshInstance3D" parent="DungeonArchitecture"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -0.000000, -0.000000, 0.000000, 1.000000, 0.0000, -6.5000, -28.0000)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_m3b_chasm")
+[node name="ChasmPillar_0" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(5.500000, 0.000000, 0.000000, 0.000000, 5.200000, -0.000000, -0.000000, 0.000000, 5.500000, 25.6000, -6.5000, -56.0000)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_1" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(4.505336, 0.000000, 3.154670, 0.000000, 6.600000, -0.000000, -3.154670, 0.000000, 4.505336, 26.8849, -6.5000, -44.8639)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_2" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(1.881111, 0.000000, 5.168309, 0.000000, 8.000000, -0.000000, -5.168309, 0.000000, 1.881111, 23.0517, -6.5000, -32.9483)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_3" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-1.423505, 0.000000, 5.312592, 0.000000, 5.200000, -0.000000, -5.312592, -0.000000, -1.423505, 9.7967, -6.5000, -32.3487)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_5" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-5.479071, 0.000000, 0.479357, 0.000000, 8.000000, -0.000000, -0.479357, -0.000000, -5.479071, -12.4755, -6.5000, -25.8815)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_5" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_6" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-4.763140, -0.000000, -2.750000, 0.000000, 5.200000, -0.000000, 2.750000, -0.000000, -4.763140, -18.1019, -6.5000, -37.8981)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_6" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_7" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-2.324400, -0.000000, -4.984693, 0.000000, 6.600000, -0.000000, 4.984693, -0.000000, -2.324400, -26.8849, -6.5000, -44.8639)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_7" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_8" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(0.955065, -0.000000, -5.416443, 0.000000, 8.000000, -0.000000, 5.416443, 0.000000, 0.955065, -32.6000, -6.5000, -56.0000)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_8" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_9" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(3.889087, -0.000000, -3.889087, 0.000000, 5.200000, -0.000000, 3.889087, 0.000000, 3.889087, -23.6513, -6.5000, -65.7967)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_9" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_10" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(5.416443, -0.000000, -0.955065, 0.000000, 6.600000, -0.000000, 0.955065, 0.000000, 5.416443, -20.5768, -6.5000, -76.5768)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_10" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_11" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(4.984693, 0.000000, 2.324400, 0.000000, 8.000000, -0.000000, -2.324400, 0.000000, 4.984693, -12.4755, -6.5000, -86.1185)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_11" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_12" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(2.750000, 0.000000, 4.763140, 0.000000, 5.200000, -0.000000, -4.763140, 0.000000, 2.750000, -0.0000, -6.5000, -81.6000)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_12" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_13" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-0.479357, 0.000000, 5.479071, 0.000000, 6.600000, -0.000000, -5.479071, -0.000000, -0.479357, 11.1361, -6.5000, -82.8849)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_13" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_14" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-3.535332, 0.000000, 4.213244, 0.000000, 8.000000, -0.000000, -4.213244, -0.000000, -3.535332, 23.0517, -6.5000, -79.0517)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_14" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="ChasmPillar_15" parent="DungeonArchitecture" instance=ExtResource("m3b_g_collarge")]
+transform = Transform3D(-5.312592, 0.000000, 1.423505, 0.000000, 5.200000, -0.000000, -1.423505, -0.000000, -5.312592, 23.6513, -6.5000, -65.7967)
+
+[node name="column-large" parent="DungeonArchitecture/ChasmPillar_15" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="CatRamp_Stair_0" parent="DungeonArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, 0.000000, 1.250000, 0.0000, -0.5550, -20.5000)
+
+[node name="stairs" parent="DungeonArchitecture/CatRamp_Stair_0" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="CatRamp_Stair_1" parent="DungeonArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, 0.000000, 1.250000, 0.0000, -0.9300, -25.5000)
+
+[node name="stairs" parent="DungeonArchitecture/CatRamp_Stair_1" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="CatRamp_Stair_2" parent="DungeonArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, 0.000000, 1.250000, 0.0000, -1.3050, -30.5000)
+
+[node name="stairs" parent="DungeonArchitecture/CatRamp_Stair_2" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="CatRamp_Stair_3" parent="DungeonArchitecture" instance=ExtResource("m3b_d_stairs")]
+transform = Transform3D(2.350000, 0.000000, 0.000000, 0.000000, 0.220000, -0.000000, -0.000000, 0.000000, 1.250000, 0.0000, -1.6800, -35.5000)
+
+[node name="stairs" parent="DungeonArchitecture/CatRamp_Stair_3" index="0"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="CatRamp_Portal_Bot" parent="DungeonArchitecture" instance=ExtResource("m3b_fort_gate")]
+transform = Transform3D(1.120000, 0.000000, 0.000000, 0.000000, 0.920000, -0.000000, -0.000000, 0.000000, 0.950000, 0.0000, 0.0000, -18.0000)
+
+[node name="GateMesh" parent="DungeonArchitecture/CatRamp_Portal_Bot" index="1"]
+material_override = ExtResource("m3b_mat_broken")
+
+[node name="CatRamp_Portal_Top" parent="DungeonArchitecture" instance=ExtResource("m3b_fort_gate")]
+transform = Transform3D(1.120000, 0.000000, 0.000000, 0.000000, 0.920000, -0.000000, -0.000000, 0.000000, 0.950000, 0.0000, -1.5000, -38.0000)
+
+[node name="GateMesh" parent="DungeonArchitecture/CatRamp_Portal_Top" index="1"]
+material_override = ExtResource("m3b_mat_broken")
+[node name="CatLantern_-10_20" parent="DungeonArchitecture" instance=ExtResource("m3b_lantern_hang")]
+transform = Transform3D(0.900000, 0.000000, 0.000000, 0.000000, 0.900000, -0.000000, -0.000000, 0.000000, 0.900000, -10.0000, 3.6000, 20.0000)
+[node name="CatLantern_10_20" parent="DungeonArchitecture" instance=ExtResource("m3b_lantern_hang")]
+transform = Transform3D(0.900000, 0.000000, 0.000000, 0.000000, 0.900000, -0.000000, -0.000000, 0.000000, 0.900000, 10.0000, 3.6000, 20.0000)
+[node name="CatLantern_-24_-15" parent="DungeonArchitecture" instance=ExtResource("m3b_lantern_hang")]
+transform = Transform3D(0.900000, 0.000000, 0.000000, 0.000000, 0.900000, -0.000000, -0.000000, 0.000000, 0.900000, -24.0000, 3.6000, -15.0000)
+[node name="CatLantern_24_-17" parent="DungeonArchitecture" instance=ExtResource("m3b_lantern_hang")]
+transform = Transform3D(0.900000, 0.000000, 0.000000, 0.000000, 0.900000, -0.000000, -0.000000, 0.000000, 0.900000, 24.0000, 3.6000, -17.0000)
+[node name="CatLantern_-8_-68" parent="DungeonArchitecture" instance=ExtResource("m3b_lantern_hang")]
+transform = Transform3D(0.900000, 0.000000, 0.000000, 0.000000, 0.900000, -0.000000, -0.000000, 0.000000, 0.900000, -8.0000, 2.2000, -68.0000)
+[node name="CatLantern_8_-68" parent="DungeonArchitecture" instance=ExtResource("m3b_lantern_hang")]
+transform = Transform3D(0.900000, 0.000000, 0.000000, 0.000000, 0.900000, -0.000000, -0.000000, 0.000000, 0.900000, 8.0000, 2.2000, -68.0000)
+[node name="CatRoot_-13.5_-17.5" parent="DungeonArchitecture" instance=ExtResource("m3b_root")]
+transform = Transform3D(1.223516, 0.000000, 0.570535, 0.000000, 1.350000, -0.000000, -0.570535, 0.000000, 1.223516, -13.5000, 0.0000, -17.5000)
+[node name="CatRoot_13.5_-17.5" parent="DungeonArchitecture" instance=ExtResource("m3b_root")]
+transform = Transform3D(1.105855, -0.000000, -0.774328, 0.000000, 1.350000, -0.000000, 0.774328, 0.000000, 1.105855, 13.5000, 0.0000, -17.5000)
+[node name="CatRoot_-15.0_-67.0" parent="DungeonArchitecture" instance=ExtResource("m3b_root")]
+transform = Transform3D(0.954594, 0.000000, 0.954594, 0.000000, 1.350000, -0.000000, -0.954594, 0.000000, 0.954594, -15.0000, -1.5000, -67.0000)
+[node name="CatRoot_15.0_-67.0" parent="DungeonArchitecture" instance=ExtResource("m3b_root")]
+transform = Transform3D(0.954594, -0.000000, -0.954594, 0.000000, 1.350000, -0.000000, 0.954594, 0.000000, 0.954594, 15.0000, -1.5000, -67.0000)
 [node name="Torch_26_-1" type="Node3D" parent="DungeonArchitecture" unique_id=1292506252 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.2, 26)
 
@@ -1015,48 +2347,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.4, -18)
 
 [node name="CatacombsPass2Dressing" type="Node3D" parent="DungeonArchitecture" unique_id=1802893760]
 
-[node name="OssWallN_-16" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=878379087 instance=ExtResource("7_fwn42")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -18.2)
-
-[node name="OssWallN_-12" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1072595038 instance=ExtResource("7_fwn42")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -18.2)
-
-[node name="OssWallN_-8" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1698182874 instance=ExtResource("7_fwn42")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -18.2)
-
-[node name="OssWallN_8" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=876319505 instance=ExtResource("7_fwn42")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -18.2)
-
-[node name="OssWallN_12" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1627647163 instance=ExtResource("7_fwn42")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -18.2)
-
-[node name="OssWallN_16" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1060734555 instance=ExtResource("7_fwn42")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -18.2)
-
-[node name="OssWallW_-14" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=748803337 instance=ExtResource("7_fwn42")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.2, 0, -14)
-
-[node name="OssWallE_-14" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=855360772 instance=ExtResource("7_fwn42")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.2, 0, -14)
-
-[node name="OssWallW_-10" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1837104269 instance=ExtResource("7_fwn42")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.2, 0, -10)
-
-[node name="OssWallE_-10" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=2080915601 instance=ExtResource("7_fwn42")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.2, 0, -10)
-
-[node name="OssWallW_6" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=968449239 instance=ExtResource("7_fwn42")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.2, 0, 6)
-
-[node name="OssWallE_6" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=619739474 instance=ExtResource("7_fwn42")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.2, 0, 6)
-
-[node name="OssWallW_10" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1090617488 instance=ExtResource("7_fwn42")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.2, 0, 10)
-
-[node name="OssWallE_10" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1936155517 instance=ExtResource("7_fwn42")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.2, 0, 10)
-
 [node name="WestWingN_48" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1888635777 instance=ExtResource("7_fwn42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 0, -18.2)
 
@@ -1167,56 +2457,6 @@ mesh = SubResource("ArrayMesh_25r3k")
 
 [node name="SanctumStatueN" type="Node3D" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=348135978 instance=ExtResource("16_ln0sm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -72)
-
-[node name="SanctumVault_30" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1442634201 instance=ExtResource("7_fwn42")]
-transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -16.627687, -1.5, -65.6)
-
-[node name="wall_arched" parent="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_30" index="0" unique_id=1358574832]
-material_override = ExtResource("19_rmpw0")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="SanctumVault_50" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=59222386 instance=ExtResource("7_fwn42")]
-transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -12.341522, -1.5, -70.70805)
-
-[node name="wall_arched" parent="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_50" index="0" unique_id=1358574832]
-material_override = ExtResource("19_rmpw0")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="SanctumVault_70" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=501099199 instance=ExtResource("7_fwn42")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -6.566787, -1.5, -74.0421)
-
-[node name="wall_arched" parent="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_70" index="0" unique_id=1358574832]
-material_override = ExtResource("19_rmpw0")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="SanctumVault_90" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=802756813 instance=ExtResource("7_fwn42")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -75.2)
-
-[node name="wall_arched" parent="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_90" index="0" unique_id=1358574832]
-material_override = ExtResource("19_rmpw0")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="SanctumVault_110" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=306409855 instance=ExtResource("7_fwn42")]
-transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 6.566787, -1.5, -74.0421)
-
-[node name="wall_arched" parent="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_110" index="0" unique_id=1358574832]
-material_override = ExtResource("19_rmpw0")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="SanctumVault_130" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=10861555 instance=ExtResource("7_fwn42")]
-transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 12.341522, -1.5, -70.70805)
-
-[node name="wall_arched" parent="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_130" index="0" unique_id=1358574832]
-material_override = ExtResource("19_rmpw0")
-mesh = SubResource("ArrayMesh_qt0pl")
-
-[node name="SanctumVault_150" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1096834657 instance=ExtResource("7_fwn42")]
-transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 16.627687, -1.5, -65.6)
-
-[node name="wall_arched" parent="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_150" index="0" unique_id=1358574832]
-material_override = ExtResource("19_rmpw0")
-mesh = SubResource("ArrayMesh_qt0pl")
-
 
 [node name="VestCoffin_W" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000101 instance=ExtResource("13_nqg82")]
 transform = Transform3D(0.93937, 0, 0.34290, 0, 1.00000, 0, -0.34290, 0, 0.93937, -8.5, 0, 27.0)
@@ -1718,7 +2958,7 @@ omni_range = 11.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 pixel_size = 0.0014
 billboard = 1
-no_depth_test = true
+no_depth_test = false
 fixed_size = true
 modulate = Color(0.5775, 0.922, 1, 1)
 text = "Valgard Overworld"
@@ -2235,13 +3475,6 @@ SlotScene = ExtResource("36_452p3")
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/WingCoffinE"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/WestPillar_1"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/EastPillar_1"]
-[editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_30"]
-[editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_50"]
-[editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_70"]
-[editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_90"]
-[editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_110"]
-[editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_130"]
-[editable path="DungeonArchitecture/CatacombsPass2Dressing/SanctumVault_150"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/VestCoffin_W"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/VestCoffin_E"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/VestCandles_W"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="1_planks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_awning_olive.tres" id="2_olive"]
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_lantern_01/wooden_lantern_01_1k.gltf" id="7_lantern"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wicker_basket_01/wicker_basket_01_1k.gltf" id="8_basket"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_bucket_01/wooden_bucket_01_1k.gltf" id="9_bucket"]
+
+[sub_resource type="BoxShape3D" id="Shape_stall"]
+size = Vector3(2.1, 2.5, 4.0)
 
 [sub_resource type="BoxMesh" id="Mesh_post"]
 material = ExtResource("1_planks")
@@ -31,6 +34,14 @@ material = ExtResource("3_crimson")
 size = Vector3(0.06, 1.5, 0.62)
 
 [node name="MarketStall" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("Shape_stall")
 
 [node name="TableNorth" parent="." instance=ExtResource("4_table")]
 transform = Transform3D(0, 0, 1.0, 0, 1.35, 0, -1.0, 0, 0, 0, 0, -0.95)

@@ -273,14 +273,26 @@ mesh = SubResource("Mesh_pier")
 [node name="ColNW" parent="." instance=ExtResource("6_col")]
 transform = Transform3D(1.1, 0, 0, 0, 0.95, 0, 0, 0, 1.1, -2.698, -0.35, -7.150)
 
+[node name="stone-wall-column" parent="ColNW" index="0"]
+material_override = ExtResource("4_brick")
+
 [node name="ColNE" parent="." instance=ExtResource("6_col")]
 transform = Transform3D(1.1, 0, 0, 0, 0.95, 0, 0, 0, 1.1, 2.698, -0.35, -7.150)
+
+[node name="stone-wall-column" parent="ColNE" index="0"]
+material_override = ExtResource("4_brick")
 
 [node name="ColSW" parent="." instance=ExtResource("6_col")]
 transform = Transform3D(1.1, 0, 0, 0, 0.95, 0, 0, 0, 1.1, -2.698, -0.35, 7.150)
 
+[node name="stone-wall-column" parent="ColSW" index="0"]
+material_override = ExtResource("4_brick")
+
 [node name="ColSE" parent="." instance=ExtResource("6_col")]
 transform = Transform3D(1.1, 0, 0, 0, 0.95, 0, 0, 0, 1.1, 2.698, -0.35, 7.150)
+
+[node name="stone-wall-column" parent="ColSE" index="0"]
+material_override = ExtResource("4_brick")
 
 [node name="AbutmentN" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.000000, 0.000000, -0.000000, -0.000000, 0.993599, -0.112961, 0.000000, 0.112961, 0.993599, 0, -0.74, -10.34)
@@ -425,3 +437,8 @@ mesh = ExtResource("7_moss")
 [node name="Moss_2" type="MeshInstance3D" parent="."]
 transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, -2.45, 0.16, 5.60)
 mesh = ExtResource("7_moss")
+
+[editable path="ColNW"]
+[editable path="ColNE"]
+[editable path="ColSW"]
+[editable path="ColSE"]

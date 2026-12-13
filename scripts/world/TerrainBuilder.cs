@@ -11,9 +11,9 @@ public partial class TerrainBuilder : Node3D
     public const float WorldDepth = 360.0f;
     public const float HalfWidth = WorldWidth * 0.5f;   // 260
     public const float HalfDepth = WorldDepth * 0.5f;   // 180
-    public const float GridStep = 2.0f;
-    public const int QuadsX = 260;
-    public const int QuadsZ = 180;
+    public const float GridStep = 1.25f;
+    public const int QuadsX = 416;
+    public const int QuadsZ = 288;
 
     public float GetHeightAt(float x, float z) => SampleHeight(x, z);
     public ArrayMesh CreateTerrainMesh() => BuildTerrainMesh();
@@ -276,41 +276,95 @@ public partial class TerrainBuilder : Node3D
         float h = 0.45f + hill;
 
         // 2. Broad biome elevation trends matching Game_map.jpg
-        // NW Whispering Woods & Cragpass elevated crags
+        float nwMask = 0.0f;
         if (x < -45.0f && z < -35.0f)
         {
-            float nwMask = SmoothStep(-45.0f, -120.0f, x) * SmoothStep(-35.0f, -110.0f, z);
+            nwMask = SmoothStep(-45.0f, -120.0f, x) * SmoothStep(-35.0f, -110.0f, z);
             float crags = (Mathf.Sin(x * 0.06f) * Mathf.Cos(z * 0.06f) + 1.0f) * 2.4f;
             h += nwMask * (3.2f + crags);
         }
 
-        // NE Obsidian Ridge rising mountain slope
+        float neMask = 0.0f;
         if (x > 95.0f && z < -15.0f)
         {
-            float neMask = SmoothStep(95.0f, 225.0f, x) * SmoothStep(-15.0f, -150.0f, z);
+            neMask = SmoothStep(95.0f, 225.0f, x) * SmoothStep(-15.0f, -150.0f, z);
             h += neMask * 6.4f;
         }
 
-        // South-central foothills gentle rise
+        float shMask = 0.0f;
         if (x > -60.0f && x < 105.0f && z > 70.0f)
         {
-            float shMask = SmoothStep(70.0f, 150.0f, z) * (1.0f - SmoothStep(70.0f, 120.0f, Mathf.Abs(x - 25.0f)));
+            shMask = SmoothStep(70.0f, 150.0f, z) * (1.0f - SmoothStep(70.0f, 120.0f, Mathf.Abs(x - 25.0f)));
             h += shMask * 2.1f;
         }
 
-        // SE Rotmire sunken marsh basin
+        float rotMask = 0.0f;
         if (x > 92.0f && z > 54.0f)
         {
-            float rotMask = SmoothStep(92.0f, 130.0f, x) * SmoothStep(54.0f, 92.0f, z);
+            rotMask = SmoothStep(92.0f, 130.0f, x) * SmoothStep(54.0f, 92.0f, z);
             h = Mathf.Lerp(h, -0.78f + Mathf.Sin(x * 0.08f) * 0.14f, rotMask);
         }
 
-        // 3. Smooth road corridors
         float roadDist = NearestRoadDistanceAndHeight(p, out float roadH);
+        float riverDist = DistanceToPolyline(p, MainRiverPoints);
+        float creekDist = DistanceToPolyline(p, CreekPoints);
+
+        float plateauMask = 0.0f;
+        float plateauCoreMask = 0.0f;
+        for (int i = 0; i < Plateaus.Length; i++)
+        {
+            ref readonly PlateauSpec pl = ref Plateaus[i];
+            float d = p.DistanceTo(new Vector2(pl.X, pl.Z));
+            if (d < pl.OuterRadius + 2.0f)
+            {
+                plateauMask = Mathf.Max(plateauMask, 1.0f - SmoothStep(pl.InnerRadius, pl.OuterRadius + 2.0f, d));
+                plateauCoreMask = Mathf.Max(plateauCoreMask, 1.0f - SmoothStep(pl.InnerRadius * 0.55f, pl.InnerRadius, d));
+            }
+        }
+
+        float bridgeSuppress = 0.0f;
+        for (int i = 0; i < Bridgeheads.Length; i++)
+        {
+            ref readonly BridgeheadSpec bh = ref Bridgeheads[i];
+            float d = p.DistanceTo(new Vector2(bh.X, bh.Z));
+            if (d < bh.OuterRadius + 4.0f)
+            {
+                bridgeSuppress = Mathf.Max(bridgeSuppress, 1.0f - SmoothStep(bh.InnerRadius, bh.OuterRadius + 4.0f, d));
+            }
+        }
+
+        float hubSuppress = 1.0f - SmoothStep(30.0f, 36.0f, p.DistanceTo(new Vector2(74.0f, -6.0f)));
+
+        // 2b. Terraced rocky escarpments outside roads, plateaus, bridgeheads, and Rotmire
+        float offRoadMask = SmoothStep(6.0f, 13.0f, roadDist);
+        float offRiverMask = SmoothStep(8.5f, 13.5f, riverDist) * SmoothStep(5.0f, 8.5f, creekDist);
+        float escMask = offRoadMask * (1.0f - plateauMask) * (1.0f - bridgeSuppress) * (1.0f - rotMask) * (1.0f - hubSuppress) * offRiverMask;
+        if (escMask > 0.001f)
+        {
+            float ridgeWave = Mathf.Sin(x * 0.052f + Mathf.Cos(z * 0.046f) * 1.3f);
+            float ridge = 1.0f - Mathf.Abs(ridgeWave);
+            float scaled = ridge * 3.0f;
+            float frac = scaled - Mathf.Floor(scaled);
+            float terrace = (Mathf.Floor(scaled) + SmoothStep(0.15f, 0.55f, frac)) / 3.0f;
+            float escAmp = 1.45f + nwMask * 2.4f + neMask * 2.8f + shMask * 1.4f;
+            h += terrace * escAmp * escMask;
+        }
+
+        // 3. Smooth road corridors with 0.12m road rut & 0.10m grassy verge shoulders
         if (roadDist < 12.0f)
         {
             float roadBlend = 1.0f - SmoothStep(3.2f, 12.0f, roadDist);
             h = Mathf.Lerp(h, roadH, roadBlend * 0.92f);
+
+            float rutMask = 1.0f - SmoothStep(1.4f, 3.2f, roadDist);
+            float vergeShoulder = 0.0f;
+            if (roadDist >= 3.0f && roadDist <= 5.8f)
+            {
+                float vergeT = Mathf.Clamp((roadDist - 3.0f) / 2.8f, 0.0f, 1.0f);
+                vergeShoulder = Mathf.Sin(vergeT * Mathf.Pi) * 0.10f;
+            }
+            float roadDetailSuppress = (1.0f - hubSuppress) * (1.0f - bridgeSuppress) * (1.0f - plateauCoreMask * 0.85f) * (1.0f - rotMask);
+            h += (vergeShoulder - 0.12f * rutMask) * roadDetailSuppress;
         }
 
         // 4. Flat landmark & combat plateaus
@@ -325,19 +379,17 @@ public partial class TerrainBuilder : Node3D
             }
         }
 
-        // 5. Carve Main River & Ashgraves Creek channels (bridges sit cleanly above the carved bed)
-        float riverDist = DistanceToPolyline(p, MainRiverPoints);
-        if (riverDist < 13.5f)
+        // 5. Carve Main River & Ashgraves Creek channels with sharper 25-35 deg rocky embankments
+        if (riverDist < 10.2f)
         {
-            float carve = 1.0f - SmoothStep(5.2f, 13.5f, riverDist);
+            float carve = 1.0f - SmoothStep(5.8f, 9.6f, riverDist);
             float bedY = -1.42f + Mathf.Sin(x * 0.18f + z * 0.14f) * 0.08f;
             h = Mathf.Lerp(h, bedY, carve);
         }
 
-        float creekDist = DistanceToPolyline(p, CreekPoints);
-        if (creekDist < 8.0f)
+        if (creekDist < 6.0f)
         {
-            float carve = 1.0f - SmoothStep(2.6f, 8.0f, creekDist);
+            float carve = 1.0f - SmoothStep(2.6f, 5.4f, creekDist);
             float bedY = -0.85f;
             h = Mathf.Lerp(h, bedY, carve);
         }
@@ -390,9 +442,10 @@ public partial class TerrainBuilder : Node3D
         float groveW = (1.0f - SmoothStep(18.0f, 38.0f, p.DistanceTo(new Vector2(-132.0f, 132.0f)))) * 0.45f;
         float mossW = Mathf.Clamp(Mathf.Max(Mathf.Max(deadwoodW, nwForestW), Mathf.Max(rotmireW, groveW)), 0.0f, 1.0f);
 
-        // Volcanic ash/obsidian: Obsidian Ridge NE
-        float volcMask = SmoothStep(115.0f, 175.0f, x) * SmoothStep(-25.0f, -95.0f, z);
+        // Volcanic ash/obsidian: Obsidian Ridge NE (starts transitioning before ObsidianPassGate at x=116, z=-43)
+        float volcMask = SmoothStep(98.0f, 148.0f, x) * SmoothStep(-18.0f, -72.0f, z);
         float volcW = Mathf.Clamp(volcMask, 0.0f, 1.0f);
+        mossW *= (1.0f - volcW);
 
         // Riverbank gravel/sand near water
         float waterDist = Mathf.Min(DistanceToPolyline(p, MainRiverPoints), DistanceToPolyline(p, CreekPoints));
@@ -507,27 +560,45 @@ public partial class TerrainBuilder : Node3D
         AppendRibbon(MainRiverPoints, halfWidth: 9.2f, waterY: -0.45f, subdivideStep: 4.0f, taperStart: false, verts, normals, uvs, indices);
         AppendRibbon(CreekPoints, halfWidth: 5.2f, waterY: -0.35f, subdivideStep: 4.0f, taperStart: true, verts, normals, uvs, indices);
 
-        // Shallow Rotmire marsh water sheet in SE corner
+        // Shallow Rotmire marsh water sheet in SE corner (2.0m subdivided grid)
         int baseIdx = verts.Count;
-        float[,] rotCorners =
+        const float rotMinX = 108.0f;
+        const float rotMaxX = 242.0f;
+        const float rotMinZ = 76.0f;
+        const float rotMaxZ = 166.0f;
+        const float rotY = -0.52f;
+        const int rotCols = 67;
+        const int rotRows = 45;
+        for (int rz = 0; rz <= rotRows; rz++)
         {
-            { 108.0f, -0.52f, 76.0f, 0.0f, 0.0f },
-            { 242.0f, -0.52f, 76.0f, 1.0f, 0.0f },
-            { 108.0f, -0.52f, 166.0f, 0.0f, 1.0f },
-            { 242.0f, -0.52f, 166.0f, 1.0f, 1.0f }
-        };
-        for (int i = 0; i < 4; i++)
-        {
-            verts.Add(new Vector3(rotCorners[i, 0], rotCorners[i, 1], rotCorners[i, 2]));
-            normals.Add(Vector3.Up);
-            uvs.Add(new Vector2(rotCorners[i, 3], rotCorners[i, 4]));
+            float tz = rz / (float)rotRows;
+            float wz = Mathf.Lerp(rotMinZ, rotMaxZ, tz);
+            for (int rx = 0; rx <= rotCols; rx++)
+            {
+                float tx = rx / (float)rotCols;
+                float wx = Mathf.Lerp(rotMinX, rotMaxX, tx);
+                verts.Add(new Vector3(wx, rotY, wz));
+                normals.Add(Vector3.Up);
+                uvs.Add(new Vector2(tx, tz));
+            }
         }
-        indices.Add(baseIdx);
-        indices.Add(baseIdx + 1);
-        indices.Add(baseIdx + 2);
-        indices.Add(baseIdx + 1);
-        indices.Add(baseIdx + 3);
-        indices.Add(baseIdx + 2);
+        int rotStride = rotCols + 1;
+        for (int rz = 0; rz < rotRows; rz++)
+        {
+            for (int rx = 0; rx < rotCols; rx++)
+            {
+                int v00 = baseIdx + rz * rotStride + rx;
+                int v10 = v00 + 1;
+                int v01 = v00 + rotStride;
+                int v11 = v01 + 1;
+                indices.Add(v00);
+                indices.Add(v10);
+                indices.Add(v01);
+                indices.Add(v10);
+                indices.Add(v11);
+                indices.Add(v01);
+            }
+        }
 
         var arrays = new Godot.Collections.Array();
         arrays.Resize((int)Mesh.ArrayType.Max);

@@ -30,10 +30,10 @@ shape = SubResource("Shape_interact")
 [node name="HerbVisual" type="Node3D" parent="."]
 
 [node name="SorrelPlant" parent="HerbVisual" instance=ExtResource("5_sorrel")]
-transform = Transform3D(14, 0, 0, 0, 14, 0, 0, 0, 14, 0, 0, 0)
+transform = Transform3D(4.5, 0, 0, 0, 4.5, 0, 0, 0, 4.5, 0, 0, 0)
 
 [node name="EmberBloom" parent="HerbVisual" instance=ExtResource("6_mush")]
-transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0.04, 0)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.04, 0)
 
 [node name="Amethyst_Deceiver_Basic" parent="HerbVisual/EmberBloom/Amethyst_Deceiver_Export" index="0"]
 material_override = SubResource("Mat_ember_petal")
