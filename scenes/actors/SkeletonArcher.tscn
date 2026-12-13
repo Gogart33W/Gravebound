@@ -5,10 +5,11 @@
 [ext_resource type="Resource" path="res://data/loot/ashgraves_loot.tres" id="3_loot"]
 [ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
 [ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
-[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Rogue.glb" id="6_model"]
-[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Crossbow.gltf" id="7_crossbow"]
-[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Quiver.gltf" id="8_quiver"]
-[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="9_ai"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="6_char_model"]
+[ext_resource type="PackedScene" path="res://assets/models/equipment/helmets/helmet_skull.fbx" id="7_helmet"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Crossbow.gltf" id="8_crossbow"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Quiver.gltf" id="9_quiver"]
+[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="10_ai"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_archer"]
 radius = 0.42
@@ -27,11 +28,15 @@ GoldDropMax = 15
 Armor = 2.0
 DropTable = ExtResource("3_loot")
 WorldItemScene = ExtResource("4_world_item")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
+IdleAnimName = "Zombie_Idle"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "OverhandThrow"
+HitAnimName = "Hit_Chest"
+DeathAnimName = "Death01"
+AttachUndeadModularArmor = false
+AttachTatteredClothOnly = true
+BodyTint = Color(0.54, 0.5, 0.44, 1)
+EyeGlowColor = Color(0.45, 0.95, 0.35, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -41,25 +46,38 @@ shape = SubResource("CapsuleShape3D_archer")
 path_desired_distance = 0.55
 target_desired_distance = 0.5
 
-[node name="CharacterModel" parent="." instance=ExtResource("6_model")]
-transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, 0, 0, 0)
+[node name="CharacterModel" parent="." instance=ExtResource("6_char_model")]
+transform = Transform3D(0.93, 0, 0, 0, 0.93, 0, 0, 0, 0.93, 0, 0, 0)
+
+[node name="Slot_Head" type="BoneAttachment3D" parent="."]
+bone_name = "Head"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="SkullHelm" parent="Slot_Head" instance=ExtResource("7_helmet")]
+transform = Transform3D(0.198, 0, 0, 0, 0.198, 0, 0, 0, 0.198, 0, 0.13, 0.012)
 
 [node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
-bone_name = "handslot.r"
-bone_idx = 13
+bone_name = "hand_r"
+bone_idx = 34
 use_external_skeleton = true
-external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
 
-[node name="Crossbow" parent="Slot_MainHand" instance=ExtResource("7_crossbow")]
+[node name="Crossbow" parent="Slot_MainHand" instance=ExtResource("8_crossbow")]
+transform = Transform3D(0, 0, 0.72, 0.72, 0, 0, 0, 0.72, 0, 0, 0.04, 0.06)
 
 [node name="Slot_Chest" type="BoneAttachment3D" parent="."]
-bone_name = "chest"
-bone_idx = 3
+bone_name = "spine_03"
+bone_idx = 4
 use_external_skeleton = true
-external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
 
-[node name="Quiver" parent="Slot_Chest" instance=ExtResource("8_quiver")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.18)
+[node name="Quiver" parent="Slot_Chest" instance=ExtResource("9_quiver")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0.05, -0.18)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CharacterModel")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_health")
@@ -70,7 +88,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 EnemyName = "Скелет-Лучник"
 
 [node name="EnemyAI" type="Node" parent="."]
-script = ExtResource("9_ai")
+script = ExtResource("10_ai")
 AggroRange = 12.0
 LeashRange = 20.0
 AttackRange = 10.5
@@ -84,8 +102,8 @@ ProjectileSpeed = 14.0
 ProjectileDamageType = 0
 ProjectileColor = Color(0.95, 0.88, 0.65, 1)
 ProjectileIsArrow = true
-IdleAnim = "Idle"
-WalkAnim = "Walking_A"
-AttackAnim = "1H_Ranged_Shoot"
-HitAnim = "Hit_A"
-DeathAnim = "Death_A"
+IdleAnim = "Zombie_Idle"
+WalkAnim = "Jog_Fwd"
+AttackAnim = "OverhandThrow"
+HitAnim = "Hit_Chest"
+DeathAnim = "Death01"

@@ -85,7 +85,7 @@ vertical_alignment = 1
 [node name="LabelSprite" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
 billboard = 1
-no_depth_test = true
+no_depth_test = false
 fixed_size = true
 pixel_size = 0.0008
 render_priority = 10
@@ -98,7 +98,7 @@ fixed_size = true
 pixel_size = 0.0014
 modulate = Color(1, 1, 1, 0)
 shaded = false
-no_depth_test = true
+no_depth_test = false
 text = ""
 
 [node name="GlowLight" type="OmniLight3D" parent="."]

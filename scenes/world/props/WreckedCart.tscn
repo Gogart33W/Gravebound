@@ -1,20 +1,81 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=13 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/environment/town/cart.glb" id="1_cart"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="2_planks"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="2_iron"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_barrel01.res" id="3_barrel"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_piece01.res" id="4_broken_barrel"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="5_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_axe_02/wooden_axe_02_1k.gltf" id="6_axe"]
+
+[sub_resource type="BoxMesh" id="Mesh_bed"]
+material = ExtResource("1_wood")
+size = Vector3(1.55, 0.14, 2.35)
+
+[sub_resource type="BoxMesh" id="Mesh_side"]
+material = ExtResource("1_wood")
+size = Vector3(0.10, 0.52, 2.35)
+
+[sub_resource type="BoxMesh" id="Mesh_tail"]
+material = ExtResource("1_wood")
+size = Vector3(1.55, 0.52, 0.10)
+
+[sub_resource type="BoxMesh" id="Mesh_tongue"]
+material = ExtResource("1_wood")
+size = Vector3(0.12, 0.10, 1.35)
+
+[sub_resource type="TorusMesh" id="Mesh_wheel"]
+material = ExtResource("2_iron")
+inner_radius = 0.40
+outer_radius = 0.52
+rings = 14
+ring_segments = 6
 
 [node name="WreckedCart" type="Node3D"]
 
-[node name="CartModel" parent="." instance=ExtResource("1_cart")]
-transform = Transform3D(2.0, 0, 0, 0, 2.0, 0, 0, 0, 2.0, 0, 0, 0)
+[node name="CartBody" type="Node3D" parent="."]
+transform = Transform3D(0.984808, -0.173648, 0, 0.17101, 0.969846, 0.173648, -0.030154, -0.17101, 0.984808, 0, 0.48, 0)
 
-[node name="cart" parent="CartModel" index="0"]
-material_override = ExtResource("2_planks")
+[node name="Bed" type="MeshInstance3D" parent="CartBody"]
+mesh = SubResource("Mesh_bed")
 
-[node name="Group" parent="CartModel/cart" index="0"]
-material_override = ExtResource("2_planks")
+[node name="SideL" type="MeshInstance3D" parent="CartBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.30, 0)
+mesh = SubResource("Mesh_side")
 
-[node name="Group2" parent="CartModel/cart" index="1"]
-material_override = ExtResource("2_planks")
+[node name="SideR" type="MeshInstance3D" parent="CartBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.30, 0)
+mesh = SubResource("Mesh_side")
 
-[editable path="CartModel"]
+[node name="FrontBoard" type="MeshInstance3D" parent="CartBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30, -1.14)
+mesh = SubResource("Mesh_tail")
+
+[node name="TongueL" type="MeshInstance3D" parent="CartBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, -0.02, -1.75)
+mesh = SubResource("Mesh_tongue")
+
+[node name="TongueR" type="MeshInstance3D" parent="CartBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.02, -1.75)
+mesh = SubResource("Mesh_tongue")
+
+[node name="WheelL" type="MeshInstance3D" parent="CartBody"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.88, -0.08, 0.15)
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelR" type="MeshInstance3D" parent="CartBody"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.88, -0.08, 0.15)
+mesh = SubResource("Mesh_wheel")
+
+[node name="SpilledBarrel" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -0.866025, 0, 0.5, 0.5, 0, 0.866025, 1.35, 0.38, 0.65)
+mesh = ExtResource("3_barrel")
+
+[node name="BrokenStaves" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.04, 1.35)
+mesh = ExtResource("4_broken_barrel")
+
+[node name="SpilledCrate" parent="." instance=ExtResource("5_crate")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0.25, 0.0, 1.65)
+
+[node name="Axe" parent="." instance=ExtResource("6_axe")]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -0.55, 0.55, 0.2)

@@ -1,53 +1,76 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=19 format=3]
 
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_dark.tres" id="1_bricks"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="2_bricks_w"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="1_stone"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="2_bricks_broken"]
 [ext_resource type="Material" path="res://assets/materials/mat_emissive_cyan_rune.tres" id="3_cyan"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/pillar-obelisk.glb" id="4_obelisk"]
+[ext_resource type="Shader" path="res://assets/shaders/river_water.gdshader" id="4_water_shader"]
+[ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="5_noise"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/pillar-obelisk.glb" id="6_obelisk"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-column.glb" id="7_col"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_bucket_01/wooden_bucket_01_1k.gltf" id="8_bucket"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="9_moss"]
 
 [sub_resource type="CylinderShape3D" id="Shape_base"]
 height = 1.1
 radius = 2.35
 
 [sub_resource type="CylinderMesh" id="Mesh_plinth"]
-material = ExtResource("1_bricks")
-top_radius = 2.45
-bottom_radius = 2.65
-height = 0.28
-radial_segments = 24
+material = ExtResource("1_stone")
+top_radius = 2.48
+bottom_radius = 2.72
+height = 0.26
+radial_segments = 16
 
-[sub_resource type="CylinderMesh" id="Mesh_rim_outer"]
-material = ExtResource("2_bricks_w")
-top_radius = 2.15
-bottom_radius = 2.25
-height = 0.52
-radial_segments = 24
+[sub_resource type="CylinderMesh" id="Mesh_basin_bed"]
+material = ExtResource("2_bricks_broken")
+top_radius = 1.88
+bottom_radius = 1.95
+height = 0.20
+radial_segments = 16
+
+[sub_resource type="TorusMesh" id="Mesh_rim_torus"]
+material = ExtResource("2_bricks_broken")
+inner_radius = 1.82
+outer_radius = 2.28
+rings = 16
+ring_segments = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fountain_water"]
+render_priority = 0
+shader = ExtResource("4_water_shader")
+shader_parameter/noise_tex = ExtResource("5_noise")
+shader_parameter/deep_water_color = Color(0.08, 0.26, 0.38, 1)
+shader_parameter/shallow_water_color = Color(0.14, 0.44, 0.58, 1)
+shader_parameter/foam_color = Color(0.32, 0.56, 0.68, 1)
+shader_parameter/flow_speed = 0.065
 
 [sub_resource type="CylinderMesh" id="Mesh_water_pool"]
-material = ExtResource("3_cyan")
-top_radius = 1.82
-bottom_radius = 1.82
-height = 0.08
+material = SubResource("ShaderMaterial_fountain_water")
+top_radius = 1.86
+bottom_radius = 1.86
+height = 0.04
 radial_segments = 24
 
+[sub_resource type="TorusMesh" id="Mesh_rune_ring"]
+material = ExtResource("3_cyan")
+inner_radius = 0.78
+outer_radius = 0.88
+rings = 16
+ring_segments = 6
+
 [sub_resource type="CylinderMesh" id="Mesh_center_pedestal"]
-material = ExtResource("1_bricks")
-top_radius = 0.62
-bottom_radius = 0.85
-height = 0.95
+material = ExtResource("1_stone")
+top_radius = 0.58
+bottom_radius = 0.82
+height = 0.92
 radial_segments = 12
 
-[sub_resource type="BoxMesh" id="Mesh_rune_stone"]
-material = ExtResource("1_bricks")
-size = Vector3(0.46, 0.95, 0.46)
-
-[sub_resource type="BoxMesh" id="Mesh_rune_inlay"]
+[sub_resource type="SphereMesh" id="Mesh_rune_crystal"]
 material = ExtResource("3_cyan")
-size = Vector3(0.18, 0.48, 0.50)
-
-[sub_resource type="BoxMesh" id="Mesh_rune_crystal"]
-material = ExtResource("3_cyan")
-size = Vector3(0.32, 0.56, 0.32)
+radius = 0.24
+height = 0.62
+radial_segments = 6
+rings = 2
 
 [node name="RunicFountain" type="Node3D"]
 
@@ -60,70 +83,82 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("Shape_base")
 
 [node name="PlinthMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
 mesh = SubResource("Mesh_plinth")
 
-[node name="RimMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-mesh = SubResource("Mesh_rim_outer")
+[node name="BasinBed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("Mesh_basin_bed")
+
+[node name="RimTorus" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("Mesh_rim_torus")
 
 [node name="RuneWaterDisc" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 cast_shadow = 0
 mesh = SubResource("Mesh_water_pool")
 
+[node name="SubmergedRuneRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.4, 0, 0, 0, 1, 0, 0.50, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_rune_ring")
+
 [node name="CenterPedestal" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 mesh = SubResource("Mesh_center_pedestal")
 
-[node name="CenterObelisk" parent="." instance=ExtResource("4_obelisk")]
-transform = Transform3D(1.55, 0, 0, 0, 1.65, 0, 0, 0, 1.55, 0, 1.08, 0)
+[node name="CenterObelisk" parent="." instance=ExtResource("6_obelisk")]
+transform = Transform3D(1.55, 0, 0, 0, 1.65, 0, 0, 0, 1.55, 0, 1.06, 0)
 
 [node name="pillar-obelisk" parent="CenterObelisk" index="0"]
-material_override = ExtResource("1_bricks")
+material_override = ExtResource("2_bricks_broken")
 
 [node name="CenterCrystal" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.707107, -0.5, 0.5, 0.707107, 0.5, -0.5, 0, 0.707107, 0.707107, 0, 2.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
 cast_shadow = 0
 mesh = SubResource("Mesh_rune_crystal")
 
-[node name="RunePillar_NE" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 1.48, 0.72, -1.48)
-mesh = SubResource("Mesh_rune_stone")
+[node name="CornerCol_NE" parent="." instance=ExtResource("7_col")]
+transform = Transform3D(1.1, 0, 0, 0, 1.05, 0, 0, 0, 1.1, 1.52, 0.25, -1.52)
 
-[node name="Inlay" type="MeshInstance3D" parent="RunePillar_NE"]
-cast_shadow = 0
-mesh = SubResource("Mesh_rune_inlay")
+[node name="stone-wall-column" parent="CornerCol_NE" index="0"]
+material_override = ExtResource("2_bricks_broken")
 
-[node name="RunePillar_NW" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -1.48, 0.72, -1.48)
-mesh = SubResource("Mesh_rune_stone")
+[node name="CornerCol_NW" parent="." instance=ExtResource("7_col")]
+transform = Transform3D(1.1, 0, 0, 0, 1.05, 0, 0, 0, 1.1, -1.52, 0.25, -1.52)
 
-[node name="Inlay" type="MeshInstance3D" parent="RunePillar_NW"]
-cast_shadow = 0
-mesh = SubResource("Mesh_rune_inlay")
+[node name="stone-wall-column" parent="CornerCol_NW" index="0"]
+material_override = ExtResource("2_bricks_broken")
 
-[node name="RunePillar_SE" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 1.48, 0.72, 1.48)
-mesh = SubResource("Mesh_rune_stone")
+[node name="CornerCol_SE" parent="." instance=ExtResource("7_col")]
+transform = Transform3D(1.1, 0, 0, 0, 1.05, 0, 0, 0, 1.1, 1.52, 0.25, 1.52)
 
-[node name="Inlay" type="MeshInstance3D" parent="RunePillar_SE"]
-cast_shadow = 0
-mesh = SubResource("Mesh_rune_inlay")
+[node name="stone-wall-column" parent="CornerCol_SE" index="0"]
+material_override = ExtResource("2_bricks_broken")
 
-[node name="RunePillar_SW" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -1.48, 0.72, 1.48)
-mesh = SubResource("Mesh_rune_stone")
+[node name="CornerCol_SW" parent="." instance=ExtResource("7_col")]
+transform = Transform3D(1.1, 0, 0, 0, 1.05, 0, 0, 0, 1.1, -1.52, 0.25, 1.52)
 
-[node name="Inlay" type="MeshInstance3D" parent="RunePillar_SW"]
-cast_shadow = 0
-mesh = SubResource("Mesh_rune_inlay")
+[node name="stone-wall-column" parent="CornerCol_SW" index="0"]
+material_override = ExtResource("2_bricks_broken")
+
+[node name="Bucket" parent="." instance=ExtResource("8_bucket")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -1.95, 0, 1.85)
+
+[node name="RimMoss_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, 1.9, 0.65, 0.5)
+mesh = ExtResource("9_moss")
 
 [node name="CyanRuneLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
-light_color = Color(0.24, 0.82, 1, 1)
-light_energy = 3.2
-omni_range = 15.0
+light_color = Color(0.24, 0.78, 0.96, 1)
+light_energy = 1.8
+omni_range = 12.0
 omni_attenuation = 1.2
 
 [editable path="CenterObelisk"]
+[editable path="CornerCol_NE"]
+[editable path="CornerCol_NW"]
+[editable path="CornerCol_SE"]
+[editable path="CornerCol_SW"]

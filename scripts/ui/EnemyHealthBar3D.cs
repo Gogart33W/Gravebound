@@ -130,6 +130,9 @@ public partial class EnemyHealthBar3D : Node3D
         }
     }
 
+    private const float MaxBarDistanceSq = 22.0f * 22.0f;
+    private double _distanceCheckTimer;
+
     public override void _Process(double delta)
     {
         if (_hero == null)
@@ -140,6 +143,23 @@ public partial class EnemyHealthBar3D : Node3D
                 ConnectHero();
                 UpdateDisplay();
             }
+        }
+
+        _distanceCheckTimer -= delta;
+        if (_distanceCheckTimer > 0.0 || _sprite3D == null)
+        {
+            return;
+        }
+        _distanceCheckTimer = 0.12;
+
+        var cam = GetViewport()?.GetCamera3D();
+        if (cam != null && IsInstanceValid(cam))
+        {
+            _sprite3D.Visible = GlobalPosition.DistanceSquaredTo(cam.GlobalPosition) <= MaxBarDistanceSq;
+        }
+        else if (_hero != null && IsInstanceValid(_hero))
+        {
+            _sprite3D.Visible = GlobalPosition.DistanceSquaredTo(_hero.GlobalPosition) <= MaxBarDistanceSq;
         }
     }
 

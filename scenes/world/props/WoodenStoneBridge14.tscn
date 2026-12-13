@@ -1,101 +1,427 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="1_planks"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_dark.tres" id="2_bricks"]
-[ext_resource type="PackedScene" path="res://scenes/world/props/LanternPost.tscn" id="3_lantern"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="1_planks_w"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="2_planks_d"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="3_stone"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="4_brick"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/LanternPost.tscn" id="5_lantern"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-column.glb" id="6_col"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="7_moss"]
 
-[sub_resource type="BoxMesh" id="Mesh_deck"]
-material = ExtResource("1_planks")
-size = Vector3(5.2, 0.28, 14.0)
+[sub_resource type="BoxMesh" id="Mesh_plank"]
+material = ExtResource("1_planks_w")
+size = Vector3(4.850, 0.14, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh_stringer"]
+material = ExtResource("2_planks_d")
+size = Vector3(0.28, 0.28, 14.40)
 
 [sub_resource type="BoxMesh" id="Mesh_curb"]
-material = ExtResource("1_planks")
-size = Vector3(0.32, 0.28, 14.2)
+material = ExtResource("2_planks_d")
+size = Vector3(0.28, 0.24, 14.20)
 
 [sub_resource type="BoxMesh" id="Mesh_rail_beam"]
-material = ExtResource("1_planks")
-size = Vector3(0.18, 0.16, 14.2)
+material = ExtResource("2_planks_d")
+size = Vector3(0.14, 0.12, 14.20)
 
 [sub_resource type="BoxMesh" id="Mesh_post"]
-material = ExtResource("1_planks")
-size = Vector3(0.24, 1.15, 0.24)
+material = ExtResource("2_planks_d")
+size = Vector3(0.22, 1.12, 0.22)
+
+[sub_resource type="BoxMesh" id="Mesh_brace"]
+material = ExtResource("2_planks_d")
+size = Vector3(0.14, 0.14, 1.45)
 
 [sub_resource type="BoxMesh" id="Mesh_pier"]
-material = ExtResource("2_bricks")
-size = Vector3(5.4, 2.4, 1.8)
+material = ExtResource("3_stone")
+size = Vector3(5.50, 2.4, 1.65)
 
-[sub_resource type="BoxMesh" id="Mesh_ramp"]
-material = ExtResource("2_bricks")
-size = Vector3(5.2, 0.55, 5.4)
+[sub_resource type="BoxMesh" id="Mesh_abutment"]
+material = ExtResource("4_brick")
+size = Vector3(5.20, 0.55, 6.8)
 
 [node name="WoodenStoneBridge14" type="Node3D"]
 
-[node name="PlankDeck" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0)
-mesh = SubResource("Mesh_deck")
+[node name="StringerL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.664, -0.24, 0)
+mesh = SubResource("Mesh_stringer")
 
 [node name="CurbL" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.06, 0)
-mesh = SubResource("Mesh_curb")
-
-[node name="CurbR" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.548, 0.05, 0)
 mesh = SubResource("Mesh_curb")
 
 [node name="RailTopL" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.92, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.548, 0.92, 0)
 mesh = SubResource("Mesh_rail_beam")
+
+[node name="RailMidL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.548, 0.48, 0)
+mesh = SubResource("Mesh_rail_beam")
+
+[node name="StringerR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.664, -0.24, 0)
+mesh = SubResource("Mesh_stringer")
+
+[node name="CurbR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.548, 0.05, 0)
+mesh = SubResource("Mesh_curb")
 
 [node name="RailTopR" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.92, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.548, 0.92, 0)
 mesh = SubResource("Mesh_rail_beam")
 
+[node name="RailMidR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.548, 0.48, 0)
+mesh = SubResource("Mesh_rail_beam")
+
+[node name="Plank_00" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999953, -0.009119, -0.003163, 0.009119, 0.999958, -0.000029, 0.003163, -0.000000, 0.999995, 0, -0.0771, -6.7800)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_01" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999970, 0.004540, 0.006280, -0.004540, 0.999990, -0.000029, -0.006280, -0.000000, 0.999980, 0, -0.0743, -6.3926)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_02" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999929, -0.007930, -0.008898, 0.007930, 0.999969, -0.000071, 0.008898, -0.000000, 0.999960, 0, -0.0760, -6.0051)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_03" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999929, -0.005402, 0.010668, 0.005401, 0.999985, 0.000058, -0.010668, -0.000000, 0.999943, 0, -0.0755, -5.6177)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_04" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999926, -0.005782, 0.010742, 0.005782, 0.999983, 0.000062, -0.010742, -0.000000, 0.999942, 0, -0.0745, -5.2303)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_05" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999985, -0.005367, -0.001020, 0.005367, 0.999986, -0.000005, 0.001020, -0.000000, 0.999999, 0, -0.0749, -4.8429)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_06" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999930, -0.009474, -0.007020, 0.009474, 0.999955, -0.000067, 0.007021, -0.000000, 0.999975, 0, -0.0734, -4.4554)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_07" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999985, -0.003067, -0.004496, 0.003067, 0.999995, -0.000014, 0.004496, -0.000000, 0.999990, 0, -0.0779, -4.0680)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_08" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999941, -0.003137, -0.010374, 0.003137, 0.999995, -0.000033, 0.010374, -0.000000, 0.999946, 0, -0.0784, -3.6806)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_09" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999936, 0.006671, 0.009150, -0.006671, 0.999978, -0.000061, -0.009150, -0.000000, 0.999958, 0, -0.0748, -3.2931)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999966, 0.004411, -0.006968, -0.004410, 0.999990, 0.000031, 0.006968, -0.000000, 0.999976, 0, -0.0752, -2.9057)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_11" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999940, -0.002332, -0.010734, 0.002332, 0.999997, -0.000025, 0.010734, -0.000000, 0.999942, 0, -0.0751, -2.5183)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_12" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999969, 0.002275, -0.007474, -0.002275, 0.999997, 0.000017, 0.007474, -0.000000, 0.999972, 0, -0.0730, -2.1309)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_13" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999991, 0.003927, -0.001755, -0.003927, 0.999992, 0.000007, 0.001755, -0.000000, 0.999998, 0, -0.0787, -1.7434)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_14" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999973, -0.004043, 0.006174, 0.004043, 0.999992, 0.000025, -0.006174, -0.000000, 0.999981, 0, -0.0784, -1.3560)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_15" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999952, -0.007660, 0.006063, 0.007660, 0.999971, 0.000046, -0.006063, -0.000000, 0.999982, 0, -0.0771, -0.9686)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_16" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999992, -0.002595, -0.003079, 0.002595, 0.999997, -0.000008, 0.003079, -0.000000, 0.999995, 0, -0.0764, -0.5811)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_17" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999968, -0.004474, 0.006591, 0.004474, 0.999990, 0.000029, -0.006591, -0.000000, 0.999978, 0, -0.0724, -0.1937)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_18" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999992, 0.002095, -0.003359, -0.002095, 0.999998, 0.000007, 0.003359, -0.000000, 0.999994, 0, -0.0778, 0.1937)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_19" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999966, -0.006462, -0.005199, 0.006462, 0.999979, -0.000034, 0.005199, -0.000000, 0.999986, 0, -0.0763, 0.5811)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_20" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999935, 0.002688, -0.011107, -0.002688, 0.999996, 0.000030, 0.011107, -0.000000, 0.999938, 0, -0.0751, 0.9686)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_21" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999970, 0.006582, -0.004189, -0.006582, 0.999978, 0.000028, 0.004189, -0.000000, 0.999991, 0, -0.0736, 1.3560)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_22" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999941, -0.008983, 0.006147, 0.008983, 0.999960, 0.000055, -0.006148, -0.000000, 0.999981, 0, -0.0768, 1.7434)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_23" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999971, -0.005549, 0.005270, 0.005549, 0.999985, 0.000029, -0.005270, -0.000000, 0.999986, 0, -0.0724, 2.1309)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_24" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999957, -0.003558, -0.008539, 0.003558, 0.999994, -0.000030, 0.008539, -0.000000, 0.999964, 0, -0.0744, 2.5183)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_25" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999966, 0.007959, 0.002368, -0.007959, 0.999968, -0.000019, -0.002368, -0.000000, 0.999997, 0, -0.0758, 2.9057)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_26" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999974, -0.004864, 0.005335, 0.004864, 0.999988, 0.000026, -0.005335, -0.000000, 0.999986, 0, -0.0751, 3.2931)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_27" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999984, 0.001624, 0.005383, -0.001624, 0.999999, -0.000009, -0.005383, -0.000000, 0.999986, 0, -0.0727, 3.6806)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_28" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999983, -0.005389, 0.002282, 0.005389, 0.999985, 0.000012, -0.002283, -0.000000, 0.999997, 0, -0.0720, 4.0680)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_29" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999969, -0.007854, -0.000216, 0.007854, 0.999969, -0.000002, 0.000216, -0.000000, 1.000000, 0, -0.0787, 4.4554)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_30" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999958, 0.002447, 0.008857, -0.002447, 0.999997, -0.000022, -0.008857, -0.000000, 0.999961, 0, -0.0735, 4.8429)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_31" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999963, -0.008380, 0.001766, 0.008380, 0.999965, 0.000015, -0.001766, -0.000000, 0.999998, 0, -0.0763, 5.2303)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_32" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999936, 0.000559, -0.011256, -0.000559, 1.000000, 0.000006, 0.011256, -0.000000, 0.999937, 0, -0.0722, 5.6177)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_33" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999923, -0.009379, -0.008185, 0.009378, 0.999956, -0.000077, 0.008186, -0.000000, 0.999966, 0, -0.0740, 6.0051)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_34" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999991, 0.000710, -0.004123, -0.000710, 1.000000, 0.000003, 0.004123, -0.000000, 0.999992, 0, -0.0771, 6.3926)
+mesh = SubResource("Mesh_plank")
+
+[node name="Plank_35" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999967, -0.007458, -0.003198, 0.007458, 0.999972, -0.000024, 0.003198, -0.000000, 0.999995, 0, -0.0760, 6.7800)
+mesh = SubResource("Mesh_plank")
+
 [node name="PostL0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.52, -6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.548, 0.52, -6.50)
 mesh = SubResource("Mesh_post")
 
 [node name="PostL1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.548, 0.52, 0.00)
 mesh = SubResource("Mesh_post")
 
 [node name="PostL2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.52, 6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.548, 0.52, 6.50)
 mesh = SubResource("Mesh_post")
 
+[node name="BraceLN" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 0.852525, 0.522687, 0.000000, -0.522687, 0.852525, -2.548, 0.50, -5.950)
+mesh = SubResource("Mesh_brace")
+
+[node name="BraceLS" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000000, 0.000000, -0.000000, -0.000000, 0.852525, -0.522687, 0.000000, 0.522687, 0.852525, -2.548, 0.50, 5.950)
+mesh = SubResource("Mesh_brace")
+
 [node name="PostR0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.52, -6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.548, 0.52, -6.50)
 mesh = SubResource("Mesh_post")
 
 [node name="PostR1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.548, 0.52, 0.00)
 mesh = SubResource("Mesh_post")
 
 [node name="PostR2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.52, 6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.548, 0.52, 6.50)
 mesh = SubResource("Mesh_post")
 
-[node name="StonePierN" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.35, -6.2)
+[node name="BraceRN" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 0.852525, 0.522687, 0.000000, -0.522687, 0.852525, 2.548, 0.50, -5.950)
+mesh = SubResource("Mesh_brace")
+
+[node name="BraceRS" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000000, 0.000000, -0.000000, -0.000000, 0.852525, -0.522687, 0.000000, 0.522687, 0.852525, 2.548, 0.50, 5.950)
+mesh = SubResource("Mesh_brace")
+
+[node name="StonePier_0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.36, -6.20)
 mesh = SubResource("Mesh_pier")
 
-[node name="StonePierC" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.35, 0)
+[node name="StonePier_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.36, 0.00)
 mesh = SubResource("Mesh_pier")
 
-[node name="StonePierS" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.35, 6.2)
+[node name="StonePier_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.36, 6.20)
 mesh = SubResource("Mesh_pier")
+
+[node name="ColNW" parent="." instance=ExtResource("6_col")]
+transform = Transform3D(1.1, 0, 0, 0, 0.95, 0, 0, 0, 1.1, -2.698, -0.35, -7.150)
+
+[node name="ColNE" parent="." instance=ExtResource("6_col")]
+transform = Transform3D(1.1, 0, 0, 0, 0.95, 0, 0, 0, 1.1, 2.698, -0.35, -7.150)
+
+[node name="ColSW" parent="." instance=ExtResource("6_col")]
+transform = Transform3D(1.1, 0, 0, 0, 0.95, 0, 0, 0, 1.1, -2.698, -0.35, 7.150)
+
+[node name="ColSE" parent="." instance=ExtResource("6_col")]
+transform = Transform3D(1.1, 0, 0, 0, 0.95, 0, 0, 0, 1.1, 2.698, -0.35, 7.150)
 
 [node name="AbutmentN" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.993572, 0.113203, 0, -0.113203, 0.993572, 0, -0.59, -9.7)
-mesh = SubResource("Mesh_ramp")
+transform = Transform3D(1.000000, 0.000000, -0.000000, -0.000000, 0.993599, -0.112961, 0.000000, 0.112961, 0.993599, 0, -0.74, -10.34)
+mesh = SubResource("Mesh_abutment")
 
 [node name="AbutmentS" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.993572, -0.113203, 0, 0.113203, 0.993572, 0, -0.59, 9.7)
-mesh = SubResource("Mesh_ramp")
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 0.993599, 0.112961, 0.000000, -0.112961, 0.993599, 0, -0.74, 10.34)
+mesh = SubResource("Mesh_abutment")
 
-[node name="LanternNW" parent="." instance=ExtResource("3_lantern")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.95, -0.18, -7.8)
+[node name="RampPlankN_00" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999999, 0.000000, 0.001292, 0.000146, 0.993599, -0.112961, -0.001284, 0.112961, 0.993599, 0, -0.1116, -7.2782)
+mesh = SubResource("Mesh_plank")
 
-[node name="LanternSE" parent="." instance=ExtResource("3_lantern")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.95, -0.18, 7.8)
+[node name="RampPlankN_01" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999920, 0.000000, -0.012673, -0.001432, 0.993599, -0.112952, 0.012591, 0.112961, 0.993520, 0, -0.1625, -7.7253)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_02" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999945, 0.000000, -0.010496, -0.001186, 0.993599, -0.112955, 0.010428, 0.112961, 0.993545, 0, -0.2133, -8.1724)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_03" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999978, 0.000000, 0.006607, 0.000746, 0.993599, -0.112959, -0.006565, 0.112961, 0.993578, 0, -0.2641, -8.6196)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_04" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000000, 0.000000, -0.000016, -0.000002, 0.993599, -0.112961, 0.000016, 0.112961, 0.993599, 0, -0.3150, -9.0667)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_05" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999960, 0.000000, 0.008974, 0.001014, 0.993599, -0.112957, -0.008916, 0.112961, 0.993559, 0, -0.3658, -9.5138)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_06" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999934, 0.000000, -0.011522, -0.001302, 0.993599, -0.112954, 0.011449, 0.112961, 0.993533, 0, -0.4166, -9.9609)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_07" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999946, 0.000000, -0.010347, -0.001169, 0.993599, -0.112955, 0.010280, 0.112961, 0.993546, 0, -0.4675, -10.4080)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_08" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999984, 0.000000, 0.005628, 0.000636, 0.993599, -0.112960, -0.005592, 0.112961, 0.993584, 0, -0.5183, -10.8552)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_09" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999992, 0.000000, -0.003880, -0.000438, 0.993599, -0.112961, 0.003855, 0.112961, 0.993592, 0, -0.5691, -11.3023)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999995, 0.000000, -0.003043, -0.000344, 0.993599, -0.112961, 0.003024, 0.112961, 0.993595, 0, -0.6200, -11.7494)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_11" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999953, 0.000000, 0.009694, 0.001095, 0.993599, -0.112956, -0.009632, 0.112961, 0.993553, 0, -0.6708, -12.1965)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_12" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999973, 0.000000, -0.007331, -0.000828, 0.993599, -0.112958, 0.007284, 0.112961, 0.993573, 0, -0.7216, -12.6436)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankN_13" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999999, 0.000000, -0.001100, -0.000124, 0.993599, -0.112961, 0.001093, 0.112961, 0.993599, 0, -0.7725, -13.0908)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_00" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999970, 0.000000, -0.007781, 0.000879, 0.993599, 0.112958, 0.007731, -0.112961, 0.993569, 0, -0.1116, 7.2782)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_01" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000000, 0.000000, -0.000848, 0.000096, 0.993599, 0.112961, 0.000842, -0.112961, 0.993599, 0, -0.1625, 7.7253)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_02" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999903, 0.000000, 0.013946, -0.001575, 0.993599, 0.112950, -0.013857, -0.112961, 0.993503, 0, -0.2133, 8.1724)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_03" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999988, 0.000000, 0.004910, -0.000555, 0.993599, 0.112960, -0.004879, -0.112961, 0.993587, 0, -0.2641, 8.6196)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_04" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999910, 0.000000, 0.013418, -0.001516, 0.993599, 0.112951, -0.013332, -0.112961, 0.993510, 0, -0.3150, 9.0667)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_05" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999928, 0.000000, -0.011982, 0.001354, 0.993599, 0.112953, 0.011906, -0.112961, 0.993528, 0, -0.3658, 9.5138)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_06" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999944, 0.000000, -0.010576, 0.001195, 0.993599, 0.112955, 0.010508, -0.112961, 0.993544, 0, -0.4166, 9.9609)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_07" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999957, 0.000000, -0.009262, 0.001046, 0.993599, 0.112957, 0.009202, -0.112961, 0.993557, 0, -0.4675, 10.4080)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_08" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999986, 0.000000, 0.005375, -0.000607, 0.993599, 0.112960, -0.005341, -0.112961, 0.993585, 0, -0.5183, 10.8552)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_09" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999924, 0.000000, 0.012345, -0.001394, 0.993599, 0.112953, -0.012266, -0.112961, 0.993524, 0, -0.5691, 11.3023)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999944, 0.000000, -0.010556, 0.001192, 0.993599, 0.112955, 0.010488, -0.112961, 0.993544, 0, -0.6200, 11.7494)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_11" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999922, 0.000000, -0.012481, 0.001410, 0.993599, 0.112953, 0.012401, -0.112961, 0.993522, 0, -0.6708, 12.1965)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_12" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999933, 0.000000, 0.011570, -0.001307, 0.993599, 0.112954, -0.011496, -0.112961, 0.993533, 0, -0.7216, 12.6436)
+mesh = SubResource("Mesh_plank")
+
+[node name="RampPlankS_13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000000, 0.000000, 0.000391, -0.000044, 0.993599, 0.112961, -0.000389, -0.112961, 0.993599, 0, -0.7725, 13.0908)
+mesh = SubResource("Mesh_plank")
+
+[node name="LanternNW" parent="." instance=ExtResource("5_lantern")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.95, -0.18, -7.80)
+
+[node name="LanternNE" parent="." instance=ExtResource("5_lantern")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.95, -0.18, -7.80)
+
+[node name="LanternSW" parent="." instance=ExtResource("5_lantern")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.95, -0.18, 7.80)
+
+[node name="LanternSE" parent="." instance=ExtResource("5_lantern")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.95, -0.18, 7.80)
+
+[node name="Moss_0" type="MeshInstance3D" parent="."]
+transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, -2.45, 0.16, -4.20)
+mesh = ExtResource("7_moss")
+
+[node name="Moss_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, 2.45, 0.16, 3.50)
+mesh = ExtResource("7_moss")
+
+[node name="Moss_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, -2.45, 0.16, 5.60)
+mesh = ExtResource("7_moss")

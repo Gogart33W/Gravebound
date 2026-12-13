@@ -249,8 +249,8 @@ public partial class EquipmentVisuals : Node
             EnsureStarterPiece(
                 "StarterBody",
                 StarterBodyPath,
-                new Color(0.30f, 0.24f, 0.20f),
-                0.05f, 0.90f, 1.35f, 0.06f);
+                new Color(0.56f, 0.44f, 0.34f),
+                0.05f, 0.85f, 1.65f, 0.16f);
         }
         else
         {
@@ -261,11 +261,11 @@ public partial class EquipmentVisuals : Node
         if (!_hideUpperArms)
         {
             string armsStyle = _bodyArmorIsMetal ? "mail" : "linen";
-            Color armsTint = _bodyArmorIsMetal ? new Color(0.26f, 0.28f, 0.33f) : new Color(0.24f, 0.22f, 0.22f);
-            float armsMet = _bodyArmorIsMetal ? 0.52f : 0.04f;
-            float armsRough = _bodyArmorIsMetal ? 0.68f : 0.92f;
-            float armsBoost = _bodyArmorIsMetal ? 1.45f : 1.25f;
-            float armsBias = _bodyArmorIsMetal ? 0.10f : 0.06f;
+            Color armsTint = _bodyArmorIsMetal ? new Color(0.42f, 0.45f, 0.52f) : new Color(0.52f, 0.48f, 0.44f);
+            float armsMet = _bodyArmorIsMetal ? 0.55f : 0.04f;
+            float armsRough = _bodyArmorIsMetal ? 0.62f : 0.88f;
+            float armsBoost = _bodyArmorIsMetal ? 1.60f : 1.55f;
+            float armsBias = _bodyArmorIsMetal ? 0.14f : 0.14f;
 
             if (!_starterVisuals.ContainsKey("StarterArms"))
             {
@@ -286,11 +286,11 @@ public partial class EquipmentVisuals : Node
 
         // 3. Trousers (ALWAYS active — leather/cloth for unarmored/leather, riveted chainmail under plate)
         string legsStyle = _bodyArmorIsMetal ? "chain" : "cloth";
-        Color legsTint = _bodyArmorIsMetal ? new Color(0.38f, 0.40f, 0.46f) : new Color(0.24f, 0.21f, 0.19f);
+        Color legsTint = _bodyArmorIsMetal ? new Color(0.48f, 0.50f, 0.56f) : new Color(0.42f, 0.38f, 0.35f);
         float legsMet = _bodyArmorIsMetal ? 0.65f : 0.04f;
-        float legsRough = _bodyArmorIsMetal ? 0.62f : 0.92f;
-        float legsBoost = _bodyArmorIsMetal ? 1.60f : 1.45f;
-        float legsBias = _bodyArmorIsMetal ? 0.14f : 0.08f;
+        float legsRough = _bodyArmorIsMetal ? 0.58f : 0.88f;
+        float legsBoost = _bodyArmorIsMetal ? 1.65f : 1.60f;
+        float legsBias = _bodyArmorIsMetal ? 0.16f : 0.14f;
 
         if (!_starterVisuals.ContainsKey("StarterLegs"))
         {
@@ -309,8 +309,8 @@ public partial class EquipmentVisuals : Node
             EnsureStarterPiece(
                 "StarterBoots",
                 StarterBootsPath,
-                new Color(0.34f, 0.23f, 0.16f),
-                0.05f, 0.86f, 1.30f, 0.05f);
+                new Color(0.48f, 0.34f, 0.24f),
+                0.05f, 0.82f, 1.50f, 0.12f);
         }
         else
         {

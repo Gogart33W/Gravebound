@@ -1,68 +1,43 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="1_stem"]
-[ext_resource type="Material" path="res://assets/materials/mat_emissive_teal_mushroom.tres" id="2_teal"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/mushrooms/Meshes/Amethyst_Deceiver_Group_1.fbx" id="1_amethyst"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/mushrooms/Meshes/Inky_Cap_Group_1.fbx" id="2_inky"]
+[ext_resource type="Texture2D" path="res://assets/models/environment/mushrooms/Textures/Mushrooms_C.png" id="3_tex"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="4_moss"]
 
-[sub_resource type="CylinderMesh" id="Mesh_stem_lg"]
-material = ExtResource("1_stem")
-top_radius = 0.06
-bottom_radius = 0.09
-height = 0.42
-radial_segments = 8
-
-[sub_resource type="CylinderMesh" id="Mesh_cap_lg"]
-material = ExtResource("2_teal")
-top_radius = 0.06
-bottom_radius = 0.34
-height = 0.18
-radial_segments = 12
-
-[sub_resource type="CylinderMesh" id="Mesh_stem_sm"]
-material = ExtResource("1_stem")
-top_radius = 0.04
-bottom_radius = 0.06
-height = 0.26
-radial_segments = 8
-
-[sub_resource type="CylinderMesh" id="Mesh_cap_sm"]
-material = ExtResource("2_teal")
-top_radius = 0.04
-bottom_radius = 0.22
-height = 0.12
-radial_segments = 10
+[sub_resource type="StandardMaterial3D" id="Mat_biolum_mush"]
+albedo_color = Color(0.28, 0.72, 0.64, 1)
+albedo_texture = ExtResource("3_tex")
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.14, 0.66, 0.54, 1)
+emission_energy_multiplier = 0.55
+emission_texture = ExtResource("3_tex")
 
 [node name="RotmireMushroomCluster" type="Node3D"]
 
-[node name="Stem1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0.21, 0)
-mesh = SubResource("Mesh_stem_lg")
+[node name="ClusterMain" parent="." instance=ExtResource("1_amethyst")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 0, 0)
 
-[node name="Cap1" type="MeshInstance3D" parent="Stem1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
-cast_shadow = 0
-mesh = SubResource("Mesh_cap_lg")
+[node name="Amethyst_Deceiver_Group_1" parent="ClusterMain/Amethyst_Deceiver_Export" index="0"]
+material_override = SubResource("Mat_biolum_mush")
 
-[node name="Stem2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.32, 0.13, 0.18)
-mesh = SubResource("Mesh_stem_sm")
+[node name="ClusterSide" parent="." instance=ExtResource("2_inky")]
+transform = Transform3D(1.85, 0, 0.85, 0, 2.0, 0, -0.85, 0, 1.85, 0.34, 0, 0.18)
 
-[node name="Cap2" type="MeshInstance3D" parent="Stem2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
-cast_shadow = 0
-mesh = SubResource("Mesh_cap_sm")
+[node name="Inky_Cap_Group_1" parent="ClusterSide/Inky_Caps_Export" index="0"]
+material_override = SubResource("Mat_biolum_mush")
 
-[node name="Stem3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, -0.28, 0.11, -0.15)
-mesh = SubResource("Mesh_stem_sm")
-
-[node name="Cap3" type="MeshInstance3D" parent="Stem3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
-cast_shadow = 0
-mesh = SubResource("Mesh_cap_sm")
+[node name="MossBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(16, 0, 0, 0, 12, 0, 0, 0, 16, 0.08, 0.02, 0.06)
+mesh = ExtResource("4_moss")
 
 [node name="TealGlow" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
-light_color = Color(0.22, 0.95, 0.74, 1)
-light_energy = 2.2
-omni_range = 8.5
-omni_attenuation = 1.3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+light_color = Color(0.18, 0.78, 0.62, 1)
+light_energy = 1.2
+omni_range = 7.5
+omni_attenuation = 1.35
+
+[editable path="ClusterMain"]
+[editable path="ClusterSide"]

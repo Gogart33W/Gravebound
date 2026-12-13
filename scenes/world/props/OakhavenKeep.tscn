@@ -1,26 +1,36 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=26 format=3]
 
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_dark.tres" id="1_bricks"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_plaster_aged.tres" id="2_plaster"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick.tres" id="1_bricks"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_beam_wall.tres" id="2_beam_wall"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="3_planks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_slate_roof.tres" id="4_slate"]
 [ext_resource type="Material" path="res://assets/materials/mat_emissive_window_amber.tres" id="5_window"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_awning_olive.tres" id="6_awning"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_banner_crimson.tres" id="7_banner"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-high-gable.glb" id="8_roof_high"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-gable.glb" id="9_roof_gable"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wine_barrel_01/wine_barrel_01_1k.gltf" id="10_barrel"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_01/wooden_crate_01_1k.gltf" id="11_crate"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="8_iron"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-high-gable.glb" id="9_roof_high"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-gable.glb" id="10_roof_gable"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/large_castle_door/large_castle_door_1k.gltf" id="11_door"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="12_lantern"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_barrel01.res" id="13_barrel"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="14_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_bucket_01/wooden_bucket_01_1k.gltf" id="15_bucket"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/rock_moss_set_02/parts/rock_moss_set_02_rock08.res" id="16_rock"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="17_moss"]
 
 [sub_resource type="BoxShape3D" id="Shape_keep"]
 size = Vector3(11.6, 5.5, 5.2)
+
+[sub_resource type="BoxMesh" id="Mesh_plinth_skirt"]
+material = ExtResource("1_bricks")
+size = Vector3(11.8, 0.45, 5.2)
 
 [sub_resource type="BoxMesh" id="Mesh_stone_base"]
 material = ExtResource("1_bricks")
 size = Vector3(11.4, 3.1, 4.8)
 
 [sub_resource type="BoxMesh" id="Mesh_plaster_upper"]
-material = ExtResource("2_plaster")
+material = ExtResource("2_beam_wall")
 size = Vector3(10.8, 2.5, 4.4)
 
 [sub_resource type="BoxMesh" id="Mesh_beam_h"]
@@ -29,15 +39,23 @@ size = Vector3(11.1, 0.24, 4.68)
 
 [sub_resource type="BoxMesh" id="Mesh_post_v"]
 material = ExtResource("3_planks")
-size = Vector3(0.26, 2.6, 0.26)
+size = Vector3(0.28, 2.6, 0.28)
 
-[sub_resource type="BoxMesh" id="Mesh_window"]
-material = ExtResource("5_window")
-size = Vector3(0.95, 1.15, 0.14)
-
-[sub_resource type="BoxMesh" id="Mesh_door_dark"]
+[sub_resource type="BoxMesh" id="Mesh_win_frame"]
 material = ExtResource("3_planks")
-size = Vector3(2.2, 2.5, 0.24)
+size = Vector3(1.06, 1.24, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_win_glass"]
+material = ExtResource("5_window")
+size = Vector3(0.84, 1.02, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_mullion_v"]
+material = ExtResource("8_iron")
+size = Vector3(0.06, 1.06, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_mullion_h"]
+material = ExtResource("8_iron")
+size = Vector3(0.88, 0.06, 0.16)
 
 [sub_resource type="BoxMesh" id="Mesh_awning"]
 material = ExtResource("6_awning")
@@ -60,6 +78,10 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
 shape = SubResource("Shape_keep")
+
+[node name="PlinthSkirt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("Mesh_plinth_skirt")
 
 [node name="GroundFloor" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
@@ -93,13 +115,13 @@ mesh = SubResource("Mesh_post_v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 4.3, 2.15)
 mesh = SubResource("Mesh_post_v")
 
-[node name="RoofMain" parent="." instance=ExtResource("8_roof_high")]
+[node name="RoofMain" parent="." instance=ExtResource("9_roof_high")]
 transform = Transform3D(10.8, 0, 0, 0, 3.1, 0, 0, 0, 5.2, 0, 5.55, 0)
 
 [node name="roof-high-gable" parent="RoofMain" index="0"]
 material_override = ExtResource("4_slate")
 
-[node name="RoofPorch" parent="." instance=ExtResource("9_roof_gable")]
+[node name="RoofPorch" parent="." instance=ExtResource("10_roof_gable")]
 transform = Transform3D(3.8, 0, 0, 0, 2.2, 0, 0, 0, 2.8, 0, 5.55, 1.9)
 
 [node name="roof-gable" parent="RoofPorch" index="0"]
@@ -109,34 +131,96 @@ material_override = ExtResource("4_slate")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 6.8, -1.1)
 mesh = SubResource("Mesh_chimney")
 
-[node name="FrontDoor" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 2.38)
-mesh = SubResource("Mesh_door_dark")
+[node name="CastleDoor" parent="." instance=ExtResource("11_door")]
+transform = Transform3D(1.15, 0, 0, 0, 1.0, 0, 0, 0, 1.15, 0, 0.05, 2.45)
 
-[node name="WindowUpperL" type="MeshInstance3D" parent="."]
+[node name="PorchLantern" parent="." instance=ExtResource("12_lantern")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 1.3, 2.9, 2.65)
+
+[node name="WindowUpperL" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 4.3, 2.2)
-cast_shadow = 0
-mesh = SubResource("Mesh_window")
 
-[node name="WindowUpperC" type="MeshInstance3D" parent="."]
+[node name="Frame" type="MeshInstance3D" parent="WindowUpperL"]
+mesh = SubResource("Mesh_win_frame")
+
+[node name="Glass" type="MeshInstance3D" parent="WindowUpperL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+cast_shadow = 0
+mesh = SubResource("Mesh_win_glass")
+
+[node name="MullionV" type="MeshInstance3D" parent="WindowUpperL"]
+mesh = SubResource("Mesh_mullion_v")
+
+[node name="MullionH" type="MeshInstance3D" parent="WindowUpperL"]
+mesh = SubResource("Mesh_mullion_h")
+
+[node name="WindowUpperC" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 2.2)
-cast_shadow = 0
-mesh = SubResource("Mesh_window")
 
-[node name="WindowUpperR" type="MeshInstance3D" parent="."]
+[node name="Frame" type="MeshInstance3D" parent="WindowUpperC"]
+mesh = SubResource("Mesh_win_frame")
+
+[node name="Glass" type="MeshInstance3D" parent="WindowUpperC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+cast_shadow = 0
+mesh = SubResource("Mesh_win_glass")
+
+[node name="MullionV" type="MeshInstance3D" parent="WindowUpperC"]
+mesh = SubResource("Mesh_mullion_v")
+
+[node name="MullionH" type="MeshInstance3D" parent="WindowUpperC"]
+mesh = SubResource("Mesh_mullion_h")
+
+[node name="WindowUpperR" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 4.3, 2.2)
-cast_shadow = 0
-mesh = SubResource("Mesh_window")
 
-[node name="WindowLowerL" type="MeshInstance3D" parent="."]
+[node name="Frame" type="MeshInstance3D" parent="WindowUpperR"]
+mesh = SubResource("Mesh_win_frame")
+
+[node name="Glass" type="MeshInstance3D" parent="WindowUpperR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+cast_shadow = 0
+mesh = SubResource("Mesh_win_glass")
+
+[node name="MullionV" type="MeshInstance3D" parent="WindowUpperR"]
+mesh = SubResource("Mesh_mullion_v")
+
+[node name="MullionH" type="MeshInstance3D" parent="WindowUpperR"]
+mesh = SubResource("Mesh_mullion_h")
+
+[node name="WindowLowerL" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.85, 2.4)
-cast_shadow = 0
-mesh = SubResource("Mesh_window")
 
-[node name="WindowLowerR" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 1.85, 2.4)
+[node name="Frame" type="MeshInstance3D" parent="WindowLowerL"]
+mesh = SubResource("Mesh_win_frame")
+
+[node name="Glass" type="MeshInstance3D" parent="WindowLowerL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
 cast_shadow = 0
-mesh = SubResource("Mesh_window")
+mesh = SubResource("Mesh_win_glass")
+
+[node name="MullionV" type="MeshInstance3D" parent="WindowLowerL"]
+mesh = SubResource("Mesh_mullion_v")
+
+[node name="MullionH" type="MeshInstance3D" parent="WindowLowerL"]
+mesh = SubResource("Mesh_mullion_h")
+
+[node name="WindowLowerR" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 1.85, 2.4)
+
+[node name="Frame" type="MeshInstance3D" parent="WindowLowerR"]
+mesh = SubResource("Mesh_win_frame")
+
+[node name="Glass" type="MeshInstance3D" parent="WindowLowerR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+cast_shadow = 0
+mesh = SubResource("Mesh_win_glass")
+
+[node name="MullionV" type="MeshInstance3D" parent="WindowLowerR"]
+mesh = SubResource("Mesh_mullion_v")
+
+[node name="MullionH" type="MeshInstance3D" parent="WindowLowerR"]
+mesh = SubResource("Mesh_mullion_h")
 
 [node name="SideAwning" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -3.6, 2.45, 3.1)
@@ -150,17 +234,29 @@ mesh = SubResource("Mesh_banner")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2.2, 2.46)
 mesh = SubResource("Mesh_banner")
 
-[node name="Barrel1" parent="." instance=ExtResource("10_barrel")]
+[node name="Barrel1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -4.6, 0, 2.95)
+mesh = ExtResource("13_barrel")
 
-[node name="Crate1" parent="." instance=ExtResource("11_crate")]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -3.3, 0, 2.95)
+[node name="Crate1" parent="." instance=ExtResource("14_crate")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -3.3, 0, 2.95)
+
+[node name="Bucket1" parent="." instance=ExtResource("15_bucket")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 2.45, 0, 2.75)
+
+[node name="CornerBoulder" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0, 0, 0, 0.7, 0, 0, 0, 0.9, 5.4, 0.05, 2.3)
+mesh = ExtResource("16_rock")
+
+[node name="RoofMoss" type="MeshInstance3D" parent="."]
+transform = Transform3D(35, 0, 0, 0, 25, 0, 0, 0, 35, -2.5, 6.2, 1.4)
+mesh = ExtResource("17_moss")
 
 [node name="KeepWarmLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 4.2)
 light_color = Color(1, 0.62, 0.24, 1)
-light_energy = 4.0
-omni_range = 16.0
+light_energy = 3.2
+omni_range = 15.0
 omni_attenuation = 1.25
 
 [editable path="RoofMain"]

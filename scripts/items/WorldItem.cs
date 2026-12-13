@@ -8,7 +8,8 @@ public partial class WorldItem : Area3D
     [Signal]
     public delegate void ItemPickedUpEventHandler(ItemData item);
 
-    public static bool LabelsVisible { get; private set; } = true;
+    public static bool LabelsVisible { get; private set; } = false;
+    private const float MaxLabelDistanceSq = 22.0f * 22.0f;
 
     [Export] public ItemData? Item { get; set; }
     [Export] public string PersistentPickupId { get; set; } = "";
@@ -25,6 +26,7 @@ public partial class WorldItem : Area3D
     private ViewportTexture? _viewportTexture;
     private Tween? _labelTween;
     private Tween? _collectTween;
+    private double _labelCullTimer;
 
     public override void _EnterTree()
     {
@@ -84,6 +86,46 @@ public partial class WorldItem : Area3D
         _labelSprite = null;
     }
 
+    public override void _Process(double delta)
+    {
+        if (!LabelsVisible || Item == null)
+        {
+            return;
+        }
+
+        _labelCullTimer -= delta;
+        if (_labelCullTimer > 0.0)
+        {
+            return;
+        }
+        _labelCullTimer = 0.15;
+
+        bool withinRange = IsWithinLabelDistance();
+        if (_labelSprite != null)
+        {
+            _labelSprite.Visible = withinRange;
+        }
+        if (_compatLabel3D != null)
+        {
+            _compatLabel3D.Visible = withinRange;
+        }
+    }
+
+    private bool IsWithinLabelDistance()
+    {
+        var cam = GetViewport()?.GetCamera3D();
+        if (cam != null && IsInstanceValid(cam))
+        {
+            return GlobalPosition.DistanceSquaredTo(cam.GlobalPosition) <= MaxLabelDistanceSq;
+        }
+        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
+        if (hero != null && IsInstanceValid(hero))
+        {
+            return GlobalPosition.DistanceSquaredTo(hero.GlobalPosition) <= MaxLabelDistanceSq;
+        }
+        return true;
+    }
+
     private void EnsureNodes()
     {
         _visualContainer ??= GetNodeOrNull<Node3D>("VisualContainer")!;
@@ -131,13 +173,14 @@ public partial class WorldItem : Area3D
 
     public void SetLabelVisible(bool visible)
     {
+        bool show = visible && IsWithinLabelDistance();
         if (_labelSprite != null)
         {
-            _labelSprite.Visible = visible;
+            _labelSprite.Visible = show;
         }
         if (_compatLabel3D != null)
         {
-            _compatLabel3D.Visible = visible;
+            _compatLabel3D.Visible = show;
         }
     }
 

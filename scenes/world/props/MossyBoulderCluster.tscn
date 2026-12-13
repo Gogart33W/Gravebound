@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/rock_moss_set_01/parts/rock_moss_set_01_rock01.res" id="1_rock_lg"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/rock_moss_set_02/parts/rock_moss_set_02_rock08.res" id="2_rock_sm"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="3_moss"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/fern_02/fern_02_1k.gltf" id="4_fern"]
+
+[sub_resource type="CylinderShape3D" id="Shape_rock"]
+height = 1.6
+radius = 1.4
+
+[node name="MossyBoulderCluster" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape_rock")
+
+[node name="RockMain" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95, 0, 0.25, 0, 1.0, 0, -0.25, 0, 0.95, 0, 0.35, 0)
+mesh = ExtResource("1_rock_lg")
+
+[node name="RockSide" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866025, 0, -0.5, 0, 0.9, 0, 0.5, 0, 0.866025, 1.15, 0.0, 0.85)
+mesh = ExtResource("2_rock_sm")
+
+[node name="Moss" type="MeshInstance3D" parent="."]
+transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, 0.4, 0.85, 0.2)
+mesh = ExtResource("3_moss")
+
+[node name="Fern" parent="." instance=ExtResource("4_fern")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.1, 0.0, 0.9)

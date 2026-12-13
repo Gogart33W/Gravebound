@@ -15,12 +15,14 @@ void fragment() {
     vec3 orm = texture(orm_tex, UV).rgb;
     float lum = dot(alb, vec3(0.299, 0.587, 0.114));
     float metal_lum = clamp(lum * lum_boost + lum_bias, 0.12, 1.0);
+    float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
     if (FRONT_FACING) {
         ALBEDO = tint_color * metal_lum;
         AO = orm.r;
         ROUGHNESS = clamp(orm.g * roughness_scale, 0.16, 0.85);
         METALLIC = mix(metallic_val * 0.85, 1.0, orm.b);
         NORMAL_MAP = texture(normal_tex, UV).rgb;
+        EMISSION = mix(tint_color, vec3(0.75, 0.82, 0.95), 0.5) * fresnel * 0.22;
     } else {
         ALBEDO = tint_color * (metal_lum * 0.22);
         AO = orm.r * 0.5;

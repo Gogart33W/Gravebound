@@ -5,10 +5,11 @@
 [ext_resource type="Resource" path="res://data/loot/ashgraves_loot.tres" id="3_loot"]
 [ext_resource type="PackedScene" path="res://scenes/items/WorldItem.tscn" id="4_world_item"]
 [ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBar3D.tscn" id="5_health_bar"]
-[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Warrior.glb" id="6_model"]
-[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Blade.gltf" id="7_blade"]
-[ext_resource type="PackedScene" path="res://assets/models/enemies/Skeleton_Shield_Small_A.gltf" id="8_shield"]
-[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="9_ai"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/hero_character.glb" id="6_char_model"]
+[ext_resource type="PackedScene" path="res://assets/models/equipment/helmets/helmet_skull.fbx" id="7_helmet"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualSwordRusty.tscn" id="8_sword"]
+[ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualShieldRound.tscn" id="9_shield"]
+[ext_resource type="Script" path="res://scripts/actors/EnemyAI.cs" id="10_ai"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_skel"]
 radius = 0.44
@@ -27,11 +28,14 @@ GoldDropMax = 14
 Armor = 4.0
 DropTable = ExtResource("3_loot")
 WorldItemScene = ExtResource("4_world_item")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
+IdleAnimName = "Idle_Shield"
+WalkAnimName = "Jog_Fwd"
+AttackAnimName = "Sword_Regular_A"
+HitAnimName = "Hit_Chest"
+DeathAnimName = "Death01"
+BodyTint = Color(0.58, 0.54, 0.48, 1)
+ArmorTint = Color(0.24, 0.22, 0.24, 1)
+EyeGlowColor = Color(1, 0.28, 0.08, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -41,24 +45,36 @@ shape = SubResource("CapsuleShape3D_skel")
 path_desired_distance = 0.55
 target_desired_distance = 0.5
 
-[node name="CharacterModel" parent="." instance=ExtResource("6_model")]
-transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 0, 0, 0)
+[node name="CharacterModel" parent="." instance=ExtResource("6_char_model")]
+transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0, 0)
+
+[node name="Slot_Head" type="BoneAttachment3D" parent="."]
+bone_name = "Head"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
+
+[node name="SkullHelm" parent="Slot_Head" instance=ExtResource("7_helmet")]
+transform = Transform3D(0.205, 0, 0, 0, 0.205, 0, 0, 0, 0.205, 0, 0.13, 0.012)
 
 [node name="Slot_MainHand" type="BoneAttachment3D" parent="."]
-bone_name = "handslot.r"
-bone_idx = 13
+bone_name = "hand_r"
+bone_idx = 34
 use_external_skeleton = true
-external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
 
-[node name="Blade" parent="Slot_MainHand" instance=ExtResource("7_blade")]
+[node name="Sword" parent="Slot_MainHand" instance=ExtResource("8_sword")]
 
 [node name="Slot_OffHand" type="BoneAttachment3D" parent="."]
-bone_name = "handslot.l"
-bone_idx = 8
+bone_name = "hand_l"
+bone_idx = 10
 use_external_skeleton = true
-external_skeleton = NodePath("../CharacterModel/Rig/Skeleton3D")
+external_skeleton = NodePath("../CharacterModel/Armature/Skeleton3D")
 
-[node name="Shield" parent="Slot_OffHand" instance=ExtResource("8_shield")]
+[node name="Shield" parent="Slot_OffHand" instance=ExtResource("9_shield")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CharacterModel")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_health")
@@ -69,15 +85,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 EnemyName = "Скелет-Воїн"
 
 [node name="EnemyAI" type="Node" parent="."]
-script = ExtResource("9_ai")
+script = ExtResource("10_ai")
 AggroRange = 9.5
 LeashRange = 18.0
 AttackRange = 1.9
 MoveSpeed = 3.4
 AttackDamage = 11.0
 AttackCooldown = 1.35
-IdleAnim = "Idle"
-WalkAnim = "Walking_A"
-AttackAnim = "1H_Melee_Attack_Chop"
-HitAnim = "Hit_A"
-DeathAnim = "Death_A"
+IdleAnim = "Idle_Shield"
+WalkAnim = "Jog_Fwd"
+AttackAnim = "Sword_Regular_A"
+HitAnim = "Hit_Chest"
+DeathAnim = "Death01"

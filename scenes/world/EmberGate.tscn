@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/EmberGate.cs" id="1_gate"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/castle/gate.glb" id="2_arch"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/castle/metal-gate.glb" id="3_metal_gate"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_wall_thin_gate_01.res" id="2_gate_arch"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/large_castle_door/large_castle_door_1k.gltf" id="3_door"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_obsidian.tres" id="4_obsidian"]
-[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="5_iron"]
+[ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="5_noise"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/BrazierFlame.tscn" id="6_brazier"]
 
 [sub_resource type="BoxShape3D" id="Shape_interact"]
 size = Vector3(5.2, 3.4, 3.0)
@@ -14,15 +15,18 @@ size = Vector3(4.8, 3.4, 0.9)
 
 [sub_resource type="StandardMaterial3D" id="Mat_seal"]
 transparency = 1
-shading_mode = 0
-albedo_color = Color(1, 0.34, 0.1, 0.56)
+cull_mode = 2
+albedo_color = Color(0.92, 0.34, 0.12, 0.36)
+albedo_texture = ExtResource("5_noise")
+roughness = 0.3
 emission_enabled = true
-emission = Color(1, 0.38, 0.08, 1)
-emission_energy_multiplier = 3.2
+emission = Color(0.95, 0.36, 0.1, 1)
+emission_energy_multiplier = 0.85
+emission_texture = ExtResource("5_noise")
 
 [sub_resource type="BoxMesh" id="Mesh_seal"]
 material = SubResource("Mat_seal")
-size = Vector3(4.2, 3.1, 0.22)
+size = Vector3(3.8, 3.1, 0.10)
 
 [node name="EmberGate" type="Area3D"]
 collision_layer = 8
@@ -41,27 +45,29 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 shape = SubResource("Shape_barrier")
 
-[node name="GateArch" parent="." instance=ExtResource("2_arch")]
-transform = Transform3D(0, 0, 6.2, 0, 3.8, 0, -4.0, 0, 0, 0, 0, 0)
-
-[node name="gate" parent="GateArch" index="0"]
+[node name="GateArch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -0.72, 0, 0.62, 0, 0.72, 0, 0, -2.67, 0, 0.92)
 material_override = ExtResource("4_obsidian")
+mesh = ExtResource("2_gate_arch")
 
-[node name="MetalGate" parent="." instance=ExtResource("3_metal_gate")]
-transform = Transform3D(0, 0, 5.8, 0, 3.6, 0, -3.8, 0, 0, 0, 0, 0)
-
-[node name="metal-gate" parent="MetalGate" index="0"]
-material_override = ExtResource("5_iron")
+[node name="MetalGate" parent="." instance=ExtResource("3_door")]
+transform = Transform3D(1.85, 0, 0, 0, 1.35, 0, 0, 0, 1.85, 0, 0, 0)
 
 [node name="SealBarrier" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
 cast_shadow = 0
 mesh = SubResource("Mesh_seal")
 
+[node name="BrazierL" parent="." instance=ExtResource("6_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0, 1.05)
+
+[node name="BrazierR" parent="." instance=ExtResource("6_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 0, 1.05)
+
 [node name="SealLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0.3)
 light_color = Color(1, 0.38, 0.12, 1)
-light_energy = 3.2
+light_energy = 2.0
 omni_range = 8.5
 
 [node name="Label3D" type="Label3D" parent="."]
@@ -69,10 +75,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
 billboard = 1
 fixed_size = true
 pixel_size = 0.0015
-no_depth_test = true
-text = "Брама Попелу\n[Потрібен Уламок Чаші: 0/1]"
+no_depth_test = false
+text = "Брама Попелу
+[Потрібен Уламок Чаші: 0/1]"
 font_size = 18
 outline_size = 6
-
-[editable path="GateArch"]
-[editable path="MetalGate"]

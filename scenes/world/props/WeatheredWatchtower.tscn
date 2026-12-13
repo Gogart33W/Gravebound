@@ -1,69 +1,56 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-base.glb" id="1_base"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-mid.glb" id="2_mid"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-damaged.glb" id="3_wall"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_lantern_01/wooden_lantern_01_1k.gltf" id="4_lantern"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="5_bricks"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="6_planks"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_tower_round.res" id="1_tower"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-damaged.glb" id="2_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="3_lantern"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="4_crate"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_barrel01.res" id="5_barrel"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="6_moss"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="7_bricks"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_beam"]
-material = ExtResource("6_planks")
-size = Vector3(4.3, 0.22, 0.28)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ledge"]
-material = ExtResource("6_planks")
-size = Vector3(4.1, 0.16, 4.1)
+[sub_resource type="CylinderShape3D" id="Shape_tower"]
+height = 5.0
+radius = 2.6
 
 [node name="WeatheredWatchtower" type="Node3D"]
 
-[node name="Base" parent="." instance=ExtResource("1_base")]
-transform = Transform3D(3.8, 0, 0, 0, 2.8, 0, 0, 0, 3.8, 0, 0, 0)
+[node name="SolidBody" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
 
-[node name="tower-square-base" parent="Base" index="0"]
-material_override = ExtResource("5_bricks")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("Shape_tower")
 
-[node name="Mid" parent="." instance=ExtResource("2_mid")]
-transform = Transform3D(3.65, 0, 0, 0, 2.3, 0, 0, 0, 3.65, 0, 2.72, 0)
+[node name="TowerMasonry" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.36, 0, 0, 0, 0.36, 0, 0, 0, 0.36, 0, 0, 0)
+mesh = ExtResource("1_tower")
 
-[node name="tower-square-mid" parent="Mid" index="0"]
-material_override = ExtResource("5_bricks")
+[node name="RuinSkirt" parent="." instance=ExtResource("2_wall")]
+transform = Transform3D(2.6, 0, 0, 0, 1.4, 0, 0, 0, 1.8, 0, 0, 2.3)
 
-[node name="TimberLedge" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.74, 0)
-mesh = SubResource("BoxMesh_ledge")
+[node name="stone-wall-damaged" parent="RuinSkirt" index="0"]
+material_override = ExtResource("7_bricks")
 
-[node name="TimberJoist1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, -1.1)
-mesh = SubResource("BoxMesh_beam")
+[node name="WallLantern" parent="." instance=ExtResource("3_lantern")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 2.65, 2.75)
 
-[node name="TimberJoist2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.996195, 0, 0.087156, 0, 1, 0, -0.087156, 0, 0.996195, 0, 4.95, 1.05)
-mesh = SubResource("BoxMesh_beam")
+[node name="Crate" parent="." instance=ExtResource("4_crate")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -2.15, 0, 1.85)
 
-[node name="RuinParapetN" parent="." instance=ExtResource("3_wall")]
-transform = Transform3D(3.2, 0, 0, 0, 2.0, 0, 0, 0, 2.4, 0, 4.92, -0.45)
+[node name="Barrel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2.05, 0, 1.95)
+mesh = ExtResource("5_barrel")
 
-[node name="stone-wall-damaged" parent="RuinParapetN" index="0"]
-material_override = ExtResource("5_bricks")
-
-[node name="RuinParapetW" parent="." instance=ExtResource("3_wall")]
-transform = Transform3D(0, 0, 2.4, 0, 1.8, 0, -3.2, 0, 0, -0.45, 4.92, 0)
-
-[node name="stone-wall-damaged" parent="RuinParapetW" index="0"]
-material_override = ExtResource("5_bricks")
-
-[node name="WallLantern" parent="." instance=ExtResource("4_lantern")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 2.05, 1.98)
+[node name="Moss" type="MeshInstance3D" parent="."]
+transform = Transform3D(28, 0, 0, 0, 22, 0, 0, 0, 28, -1.6, 1.2, 2.15)
+mesh = ExtResource("6_moss")
 
 [node name="TowerLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 2.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 3.1)
 light_color = Color(1, 0.56, 0.22, 1)
-light_energy = 2.8
-omni_range = 12.0
+light_energy = 2.6
+omni_range = 11.5
 omni_attenuation = 1.3
 
-[editable path="Base"]
-[editable path="Mid"]
-[editable path="RuinParapetN"]
-[editable path="RuinParapetW"]
+[editable path="RuinSkirt"]

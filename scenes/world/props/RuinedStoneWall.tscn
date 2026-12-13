@@ -1,13 +1,21 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-damaged.glb" id="1_wall"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="2_bricks"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_wall_thick_end_01.res" id="1_wall_end"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/rock_moss_set_02/parts/rock_moss_set_02_rock08.res" id="2_rock"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="3_moss"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="4_bricks"]
 
 [node name="RuinedStoneWall" type="Node3D"]
 
-[node name="WallModel" parent="." instance=ExtResource("1_wall")]
+[node name="WallModel" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.44, 0, 0.44, 0, -0.44, 0, 0, -1.05, 0, 0.92)
+material_override = ExtResource("4_bricks")
+mesh = ExtResource("1_wall_end")
 
-[node name="stone-wall-damaged" parent="WallModel" index="0"]
-material_override = ExtResource("2_bricks")
+[node name="Rubble" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.75, 0, 0, 0, 0.65, 0, 0, 0, 0.75, 0.95, 0, 0.55)
+mesh = ExtResource("2_rock")
 
-[editable path="WallModel"]
+[node name="Moss" type="MeshInstance3D" parent="."]
+transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, -0.2, 1.4, 0.2)
+mesh = ExtResource("3_moss")

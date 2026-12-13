@@ -72,7 +72,7 @@ public partial class TestArena : Node3D
         if (DisplayServer.GetName() != "headless")
         {
             RenderingServer.EnvironmentSetSsaoQuality(
-                RenderingServer.EnvironmentSsaoQuality.Low,
+                RenderingServer.EnvironmentSsaoQuality.Medium,
                 true,
                 0.5f,
                 1,
@@ -81,7 +81,67 @@ public partial class TestArena : Node3D
         }
 
         PrewarmResources();
+        CallDeferred(nameof(CollectWorldLabels));
         CallDeferred(nameof(NotifyZoneEntered));
+        SetProcess(true);
+    }
+
+    private const float MaxWorldLabelDistanceSq = 22.0f * 22.0f;
+    private readonly System.Collections.Generic.List<Label3D> _worldLabels = new();
+    private double _labelCullTimer;
+
+    private void CollectWorldLabels()
+    {
+        _worldLabels.Clear();
+        CollectLabelsRecursive(this);
+        UpdateWorldLabelDistances();
+    }
+
+    private void CollectLabelsRecursive(Node node)
+    {
+        if (node is Label3D lbl)
+        {
+            Node? parent = lbl.GetParent();
+            if (lbl.Visible && parent is not Items.WorldItem)
+            {
+                lbl.NoDepthTest = false;
+                _worldLabels.Add(lbl);
+            }
+        }
+        foreach (Node child in node.GetChildren())
+        {
+            CollectLabelsRecursive(child);
+        }
+    }
+
+    private void UpdateWorldLabelDistances()
+    {
+        if (_worldLabels.Count == 0)
+        {
+            return;
+        }
+
+        Node3D? refNode = GetViewport()?.GetCamera3D();
+        if (refNode == null || !IsInstanceValid(refNode))
+        {
+            refNode = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
+        }
+        if (refNode == null || !IsInstanceValid(refNode))
+        {
+            return;
+        }
+
+        Vector3 refPos = refNode.GlobalPosition;
+        for (int i = _worldLabels.Count - 1; i >= 0; i--)
+        {
+            Label3D lbl = _worldLabels[i];
+            if (!IsInstanceValid(lbl) || !lbl.IsInsideTree())
+            {
+                _worldLabels.RemoveAt(i);
+                continue;
+            }
+            lbl.Visible = lbl.GlobalPosition.DistanceSquaredTo(refPos) <= MaxWorldLabelDistanceSq;
+        }
     }
 
     public override void _ExitTree()
@@ -91,6 +151,7 @@ public partial class TestArena : Node3D
             _prewarmRoot.QueueFree();
         }
         _prewarmRoot = null;
+        _worldLabels.Clear();
         SetProcess(false);
     }
 
@@ -134,21 +195,24 @@ public partial class TestArena : Node3D
 
     public override void _Process(double delta)
     {
-        if (_prewarmRoot == null)
+        if (_prewarmRoot != null)
         {
-            SetProcess(false);
-            return;
+            _prewarmFramesRemaining--;
+            if (_prewarmFramesRemaining <= 0)
+            {
+                if (IsInstanceValid(_prewarmRoot))
+                {
+                    _prewarmRoot.QueueFree();
+                }
+                _prewarmRoot = null;
+            }
         }
 
-        _prewarmFramesRemaining--;
-        if (_prewarmFramesRemaining <= 0)
+        _labelCullTimer -= delta;
+        if (_labelCullTimer <= 0.0)
         {
-            if (IsInstanceValid(_prewarmRoot))
-            {
-                _prewarmRoot.QueueFree();
-            }
-            _prewarmRoot = null;
-            SetProcess(false);
+            _labelCullTimer = 0.15;
+            UpdateWorldLabelDistances();
         }
     }
 

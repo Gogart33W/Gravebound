@@ -1,17 +1,25 @@
-[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
 
 [ext_resource type="Shader" path="res://assets/shaders/stone_arena_floor.gdshader" id="1_shader"]
-[ext_resource type="NoiseTexture2D" path="res://assets/materials/noise_arena_detail.tres" id="2_noise"]
+[ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="2_noise"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_diff_1k.jpg" id="3_col"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_nor_gl_1k.jpg" id="4_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_rough_1k.jpg" id="5_rgh"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_shader")
-shader_parameter/stone_dark = Color(0.11, 0.12, 0.14, 1)
-shader_parameter/stone_light = Color(0.21, 0.22, 0.25, 1)
-shader_parameter/mortar_color = Color(0.045, 0.05, 0.06, 1)
+shader_parameter/noise_tex = ExtResource("2_noise")
+shader_parameter/stone_albedo = ExtResource("3_col")
+shader_parameter/stone_normal = ExtResource("4_nrm")
+shader_parameter/stone_rough = ExtResource("5_rgh")
+shader_parameter/pbr_blend = 0.92
+shader_parameter/pbr_scale = 0.34
+shader_parameter/stone_dark = Color(0.16, 0.18, 0.22, 1)
+shader_parameter/stone_light = Color(0.28, 0.31, 0.36, 1)
+shader_parameter/mortar_color = Color(0.055, 0.06, 0.075, 1)
 shader_parameter/moss_color = Color(0.09, 0.15, 0.08, 1)
 shader_parameter/rune_color = Color(0.9, 0.42, 0.15, 1)
 shader_parameter/tile_size = 1.8
 shader_parameter/arena_center = Vector2(0, -4)
 shader_parameter/ring_radius = 6.2
-shader_parameter/noise_tex = ExtResource("2_noise")

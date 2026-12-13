@@ -1,37 +1,42 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="1_planks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_awning_olive.tres" id="2_olive"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_banner_crimson.tres" id="3_crimson"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wine_barrel_01/wine_barrel_01_1k.gltf" id="4_barrel"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_01/wooden_crate_01_1k.gltf" id="5_crate"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_lantern_01/wooden_lantern_01_1k.gltf" id="6_lantern"]
-
-[sub_resource type="BoxMesh" id="Mesh_counter"]
-material = ExtResource("1_planks")
-size = Vector3(1.25, 0.92, 3.4)
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/WoodenTable_01/WoodenTable_01_1k.gltf" id="4_table"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_barrel01.res" id="5_barrel"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="6_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_lantern_01/wooden_lantern_01_1k.gltf" id="7_lantern"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wicker_basket_01/wicker_basket_01_1k.gltf" id="8_basket"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_bucket_01/wooden_bucket_01_1k.gltf" id="9_bucket"]
 
 [sub_resource type="BoxMesh" id="Mesh_post"]
 material = ExtResource("1_planks")
 size = Vector3(0.18, 2.65, 0.18)
 
+[sub_resource type="BoxMesh" id="Mesh_crossbeam"]
+material = ExtResource("1_planks")
+size = Vector3(0.14, 0.14, 3.6)
+
 [sub_resource type="BoxMesh" id="Mesh_canopy"]
 material = ExtResource("2_olive")
-size = Vector3(2.3, 0.1, 3.8)
+size = Vector3(2.3, 0.08, 3.8)
 
 [sub_resource type="BoxMesh" id="Mesh_trim"]
 material = ExtResource("3_crimson")
-size = Vector3(0.12, 0.28, 3.82)
+size = Vector3(0.10, 0.26, 3.82)
 
 [sub_resource type="BoxMesh" id="Mesh_banner"]
 material = ExtResource("3_crimson")
-size = Vector3(0.08, 1.5, 0.62)
+size = Vector3(0.06, 1.5, 0.62)
 
 [node name="MarketStall" type="Node3D"]
 
-[node name="Counter" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
-mesh = SubResource("Mesh_counter")
+[node name="TableNorth" parent="." instance=ExtResource("4_table")]
+transform = Transform3D(0, 0, 1.0, 0, 1.35, 0, -1.0, 0, 0, 0, 0, -0.95)
+
+[node name="TableSouth" parent="." instance=ExtResource("4_table")]
+transform = Transform3D(0, 0, 1.0, 0, 1.35, 0, -1.0, 0, 0, 0, 0, 0.95)
 
 [node name="PostNW" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 1.32, -1.62)
@@ -49,6 +54,14 @@ mesh = SubResource("Mesh_post")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.2, 1.62)
 mesh = SubResource("Mesh_post")
 
+[node name="RidgeBeam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 2.6, 0)
+mesh = SubResource("Mesh_crossbeam")
+
+[node name="FrontBeam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 2.35, 0)
+mesh = SubResource("Mesh_crossbeam")
+
 [node name="Awning" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, 0, 2.55, 0)
 mesh = SubResource("Mesh_canopy")
@@ -61,18 +74,28 @@ mesh = SubResource("Mesh_trim")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 1.65, -1.95)
 mesh = SubResource("Mesh_banner")
 
-[node name="Barrel" parent="." instance=ExtResource("4_barrel")]
+[node name="Basket1" parent="." instance=ExtResource("8_basket")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.05, 0.74, 0.55)
+
+[node name="Basket2" parent="." instance=ExtResource("8_basket")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -0.05, 0.74, -0.25)
+
+[node name="Barrel" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0.95, 0, 2.05)
+mesh = ExtResource("5_barrel")
 
-[node name="Crate" parent="." instance=ExtResource("5_crate")]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 1.05, 0, -2.05)
+[node name="Crate" parent="." instance=ExtResource("6_crate")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 1.05, 0, -2.05)
 
-[node name="CounterLantern" parent="." instance=ExtResource("6_lantern")]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0.25, 0.92, -1.15)
+[node name="Bucket" parent="." instance=ExtResource("9_bucket")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0.75, 0, 1.55)
+
+[node name="CounterLantern" parent="." instance=ExtResource("7_lantern")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0.15, 0.74, -1.25)
 
 [node name="StallLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.85, 0)
 light_color = Color(1, 0.62, 0.24, 1)
-light_energy = 2.8
-omni_range = 10.5
+light_energy = 2.4
+omni_range = 10.0
 omni_attenuation = 1.25

@@ -1,55 +1,53 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/arch.gltf" id="1_arch"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/lantern_hanging.gltf" id="2_lantern"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="3_bricks"]
-[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="4_iron"]
-[ext_resource type="Material" path="res://assets/materials/mat_emissive_window_amber.tres" id="5_amber"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_wall_thin_gate_01.res" id="1_gate_arch"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="2_lantern"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="3_moss"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="4_mossy_stone"]
 
-[sub_resource type="SphereMesh" id="Mesh_glow"]
-material = ExtResource("5_amber")
-radius = 0.16
-height = 0.26
-radial_segments = 10
-rings = 6
+[sub_resource type="StandardMaterial3D" id="Mat_ember_core"]
+albedo_color = Color(0.95, 0.56, 0.22, 1)
+emission_enabled = true
+emission = Color(1, 0.52, 0.16, 1)
+emission_energy_multiplier = 1.15
+
+[sub_resource type="SphereMesh" id="Mesh_ember"]
+material = SubResource("Mat_ember_core")
+radius = 0.07
+height = 0.12
+radial_segments = 8
+rings = 4
 
 [node name="AshgravesLanternArch" type="Node3D"]
 
-[node name="ArchModel" parent="." instance=ExtResource("1_arch")]
-transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
-
-[node name="arch" parent="ArchModel" index="0"]
-material_override = ExtResource("3_bricks")
+[node name="StoneArch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -0.58, 0, 0.54, 0, 0.58, 0, 0, -2.15, 0, 0.74)
+material_override = ExtResource("4_mossy_stone")
+mesh = ExtResource("1_gate_arch")
 
 [node name="LanternL" parent="." instance=ExtResource("2_lantern")]
-transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, -1.85, 3.15, 0.45)
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -1.65, 3.05, 0.45)
 
-[node name="lantern_hanging" parent="LanternL" index="0"]
-material_override = ExtResource("4_iron")
-
-[node name="GlowL" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.24, 0.56)
+[node name="EmberL" type="MeshInstance3D" parent="LanternL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
 cast_shadow = 0
-mesh = SubResource("Mesh_glow")
+mesh = SubResource("Mesh_ember")
 
 [node name="LanternR" parent="." instance=ExtResource("2_lantern")]
-transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 1.85, 3.15, -0.45)
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 1.65, 3.05, -0.45)
 
-[node name="lantern_hanging" parent="LanternR" index="0"]
-material_override = ExtResource("4_iron")
-
-[node name="GlowR" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.24, -0.56)
+[node name="EmberR" type="MeshInstance3D" parent="LanternR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
 cast_shadow = 0
-mesh = SubResource("Mesh_glow")
+mesh = SubResource("Mesh_ember")
+
+[node name="Moss_0" type="MeshInstance3D" parent="."]
+transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, -1.2, 3.8, 0.1)
+mesh = ExtResource("3_moss")
 
 [node name="ArchWarmLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0.35)
 light_color = Color(1, 0.56, 0.18, 1)
-light_energy = 3.4
-omni_range = 13.5
+light_energy = 2.8
+omni_range = 13.0
 omni_attenuation = 1.25
-
-[editable path="ArchModel"]
-[editable path="LanternL"]
-[editable path="LanternR"]
