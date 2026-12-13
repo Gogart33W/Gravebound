@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/world/EmberGate.cs" id="1_gate"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_wall_thin_gate_01.res" id="2_gate_arch"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/large_castle_door/large_castle_door_1k.gltf" id="3_door"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/metal-gate.glb" id="3_door"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_obsidian.tres" id="4_obsidian"]
 [ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="5_noise"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/BrazierFlame.tscn" id="6_brazier"]
@@ -17,17 +17,12 @@ size = Vector3(4.8, 3.4, 0.9)
 [sub_resource type="StandardMaterial3D" id="Mat_seal"]
 transparency = 1
 cull_mode = 2
-albedo_color = Color(0.92, 0.34, 0.12, 0.36)
-albedo_texture = ExtResource("5_noise")
-roughness = 0.3
-emission_enabled = true
-emission = Color(0.95, 0.36, 0.1, 1)
-emission_energy_multiplier = 0.85
-emission_texture = ExtResource("5_noise")
+shading_mode = 0
+albedo_color = Color(0.96, 0.30, 0.08, 0.14)
 
 [sub_resource type="BoxMesh" id="Mesh_seal"]
 material = SubResource("Mat_seal")
-size = Vector3(3.8, 3.1, 0.10)
+size = Vector3(2.7, 3.05, 0.03)
 
 [node name="EmberGate" type="Area3D"]
 collision_layer = 8
@@ -52,19 +47,13 @@ material_override = ExtResource("4_obsidian")
 mesh = ExtResource("2_gate_arch")
 
 [node name="MetalGate" parent="." instance=ExtResource("3_door")]
-transform = Transform3D(1.55, 0, 0, 0, 1.25, 0, 0, 0, 1.55, 0, 0, 0)
+transform = Transform3D(0, 0, -4.6, 0, 4.3, 0, 2.6, 0, 0, 0, 0, 0.05)
 
-[node name="large_castle_door_frame" parent="MetalGate" index="0"]
-material_override = ExtResource("4_obsidian")
-
-[node name="large_castle_door_right" parent="MetalGate" index="1"]
-material_override = ExtResource("7_iron")
-
-[node name="large_castle_door_left" parent="MetalGate" index="2"]
+[node name="metal-gate" parent="MetalGate" index="0"]
 material_override = ExtResource("7_iron")
 
 [node name="SealBarrier" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.05)
 cast_shadow = 0
 mesh = SubResource("Mesh_seal")
 

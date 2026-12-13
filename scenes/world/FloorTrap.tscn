@@ -1,13 +1,15 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/FloorTrap.cs" id="1_trap"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/floor_tile_big_spikes.glb" id="2_spikes"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_dark.tres" id="3_stone"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="4_iron"]
 
 [sub_resource type="BoxShape3D" id="Shape_trap"]
 size = Vector3(3.2, 1.4, 3.2)
 
 [sub_resource type="BoxMesh" id="Mesh_warning"]
-size = Vector3(3.4, 0.04, 3.4)
+size = Vector3(2.4, 0.015, 2.4)
 
 [node name="FloorTrap" type="Area3D"]
 collision_layer = 0
@@ -20,8 +22,14 @@ shape = SubResource("Shape_trap")
 
 [node name="TrapModel" parent="." instance=ExtResource("2_spikes")]
 
+[node name="floor_tile_big_spikes" parent="TrapModel" index="0"]
+material_override = ExtResource("3_stone")
+
+[node name="spikes" parent="TrapModel/floor_tile_big_spikes" index="0"]
+material_override = ExtResource("4_iron")
+
 [node name="WarningPlate" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
 cast_shadow = 0
 mesh = SubResource("Mesh_warning")
 
@@ -30,3 +38,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 light_color = Color(1, 0.32, 0.12, 1)
 light_energy = 0.25
 omni_range = 4.2
+
+[editable path="TrapModel"]
