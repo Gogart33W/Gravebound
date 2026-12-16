@@ -35,6 +35,13 @@
 
 ## 3. Handoff Log (Newest First)
 
+### [2026-12-16] Antigravity (`o6_worker_boardwalk_fix` — Rotmire Boardwalk & Outer Approach Remediation on `feat/m5-seamless-world`)
+- **Branch**: `feat/m5-seamless-world` (pushed to `origin/feat/m5-seamless-world`; ready for Stage 1 Gate Iteration 2 re-check, NOT merged to `main`).
+- **Completed**:
+  - **`scenes/world/ValgardOverworld.tscn`**: Relocated `Rot2_Statue` (`(159.5308, -0.7550, 106.3339)`), `Rot2_Brazier1` (`(164.5120, -0.7020, 111.2682)`), `Rot2_Brazier2` (`(170.4880, -0.6570, 110.7318)`), `Rot2_Rune1` (`(162.7054, -0.7200, 109.2618)`), `Rot2_Rune2` (`(175.4692, -0.6410, 115.6661)`), and `Rot2_Mush1` (`(162.1325, -0.7280, 108.0338)`) laterally `2.4–2.8m` clear of `RotmireBoardwalk_Walkable` and snapped to terrain height; shifted `Foo1_Wall` to `(65.2000, 0.7400, 38.6000)` and `Rid1_Wall` to `(107.5000, 1.0000, -31.6000)` off outer road edges.
+  - **`scenes/world/nav_valgard_overworld.res`**: Re-baked (`mode=1`, `nav_bake_source`, `16,734` polys, `13,709` verts) with `ObsidianPassGate/GateBarrier/BarrierCollision.disabled = true` during bake and restored `false` afterward.
+- **Verification**: `dotnet build Gravebound.sln --no-restore` (`0W/0E`), `dotnet test` (`120/120`), headless `CharacterBody3D` checks (`RotmireBoardwalk_Walkable` `6/6` `hits=0` `max_dy=0.027m`, `StoneBridge_South` `5.5m` `6/6` `hits=0`, `ObsidianPassGate` locked `9/9` blocked / unlocked `5/5` pass, `Rid1_Wall` approach `0` hits, `0` uncovered polys, connected `map_get_path`, `0` floaters, all `SolidBody` colliders solid), `1600x900` `DISPLAY=:0` screenshot `rotmire_boardwalk_after.png` inspected via `view_file`, `/tmp/*.gd` clean.
+
 ### [2026-12-16] Antigravity (`o6_worker_world_polish` — Targeted Visual Polish on `feat/m5-seamless-world`)
 - **Branch**: `feat/m5-seamless-world` (pushed to `origin/feat/m5-seamless-world`; ready for M3 Gate review, NOT merged to `main`).
 - **Completed**:
