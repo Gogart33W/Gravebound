@@ -2776,12 +2776,6 @@ transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.000
 [node name="banner_red" parent="DungeonArchitecture/CatacombsPass2Dressing/RampBanner_W" index="0"]
 material_override = ExtResource("48_banner_crim")
 
-[node name="RampBanner_E" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000155 instance=ExtResource("8_1txjg")]
-transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 5.7, -0.75, -28.0)
-
-[node name="banner_red" parent="DungeonArchitecture/CatacombsPass2Dressing/RampBanner_E" index="0"]
-material_override = ExtResource("48_banner_crim")
-
 [node name="RampUrn_1" parent="DungeonArchitecture/CatacombsPass2Dressing" unique_id=1910000156 instance=ExtResource("56_urn")]
 transform = Transform3D(0.83605, 0, 0.86083, 0, 1.20000, 0, -0.86083, 0, 0.83605, -4.5, -1.0, -30)
 
@@ -3436,7 +3430,6 @@ SlotScene = ExtResource("36_452p3")
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_4"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/EastUrn_5"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/RampBanner_W"]
-[editable path="DungeonArchitecture/CatacombsPass2Dressing/RampBanner_E"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_1"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_2"]
 [editable path="DungeonArchitecture/CatacombsPass2Dressing/RampUrn_3"]

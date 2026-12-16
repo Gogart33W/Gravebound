@@ -35,6 +35,13 @@
 
 ## 3. Handoff Log (Newest First)
 
+### [2026-12-16] Antigravity (`o6_worker_world_polish` — Targeted Visual Polish on `feat/m5-seamless-world`)
+- **Branch**: `feat/m5-seamless-world` (pushed to `origin/feat/m5-seamless-world`; ready for M3 Gate review, NOT merged to `main`).
+- **Completed**:
+  - **`scenes/world/LostCatacombs.tscn`**: Removed floating `RampBanner_E` (east cutaway parapet) while keeping `RampBanner_W` on the tall west wall; verified `nav_lost_catacombs.res` (`369` polys, `407` verts) loads with `0` warnings and connected ramp pathfinding.
+  - **`scenes/world/EmberGate.tscn`**: Raised `Label3D` local `y` from `3.85` to `5.75` (above the `5.34m` `GateArch` lintel) so `ObsidianPassGate` (`Бар'єр Хребта [Потрібен Хорн / 0/1 Уламок Чаші]`) and `EmberGate` labels sit clearly above the stone arch without occlusion.
+- **Verification**: `dotnet build Gravebound.sln --no-restore` (`0W/0E`), `dotnet test` (`120/120`), headless `LostCatacombs.tscn` nav/banner check, `1600x900` `DISPLAY=:0` screenshots (`catacombs_ramp_after.png`, `obsidian_pass_after.png`) inspected via `view_file`, `/tmp/*.gd` clean.
+
 ### [2026-12-16] Antigravity (`o6_worker_world_fixes` — World/Dungeon Traversal, Collider, NavMesh & Polish Fixes on `feat/m5-seamless-world`)
 - **Branch**: `feat/m5-seamless-world` (ready for M3 Gate review; NOT merged to `main`).
 - **Completed**:
