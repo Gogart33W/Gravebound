@@ -35,6 +35,15 @@
 
 ## 3. Handoff Log (Newest First)
 
+### [2026-12-16] Antigravity (`o6_worker_world_fixes` — World/Dungeon Traversal, Collider, NavMesh & Polish Fixes on `feat/m5-seamless-world`)
+- **Branch**: `feat/m5-seamless-world` (ready for M3 Gate review; NOT merged to `main`).
+- **Completed**:
+  - **Obsidian Pass & StoneBridge_South (`ValgardOverworld.tscn`)**: Moved `ObsidianPassCliff_N` to `(113, 4, -113.25)` (`BoxShape3D(4, 10, 136.5)`) and `ObsidianPassCliff_E` to `(189.25, 4, -40)` (`BoxShape3D(142.5, 10, 5)`) eliminating the post-gate diagonal road seal; moved `Rid1_Cart` off the road to `(107.2, 1.1, -40.8)`; fixed `ObsidianPassGate` `LockedBannerFormat`/`LockedLabelFormat` (`{0}/{1}` -> `{1}/{0}`); shifted `Foo1_Wall/Cart/Crate1/Barrel1` + `Col_Foo1_Crate1/Barrel1` off the `StoneBridge_South` north bridgehead (`6/6` lanes pass).
+  - **Grounding & Solid Layer-16 Colliders (`ValgardOverworld.tscn`, `BrazierFlame.tscn`)**: Lowered `PassCliffVis_E_4/N_8/N_10` and `FortTower_5` (+ `HubTowerCol_5`); added `SolidBody` (`CylinderShape3D r=0.44, h=0.90`, layer `16`) to `BrazierFlame.tscn`; renamed duplicate `OakhavenDressing/HubBarrel_1` & `HubCrate_1` -> `HubPlazaBarrel_1` & `HubPlazaCrate_1`; added 21 `InlineSolidPropColliders` (`CylShape3D_m3b_in_131..BoxShape3D_m3b_in_151`, leaving `InnerKeepArch` center `x=74` open).
+  - **NavMesh Carving & Rim Obstacles (`nav_valgard_overworld.res`, `nav_lost_catacombs.res`, `nav_obsidian_necropolis.res`)**: Added `NorthRimObstacle`, `WestRimObstacle`, `EastRimObstacle` (`height=40.0`); tagged `NavigationRegion3D`, `WorldArchitecture`/`DungeonArchitecture`/`NecropolisArchitecture`, `obelisk_*`, and `LorePedestal_*` with `groups=["nav_bake_source"]` and re-baked all 3 navmeshes with `GROUPS_WITH_CHILDREN` (`0` edge errors, `0` uncovered overworld polys, full pass/dungeon connectivity).
+  - **Labels, QuestMarker, Stale Overrides & Banners (`MerchantNPC.cs`, `TestArena.cs`, `TestArena.tscn`, `ObsidianNecropolis.tscn`, `LostCatacombs.tscn`)**: Updated `MerchantNPC.QuestMarker` (`NoDepthTest=false`, empty text when hidden, `22m` culling) and `TestArena.cs`/`TestArena.tscn` (`no_depth_test=false`, exclude `QuestMarker` from `_worldLabels`); stripped all `702` `*AnimName` overrides (`552 + 75 + 75`); snapped banners (`TerraceBanner_W/E`, `GHBanner_*`, `CausewayBanner_*`, `RampBanner_W/E`).
+- **Verification**: `dotnet build Gravebound.sln --no-restore` (`0W/0E`), `dotnet test` (`120/120`), headless Godot checks (`0` edge errors, `0` uncovered polys, unlocked gate `5/5` lanes `[-1.0..+1.0]` / locked `9/9` blocked, `StoneBridge_South` `6/6`, all 23+1 colliders solid), and 5 `1600x900` screenshots inspected via `view_file`.
+
 ### [2026-12-13] Antigravity (`o5_worker_m3b_world_assembly` — M3B Major Visual Leap Phase 2 + Playtest Remediation on `feat/m5-seamless-world`)
 - **Branch**: `feat/m5-seamless-world` (M3B Phase 2 World & Dungeon Assembly complete; ready for M3B Gate verification, NOT merged to `main`).
 - **Completed**:

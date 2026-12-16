@@ -29,6 +29,9 @@ public partial class MerchantNPC : Area3D, IInteractable
 
     private Label3D? _label;
     private Label3D? _questMarker;
+    private bool _hasQuestMarker;
+    private double _questMarkerCullTimer;
+    private const float MaxQuestMarkerDistanceSq = 484.0f; // 22m squared
     private bool _playerInRange;
     private readonly List<ItemData> _wares = new();
     private readonly List<string> _effectiveQuestIds = new();
@@ -64,12 +67,16 @@ public partial class MerchantNPC : Area3D, IInteractable
                 Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
                 FixedSize = true,
                 PixelSize = 0.0022f,
-                NoDepthTest = true,
+                NoDepthTest = false,
                 FontSize = 28,
                 OutlineSize = 8,
                 Visible = false
             };
             AddChild(_questMarker);
+        }
+        else
+        {
+            _questMarker.NoDepthTest = false;
         }
 
         if (Portrait == null && !string.IsNullOrEmpty(PortraitPath))
@@ -521,6 +528,48 @@ public partial class MerchantNPC : Area3D, IInteractable
         return hasAvailable ? "[!]" : "";
     }
 
+    public override void _Process(double delta)
+    {
+        if (!_hasQuestMarker || _questMarker == null)
+        {
+            return;
+        }
+
+        _questMarkerCullTimer -= delta;
+        if (_questMarkerCullTimer > 0.0)
+        {
+            return;
+        }
+        _questMarkerCullTimer = 0.15;
+        _questMarker.Visible = IsWithinQuestMarkerDistance();
+    }
+
+    private bool IsWithinQuestMarkerDistance()
+    {
+        if (!IsInsideTree())
+        {
+            return true;
+        }
+
+        Vector3 markerPos = _questMarker != null && _questMarker.IsInsideTree()
+            ? _questMarker.GlobalPosition
+            : GlobalPosition;
+
+        Camera3D? cam = GetViewport()?.GetCamera3D();
+        if (cam != null && IsInstanceValid(cam))
+        {
+            return markerPos.DistanceSquaredTo(cam.GlobalPosition) <= MaxQuestMarkerDistanceSq;
+        }
+
+        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
+        if (hero != null && IsInstanceValid(hero))
+        {
+            return markerPos.DistanceSquaredTo(hero.GlobalPosition) <= MaxQuestMarkerDistanceSq;
+        }
+
+        return true;
+    }
+
     public void UpdateQuestMarker()
     {
         if (_questMarker == null) return;
@@ -528,18 +577,24 @@ public partial class MerchantNPC : Area3D, IInteractable
         string symbol = GetQuestMarkerSymbol();
         if (symbol == "[?]")
         {
+            _hasQuestMarker = true;
             _questMarker.Text = "[?]";
             _questMarker.Modulate = new Color(0.25f, 0.96f, 0.55f); // Emerald
-            _questMarker.Visible = true;
+            _questMarkerCullTimer = 0.0;
+            _questMarker.Visible = IsWithinQuestMarkerDistance();
         }
         else if (symbol == "[!]")
         {
+            _hasQuestMarker = true;
             _questMarker.Text = "[!]";
             _questMarker.Modulate = new Color(1.0f, 0.84f, 0.22f); // Gold
-            _questMarker.Visible = true;
+            _questMarkerCullTimer = 0.0;
+            _questMarker.Visible = IsWithinQuestMarkerDistance();
         }
         else
         {
+            _hasQuestMarker = false;
+            _questMarker.Text = "";
             _questMarker.Visible = false;
         }
     }

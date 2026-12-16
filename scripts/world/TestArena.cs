@@ -102,7 +102,7 @@ public partial class TestArena : Node3D
         if (node is Label3D lbl)
         {
             Node? parent = lbl.GetParent();
-            if (lbl.Visible && parent is not Items.WorldItem)
+            if (lbl.Visible && parent is not Items.WorldItem && !(parent is NPC.MerchantNPC && lbl.Name == "QuestMarker"))
             {
                 lbl.NoDepthTest = false;
                 _worldLabels.Add(lbl);

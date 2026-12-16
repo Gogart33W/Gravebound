@@ -2894,10 +2894,10 @@ material = ExtResource("69_fnh06")
 size = Vector3(2.4, 0.18, 4.0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_obs_cliff_n"]
-size = Vector3(6, 10, 136)
+size = Vector3(4, 10, 136.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_obs_cliff_e"]
-size = Vector3(142, 10, 6)
+size = Vector3(142.5, 10, 5)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_torin"]
 height = 2.4
@@ -3385,6 +3385,75 @@ size = Vector3(0.922, 0.958, 0.922)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_130"]
 size = Vector3(0.888, 1.002, 0.888)
+
+[sub_resource type="CylinderShape3D" id="CylShape3D_m3b_in_131"]
+height = 1.01
+radius = 0.57
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_132"]
+size = Vector3(1.093, 0.900, 0.772)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_133"]
+size = Vector3(1.448, 1.000, 2.482)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_134"]
+size = Vector3(1.006, 1.000, 1.793)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_135"]
+size = Vector3(2.168, 1.000, 2.161)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_136"]
+size = Vector3(2.403, 1.000, 1.368)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_137"]
+size = Vector3(2.274, 1.000, 1.864)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_138"]
+size = Vector3(1.981, 1.000, 2.437)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_139"]
+size = Vector3(3.223, 1.050, 3.799)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_140"]
+size = Vector3(3.459, 1.050, 3.459)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_141"]
+size = Vector3(3.437, 1.050, 2.916)
+
+[sub_resource type="CylinderShape3D" id="CylShape3D_m3b_in_142"]
+height = 0.90
+radius = 0.98
+
+[sub_resource type="CylinderShape3D" id="CylShape3D_m3b_in_143"]
+height = 0.90
+radius = 0.76
+
+[sub_resource type="CylinderShape3D" id="CylShape3D_m3b_in_144"]
+height = 0.90
+radius = 0.94
+
+[sub_resource type="CylinderShape3D" id="CylShape3D_m3b_in_145"]
+height = 0.90
+radius = 0.94
+
+[sub_resource type="CylinderShape3D" id="CylShape3D_m3b_in_146"]
+height = 0.90
+radius = 0.98
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_147"]
+size = Vector3(0.983, 0.900, 1.144)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_148"]
+size = Vector3(2.415, 3.261, 0.407)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_149"]
+size = Vector3(2.716, 3.706, 0.458)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_150"]
+size = Vector3(1.250, 3.113, 1.810)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3b_in_151"]
+size = Vector3(1.250, 3.113, 1.810)
 
 [sub_resource type="CylinderShape3D" id="CylShape_m3b_tb_0"]
 height = 3.70
@@ -3993,7 +4062,7 @@ transform = Transform3D(-0.70710677, -0.3802483, 0.59616387, 0, 0.8433914, 0.537
 light_color = Color(0.48, 0.68, 0.98, 1)
 light_energy = 0.62
 shadow_enabled = false
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2031457864]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2031457864 groups=["nav_bake_source"]]
 navigation_mesh = ExtResource("2_5x6oy")
 
 [node name="TerrainBody" type="StaticBody3D" parent="NavigationRegion3D" unique_id=493539641]
@@ -4119,7 +4188,7 @@ collision_mask = 0
 shape = SubResource("CylinderShape3D_1vfnn")
 
 [node name="HubTowerCol_5" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1511622437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 3, 32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 2.75, 32)
 collision_layer = 16
 collision_mask = 0
 
@@ -4438,7 +4507,7 @@ transform = Transform3D(1, 0, 0, 0, 0.987857, -0.155365, 0, 0.155365, 0.987857, 
 shape = SubResource("BoxShape3D_bw_ramp")
 
 [node name="ObsidianPassCliff_N" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1930000105]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 4, -113.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 4, -113.25)
 collision_layer = 16
 collision_mask = 0
 
@@ -4446,7 +4515,7 @@ collision_mask = 0
 shape = SubResource("BoxShape3D_obs_cliff_n")
 
 [node name="ObsidianPassCliff_E" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1930000107]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189.5, 4, -43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189.25, 4, -40)
 collision_layer = 16
 collision_mask = 0
 
@@ -4457,6 +4526,27 @@ shape = SubResource("BoxShape3D_obs_cliff_e")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 height = 25.0
 vertices = PackedVector3Array(-260, 0, 158, 260, 0, 158, 260, 0, 185, -260, 0, 185)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[node name="NorthRimObstacle" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=1930000501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+height = 40.0
+vertices = PackedVector3Array(-265, 0, -185, 265, 0, -185, 265, 0, -158, -265, 0, -158)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[node name="WestRimObstacle" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=1930000502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+height = 40.0
+vertices = PackedVector3Array(-265, 0, -185, -252, 0, -185, -252, 0, 185, -265, 0, 185)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[node name="EastRimObstacle" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=1930000503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+height = 40.0
+vertices = PackedVector3Array(252, 0, -185, 265, 0, -185, 265, 0, 185, 252, 0, 185)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 
@@ -4486,7 +4576,7 @@ material_override = SubResource("ShaderMaterial_wqs1f")
 cast_shadow = 0
 mesh = ExtResource("9_0tf4o")
 
-[node name="WorldArchitecture" type="Node3D" parent="." unique_id=1015923310]
+[node name="WorldArchitecture" type="Node3D" parent="." unique_id=1015923310 groups=["nav_bake_source"]]
 
 
 [node name="FortTower_0" parent="WorldArchitecture" instance=ExtResource("m3b_fort_tower")]
@@ -4500,7 +4590,7 @@ transform = Transform3D(-0.707107, 0, 0.707107, 0, 1.050000, 0, -0.707107, 0, -0
 [node name="FortTower_4" parent="WorldArchitecture" instance=ExtResource("m3b_fort_tower")]
 transform = Transform3D(-1.000000, 0, 0.000000, 0, 1.050000, 0, -0.000000, 0, -1.000000, 108.0000, 1.0000, 20.0000)
 [node name="FortTower_5" parent="WorldArchitecture" instance=ExtResource("m3b_fort_tower")]
-transform = Transform3D(-0.707107, 0, -0.707107, 0, 1.050000, 0, 0.707107, 0, -0.707107, 82.0000, 1.0000, 32.0000)
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1.050000, 0, 0.707107, 0, -0.707107, 82.0000, 0.7500, 32.0000)
 [node name="FortWall_0_0" parent="WorldArchitecture" instance=ExtResource("m3b_fort_wall")]
 transform = Transform3D(-1.000000, 0, 0.000000, 0, 1.000000, 0, -0.000000, 0, -1.000000, 42.0000, 1.0000, 1.3000)
 [node name="FortWall_0_1" parent="WorldArchitecture" instance=ExtResource("m3b_fort_wall")]
@@ -4735,14 +4825,14 @@ transform = Transform3D(0.406730, 0, 2.567990, 0, 2.800000, 0, -2.567990, 0, 0.4
 [node name="rock_face_02" parent="WorldArchitecture/PassCliffVis_N_7" index="0"]
 material_override = ExtResource("69_mg3ha")
 [node name="PassCliffVis_N_8" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
-transform = Transform3D(1.730271, 0, 0.496147, 0, 1.900000, 0, -0.496147, 0, 1.730271, 116.4000, 0.8000, -129.0000)
+transform = Transform3D(1.730271, 0, 0.496147, 0, 1.900000, 0, -0.496147, 0, 1.730271, 116.4000, 0.5000, -129.0000)
 [node name="PassCliffVis_N_9" parent="WorldArchitecture" instance=ExtResource("m3b_rock_face2")]
 transform = Transform3D(-2.316617, 0, -1.180375, 0, 2.800000, 0, 1.180375, 0, -2.316617, 114.8000, 0.6000, -139.0000)
 
 [node name="rock_face_02" parent="WorldArchitecture/PassCliffVis_N_9" index="0"]
 material_override = ExtResource("69_mg3ha")
 [node name="PassCliffVis_N_10" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
-transform = Transform3D(-0.615636, 0, 1.691447, 0, 1.900000, 0, -1.691447, 0, -0.615636, 115.6000, 0.8000, -149.0000)
+transform = Transform3D(-0.615636, 0, 1.691447, 0, 1.900000, 0, -1.691447, 0, -0.615636, 115.6000, 0.5500, -149.0000)
 [node name="PassCliffVis_N_11" parent="WorldArchitecture" instance=ExtResource("m3b_rock_face2")]
 transform = Transform3D(2.316617, 0, -1.180375, 0, 2.800000, 0, 1.180375, 0, 2.316617, 116.4000, 0.6000, -159.0000)
 
@@ -4765,7 +4855,7 @@ transform = Transform3D(-2.180543, 0, -1.416061, 0, 2.800000, 0, 1.416061, 0, -2
 [node name="rock_face_02" parent="WorldArchitecture/PassCliffVis_E_3" index="0"]
 material_override = ExtResource("69_mg3ha")
 [node name="PassCliffVis_E_4" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
-transform = Transform3D(-1.526487, 0, -0.953855, 0, 1.900000, 0, 0.953855, 0, -1.526487, 162.0000, 0.8000, -43.0000)
+transform = Transform3D(-1.526487, 0, -0.953855, 0, 1.900000, 0, 0.953855, 0, -1.526487, 162.0000, 0.3000, -43.0000)
 [node name="PassCliffVis_E_5" parent="WorldArchitecture" instance=ExtResource("m3b_rock_face2")]
 transform = Transform3D(2.590106, 0, -0.226605, 0, 2.800000, 0, 0.226605, 0, 2.590106, 172.0000, 0.6000, -42.2000)
 
@@ -5391,10 +5481,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.5, 1, 8.8)
 [node name="HubGateBrazier_South" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1589168375 instance=ExtResource("17_rholf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.6, 1, 26.2)
 
-[node name="HubBarrel_1" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=2100814303 instance=ExtResource("71_ccfo6")]
+[node name="HubPlazaBarrel_1" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=2100814303 instance=ExtResource("71_ccfo6")]
 transform = Transform3D(1.0422539, 0, 0.486011, 0, 1.15, 0, -0.486011, 0, 1.0422539, 82.5, 1, -10.5)
 
-[node name="HubCrate_1" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1134479434 instance=ExtResource("72_ys4yx")]
+[node name="HubPlazaCrate_1" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1134479434 instance=ExtResource("72_ys4yx")]
 transform = Transform3D(1.1412679, 0, -0.3708204, 0, 1.2, 0, 0.3708204, 0, 1.1412679, 82, 1, -13.5)
 
 [node name="WallTorch_W1" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1292506252 instance=ExtResource("97_sf8ye")]
@@ -6038,16 +6128,16 @@ transform = Transform3D(0.877580, 0.000000, 0.479430, 0.000000, 1.000000, 0.0000
 transform = Transform3D(1.050870, 0.000000, 0.325070, 0.000000, 1.100000, 0.000000, -0.325070, 0.000000, 1.050870, 41.0000, 0.7811, -36.5000)
 
 [node name="Foo1_Wall" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000248 instance=ExtResource("60_niago")]
-transform = Transform3D(1.013170, 0.000000, 0.428360, 0.000000, 1.100000, 0.000000, -0.428360, 0.000000, 1.013170, 61.0000, 0.5600, 41.0000)
+transform = Transform3D(1.013170, 0.000000, 0.428360, 0.000000, 1.100000, 0.000000, -0.428360, 0.000000, 1.013170, 64.0000, 0.7000, 39.5000)
 
 [node name="Foo1_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000249 instance=ExtResource("62_5w68e")]
-transform = Transform3D(0.955340, 0.000000, -0.295520, 0.000000, 1.000000, 0.000000, 0.295520, 0.000000, 0.955340, 62.5000, 0.6200, 44.0000)
+transform = Transform3D(0.955340, 0.000000, -0.295520, 0.000000, 1.000000, 0.000000, 0.295520, 0.000000, 0.955340, 65.5000, 0.7200, 42.5000)
 
 [node name="Foo1_Crate1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000250 instance=ExtResource("72_ys4yx")]
-transform = Transform3D(1.127080, 0.000000, 0.228470, 0.000000, 1.150000, 0.000000, -0.228470, 0.000000, 1.127080, 60.5000, 0.6300, 43.2000)
+transform = Transform3D(1.127080, 0.000000, 0.228470, 0.000000, 1.150000, 0.000000, -0.228470, 0.000000, 1.127080, 63.8000, 0.6800, 41.2000)
 
 [node name="Foo1_Barrel1" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000251 instance=ExtResource("71_ccfo6")]
-transform = Transform3D(1.150000, 0.000000, 0.000000, 0.000000, 1.150000, 0.000000, -0.000000, 0.000000, 1.150000, 61.5000, 0.6300, 42.2000)
+transform = Transform3D(1.150000, 0.000000, 0.000000, 0.000000, 1.150000, 0.000000, -0.000000, 0.000000, 1.150000, 64.6000, 0.7100, 40.5000)
 
 [node name="Foo2_Arch" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000252 instance=ExtResource("97_fy4is")]
 transform = Transform3D(0.921060, 0.000000, 0.389420, 0.000000, 1.000000, 0.000000, -0.389420, 0.000000, 0.921060, 8.0000, 1.5200, 103.5000)
@@ -6167,7 +6257,7 @@ transform = Transform3D(1.225080, 0.000000, 0.248340, 0.000000, 1.250000, 0.0000
 transform = Transform3D(0.841330, 0.000000, 0.708640, 0.000000, 1.100000, 0.000000, -0.708640, 0.000000, 0.841330, 105.0000, 0.8050, -34.0000)
 
 [node name="Rid1_Cart" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000289 instance=ExtResource("62_5w68e")]
-transform = Transform3D(0.825340, 0.000000, -0.564640, 0.000000, 1.000000, 0.000000, 0.564640, 0.000000, 0.825340, 109.5000, 0.8827, -38.5000)
+transform = Transform3D(0.825340, 0.000000, -0.564640, 0.000000, 1.000000, 0.000000, 0.564640, 0.000000, 0.825340, 107.2000, 1.1000, -40.8000)
 
 [node name="Rid1_Lantern" type="Node3D" parent="WorldArchitecture/M3EnrichmentDressing" unique_id=1930000290 instance=ExtResource("61_w7o3s")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 106.5000, 0.8790, -38.0000)
@@ -6611,7 +6701,7 @@ text = "📦 Скриня Схрону
 font_size = 18
 outline_size = 6
 
-[node name="obelisk_ashgraves" type="Area3D" parent="." unique_id=1888809205 instance=ExtResource("53_kebb5")]
+[node name="obelisk_ashgraves" type="Area3D" parent="." unique_id=1888809205 groups=["nav_bake_source"] instance=ExtResource("53_kebb5")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -172.0000, 0.4000, 98.0000)
 collision_layer = 8
 collision_mask = 2
@@ -6620,21 +6710,21 @@ ObeliskId = "obelisk_ashgraves"
 RegionId = "ashgraves"
 DisplayName = "Ashgraves Obelisk"
 
-[node name="obelisk_oakhaven" type="Area3D" parent="." unique_id=1280967261 instance=ExtResource("53_kebb5")]
+[node name="obelisk_oakhaven" type="Area3D" parent="." unique_id=1280967261 groups=["nav_bake_source"] instance=ExtResource("53_kebb5")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 64.0000, 1.0000, -12.0000)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("54_q5b6r")
 DisplayName = "Oakhaven Obelisk"
 
-[node name="LorePedestal_1" type="Area3D" parent="." unique_id=125856774 instance=ExtResource("55_qgjiv")]
+[node name="LorePedestal_1" type="Area3D" parent="." unique_id=125856774 groups=["nav_bake_source"] instance=ExtResource("55_qgjiv")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -210.0000, 0.4000, 102.0000)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("56_jiwom")
 DisplayTitle = "Final Chronicle Entry"
 
-[node name="LorePedestal_2" type="Area3D" parent="." unique_id=509823917 instance=ExtResource("55_qgjiv")]
+[node name="LorePedestal_2" type="Area3D" parent="." unique_id=509823917 groups=["nav_bake_source"] instance=ExtResource("55_qgjiv")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 78.0000, 1.0000, 4.0000)
 collision_layer = 8
 collision_mask = 2
@@ -6650,10 +6740,10 @@ RequiredShards = 1
 RequiredBossId = "horn"
 AutoOpenWhenUnlocked = true
 LockedBannerTitle = "Obsidian Ridge Ward"
-LockedBannerFormat = "Прохід запечатано — Переможіть Хорна в Загублених Катакомбах та здобудьте Уламок Чаші ({0}/{1})."
+LockedBannerFormat = "Прохід запечатано — Переможіть Хорна в Загублених Катакомбах та здобудьте Уламок Чаші ({1}/{0})."
 UnlockedBannerTitle = "Печать Хребта впала"
 UnlockedBannerSubtitle = "Уламок Чаші та перемога над Хорном відкрили шлях на Обсидіановий Хребет."
-LockedLabelFormat = "Бар'єр Хребта [Потрібен Хорн / {0}/{1} Уламок Чаші]"
+LockedLabelFormat = "Бар'єр Хребта [Потрібен Хорн / {1}/{0} Уламок Чаші]"
 UnlockedReadyLabel = "Прохід Хребта [Відчиняється]"
 OpenedLabelText = "Шлях на Обсидіановий Хребет"
 
@@ -6690,7 +6780,7 @@ text = "Captain Torin
 font_size = 18
 outline_size = 6
 
-[node name="LorePedestal_5" type="Area3D" parent="." unique_id=1930000324 instance=ExtResource("55_qgjiv")]
+[node name="LorePedestal_5" type="Area3D" parent="." unique_id=1930000324 groups=["nav_bake_source"] instance=ExtResource("55_qgjiv")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -141.0000, 5.0000, -110.5000)
 collision_layer = 8
 collision_mask = 2
@@ -6698,7 +6788,7 @@ script = ExtResource("56_jiwom")
 LoreId = "lore_5"
 DisplayTitle = "Лист Едріка"
 
-[node name="LorePedestal_6" type="Area3D" parent="." unique_id=1930000325 instance=ExtResource("55_qgjiv")]
+[node name="LorePedestal_6" type="Area3D" parent="." unique_id=1930000325 groups=["nav_bake_source"] instance=ExtResource("55_qgjiv")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 172.0000, -0.6505, 110.5000)
 collision_layer = 8
 collision_mask = 2
@@ -6784,11 +6874,6 @@ GoldDropMax = 14
 Armor = 4.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonWarrior_2" type="CharacterBody3D" parent="." unique_id=78322873 instance=ExtResource("59_5ko6j")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -168.0000, -0.2413, 114.0000)
@@ -6802,11 +6887,6 @@ GoldDropMax = 14
 Armor = 4.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonWarrior_3" type="CharacterBody3D" parent="." unique_id=1533350527 instance=ExtResource("59_5ko6j")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -144.0000, 0.5000, 88.0000)
@@ -6820,11 +6900,6 @@ GoldDropMax = 14
 Armor = 4.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_1" type="CharacterBody3D" parent="." unique_id=1786748270 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -130.0000, 0.5000, 80.0000)
@@ -6839,11 +6914,6 @@ GoldDropMax = 15
 Armor = 2.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_1" type="CharacterBody3D" parent="." unique_id=880187793 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -188.0000, 0.8000, 60.0000)
@@ -6857,7 +6927,6 @@ GoldDropMin = 6
 GoldDropMax = 16
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -6875,7 +6944,6 @@ GoldDropMin = 6
 GoldDropMax = 16
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -6893,11 +6961,6 @@ GoldDropMax = 14
 Armor = 4.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_2" type="CharacterBody3D" parent="." unique_id=276950202 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -128.0000, 0.4000, 130.0000)
@@ -6912,11 +6975,6 @@ GoldDropMax = 15
 Armor = 2.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonGuardian_1" type="CharacterBody3D" parent="." unique_id=87953405 instance=ExtResource("65_mfkc2")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -122.0000, 0.4676, 76.0000)
@@ -6932,11 +6990,6 @@ Armor = 18.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -6952,7 +7005,6 @@ GoldDropMin = 6
 GoldDropMax = 16
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -6970,11 +7022,6 @@ GoldDropMax = 14
 Armor = 4.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_9" type="CharacterBody3D" parent="." unique_id=1270463134 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -158.0000, 0.3891, 72.0000)
@@ -6989,11 +7036,6 @@ GoldDropMax = 15
 Armor = 2.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_6" type="CharacterBody3D" parent="." unique_id=935341303 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -108.0000, 1.3721, 126.0000)
@@ -7007,7 +7049,6 @@ GoldDropMin = 6
 GoldDropMax = 16
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -7025,11 +7066,6 @@ GoldDropMax = 14
 Armor = 4.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonWarrior_5" type="CharacterBody3D" parent="." unique_id=1773617827 instance=ExtResource("59_5ko6j")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -82.0000, 0.5331, 78.0000)
@@ -7045,11 +7081,6 @@ Armor = 7.0
 MaxHealthOverride = 125.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_3" type="CharacterBody3D" parent="." unique_id=1420158680 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -78.0000, 0.3375, 72.0000)
@@ -7065,11 +7096,6 @@ Armor = 4.0
 MaxHealthOverride = 95.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_4" type="CharacterBody3D" parent="." unique_id=554885948 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -68.0000, 0.5000, 48.0000)
@@ -7085,7 +7111,6 @@ Armor = 4.0
 MaxHealthOverride = 135.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -7105,11 +7130,6 @@ Armor = 7.0
 MaxHealthOverride = 125.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonWarrior_7" type="CharacterBody3D" parent="." unique_id=2097791725 instance=ExtResource("59_5ko6j")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -36.0000, 0.6000, 24.0000)
@@ -7125,11 +7145,6 @@ Armor = 7.0
 MaxHealthOverride = 125.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_4" type="CharacterBody3D" parent="." unique_id=1539961107 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -32.0000, 0.6000, 18.0000)
@@ -7145,11 +7160,6 @@ Armor = 4.0
 MaxHealthOverride = 95.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonGuardian_2" type="CharacterBody3D" parent="." unique_id=1589025519 instance=ExtResource("65_mfkc2")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -40.0000, 0.6000, 26.0000)
@@ -7166,11 +7176,6 @@ MaxHealthOverride = 220.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -7188,11 +7193,6 @@ Armor = 10.0
 MaxHealthOverride = 150.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_5" type="CharacterBody3D" parent="." unique_id=1882177229 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 48.0000, 0.6800, 76.0000)
@@ -7208,11 +7208,6 @@ Armor = 6.0
 MaxHealthOverride = 115.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonGuardian_3" type="CharacterBody3D" parent="." unique_id=189916609 instance=ExtResource("65_mfkc2")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 16.0000, 1.6000, 102.0000)
@@ -7229,11 +7224,6 @@ MaxHealthOverride = 250.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -7251,11 +7241,6 @@ Armor = 6.0
 MaxHealthOverride = 115.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_5" type="CharacterBody3D" parent="." unique_id=1121875723 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 12.0000, 1.6000, 108.0000)
@@ -7271,7 +7256,6 @@ Armor = 6.0
 MaxHealthOverride = 160.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -7292,11 +7276,6 @@ MaxHealthOverride = 250.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -7314,11 +7293,6 @@ Armor = 10.0
 MaxHealthOverride = 180.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 EyeGlowColor = Color(0.75, 0.25, 1, 1)
 
 [node name="SkeletonWarrior_9" type="CharacterBody3D" parent="." unique_id=726218437 instance=ExtResource("59_5ko6j")]
@@ -7335,11 +7309,6 @@ Armor = 14.0
 MaxHealthOverride = 185.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_7" type="CharacterBody3D" parent="." unique_id=253827570 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 138.0000, 1.9852, -64.0000)
@@ -7355,11 +7324,6 @@ Armor = 8.0
 MaxHealthOverride = 140.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="EliteSkeleton_1" type="CharacterBody3D" parent="." unique_id=1821536382 instance=ExtResource("68_m34m6")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 168.0000, 4.0000, -88.0000)
@@ -7375,11 +7339,6 @@ Armor = 26.0
 MaxHealthOverride = 320.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -7397,11 +7356,6 @@ Armor = 8.0
 MaxHealthOverride = 140.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="EliteSkeleton_2" type="CharacterBody3D" parent="." unique_id=978922525 instance=ExtResource("68_m34m6")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 196.0000, 5.9856, -116.0000)
@@ -7417,11 +7371,6 @@ Armor = 26.0
 MaxHealthOverride = 320.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -7440,9 +7389,6 @@ MaxHealthOverride = 420.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Shield"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "Sword_Regular_A"
 ArmorTint = Color(0.18, 0.14, 0.24, 1)
 EyeGlowColor = Color(1, 0.3, 0.08, 1)
 
@@ -7580,11 +7526,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7602,11 +7543,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7627,11 +7563,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7650,11 +7581,6 @@ MaxHealthOverride = 240.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -7673,11 +7599,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -7696,11 +7617,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -7719,11 +7635,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7741,11 +7652,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7766,11 +7672,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7788,11 +7689,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -7811,11 +7707,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -7834,11 +7725,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7857,11 +7743,6 @@ MaxHealthOverride = 220.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 KayKitTint = Color(0.85, 0.82, 0.86, 1)
 EyeGlowColor = Color(0.95, 0.4, 0.15, 1)
 
@@ -7879,11 +7760,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7901,11 +7777,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7926,11 +7797,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -7951,11 +7817,6 @@ PreferredRange = 10.0
 ProjectileSpeed = 11.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.75, 0.65, 0.85, 1)
 EyeGlowColor = Color(0.85, 0.25, 1, 1)
 
@@ -7973,11 +7834,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -7996,11 +7852,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8019,11 +7870,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8041,11 +7887,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8063,11 +7904,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8086,11 +7922,6 @@ MaxHealthOverride = 360.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 KayKitTint = Color(0.82, 0.78, 0.85, 1)
 EyeGlowColor = Color(1, 0.3, 0.1, 1)
 
@@ -8111,11 +7942,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8136,11 +7962,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8161,11 +7982,6 @@ PreferredRange = 10.0
 ProjectileSpeed = 11.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.75, 0.65, 0.85, 1)
 EyeGlowColor = Color(0.85, 0.25, 1, 1)
 
@@ -8183,11 +7999,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8206,11 +8017,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8229,11 +8035,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8252,11 +8053,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8274,11 +8070,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8299,11 +8090,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8322,11 +8108,6 @@ MaxHealthOverride = 220.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 KayKitTint = Color(0.85, 0.82, 0.86, 1)
 EyeGlowColor = Color(0.95, 0.4, 0.15, 1)
 
@@ -8347,11 +8128,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8369,11 +8145,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8393,11 +8164,6 @@ MaxHealthOverride = 320.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 KayKitTint = Color(0.85, 0.82, 0.86, 1)
 EyeGlowColor = Color(0.95, 0.4, 0.15, 1)
 
@@ -8415,11 +8181,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8437,11 +8198,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8462,11 +8218,6 @@ PreferredRange = 10.0
 ProjectileSpeed = 11.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.75, 0.65, 0.85, 1)
 EyeGlowColor = Color(0.85, 0.25, 1, 1)
 
@@ -8484,11 +8235,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8507,11 +8253,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8530,11 +8271,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8556,11 +8292,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8582,11 +8313,6 @@ PreferredRange = 10.0
 ProjectileSpeed = 11.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.75, 0.65, 0.85, 1)
 EyeGlowColor = Color(0.85, 0.25, 1, 1)
 
@@ -8604,11 +8330,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8627,11 +8348,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8653,11 +8369,6 @@ PreferredRange = 10.0
 ProjectileSpeed = 11.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.75, 0.65, 0.85, 1)
 EyeGlowColor = Color(0.85, 0.25, 1, 1)
 
@@ -8675,11 +8386,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8697,11 +8403,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8719,11 +8420,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8742,11 +8438,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
 EyeGlowColor = Color(0.65, 1, 0.25, 1)
@@ -8765,11 +8456,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8787,11 +8473,6 @@ Armor = 8.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.88, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8812,11 +8493,6 @@ PreferredRange = 9.0
 ProjectileSpeed = 13.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "2H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.84, 0.86, 0.82, 1)
 EyeGlowColor = Color(0.35, 0.85, 1, 1)
 
@@ -8835,11 +8511,6 @@ MaxHealthOverride = 480.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Shield"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "Sword_Regular_A"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 ArmorTint = Color(0.18, 0.14, 0.24, 1)
 EyeGlowColor = Color(1, 0.3, 0.08, 1)
 
@@ -8858,11 +8529,6 @@ MaxHealthOverride = 280.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 KayKitTint = Color(0.82, 0.78, 0.85, 1)
 EyeGlowColor = Color(1, 0.3, 0.1, 1)
 
@@ -8881,11 +8547,6 @@ MaxHealthOverride = 280.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 KayKitTint = Color(0.82, 0.78, 0.85, 1)
 EyeGlowColor = Color(1, 0.3, 0.1, 1)
 
@@ -8906,11 +8567,6 @@ PreferredRange = 10.0
 ProjectileSpeed = 11.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.75, 0.65, 0.85, 1)
 EyeGlowColor = Color(0.85, 0.25, 1, 1)
 
@@ -8929,11 +8585,6 @@ MaxHealthOverride = 380.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Shield"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "Sword_Regular_A"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 ArmorTint = Color(0.18, 0.14, 0.24, 1)
 EyeGlowColor = Color(1, 0.3, 0.08, 1)
 
@@ -8954,11 +8605,6 @@ PreferredRange = 10.0
 ProjectileSpeed = 11.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.75, 0.65, 0.85, 1)
 EyeGlowColor = Color(0.85, 0.25, 1, 1)
 
@@ -8979,11 +8625,6 @@ PreferredRange = 10.0
 ProjectileSpeed = 11.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 KayKitTint = Color(0.75, 0.65, 0.85, 1)
 EyeGlowColor = Color(0.85, 0.25, 1, 1)
 
@@ -9002,11 +8643,6 @@ MaxHealthOverride = 300.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -9023,11 +8659,6 @@ Armor = 4.0
 MaxHealthOverride = 95.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_7" type="CharacterBody3D" parent="." unique_id=1811579107 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -124.0000, 0.4000, 134.0000)
@@ -9043,7 +8674,6 @@ Armor = 2.0
 MaxHealthOverride = 110.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -9063,11 +8693,6 @@ Armor = 7.0
 MaxHealthOverride = 125.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_10" type="CharacterBody3D" parent="." unique_id=1811579109 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -59.0000, 0.2414, 3.0000)
@@ -9083,11 +8708,6 @@ Armor = 4.0
 MaxHealthOverride = 95.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_8" type="CharacterBody3D" parent="." unique_id=1811579110 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -76.0000, 0.5000, -4.0000)
@@ -9103,7 +8723,6 @@ Armor = 4.0
 MaxHealthOverride = 135.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -9123,11 +8742,6 @@ Armor = 7.0
 MaxHealthOverride = 125.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="MiniBoss_DeadwoodStalker" type="CharacterBody3D" parent="." unique_id=1811579112 instance=ExtResource("68_m34m6")]
 transform = Transform3D(1.180000, 0.000000, 0.000000, 0.000000, 1.180000, 0.000000, 0.000000, 0.000000, 1.180000, -91.0000, 0.5000, -15.0000)
@@ -9144,11 +8758,6 @@ MaxHealthOverride = 380.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -9166,11 +8775,6 @@ Armor = 8.0
 MaxHealthOverride = 160.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 EyeGlowColor = Color(0.75, 0.25, 1, 1)
 
 [node name="SkeletonArcher_11" type="CharacterBody3D" parent="." unique_id=1811579114 instance=ExtResource("63_5w68e")]
@@ -9187,11 +8791,6 @@ Armor = 4.0
 MaxHealthOverride = 100.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_9" type="CharacterBody3D" parent="." unique_id=1811579115 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -54.0000, 0.4377, 32.0000)
@@ -9207,7 +8806,6 @@ Armor = 4.0
 MaxHealthOverride = 135.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -9227,11 +8825,6 @@ Armor = 7.0
 MaxHealthOverride = 125.0
 DropTable = ExtResource("61_niago")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonWarrior_16" type="CharacterBody3D" parent="." unique_id=1811579117 instance=ExtResource("59_5ko6j")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 43.0000, 1.2000, 92.0000)
@@ -9247,11 +8840,6 @@ Armor = 10.0
 MaxHealthOverride = 150.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonArcher_12" type="CharacterBody3D" parent="." unique_id=1811579118 instance=ExtResource("63_5w68e")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 47.0000, 1.1565, 86.0000)
@@ -9267,11 +8855,6 @@ Armor = 6.0
 MaxHealthOverride = 115.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonWarrior_17" type="CharacterBody3D" parent="." unique_id=1811579119 instance=ExtResource("59_5ko6j")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 16.0000, 2.1374, 122.0000)
@@ -9287,11 +8870,6 @@ Armor = 10.0
 MaxHealthOverride = 150.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_10" type="CharacterBody3D" parent="." unique_id=1811579120 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 22.0000, 2.2000, 126.0000)
@@ -9307,7 +8885,6 @@ Armor = 6.0
 MaxHealthOverride = 160.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -9328,11 +8905,6 @@ MaxHealthOverride = 250.0
 CanHitStagger = false
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -9350,11 +8922,6 @@ Armor = 6.0
 MaxHealthOverride = 115.0
 DropTable = ExtResource("66_kwk23")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Ranged_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="SkeletonGuardian_6" type="CharacterBody3D" parent="." unique_id=1811579123 instance=ExtResource("65_mfkc2")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 124.0000, 1.3984, -42.0000)
@@ -9371,11 +8938,6 @@ MaxHealthOverride = 280.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -9393,11 +8955,6 @@ Armor = 12.0
 MaxHealthOverride = 205.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 EyeGlowColor = Color(0.75, 0.25, 1, 1)
 
 [node name="SkeletonWarrior_18" type="CharacterBody3D" parent="." unique_id=1811579125 instance=ExtResource("59_5ko6j")]
@@ -9414,11 +8971,6 @@ Armor = 14.0
 MaxHealthOverride = 185.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "1H_Melee_Attack_Chop"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 
 [node name="Ghoul_11" type="CharacterBody3D" parent="." unique_id=1811579126 instance=ExtResource("64_y5a1g")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 153.0000, 2.4000, -76.0000)
@@ -9434,7 +8986,6 @@ Armor = 8.0
 MaxHealthOverride = 195.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-AttackAnimName = "Zombie_Scratch"
 AttachUndeadModularArmor = false
 AttachTatteredClothOnly = true
 BodyTint = Color(0.36, 0.45, 0.34, 1)
@@ -9455,9 +9006,6 @@ MaxHealthOverride = 540.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Shield"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "Sword_Regular_A"
 ArmorTint = Color(0.24, 0.12, 0.28, 1)
 EyeGlowColor = Color(1, 0.3, 0.08, 1)
 
@@ -9475,11 +9023,6 @@ Armor = 12.0
 MaxHealthOverride = 210.0
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 EyeGlowColor = Color(0.75, 0.25, 1, 1)
 
 [node name="EliteSkeleton_3" type="CharacterBody3D" parent="." unique_id=1811579129 instance=ExtResource("68_m34m6")]
@@ -9497,11 +9040,6 @@ MaxHealthOverride = 340.0
 CanHitStagger = false
 DropTable = ExtResource("69_cahw7")
 WorldItemScene = ExtResource("62_w7o3s")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -9748,10 +9286,10 @@ shape = SubResource("BoxShape3D_m3b_in_11")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5000, 1.9048, 106.5000)
 shape = SubResource("BoxShape3D_m3b_in_12")
 [node name="Col_Foo1_Barrel1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.5000, 1.1818, 42.2081)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.6000, 1.2618, 40.5081)
 shape = SubResource("BoxShape3D_m3b_in_13")
 [node name="Col_Foo1_Crate1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.5020, 0.8719, 43.2098)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.8020, 0.9219, 41.2098)
 shape = SubResource("BoxShape3D_m3b_in_14")
 [node name="Col_Oak1_Barrel1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.0000, 1.5018, 13.8081)
@@ -10101,6 +9639,69 @@ shape = SubResource("BoxShape3D_m3b_in_129")
 [node name="Col_HubBarrel_0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.2000, 1.5018, -26.5000)
 shape = SubResource("BoxShape3D_m3b_in_130")
+[node name="Col_HubPlazaBarrel_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.5000, 1.5018, -10.5000)
+shape = SubResource("CylShape3D_m3b_in_131")
+[node name="Col_HubPlazaCrate_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.9968, 1.4500, -13.4901)
+shape = SubResource("BoxShape3D_m3b_in_132")
+[node name="Col_CemGrave_S1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.0405, 0.8500, 137.5223)
+shape = SubResource("BoxShape3D_m3b_in_133")
+[node name="Col_ObsRock_0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.0060, 1.9637, -60.1349)
+shape = SubResource("BoxShape3D_m3b_in_134")
+[node name="Col_ObsRock_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.1092, 2.8920, -78.1135)
+shape = SubResource("BoxShape3D_m3b_in_135")
+[node name="Col_ObsRock_2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.1790, 5.9521, -104.0190)
+shape = SubResource("BoxShape3D_m3b_in_136")
+[node name="Col_ObsRock_3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 202.1374, 6.9920, -123.0771)
+shape = SubResource("BoxShape3D_m3b_in_137")
+[node name="Col_ObsRock_4" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 214.0809, 6.9914, -123.8519)
+shape = SubResource("BoxShape3D_m3b_in_138")
+[node name="Col_RotMound_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.8774, -0.4979, 117.3547)
+shape = SubResource("BoxShape3D_m3b_in_139")
+[node name="Col_RotMound_2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181.6039, -0.3587, 105.8517)
+shape = SubResource("BoxShape3D_m3b_in_140")
+[node name="Col_RotMound_3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.3685, -0.5450, 100.6109)
+shape = SubResource("BoxShape3D_m3b_in_141")
+[node name="Col_CampVanguardFirePit" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.9837, 1.5389, -50.9977)
+shape = SubResource("CylShape3D_m3b_in_142")
+[node name="Col_DeadwoodCampProp_3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8127, 0.7969, 17.2018)
+shape = SubResource("CylShape3D_m3b_in_143")
+[node name="Col_DW2_FirePit" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.0157, 1.1375, -51.4978)
+shape = SubResource("CylShape3D_m3b_in_144")
+[node name="Col_DW4_FirePit" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118.0157, 1.0088, 22.5022)
+shape = SubResource("CylShape3D_m3b_in_145")
+[node name="Col_Rid2_FirePit" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.9837, 1.9968, -53.9977)
+shape = SubResource("CylShape3D_m3b_in_146")
+[node name="Col_Rot2_Coffin1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.5000, -0.3059, 114.0000)
+shape = SubResource("BoxShape3D_m3b_in_147")
+[node name="Col_CatacombsMouthDoor" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.9469, 3.6979, 141.0696)
+shape = SubResource("BoxShape3D_m3b_in_148")
+[node name="Col_NecropolisPortalDoor" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 209.9403, 8.2159, -140.4217)
+shape = SubResource("BoxShape3D_m3b_in_149")
+[node name="Col_InnerKeepDoor_L" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.9100, 2.9253, -22.0258)
+shape = SubResource("BoxShape3D_m3b_in_150")
+[node name="Col_InnerKeepDoor_R" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.1400, 2.9253, -21.9497)
+shape = SubResource("BoxShape3D_m3b_in_151")
 [node name="SolidTreeAndBoulderColliders" type="StaticBody3D" parent="NavigationRegion3D"]
 collision_layer = 16
 collision_mask = 0

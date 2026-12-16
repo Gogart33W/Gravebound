@@ -733,7 +733,7 @@ transform = Transform3D(-0.70710677, -0.3802483, 0.59616387, 0, 0.8433914, 0.537
 light_color = Color(0.54, 0.66, 0.98, 1)
 light_energy = 0.62
 shadow_enabled = false
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2033001294]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2033001294 groups=["nav_bake_source"]]
 navigation_mesh = ExtResource("2_sktjl")
 
 [node name="FloorGatehouse" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1165753796]
@@ -1084,7 +1084,7 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/SanctumRim_16" unique_id=2082038498]
 shape = SubResource("CylinderShape3D_gpkkc")
 
-[node name="NecropolisArchitecture" type="Node3D" parent="." unique_id=742926140]
+[node name="NecropolisArchitecture" type="Node3D" parent="." unique_id=742926140 groups=["nav_bake_source"]]
 
 
 [node name="GateW_W0" parent="NecropolisArchitecture" instance=ExtResource("15_5vpot")]
@@ -2712,25 +2712,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 1.5, -67)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.5, -67)
 
 [node name="GHBanner_NW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000101 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, 1.25000, 0, 1.25000, 0, -1.25000, 0, -0.00000, -10, 0, 24)
+transform = Transform3D(-0.00000, 0, 1.25000, 0, 1.25000, 0, -1.25000, 0, -0.00000, -13.6, 0, 24)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_NW" index="0"]
 material_override = ExtResource("49_banner_crim")
 
 [node name="GHBanner_NE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000102 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, -1.25000, 0, 1.25000, 0, 1.25000, 0, -0.00000, 10, 0, 24)
+transform = Transform3D(-0.00000, 0, -1.25000, 0, 1.25000, 0, 1.25000, 0, -0.00000, 13.5, 0, 24)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_NE" index="0"]
 material_override = ExtResource("49_banner_crim")
 
 [node name="GHBanner_SW" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000103 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, 1.25000, 0, 1.25000, 0, -1.25000, 0, -0.00000, -10, 0, 34)
+transform = Transform3D(-0.00000, 0, 1.25000, 0, 1.25000, 0, -1.25000, 0, -0.00000, -13.6, 0, 34)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_SW" index="0"]
 material_override = ExtResource("49_banner_crim")
 
 [node name="GHBanner_SE" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000104 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, -1.25000, 0, 1.25000, 0, 1.25000, 0, -0.00000, 10, 0, 34)
+transform = Transform3D(-0.00000, 0, -1.25000, 0, 1.25000, 0, 1.25000, 0, -0.00000, 13.5, 0, 34)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/GHBanner_SE" index="0"]
 material_override = ExtResource("49_banner_crim")
@@ -2823,25 +2823,25 @@ transform = Transform3D(1.15000, 0, 0.00000, 0, 1.15000, 0, -0.00000, 0, 1.15000
 material_override = ExtResource("10_tt66w")
 
 [node name="CausewayBanner_W_5" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000122 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -7.5, 0, 5.0)
+transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -7.0, 0, 10.0)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_W_5" index="0"]
 material_override = ExtResource("49_banner_crim")
 
 [node name="CausewayBanner_E_5" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000123 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 7.5, 0, 5.0)
+transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 7.0, 0, 10.0)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_E_5" index="0"]
 material_override = ExtResource("49_banner_crim")
 
 [node name="CausewayBanner_W_-5" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000124 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -7.5, 0, -5.0)
+transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -7.0, 0, -10.0)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_W_-5" index="0"]
 material_override = ExtResource("49_banner_crim")
 
 [node name="CausewayBanner_E_-5" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000125 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 7.5, 0, -5.0)
+transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 7.0, 0, -10.0)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/CausewayBanner_E_-5" index="0"]
 material_override = ExtResource("49_banner_crim")
@@ -2970,13 +2970,13 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 10.0, 0.8, -40.0)
 
 [node name="TerraceBanner_W" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000154 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -12.0, 0.8, -45.0)
+transform = Transform3D(-0.00000, 0, 1.20000, 0, 1.20000, 0, -1.20000, 0, -0.00000, -15.6, 0.8, -45.0)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/TerraceBanner_W" index="0"]
 material_override = ExtResource("49_banner_crim")
 
 [node name="TerraceBanner_E" parent="NecropolisArchitecture/NecropolisPass2Dressing" unique_id=1920000155 instance=ExtResource("17_m03xo")]
-transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 12.0, 0.8, -45.0)
+transform = Transform3D(-0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, -0.00000, 15.5, 0.8, -45.0)
 
 [node name="banner_red" parent="NecropolisArchitecture/NecropolisPass2Dressing/TerraceBanner_E" index="0"]
 material_override = ExtResource("49_banner_crim")
@@ -3168,11 +3168,6 @@ GoldDropMax = 40
 Armor = 22.0
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -3189,11 +3184,6 @@ GoldDropMax = 28
 Armor = 6.0
 DropTable = ExtResource("22_v4l0k")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 EyeGlowColor = Color(0.75, 0.25, 1, 1)
 
 [node name="EliteSkeleton_2" type="CharacterBody3D" parent="." unique_id=1166262013 instance=ExtResource("17_5vpot")]
@@ -3209,11 +3199,6 @@ GoldDropMax = 40
 Armor = 22.0
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -3231,11 +3216,6 @@ Armor = 18.0
 CanHitStagger = false
 DropTable = ExtResource("22_v4l0k")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -3253,9 +3233,6 @@ Armor = 32.0
 CanHitStagger = false
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Shield"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "Sword_Regular_A"
 ArmorTint = Color(0.18, 0.14, 0.24, 1)
 EyeGlowColor = Color(1, 0.3, 0.08, 1)
 
@@ -3272,11 +3249,6 @@ GoldDropMax = 40
 Armor = 22.0
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -3342,9 +3314,6 @@ Armor = 32.0
 CanHitStagger = false
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Shield"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "Sword_Regular_A"
 ArmorTint = Color(0.18, 0.14, 0.24, 1)
 EyeGlowColor = Color(1, 0.3, 0.08, 1)
 
@@ -3362,9 +3331,6 @@ Armor = 32.0
 CanHitStagger = false
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Shield"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "Sword_Regular_A"
 ArmorTint = Color(0.18, 0.14, 0.24, 1)
 EyeGlowColor = Color(1, 0.3, 0.08, 1)
 
@@ -3383,11 +3349,6 @@ MaxHealthOverride = 250.0
 CanHitStagger = false
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(0.95, 0.32, 0.12, 1)
 KayKitTint = Color(0.85, 0.8, 0.85, 1)
 
@@ -3406,11 +3367,6 @@ MaxHealthOverride = 250.0
 CanHitStagger = false
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(0.95, 0.32, 0.12, 1)
 KayKitTint = Color(0.85, 0.8, 0.85, 1)
 
@@ -3453,11 +3409,6 @@ MaxHealthOverride = 250.0
 CanHitStagger = false
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -3475,11 +3426,6 @@ Armor = 10.0
 MaxHealthOverride = 195.0
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 EyeGlowColor = Color(0.75, 0.25, 1, 1)
 
 [node name="DeathKnight_2" type="CharacterBody3D" parent="." unique_id=1811578814 instance=ExtResource("24_pqwiw")]
@@ -3497,9 +3443,6 @@ MaxHealthOverride = 400.0
 CanHitStagger = false
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Shield"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "Sword_Regular_A"
 ArmorTint = Color(0.18, 0.14, 0.24, 1)
 EyeGlowColor = Color(1, 0.3, 0.08, 1)
 
@@ -3518,11 +3461,6 @@ MaxHealthOverride = 250.0
 CanHitStagger = false
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Walking_B"
-AttackAnimName = "1H_Melee_Attack_Slice_Diagonal"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_B"
 EyeGlowColor = Color(0.28, 0.72, 1, 1)
 KayKitTint = Color(0.75, 0.82, 0.96, 1)
 
@@ -3540,11 +3478,6 @@ Armor = 10.0
 MaxHealthOverride = 195.0
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle"
-WalkAnimName = "Walking_A"
-AttackAnimName = "Spellcast_Shoot"
-HitAnimName = "Hit_A"
-DeathAnimName = "Death_A"
 EyeGlowColor = Color(0.75, 0.25, 1, 1)
 
 [node name="EliteSkeleton_4" type="CharacterBody3D" parent="." unique_id=1811578817 instance=ExtResource("17_5vpot")]
@@ -3561,11 +3494,6 @@ Armor = 25.0
 MaxHealthOverride = 300.0
 DropTable = ExtResource("19_m03xo")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Combat"
-WalkAnimName = "Running_A"
-AttackAnimName = "1H_Melee_Attack_Jump_Chop"
-HitAnimName = "Hit_B"
-DeathAnimName = "Death_C_Skeletons"
 EyeGlowColor = Color(1, 0.25, 0.08, 1)
 KayKitTint = Color(0.95, 0.65, 0.58, 1)
 
@@ -3584,9 +3512,6 @@ Armor = 16.0
 CanHitStagger = false
 DropTable = ExtResource("26_56064")
 WorldItemScene = ExtResource("20_hl8qr")
-IdleAnimName = "Idle_Lantern"
-WalkAnimName = "Jog_Fwd"
-AttackAnimName = "OverhandThrow"
 BodyTint = Color(0.24, 0.2, 0.28, 1)
 ArmorTint = Color(0.28, 0.08, 0.34, 1)
 EyeGlowColor = Color(1, 0.32, 0.08, 1)

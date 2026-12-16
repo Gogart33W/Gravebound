@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="1_iron"]
 
@@ -84,7 +84,19 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_flame")
 size = Vector2(0.28, 0.36)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_solid"]
+height = 0.9
+radius = 0.44
+
 [node name="BrazierFlame" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_solid")
 
 [node name="PedestalStand" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40, 0)
