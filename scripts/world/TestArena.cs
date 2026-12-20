@@ -112,6 +112,10 @@ public partial class TestArena : Node3D
             {
                 continue;
             }
+            if (enemy.IsBoss || enemy.GetNodeOrNull<Actors.BossController>("BossController") != null)
+            {
+                continue;
+            }
 
             Vector3 ep = enemy.GlobalPosition;
             float dx = ep.X - heroPos.X;
@@ -128,6 +132,10 @@ public partial class TestArena : Node3D
             else if (distSq > EnemyHibernateDistanceSq)
             {
                 enemy.SetHibernated(true, distSq > EnemyHideDistanceSq);
+            }
+            else if (!enemy.Visible)
+            {
+                enemy.SetHibernated(enemy.IsHibernated, false);
             }
         }
     }

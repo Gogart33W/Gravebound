@@ -166,6 +166,8 @@ public partial class BossController : Node
             return;
         }
 
+        _dummy?.SetHibernated(false, false);
+
         if (!IsEngaged && current < max)
         {
             EngageBoss();
@@ -184,6 +186,7 @@ public partial class BossController : Node
             return;
         }
         IsEngaged = true;
+        _dummy?.SetHibernated(false, false);
         AudioManager.Instance?.PlayVo($"vo_{BossId}_intro");
         GD.Print($"[BossController] {BossDisplayName} ({BossTitle}) engaged!");
     }
@@ -197,6 +200,7 @@ public partial class BossController : Node
 
         CurrentPhase = 2;
         IsEngaged = true;
+        _dummy?.SetHibernated(false, false);
         GD.Print($"[BossController] {BossDisplayName} entered PHASE II!");
 
         AudioManager.Instance?.PlaySfx("sfx_cry");

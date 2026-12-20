@@ -90,10 +90,19 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
+        if (hibernated && (IsBoss || GetNodeOrNull<BossController>("BossController") != null))
+        {
+            if (IsHibernated || !Visible)
+            {
+                SetHibernated(false, false);
+            }
+            return;
+        }
+
         var ai = GetNodeOrNull<EnemyAI>("EnemyAI");
         if (hibernated)
         {
-            if (IsBurning || IsStunned || _hitFlashTimer > 0.0)
+            if (IsBurning || IsStunned || _hitFlashTimer > 0.0 || (ai != null && ai.IsStaggered))
             {
                 return;
             }
