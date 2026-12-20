@@ -53,6 +53,37 @@ public partial class EnemyAI : Node
 
     public bool IsStunned => _stunTimer > 0.0f || (_body is DummyEnemy d && d.IsStunned);
     public bool IsStaggered => _staggerTimer > 0.0f;
+    public bool IsHibernated { get; private set; }
+
+    public void SetHibernated(bool hibernated)
+    {
+        if (hibernated)
+        {
+            if (CurrentState != State.Idle || IsStunned || IsStaggered)
+            {
+                return;
+            }
+            IsHibernated = true;
+            SetPhysicsProcess(false);
+            if (_body != null)
+            {
+                _body.Velocity = Vector3.Zero;
+            }
+            if (_animPlayer != null && IsInstanceValid(_animPlayer))
+            {
+                _animPlayer.Active = false;
+            }
+        }
+        else if (IsHibernated)
+        {
+            IsHibernated = false;
+            SetPhysicsProcess(true);
+            if (_animPlayer != null && IsInstanceValid(_animPlayer))
+            {
+                _animPlayer.Active = true;
+            }
+        }
+    }
 
     public void ResetSpawnPosition(Vector3 spawnPos)
     {
@@ -65,6 +96,7 @@ public partial class EnemyAI : Node
         {
             return;
         }
+        if (IsHibernated) SetHibernated(false);
         _stunTimer = Mathf.Max(_stunTimer, seconds);
     }
 
@@ -74,6 +106,7 @@ public partial class EnemyAI : Node
         {
             return;
         }
+        if (IsHibernated) SetHibernated(false);
         _staggerTimer = Mathf.Max(_staggerTimer, seconds);
         PlayAnim(ResolveHitAnim(), force: true);
     }
@@ -116,6 +149,12 @@ public partial class EnemyAI : Node
 
     private void OnDied()
     {
+        IsHibernated = false;
+        SetPhysicsProcess(true);
+        if (_animPlayer != null && IsInstanceValid(_animPlayer))
+        {
+            _animPlayer.Active = true;
+        }
         CurrentState = State.Dead;
         _stunTimer = 0.0f;
         _staggerTimer = 0.0f;

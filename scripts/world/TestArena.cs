@@ -72,23 +72,65 @@ public partial class TestArena : Node3D
         if (DisplayServer.GetName() != "headless")
         {
             RenderingServer.EnvironmentSetSsaoQuality(
-                RenderingServer.EnvironmentSsaoQuality.Medium,
+                RenderingServer.EnvironmentSsaoQuality.VeryLow,
                 true,
                 0.5f,
                 1,
-                50.0f,
-                300.0f);
+                40.0f,
+                160.0f);
         }
 
         PrewarmResources();
         CallDeferred(nameof(CollectWorldLabels));
         CallDeferred(nameof(NotifyZoneEntered));
+        CallDeferred(nameof(UpdateEnemyHibernation));
         SetProcess(true);
     }
 
     private const float MaxWorldLabelDistanceSq = 22.0f * 22.0f;
+    private const float EnemyHibernateDistanceSq = 45.0f * 45.0f;
+    private const float EnemyWakeDistanceSq = 42.0f * 42.0f;
+    private const float EnemyHideDistanceSq = 55.0f * 55.0f;
     private readonly System.Collections.Generic.List<Label3D> _worldLabels = new();
     private double _labelCullTimer;
+    private double _enemyHibernateTimer;
+    private Vector3 _lastHibernateHeroPos = new(float.NaN, float.NaN, float.NaN);
+
+    private void UpdateEnemyHibernation()
+    {
+        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
+        if (hero == null || !IsInstanceValid(hero))
+        {
+            return;
+        }
+
+        Vector3 heroPos = hero.GlobalPosition;
+        _lastHibernateHeroPos = heroPos;
+        foreach (Node node in GetTree().GetNodesInGroup("Enemies"))
+        {
+            if (node is not Actors.DummyEnemy enemy || !IsInstanceValid(enemy) || enemy.IsDead)
+            {
+                continue;
+            }
+
+            Vector3 ep = enemy.GlobalPosition;
+            float dx = ep.X - heroPos.X;
+            float dz = ep.Z - heroPos.Z;
+            float distSq = dx * dx + dz * dz;
+
+            if (distSq <= EnemyWakeDistanceSq)
+            {
+                if (enemy.IsHibernated || !enemy.Visible)
+                {
+                    enemy.SetHibernated(false, false);
+                }
+            }
+            else if (distSq > EnemyHibernateDistanceSq)
+            {
+                enemy.SetHibernated(true, distSq > EnemyHideDistanceSq);
+            }
+        }
+    }
 
     private void CollectWorldLabels()
     {
@@ -213,6 +255,16 @@ public partial class TestArena : Node3D
         {
             _labelCullTimer = 0.15;
             UpdateWorldLabelDistances();
+        }
+
+        _enemyHibernateTimer -= delta;
+        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
+        bool heroTeleported = hero != null && IsInstanceValid(hero) &&
+            (float.IsNaN(_lastHibernateHeroPos.X) || _lastHibernateHeroPos.DistanceSquaredTo(hero.GlobalPosition) > 144.0f);
+        if (heroTeleported || _enemyHibernateTimer <= 0.0)
+        {
+            _enemyHibernateTimer = 0.25;
+            UpdateEnemyHibernation();
         }
     }
 

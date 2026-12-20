@@ -80,7 +80,53 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     public bool IsDead => _health?.IsDead ?? false;
     public bool IsStunned => _stunTimer > 0.0f;
     public bool IsBurning => _burnTimer > 0.0f;
+    public bool IsHibernated { get; private set; }
     public AnimationPlayer? AnimPlayer => _animPlayer;
+
+    public void SetHibernated(bool hibernated, bool hideVisuals)
+    {
+        if (IsDead)
+        {
+            return;
+        }
+
+        var ai = GetNodeOrNull<EnemyAI>("EnemyAI");
+        if (hibernated)
+        {
+            if (IsBurning || IsStunned || _hitFlashTimer > 0.0)
+            {
+                return;
+            }
+            if (ai != null && ai.CurrentState != EnemyAI.State.Idle)
+            {
+                return;
+            }
+            IsHibernated = true;
+            ai?.SetHibernated(true);
+            SetProcess(false);
+            if (_animPlayer != null && IsInstanceValid(_animPlayer))
+            {
+                _animPlayer.Active = false;
+            }
+            Visible = !hideVisuals;
+        }
+        else
+        {
+            bool wasHidden = !Visible;
+            if (!IsHibernated && !wasHidden)
+            {
+                return;
+            }
+            IsHibernated = false;
+            Visible = true;
+            SetProcess(true);
+            if (_animPlayer != null && IsInstanceValid(_animPlayer))
+            {
+                _animPlayer.Active = true;
+            }
+            ai?.SetHibernated(false);
+        }
+    }
 
     private HealthComponent _health = null!;
     private AnimationPlayer? _animPlayer;
@@ -205,6 +251,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
+        if (IsHibernated || !Visible) SetHibernated(false, false);
         _stunTimer = Mathf.Max(_stunTimer, seconds);
         GetNodeOrNull<EnemyAI>("EnemyAI")?.ApplyStun(seconds);
         GD.Print($"[DummyEnemy] {Name} stunned for {seconds:0.0}s");
@@ -217,6 +264,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
+        if (IsHibernated || !Visible) SetHibernated(false, false);
         _burnDps = Mathf.Max(_burnDps, dps);
         _burnTimer = Mathf.Max(_burnTimer, duration);
         GD.Print($"[DummyEnemy] {Name} burning ({dps:0} dps for {duration:0.0}s)");
@@ -295,6 +343,8 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         {
             return;
         }
+
+        if (IsHibernated || !Visible) SetHibernated(false, false);
 
         float effectiveDamage = Armor > 0.0f
             ? CombatMath.CalculateMitigatedDamage(amount, DamageType.Physical, Armor, 0.0f, 0.0f, 0.0f)
@@ -1036,6 +1086,12 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     private void OnDied()
     {
         GD.Print($"[DummyEnemy] {GetEffectiveDisplayName()} defeated!");
+        IsHibernated = false;
+        Visible = true;
+        if (_animPlayer != null && IsInstanceValid(_animPlayer))
+        {
+            _animPlayer.Active = true;
+        }
         _stunTimer = 0.0f;
         _burnTimer = 0.0f;
         _burnDps = 0.0f;
@@ -1181,6 +1237,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
             return;
         }
 
+        IsHibernated = false;
         _hitFlashTimer = 0.0;
         _stunTimer = 0.0f;
         _burnTimer = 0.0f;
@@ -1190,7 +1247,12 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
         _health.ResetHealth();
         Visible = true;
+        SetProcess(true);
         SetPhysicsProcess(true);
+        if (_animPlayer != null && IsInstanceValid(_animPlayer))
+        {
+            _animPlayer.Active = true;
+        }
         var collider = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
         if (collider != null)
         {

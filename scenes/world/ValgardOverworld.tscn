@@ -167,12 +167,371 @@
 [ext_resource type="PackedScene" path="res://assets/models/environment/nature/stump_old.glb" id="159_stump"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/nature/log.glb" id="160_log"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/nature/tree_oak_dark.glb" id="161_oak_dark"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_ashgraves_dead_trees.res" id="162_mm_ash_trees"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_ashgraves_grave_cluster.res" id="163_mm_ash_graves"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_global_ferns.res" id="164_mm_ferns"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_global_bushes_dense.res" id="165_mm_bushes"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_rotmire_swamp_trees.res" id="166_mm_rot_trees"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_obsidian_volcanic_spikes.res" id="167_mm_obs_spikes"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_m2_m1.res" id="o7_mmc_dw_oak_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_m1_1.res" id="o7_mmc_dw_oak_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_m1_0.res" id="o7_mmc_dw_oak_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_m1_m1.res" id="o7_mmc_dw_oak_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_0_1.res" id="o7_mmc_dw_oak_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_m2_0.res" id="o7_mmc_dw_oak_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_0_m1.res" id="o7_mmc_dw_oak_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_m1_m2.res" id="o7_mmc_dw_oak_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_0_m2.res" id="o7_mmc_dw_oak_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_m2_1.res" id="o7_mmc_dw_oak_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_m2_m2.res" id="o7_mmc_dw_oak_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_oak_0_0.res" id="o7_mmc_dw_oak_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_m1_0.res" id="o7_mmc_dw_broad_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_m2_m1.res" id="o7_mmc_dw_broad_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_m2_0.res" id="o7_mmc_dw_broad_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_0_1.res" id="o7_mmc_dw_broad_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_0_m1.res" id="o7_mmc_dw_broad_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_m1_1.res" id="o7_mmc_dw_broad_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_0_0.res" id="o7_mmc_dw_broad_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_m1_m1.res" id="o7_mmc_dw_broad_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_m1_m2.res" id="o7_mmc_dw_broad_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_m2_m2.res" id="o7_mmc_dw_broad_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_m2_1.res" id="o7_mmc_dw_broad_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_0_m2.res" id="o7_mmc_dw_broad_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_m2_m2.res" id="o7_mmc_dw_tall_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_m2_m1.res" id="o7_mmc_dw_tall_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_0_m1.res" id="o7_mmc_dw_tall_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_m2_0.res" id="o7_mmc_dw_tall_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_m1_m1.res" id="o7_mmc_dw_tall_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_m1_1.res" id="o7_mmc_dw_tall_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_m1_0.res" id="o7_mmc_dw_tall_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_0_0.res" id="o7_mmc_dw_tall_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_0_1.res" id="o7_mmc_dw_tall_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_m1_m2.res" id="o7_mmc_dw_tall_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_m2_1.res" id="o7_mmc_dw_tall_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_tall_0_m2.res" id="o7_mmc_dw_tall_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m2_m1.res" id="o7_mmc_wpines_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m2_m2.res" id="o7_mmc_wpines_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m1_m2.res" id="o7_mmc_wpines_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m4_m2.res" id="o7_mmc_wpines_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m3_m1.res" id="o7_mmc_wpines_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m3_m2.res" id="o7_mmc_wpines_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m1_m1.res" id="o7_mmc_wpines_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m3_m3.res" id="o7_mmc_wpines_m3_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m4_m1.res" id="o7_mmc_wpines_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m4_m3.res" id="o7_mmc_wpines_m4_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m2_m3.res" id="o7_mmc_wpines_m2_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m1_1.res" id="o7_mmc_crooked_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m4_m2.res" id="o7_mmc_crooked_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m2_0.res" id="o7_mmc_crooked_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m2_m2.res" id="o7_mmc_crooked_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m4_2.res" id="o7_mmc_crooked_m4_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m3_m1.res" id="o7_mmc_crooked_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_0_m2.res" id="o7_mmc_crooked_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m3_1.res" id="o7_mmc_crooked_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m3_m2.res" id="o7_mmc_crooked_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m4_m1.res" id="o7_mmc_crooked_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m1_m1.res" id="o7_mmc_crooked_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m2_m1.res" id="o7_mmc_crooked_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m3_0.res" id="o7_mmc_crooked_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m1_m2.res" id="o7_mmc_crooked_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m3_2.res" id="o7_mmc_crooked_m3_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m2_1.res" id="o7_mmc_crooked_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m4_1.res" id="o7_mmc_crooked_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_0_1.res" id="o7_mmc_crooked_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m1_0.res" id="o7_mmc_crooked_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m1_2.res" id="o7_mmc_crooked_m1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_0_0.res" id="o7_mmc_crooked_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_1_m2.res" id="o7_mmc_crooked_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_1_1.res" id="o7_mmc_crooked_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_1_m1.res" id="o7_mmc_crooked_1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m2_2.res" id="o7_mmc_crooked_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_m4_0.res" id="o7_mmc_crooked_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_crooked_0_m1.res" id="o7_mmc_crooked_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m4_2.res" id="o7_mmc_ash_trees_m4_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m4_0.res" id="o7_mmc_ash_trees_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m4_1.res" id="o7_mmc_ash_trees_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m2_0.res" id="o7_mmc_ash_trees_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m3_1.res" id="o7_mmc_ash_trees_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m3_0.res" id="o7_mmc_ash_trees_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m2_1.res" id="o7_mmc_ash_trees_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m3_2.res" id="o7_mmc_ash_trees_m3_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_trees_m2_2.res" id="o7_mmc_ash_trees_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_rot_trees_1_2.res" id="o7_mmc_rot_trees_1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_rot_trees_2_1.res" id="o7_mmc_rot_trees_2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_rot_trees_1_1.res" id="o7_mmc_rot_trees_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_rot_trees_3_1.res" id="o7_mmc_rot_trees_3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_rot_trees_2_0.res" id="o7_mmc_rot_trees_2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_1_0.res" id="o7_mmc_roots_1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m3_0.res" id="o7_mmc_roots_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m3_m1.res" id="o7_mmc_roots_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m2_1.res" id="o7_mmc_roots_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m4_1.res" id="o7_mmc_roots_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m1_1.res" id="o7_mmc_roots_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m4_m1.res" id="o7_mmc_roots_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_0_2.res" id="o7_mmc_roots_0_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_1_m2.res" id="o7_mmc_roots_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_0_m1.res" id="o7_mmc_roots_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_0_m2.res" id="o7_mmc_roots_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_1_1.res" id="o7_mmc_roots_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m1_0.res" id="o7_mmc_roots_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m3_m2.res" id="o7_mmc_roots_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m4_2.res" id="o7_mmc_roots_m4_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m2_m2.res" id="o7_mmc_roots_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m2_m1.res" id="o7_mmc_roots_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m1_m2.res" id="o7_mmc_roots_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m4_0.res" id="o7_mmc_roots_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m1_m1.res" id="o7_mmc_roots_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_1_2.res" id="o7_mmc_roots_1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_0_0.res" id="o7_mmc_roots_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_0_1.res" id="o7_mmc_roots_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_1_m1.res" id="o7_mmc_roots_1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m3_1.res" id="o7_mmc_roots_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m2_0.res" id="o7_mmc_roots_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m1_2.res" id="o7_mmc_roots_m1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m4_m2.res" id="o7_mmc_roots_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_roots_m2_2.res" id="o7_mmc_roots_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_0_m1.res" id="o7_mmc_boulders_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_2_1.res" id="o7_mmc_boulders_2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_2_m1.res" id="o7_mmc_boulders_2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m1_0.res" id="o7_mmc_boulders_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_0_2.res" id="o7_mmc_boulders_0_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m4_1.res" id="o7_mmc_boulders_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_2_m2.res" id="o7_mmc_boulders_2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m1_m3.res" id="o7_mmc_boulders_m1_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m3_1.res" id="o7_mmc_boulders_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_1_2.res" id="o7_mmc_boulders_1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m4_m1.res" id="o7_mmc_boulders_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m1_1.res" id="o7_mmc_boulders_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m2_m2.res" id="o7_mmc_boulders_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_0_m2.res" id="o7_mmc_boulders_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m3_m2.res" id="o7_mmc_boulders_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m2_m3.res" id="o7_mmc_boulders_m2_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m3_0.res" id="o7_mmc_boulders_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m4_m2.res" id="o7_mmc_boulders_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_0_1.res" id="o7_mmc_boulders_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m2_0.res" id="o7_mmc_boulders_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_1_0.res" id="o7_mmc_boulders_1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m1_m1.res" id="o7_mmc_boulders_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_1_1.res" id="o7_mmc_boulders_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m3_m1.res" id="o7_mmc_boulders_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m2_1.res" id="o7_mmc_boulders_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m4_0.res" id="o7_mmc_boulders_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m1_m2.res" id="o7_mmc_boulders_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m2_2.res" id="o7_mmc_boulders_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m2_m1.res" id="o7_mmc_boulders_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_1_m1.res" id="o7_mmc_boulders_1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_0_0.res" id="o7_mmc_boulders_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m1_2.res" id="o7_mmc_boulders_m1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_3_1.res" id="o7_mmc_boulders_3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_0_m3.res" id="o7_mmc_boulders_0_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_1_m2.res" id="o7_mmc_boulders_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_m4_2.res" id="o7_mmc_boulders_m4_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_boulders_2_0.res" id="o7_mmc_boulders_2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_0_m1.res" id="o7_mmc_stumps_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_0_m2.res" id="o7_mmc_stumps_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m1_1.res" id="o7_mmc_stumps_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m1_m2.res" id="o7_mmc_stumps_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m3_0.res" id="o7_mmc_stumps_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m2_0.res" id="o7_mmc_stumps_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m1_m1.res" id="o7_mmc_stumps_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m1_0.res" id="o7_mmc_stumps_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m3_m2.res" id="o7_mmc_stumps_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m3_m1.res" id="o7_mmc_stumps_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_0_1.res" id="o7_mmc_stumps_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m2_1.res" id="o7_mmc_stumps_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_0_2.res" id="o7_mmc_stumps_0_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m2_m1.res" id="o7_mmc_stumps_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m2_m2.res" id="o7_mmc_stumps_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m3_1.res" id="o7_mmc_stumps_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m1_2.res" id="o7_mmc_stumps_m1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_0_0.res" id="o7_mmc_stumps_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m4_m1.res" id="o7_mmc_stumps_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m4_m2.res" id="o7_mmc_stumps_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m4_1.res" id="o7_mmc_stumps_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_1_m2.res" id="o7_mmc_stumps_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_m2_2.res" id="o7_mmc_stumps_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_stumps_1_1.res" id="o7_mmc_stumps_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_1_1.res" id="o7_mmc_cliff_boulders_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m1_1.res" id="o7_mmc_cliff_boulders_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m3_m2.res" id="o7_mmc_cliff_boulders_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m3_m3.res" id="o7_mmc_cliff_boulders_m3_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_2_m2.res" id="o7_mmc_cliff_boulders_2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m4_m3.res" id="o7_mmc_cliff_boulders_m4_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m1_m3.res" id="o7_mmc_cliff_boulders_m1_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m2_0.res" id="o7_mmc_cliff_boulders_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_3_0.res" id="o7_mmc_cliff_boulders_3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m1_0.res" id="o7_mmc_cliff_boulders_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_0_m1.res" id="o7_mmc_cliff_boulders_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_2_m1.res" id="o7_mmc_cliff_boulders_2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_1_m1.res" id="o7_mmc_cliff_boulders_1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m2_m1.res" id="o7_mmc_cliff_boulders_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m4_0.res" id="o7_mmc_cliff_boulders_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_1_m2.res" id="o7_mmc_cliff_boulders_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_0_1.res" id="o7_mmc_cliff_boulders_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m3_m1.res" id="o7_mmc_cliff_boulders_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m4_m1.res" id="o7_mmc_cliff_boulders_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_2_0.res" id="o7_mmc_cliff_boulders_2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m4_m2.res" id="o7_mmc_cliff_boulders_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m2_m2.res" id="o7_mmc_cliff_boulders_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_2_m3.res" id="o7_mmc_cliff_boulders_2_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_3_m1.res" id="o7_mmc_cliff_boulders_3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_3_m2.res" id="o7_mmc_cliff_boulders_3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_1_m3.res" id="o7_mmc_cliff_boulders_1_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m3_0.res" id="o7_mmc_cliff_boulders_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m1_m2.res" id="o7_mmc_cliff_boulders_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m4_1.res" id="o7_mmc_cliff_boulders_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m1_m1.res" id="o7_mmc_cliff_boulders_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_0_m2.res" id="o7_mmc_cliff_boulders_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m2_1.res" id="o7_mmc_cliff_boulders_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_0_2.res" id="o7_mmc_cliff_boulders_0_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_1_0.res" id="o7_mmc_cliff_boulders_1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m3_2.res" id="o7_mmc_cliff_boulders_m3_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_cliff_boulders_m1_2.res" id="o7_mmc_cliff_boulders_m1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_obs_spikes_3_m2.res" id="o7_mmc_obs_spikes_3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_obs_spikes_1_m2.res" id="o7_mmc_obs_spikes_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_obs_spikes_2_m3.res" id="o7_mmc_obs_spikes_2_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_obs_spikes_2_m2.res" id="o7_mmc_obs_spikes_2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_obs_spikes_1_m3.res" id="o7_mmc_obs_spikes_1_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_obs_spikes_3_m3.res" id="o7_mmc_obs_spikes_3_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_obs_spikes_2_m1.res" id="o7_mmc_obs_spikes_2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_obs_spikes_3_m1.res" id="o7_mmc_obs_spikes_3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_graves_m4_2.res" id="o7_mmc_ash_graves_m4_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_graves_m4_0.res" id="o7_mmc_ash_graves_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_graves_m4_1.res" id="o7_mmc_ash_graves_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_graves_m3_1.res" id="o7_mmc_ash_graves_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_graves_m2_0.res" id="o7_mmc_ash_graves_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_graves_m3_0.res" id="o7_mmc_ash_graves_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_graves_m2_1.res" id="o7_mmc_ash_graves_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ash_graves_m3_2.res" id="o7_mmc_ash_graves_m3_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_1_m2.res" id="o7_mmc_bushes_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_1_1.res" id="o7_mmc_bushes_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m4_m2.res" id="o7_mmc_bushes_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m4_0.res" id="o7_mmc_bushes_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m1_m1.res" id="o7_mmc_bushes_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m3_0.res" id="o7_mmc_bushes_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_0_1.res" id="o7_mmc_bushes_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m3_m2.res" id="o7_mmc_bushes_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m3_m1.res" id="o7_mmc_bushes_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_1_0.res" id="o7_mmc_bushes_1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m1_2.res" id="o7_mmc_bushes_m1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m2_1.res" id="o7_mmc_bushes_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m2_0.res" id="o7_mmc_bushes_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m2_m2.res" id="o7_mmc_bushes_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_0_m2.res" id="o7_mmc_bushes_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m1_1.res" id="o7_mmc_bushes_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m1_0.res" id="o7_mmc_bushes_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_0_2.res" id="o7_mmc_bushes_0_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_1_m1.res" id="o7_mmc_bushes_1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m1_m2.res" id="o7_mmc_bushes_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m4_1.res" id="o7_mmc_bushes_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m4_m1.res" id="o7_mmc_bushes_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_0_0.res" id="o7_mmc_bushes_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_0_m1.res" id="o7_mmc_bushes_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m2_m1.res" id="o7_mmc_bushes_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_1_2.res" id="o7_mmc_bushes_1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m2_2.res" id="o7_mmc_bushes_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_m3_1.res" id="o7_mmc_bushes_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_1_2.res" id="o7_mmc_reeds_1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_m2_0.res" id="o7_mmc_reeds_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_2_0.res" id="o7_mmc_reeds_2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_2_1.res" id="o7_mmc_reeds_2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_1_0.res" id="o7_mmc_reeds_1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_3_m1.res" id="o7_mmc_reeds_3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_0_0.res" id="o7_mmc_reeds_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_2_m1.res" id="o7_mmc_reeds_2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_3_0.res" id="o7_mmc_reeds_3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_m1_m1.res" id="o7_mmc_reeds_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_m2_m1.res" id="o7_mmc_reeds_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_3_1.res" id="o7_mmc_reeds_3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_m1_0.res" id="o7_mmc_reeds_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_m2_2.res" id="o7_mmc_reeds_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_1_1.res" id="o7_mmc_reeds_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_0_1.res" id="o7_mmc_reeds_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_0_m1.res" id="o7_mmc_reeds_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_reeds_m2_1.res" id="o7_mmc_reeds_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_3_m1.res" id="o7_mmc_ferns_3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_0_m1.res" id="o7_mmc_ferns_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m4_1.res" id="o7_mmc_ferns_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_2_0.res" id="o7_mmc_ferns_2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_2_m2.res" id="o7_mmc_ferns_2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m1_1.res" id="o7_mmc_ferns_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_1_1.res" id="o7_mmc_ferns_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_1_2.res" id="o7_mmc_ferns_1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_0_1.res" id="o7_mmc_ferns_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m2_m1.res" id="o7_mmc_ferns_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_1_0.res" id="o7_mmc_ferns_1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m2_1.res" id="o7_mmc_ferns_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_1_m2.res" id="o7_mmc_ferns_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m2_m2.res" id="o7_mmc_ferns_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_2_m1.res" id="o7_mmc_ferns_2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m1_m2.res" id="o7_mmc_ferns_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m3_m1.res" id="o7_mmc_ferns_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m1_0.res" id="o7_mmc_ferns_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m4_m2.res" id="o7_mmc_ferns_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m2_0.res" id="o7_mmc_ferns_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m3_2.res" id="o7_mmc_ferns_m3_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_0_m2.res" id="o7_mmc_ferns_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m4_0.res" id="o7_mmc_ferns_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m3_0.res" id="o7_mmc_ferns_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m3_m2.res" id="o7_mmc_ferns_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_2_1.res" id="o7_mmc_ferns_2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m3_1.res" id="o7_mmc_ferns_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_0_0.res" id="o7_mmc_ferns_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m1_m1.res" id="o7_mmc_ferns_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m2_2.res" id="o7_mmc_ferns_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_1_m1.res" id="o7_mmc_ferns_1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_0_2.res" id="o7_mmc_ferns_0_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m4_m1.res" id="o7_mmc_ferns_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_m1_2.res" id="o7_mmc_ferns_m1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_ferns_3_m2.res" id="o7_mmc_ferns_3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m2_1.res" id="o7_mmc_bushes_dense_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m1_m2.res" id="o7_mmc_bushes_dense_m1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m4_1.res" id="o7_mmc_bushes_dense_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m3_0.res" id="o7_mmc_bushes_dense_m3_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m3_m1.res" id="o7_mmc_bushes_dense_m3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m3_1.res" id="o7_mmc_bushes_dense_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_2_1.res" id="o7_mmc_bushes_dense_2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m4_m1.res" id="o7_mmc_bushes_dense_m4_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m2_m2.res" id="o7_mmc_bushes_dense_m2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_2_0.res" id="o7_mmc_bushes_dense_2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m2_0.res" id="o7_mmc_bushes_dense_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_0_m2.res" id="o7_mmc_bushes_dense_0_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_1_m2.res" id="o7_mmc_bushes_dense_1_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_0_m1.res" id="o7_mmc_bushes_dense_0_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m1_m1.res" id="o7_mmc_bushes_dense_m1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_2_m2.res" id="o7_mmc_bushes_dense_2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_0_1.res" id="o7_mmc_bushes_dense_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m1_2.res" id="o7_mmc_bushes_dense_m1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m3_m2.res" id="o7_mmc_bushes_dense_m3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_1_2.res" id="o7_mmc_bushes_dense_1_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m2_m1.res" id="o7_mmc_bushes_dense_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m1_1.res" id="o7_mmc_bushes_dense_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m1_0.res" id="o7_mmc_bushes_dense_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m4_0.res" id="o7_mmc_bushes_dense_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_2_m1.res" id="o7_mmc_bushes_dense_2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m2_2.res" id="o7_mmc_bushes_dense_m2_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_1_1.res" id="o7_mmc_bushes_dense_1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_1_0.res" id="o7_mmc_bushes_dense_1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_0_2.res" id="o7_mmc_bushes_dense_0_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m4_2.res" id="o7_mmc_bushes_dense_m4_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_3_m2.res" id="o7_mmc_bushes_dense_3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_m4_m2.res" id="o7_mmc_bushes_dense_m4_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_0_0.res" id="o7_mmc_bushes_dense_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_1_m1.res" id="o7_mmc_bushes_dense_1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_bushes_dense_3_m1.res" id="o7_mmc_bushes_dense_3_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m2_1.res" id="o7_mmc_weeds_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_3_m3.res" id="o7_mmc_weeds_3_m3"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m3_2.res" id="o7_mmc_weeds_m3_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_2_m2.res" id="o7_mmc_weeds_2_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_0_0.res" id="o7_mmc_weeds_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_1_0.res" id="o7_mmc_weeds_1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_1_m1.res" id="o7_mmc_weeds_1_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m1_0.res" id="o7_mmc_weeds_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m4_1.res" id="o7_mmc_weeds_m4_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m3_1.res" id="o7_mmc_weeds_m3_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m2_0.res" id="o7_mmc_weeds_m2_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_0_2.res" id="o7_mmc_weeds_0_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_3_m2.res" id="o7_mmc_weeds_3_m2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_0_1.res" id="o7_mmc_weeds_0_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m2_m1.res" id="o7_mmc_weeds_m2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_2_m1.res" id="o7_mmc_weeds_2_m1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m4_2.res" id="o7_mmc_weeds_m4_2"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m4_0.res" id="o7_mmc_weeds_m4_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_c_weeds_m3_0.res" id="o7_mmc_weeds_m3_0"]
 [ext_resource type="Resource" path="res://data/items/boots_steel.tres" id="168_boots_steel"]
 [ext_resource type="Resource" path="res://data/items/ring_iron.tres" id="169_ring_iron"]
 [ext_resource type="Resource" path="res://data/items/amulet_iron.tres" id="170_amulet_iron"]
@@ -215,18 +574,6 @@
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="m3b_mat_mossy_wall"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="m3b_mat_brick_broken"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/tree_stump_01/tree_stump_01_1k.gltf" id="m3b_stump01"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_deadwood_oak.res" id="m3b_mm_dw_oak"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_deadwood_broadleaf.res" id="m3b_mm_dw_broad"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_deadwood_tall.res" id="m3b_mm_dw_tall"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_whispering_pines.res" id="m3b_mm_wpines"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_crooked_bare_trees.res" id="m3b_mm_crooked"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_bushes.res" id="m3b_mm_bushes"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_river_reeds.res" id="m3b_mm_reeds"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_scattered_boulders.res" id="m3b_mm_boulders"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_tree_base_roots_stumps.res" id="m3b_mm_roots"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_roadside_weeds_moss.res" id="m3b_mm_weeds"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_cliff_base_boulders.res" id="m3b_mm_cliff_boulders"]
-[ext_resource type="MultiMesh" path="res://scenes/world/mm_deadwood_stumps.res" id="m3b_mm_stumps"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/rock_moss_set_02/parts/rock_moss_set_02_rock08.res" id="i3_rock08"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3jh06"]
@@ -249,7 +596,7 @@ ambient_light_energy = 0.58
 tonemap_mode = 4
 tonemap_exposure = 1.0
 tonemap_white = 6.0
-ssao_enabled = true
+ssao_enabled = false
 ssao_radius = 1.35
 ssao_intensity = 1.85
 ssao_power = 1.5
@@ -4058,9 +4405,9 @@ shadow_enabled = true
 shadow_bias = 0.025
 shadow_normal_bias = 0.65
 shadow_blur = 1.15
-directional_shadow_mode = 2
+directional_shadow_mode = 1
 directional_shadow_blend_splits = true
-directional_shadow_max_distance = 85.0
+directional_shadow_max_distance = 52.0
 
 [node name="RimDirectionalLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.70710677, -0.3802483, 0.59616387, 0, 0.8433914, 0.53729963, -0.70710677, 0.3802483, -0.59616387, 0, 0, 0)
@@ -4756,50 +5103,50 @@ transform = Transform3D(0.117660, 0, -1.344863, 0, 1.250000, 0, 1.344863, 0, 0.1
 [node name="StandingStone_0" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(0.000000, 0.000000, 1.050000, 0.000000, 1.150000, 0.000000, -1.050000, 0.000000, 0.000000, 43.5000, 1.1500, 88.0000)
 
-[node name="moon_rock_03_LOD0" parent="WorldArchitecture/StandingStone_0/SpireMain" index="0"]
+[node name="rock_tallA" parent="WorldArchitecture/StandingStone_0/SpireMain" index="0"]
 material_override = ExtResource("83_kpqo7")
 
-[node name="moon_rock_05_LOD0" parent="WorldArchitecture/StandingStone_0/SpireSide" index="0"]
+[node name="rocks-tall" parent="WorldArchitecture/StandingStone_0/SpireSide" index="0"]
 material_override = ExtResource("83_kpqo7")
 [node name="StandingStone_1" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(0.909327, 0.000000, 0.525000, 0.000000, 1.150000, 0.000000, -0.525000, 0.000000, 0.909327, 39.7500, 1.1500, 94.4952)
 
-[node name="moon_rock_03_LOD0" parent="WorldArchitecture/StandingStone_1/SpireMain" index="0"]
+[node name="rock_tallA" parent="WorldArchitecture/StandingStone_1/SpireMain" index="0"]
 material_override = ExtResource("83_kpqo7")
 
-[node name="moon_rock_05_LOD0" parent="WorldArchitecture/StandingStone_1/SpireSide" index="0"]
+[node name="rocks-tall" parent="WorldArchitecture/StandingStone_1/SpireSide" index="0"]
 material_override = ExtResource("83_kpqo7")
 [node name="StandingStone_2" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(0.909327, 0.000000, -0.525000, 0.000000, 1.150000, 0.000000, 0.525000, 0.000000, 0.909327, 32.2500, 1.1500, 94.4952)
 
-[node name="moon_rock_03_LOD0" parent="WorldArchitecture/StandingStone_2/SpireMain" index="0"]
+[node name="rock_tallA" parent="WorldArchitecture/StandingStone_2/SpireMain" index="0"]
 material_override = ExtResource("83_kpqo7")
 
-[node name="moon_rock_05_LOD0" parent="WorldArchitecture/StandingStone_2/SpireSide" index="0"]
+[node name="rocks-tall" parent="WorldArchitecture/StandingStone_2/SpireSide" index="0"]
 material_override = ExtResource("83_kpqo7")
 [node name="StandingStone_3" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(0.000000, 0.000000, -1.050000, 0.000000, 1.150000, 0.000000, 1.050000, 0.000000, 0.000000, 28.5000, 1.1500, 88.0000)
 
-[node name="moon_rock_03_LOD0" parent="WorldArchitecture/StandingStone_3/SpireMain" index="0"]
+[node name="rock_tallA" parent="WorldArchitecture/StandingStone_3/SpireMain" index="0"]
 material_override = ExtResource("83_kpqo7")
 
-[node name="moon_rock_05_LOD0" parent="WorldArchitecture/StandingStone_3/SpireSide" index="0"]
+[node name="rocks-tall" parent="WorldArchitecture/StandingStone_3/SpireSide" index="0"]
 material_override = ExtResource("83_kpqo7")
 [node name="StandingStone_4" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(-0.909327, 0.000000, -0.525000, 0.000000, 1.150000, 0.000000, 0.525000, 0.000000, -0.909327, 32.2500, 1.1500, 81.5048)
 
-[node name="moon_rock_03_LOD0" parent="WorldArchitecture/StandingStone_4/SpireMain" index="0"]
+[node name="rock_tallA" parent="WorldArchitecture/StandingStone_4/SpireMain" index="0"]
 material_override = ExtResource("83_kpqo7")
 
-[node name="moon_rock_05_LOD0" parent="WorldArchitecture/StandingStone_4/SpireSide" index="0"]
+[node name="rocks-tall" parent="WorldArchitecture/StandingStone_4/SpireSide" index="0"]
 material_override = ExtResource("83_kpqo7")
 [node name="StandingStone_5" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(-0.909327, 0.000000, 0.525000, 0.000000, 1.150000, 0.000000, -0.525000, 0.000000, -0.909327, 39.7500, 1.1500, 81.5048)
 
-[node name="moon_rock_03_LOD0" parent="WorldArchitecture/StandingStone_5/SpireMain" index="0"]
+[node name="rock_tallA" parent="WorldArchitecture/StandingStone_5/SpireMain" index="0"]
 material_override = ExtResource("83_kpqo7")
 
-[node name="moon_rock_05_LOD0" parent="WorldArchitecture/StandingStone_5/SpireSide" index="0"]
+[node name="rocks-tall" parent="WorldArchitecture/StandingStone_5/SpireSide" index="0"]
 material_override = ExtResource("83_kpqo7")
 [node name="PassCliffVis_N_0" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(1.800000, 0, 0.000000, 0, 1.900000, 0, -0.000000, 0, 1.800000, 114.8000, 0.8000, -49.0000)
@@ -5033,6 +5380,9 @@ light_color = Color(0.32, 0.8, 1, 1)
 light_energy = 2.6
 omni_range = 18.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="HubBrazier_0" type="Node3D" parent="WorldArchitecture" unique_id=583834513 instance=ExtResource("17_rholf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 1, -11)
 
@@ -5178,6 +5528,9 @@ light_color = Color(0.25, 0.95, 0.58, 1)
 light_energy = 3.6
 omni_range = 26.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="GladeCol1" parent="WorldArchitecture" unique_id=1811579003 instance=ExtResource("25_nv6j0")]
 transform = Transform3D(2.600000, 0.000000, 0.000000, 0.000000, 2.800000, 0.000000, 0.000000, 0.000000, 2.600000, -80.0000, 0.4500, -18.0000)
 
@@ -5444,6 +5797,9 @@ light_energy = 3.4
 omni_range = 14.0
 omni_attenuation = 1.25
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="SWGateBanner_N" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=659011999 instance=ExtResource("96_86w7q")]
 transform = Transform3D(-5.4639237e-08, 0, 1.25, 0, 1.25, 0, -1.25, 0, -5.4639237e-08, 43.2, 1.8, 9.2)
 
@@ -5502,6 +5858,9 @@ light_energy = 2.6
 omni_range = 12.0
 omni_attenuation = 1.3
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="WallTorch_W2" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1752337580 instance=ExtResource("97_sf8ye")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 43.2, 2.8, -2)
 
@@ -5512,6 +5871,9 @@ light_energy = 2.6
 omni_range = 12.0
 omni_attenuation = 1.3
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="WallTorch_NW" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1637390559 instance=ExtResource("97_sf8ye")]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 58, 2.8, -30.5)
 
@@ -5522,6 +5884,9 @@ light_energy = 2.6
 omni_range = 12.0
 omni_attenuation = 1.3
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="WallTorch_NE" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1484446378 instance=ExtResource("97_sf8ye")]
 transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, 87, 2.8, -32)
 
@@ -5532,6 +5897,9 @@ light_energy = 2.6
 omni_range = 12.0
 omni_attenuation = 1.3
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="WallTorch_E1" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1785217390 instance=ExtResource("97_sf8ye")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 106.5, 2.8, -12)
 
@@ -5542,6 +5910,9 @@ light_energy = 2.6
 omni_range = 12.0
 omni_attenuation = 1.3
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="WallTorch_E2" type="Node3D" parent="WorldArchitecture/OakhavenDressing" unique_id=1697533691 instance=ExtResource("97_sf8ye")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 106.5, 2.8, 4)
 
@@ -5552,6 +5923,9 @@ light_energy = 2.6
 omni_range = 12.0
 omni_attenuation = 1.3
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="AshgravesDressing" type="Node3D" parent="WorldArchitecture" unique_id=1099430315]
 
 [node name="AbbeyArch_West" type="Node3D" parent="WorldArchitecture/AshgravesDressing" unique_id=683227061 instance=ExtResource("97_fy4is")]
@@ -6331,60 +6705,2561 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000
 
 [node name="FoliageMultiMeshes" type="Node3D" parent="." unique_id=1843792121]
 
+[node name="MM_DeadwoodOak_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_m2_m1")
 
-[node name="MM_DeadwoodOak" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_dw_oak")
+[node name="MM_DeadwoodOak_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_m1_1")
 
-[node name="MM_DeadwoodBroadleaf" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_dw_broad")
+[node name="MM_DeadwoodOak_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_m1_0")
 
-[node name="MM_DeadwoodTall" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_dw_tall")
+[node name="MM_DeadwoodOak_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_m1_m1")
 
-[node name="MM_WhisperingPines" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_wpines")
+[node name="MM_DeadwoodOak_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_0_1")
 
-[node name="MM_CrookedBareTrees" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_crooked")
+[node name="MM_DeadwoodOak_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_m2_0")
 
-[node name="MM_Bushes" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_bushes")
+[node name="MM_DeadwoodOak_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_0_m1")
 
-[node name="MM_RiverReeds" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_reeds")
+[node name="MM_DeadwoodOak_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_m1_m2")
 
-[node name="MM_ScatteredBoulders" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_boulders")
+[node name="MM_DeadwoodOak_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_0_m2")
 
-[node name="MM_AshgravesDeadTrees" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000311]
-multimesh = ExtResource("162_mm_ash_trees")
+[node name="MM_DeadwoodOak_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_m2_1")
 
-[node name="MM_AshgravesGraveCluster" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000312]
-multimesh = ExtResource("163_mm_ash_graves")
+[node name="MM_DeadwoodOak_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_m2_m2")
 
-[node name="MM_GlobalFerns" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000313]
-multimesh = ExtResource("164_mm_ferns")
+[node name="MM_DeadwoodOak_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_oak_0_0")
 
-[node name="MM_GlobalBushes_Dense" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000314]
-multimesh = ExtResource("165_mm_bushes")
+[node name="MM_DeadwoodBroadleaf_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_m1_0")
 
-[node name="MM_RotmireSwampTrees" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000315]
-multimesh = ExtResource("166_mm_rot_trees")
+[node name="MM_DeadwoodBroadleaf_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_m2_m1")
 
-[node name="MM_ObsidianVolcanicSpikes" type="MultiMeshInstance3D" parent="FoliageMultiMeshes" unique_id=1930000316]
-multimesh = ExtResource("167_mm_obs_spikes")
+[node name="MM_DeadwoodBroadleaf_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_m2_0")
 
-[node name="MM_TreeBaseRootsStumps" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_roots")
+[node name="MM_DeadwoodBroadleaf_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_0_1")
 
-[node name="MM_RoadsideWeedsMoss" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_weeds")
+[node name="MM_DeadwoodBroadleaf_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_0_m1")
 
-[node name="MM_CliffBaseBoulders" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_cliff_boulders")
+[node name="MM_DeadwoodBroadleaf_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_m1_1")
 
-[node name="MM_DeadwoodStumps" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
-multimesh = ExtResource("m3b_mm_stumps")
+[node name="MM_DeadwoodBroadleaf_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_0_0")
+
+[node name="MM_DeadwoodBroadleaf_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_m1_m1")
+
+[node name="MM_DeadwoodBroadleaf_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_m1_m2")
+
+[node name="MM_DeadwoodBroadleaf_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_m2_m2")
+
+[node name="MM_DeadwoodBroadleaf_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_m2_1")
+
+[node name="MM_DeadwoodBroadleaf_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_broad_0_m2")
+
+[node name="MM_DeadwoodTall_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_m2_m2")
+
+[node name="MM_DeadwoodTall_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_m2_m1")
+
+[node name="MM_DeadwoodTall_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_0_m1")
+
+[node name="MM_DeadwoodTall_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_m2_0")
+
+[node name="MM_DeadwoodTall_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_m1_m1")
+
+[node name="MM_DeadwoodTall_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_m1_1")
+
+[node name="MM_DeadwoodTall_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_m1_0")
+
+[node name="MM_DeadwoodTall_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_0_0")
+
+[node name="MM_DeadwoodTall_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_0_1")
+
+[node name="MM_DeadwoodTall_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_m1_m2")
+
+[node name="MM_DeadwoodTall_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_m2_1")
+
+[node name="MM_DeadwoodTall_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_dw_tall_0_m2")
+
+[node name="MM_WhisperingPines_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m2_m1")
+
+[node name="MM_WhisperingPines_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m2_m2")
+
+[node name="MM_WhisperingPines_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m1_m2")
+
+[node name="MM_WhisperingPines_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m4_m2")
+
+[node name="MM_WhisperingPines_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m3_m1")
+
+[node name="MM_WhisperingPines_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m3_m2")
+
+[node name="MM_WhisperingPines_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m1_m1")
+
+[node name="MM_WhisperingPines_c_m3_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m3_m3")
+
+[node name="MM_WhisperingPines_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m4_m1")
+
+[node name="MM_WhisperingPines_c_m4_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m4_m3")
+
+[node name="MM_WhisperingPines_c_m2_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_wpines_m2_m3")
+
+[node name="MM_CrookedBareTrees_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m1_1")
+
+[node name="MM_CrookedBareTrees_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m4_m2")
+
+[node name="MM_CrookedBareTrees_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m2_0")
+
+[node name="MM_CrookedBareTrees_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m2_m2")
+
+[node name="MM_CrookedBareTrees_c_m4_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m4_2")
+
+[node name="MM_CrookedBareTrees_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m3_m1")
+
+[node name="MM_CrookedBareTrees_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_0_m2")
+
+[node name="MM_CrookedBareTrees_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m3_1")
+
+[node name="MM_CrookedBareTrees_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m3_m2")
+
+[node name="MM_CrookedBareTrees_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m4_m1")
+
+[node name="MM_CrookedBareTrees_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m1_m1")
+
+[node name="MM_CrookedBareTrees_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m2_m1")
+
+[node name="MM_CrookedBareTrees_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m3_0")
+
+[node name="MM_CrookedBareTrees_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m1_m2")
+
+[node name="MM_CrookedBareTrees_c_m3_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m3_2")
+
+[node name="MM_CrookedBareTrees_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m2_1")
+
+[node name="MM_CrookedBareTrees_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m4_1")
+
+[node name="MM_CrookedBareTrees_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_0_1")
+
+[node name="MM_CrookedBareTrees_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m1_0")
+
+[node name="MM_CrookedBareTrees_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m1_2")
+
+[node name="MM_CrookedBareTrees_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_0_0")
+
+[node name="MM_CrookedBareTrees_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_1_m2")
+
+[node name="MM_CrookedBareTrees_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_1_1")
+
+[node name="MM_CrookedBareTrees_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_1_m1")
+
+[node name="MM_CrookedBareTrees_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m2_2")
+
+[node name="MM_CrookedBareTrees_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_m4_0")
+
+[node name="MM_CrookedBareTrees_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_crooked_0_m1")
+
+[node name="MM_AshgravesDeadTrees_c_m4_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m4_2")
+
+[node name="MM_AshgravesDeadTrees_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m4_0")
+
+[node name="MM_AshgravesDeadTrees_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m4_1")
+
+[node name="MM_AshgravesDeadTrees_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m2_0")
+
+[node name="MM_AshgravesDeadTrees_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m3_1")
+
+[node name="MM_AshgravesDeadTrees_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m3_0")
+
+[node name="MM_AshgravesDeadTrees_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m2_1")
+
+[node name="MM_AshgravesDeadTrees_c_m3_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m3_2")
+
+[node name="MM_AshgravesDeadTrees_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_trees_m2_2")
+
+[node name="MM_RotmireSwampTrees_c_1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_rot_trees_1_2")
+
+[node name="MM_RotmireSwampTrees_c_2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_rot_trees_2_1")
+
+[node name="MM_RotmireSwampTrees_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_rot_trees_1_1")
+
+[node name="MM_RotmireSwampTrees_c_3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_rot_trees_3_1")
+
+[node name="MM_RotmireSwampTrees_c_2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 80.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_rot_trees_2_0")
+
+[node name="MM_TreeBaseRootsStumps_c_1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_1_0")
+
+[node name="MM_TreeBaseRootsStumps_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m3_0")
+
+[node name="MM_TreeBaseRootsStumps_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m3_m1")
+
+[node name="MM_TreeBaseRootsStumps_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m2_1")
+
+[node name="MM_TreeBaseRootsStumps_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m4_1")
+
+[node name="MM_TreeBaseRootsStumps_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m1_1")
+
+[node name="MM_TreeBaseRootsStumps_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m4_m1")
+
+[node name="MM_TreeBaseRootsStumps_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_0_2")
+
+[node name="MM_TreeBaseRootsStumps_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_1_m2")
+
+[node name="MM_TreeBaseRootsStumps_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_0_m1")
+
+[node name="MM_TreeBaseRootsStumps_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_0_m2")
+
+[node name="MM_TreeBaseRootsStumps_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_1_1")
+
+[node name="MM_TreeBaseRootsStumps_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m1_0")
+
+[node name="MM_TreeBaseRootsStumps_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m3_m2")
+
+[node name="MM_TreeBaseRootsStumps_c_m4_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m4_2")
+
+[node name="MM_TreeBaseRootsStumps_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m2_m2")
+
+[node name="MM_TreeBaseRootsStumps_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m2_m1")
+
+[node name="MM_TreeBaseRootsStumps_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m1_m2")
+
+[node name="MM_TreeBaseRootsStumps_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m4_0")
+
+[node name="MM_TreeBaseRootsStumps_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m1_m1")
+
+[node name="MM_TreeBaseRootsStumps_c_1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_1_2")
+
+[node name="MM_TreeBaseRootsStumps_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_0_0")
+
+[node name="MM_TreeBaseRootsStumps_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_0_1")
+
+[node name="MM_TreeBaseRootsStumps_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_1_m1")
+
+[node name="MM_TreeBaseRootsStumps_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m3_1")
+
+[node name="MM_TreeBaseRootsStumps_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m2_0")
+
+[node name="MM_TreeBaseRootsStumps_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m1_2")
+
+[node name="MM_TreeBaseRootsStumps_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m4_m2")
+
+[node name="MM_TreeBaseRootsStumps_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_roots_m2_2")
+
+[node name="MM_ScatteredBoulders_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_0_m1")
+
+[node name="MM_ScatteredBoulders_c_2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_2_1")
+
+[node name="MM_ScatteredBoulders_c_2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_2_m1")
+
+[node name="MM_ScatteredBoulders_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m1_0")
+
+[node name="MM_ScatteredBoulders_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_0_2")
+
+[node name="MM_ScatteredBoulders_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m4_1")
+
+[node name="MM_ScatteredBoulders_c_2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_2_m2")
+
+[node name="MM_ScatteredBoulders_c_m1_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m1_m3")
+
+[node name="MM_ScatteredBoulders_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m3_1")
+
+[node name="MM_ScatteredBoulders_c_1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_1_2")
+
+[node name="MM_ScatteredBoulders_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m4_m1")
+
+[node name="MM_ScatteredBoulders_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m1_1")
+
+[node name="MM_ScatteredBoulders_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m2_m2")
+
+[node name="MM_ScatteredBoulders_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_0_m2")
+
+[node name="MM_ScatteredBoulders_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m3_m2")
+
+[node name="MM_ScatteredBoulders_c_m2_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m2_m3")
+
+[node name="MM_ScatteredBoulders_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m3_0")
+
+[node name="MM_ScatteredBoulders_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m4_m2")
+
+[node name="MM_ScatteredBoulders_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_0_1")
+
+[node name="MM_ScatteredBoulders_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m2_0")
+
+[node name="MM_ScatteredBoulders_c_1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_1_0")
+
+[node name="MM_ScatteredBoulders_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m1_m1")
+
+[node name="MM_ScatteredBoulders_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_1_1")
+
+[node name="MM_ScatteredBoulders_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m3_m1")
+
+[node name="MM_ScatteredBoulders_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m2_1")
+
+[node name="MM_ScatteredBoulders_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m4_0")
+
+[node name="MM_ScatteredBoulders_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m1_m2")
+
+[node name="MM_ScatteredBoulders_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m2_2")
+
+[node name="MM_ScatteredBoulders_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m2_m1")
+
+[node name="MM_ScatteredBoulders_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_1_m1")
+
+[node name="MM_ScatteredBoulders_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_0_0")
+
+[node name="MM_ScatteredBoulders_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m1_2")
+
+[node name="MM_ScatteredBoulders_c_3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_3_1")
+
+[node name="MM_ScatteredBoulders_c_0_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_0_m3")
+
+[node name="MM_ScatteredBoulders_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_1_m2")
+
+[node name="MM_ScatteredBoulders_c_m4_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_m4_2")
+
+[node name="MM_ScatteredBoulders_c_2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_boulders_2_0")
+
+[node name="MM_DeadwoodStumps_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_0_m1")
+
+[node name="MM_DeadwoodStumps_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_0_m2")
+
+[node name="MM_DeadwoodStumps_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m1_1")
+
+[node name="MM_DeadwoodStumps_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m1_m2")
+
+[node name="MM_DeadwoodStumps_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m3_0")
+
+[node name="MM_DeadwoodStumps_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m2_0")
+
+[node name="MM_DeadwoodStumps_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m1_m1")
+
+[node name="MM_DeadwoodStumps_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m1_0")
+
+[node name="MM_DeadwoodStumps_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m3_m2")
+
+[node name="MM_DeadwoodStumps_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m3_m1")
+
+[node name="MM_DeadwoodStumps_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_0_1")
+
+[node name="MM_DeadwoodStumps_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m2_1")
+
+[node name="MM_DeadwoodStumps_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_0_2")
+
+[node name="MM_DeadwoodStumps_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m2_m1")
+
+[node name="MM_DeadwoodStumps_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m2_m2")
+
+[node name="MM_DeadwoodStumps_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m3_1")
+
+[node name="MM_DeadwoodStumps_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m1_2")
+
+[node name="MM_DeadwoodStumps_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_0_0")
+
+[node name="MM_DeadwoodStumps_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m4_m1")
+
+[node name="MM_DeadwoodStumps_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m4_m2")
+
+[node name="MM_DeadwoodStumps_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m4_1")
+
+[node name="MM_DeadwoodStumps_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_1_m2")
+
+[node name="MM_DeadwoodStumps_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_m2_2")
+
+[node name="MM_DeadwoodStumps_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_stumps_1_1")
+
+[node name="MM_CliffBaseBoulders_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_1_1")
+
+[node name="MM_CliffBaseBoulders_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m1_1")
+
+[node name="MM_CliffBaseBoulders_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m3_m2")
+
+[node name="MM_CliffBaseBoulders_c_m3_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m3_m3")
+
+[node name="MM_CliffBaseBoulders_c_2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_2_m2")
+
+[node name="MM_CliffBaseBoulders_c_m4_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m4_m3")
+
+[node name="MM_CliffBaseBoulders_c_m1_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m1_m3")
+
+[node name="MM_CliffBaseBoulders_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m2_0")
+
+[node name="MM_CliffBaseBoulders_c_3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_3_0")
+
+[node name="MM_CliffBaseBoulders_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m1_0")
+
+[node name="MM_CliffBaseBoulders_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_0_m1")
+
+[node name="MM_CliffBaseBoulders_c_2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_2_m1")
+
+[node name="MM_CliffBaseBoulders_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_1_m1")
+
+[node name="MM_CliffBaseBoulders_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m2_m1")
+
+[node name="MM_CliffBaseBoulders_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m4_0")
+
+[node name="MM_CliffBaseBoulders_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_1_m2")
+
+[node name="MM_CliffBaseBoulders_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_0_1")
+
+[node name="MM_CliffBaseBoulders_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m3_m1")
+
+[node name="MM_CliffBaseBoulders_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m4_m1")
+
+[node name="MM_CliffBaseBoulders_c_2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_2_0")
+
+[node name="MM_CliffBaseBoulders_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m4_m2")
+
+[node name="MM_CliffBaseBoulders_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m2_m2")
+
+[node name="MM_CliffBaseBoulders_c_2_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_2_m3")
+
+[node name="MM_CliffBaseBoulders_c_3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_3_m1")
+
+[node name="MM_CliffBaseBoulders_c_3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_3_m2")
+
+[node name="MM_CliffBaseBoulders_c_1_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_1_m3")
+
+[node name="MM_CliffBaseBoulders_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m3_0")
+
+[node name="MM_CliffBaseBoulders_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m1_m2")
+
+[node name="MM_CliffBaseBoulders_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m4_1")
+
+[node name="MM_CliffBaseBoulders_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m1_m1")
+
+[node name="MM_CliffBaseBoulders_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_0_m2")
+
+[node name="MM_CliffBaseBoulders_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m2_1")
+
+[node name="MM_CliffBaseBoulders_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_0_2")
+
+[node name="MM_CliffBaseBoulders_c_1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_1_0")
+
+[node name="MM_CliffBaseBoulders_c_m3_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m3_2")
+
+[node name="MM_CliffBaseBoulders_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_cliff_boulders_m1_2")
+
+[node name="MM_ObsidianVolcanicSpikes_c_3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_obs_spikes_3_m2")
+
+[node name="MM_ObsidianVolcanicSpikes_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_obs_spikes_1_m2")
+
+[node name="MM_ObsidianVolcanicSpikes_c_2_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_obs_spikes_2_m3")
+
+[node name="MM_ObsidianVolcanicSpikes_c_2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_obs_spikes_2_m2")
+
+[node name="MM_ObsidianVolcanicSpikes_c_1_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_obs_spikes_1_m3")
+
+[node name="MM_ObsidianVolcanicSpikes_c_3_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_obs_spikes_3_m3")
+
+[node name="MM_ObsidianVolcanicSpikes_c_2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_obs_spikes_2_m1")
+
+[node name="MM_ObsidianVolcanicSpikes_c_3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_obs_spikes_3_m1")
+
+[node name="MM_AshgravesGraveCluster_c_m4_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_graves_m4_2")
+
+[node name="MM_AshgravesGraveCluster_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_graves_m4_0")
+
+[node name="MM_AshgravesGraveCluster_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_graves_m4_1")
+
+[node name="MM_AshgravesGraveCluster_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_graves_m3_1")
+
+[node name="MM_AshgravesGraveCluster_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_graves_m2_0")
+
+[node name="MM_AshgravesGraveCluster_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_graves_m3_0")
+
+[node name="MM_AshgravesGraveCluster_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_graves_m2_1")
+
+[node name="MM_AshgravesGraveCluster_c_m3_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 150.00)
+cast_shadow = 1
+visibility_range_end = 65.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ash_graves_m3_2")
+
+[node name="MM_Bushes_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_1_m2")
+
+[node name="MM_Bushes_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_1_1")
+
+[node name="MM_Bushes_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m4_m2")
+
+[node name="MM_Bushes_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m4_0")
+
+[node name="MM_Bushes_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m1_m1")
+
+[node name="MM_Bushes_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m3_0")
+
+[node name="MM_Bushes_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_0_1")
+
+[node name="MM_Bushes_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m3_m2")
+
+[node name="MM_Bushes_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m3_m1")
+
+[node name="MM_Bushes_c_1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_1_0")
+
+[node name="MM_Bushes_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m1_2")
+
+[node name="MM_Bushes_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m2_1")
+
+[node name="MM_Bushes_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m2_0")
+
+[node name="MM_Bushes_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m2_m2")
+
+[node name="MM_Bushes_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_0_m2")
+
+[node name="MM_Bushes_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m1_1")
+
+[node name="MM_Bushes_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m1_0")
+
+[node name="MM_Bushes_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_0_2")
+
+[node name="MM_Bushes_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_1_m1")
+
+[node name="MM_Bushes_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m1_m2")
+
+[node name="MM_Bushes_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m4_1")
+
+[node name="MM_Bushes_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m4_m1")
+
+[node name="MM_Bushes_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_0_0")
+
+[node name="MM_Bushes_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_0_m1")
+
+[node name="MM_Bushes_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m2_m1")
+
+[node name="MM_Bushes_c_1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_1_2")
+
+[node name="MM_Bushes_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m2_2")
+
+[node name="MM_Bushes_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_m3_1")
+
+[node name="MM_RiverReeds_c_1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_1_2")
+
+[node name="MM_RiverReeds_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_m2_0")
+
+[node name="MM_RiverReeds_c_2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_2_0")
+
+[node name="MM_RiverReeds_c_2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_2_1")
+
+[node name="MM_RiverReeds_c_1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_1_0")
+
+[node name="MM_RiverReeds_c_3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_3_m1")
+
+[node name="MM_RiverReeds_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_0_0")
+
+[node name="MM_RiverReeds_c_2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_2_m1")
+
+[node name="MM_RiverReeds_c_3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_3_0")
+
+[node name="MM_RiverReeds_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_m1_m1")
+
+[node name="MM_RiverReeds_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_m2_m1")
+
+[node name="MM_RiverReeds_c_3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_3_1")
+
+[node name="MM_RiverReeds_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_m1_0")
+
+[node name="MM_RiverReeds_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_m2_2")
+
+[node name="MM_RiverReeds_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_1_1")
+
+[node name="MM_RiverReeds_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_0_1")
+
+[node name="MM_RiverReeds_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_0_m1")
+
+[node name="MM_RiverReeds_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_reeds_m2_1")
+
+[node name="MM_GlobalFerns_c_3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_3_m1")
+
+[node name="MM_GlobalFerns_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_0_m1")
+
+[node name="MM_GlobalFerns_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m4_1")
+
+[node name="MM_GlobalFerns_c_2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_2_0")
+
+[node name="MM_GlobalFerns_c_2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_2_m2")
+
+[node name="MM_GlobalFerns_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m1_1")
+
+[node name="MM_GlobalFerns_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_1_1")
+
+[node name="MM_GlobalFerns_c_1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_1_2")
+
+[node name="MM_GlobalFerns_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_0_1")
+
+[node name="MM_GlobalFerns_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m2_m1")
+
+[node name="MM_GlobalFerns_c_1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_1_0")
+
+[node name="MM_GlobalFerns_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m2_1")
+
+[node name="MM_GlobalFerns_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_1_m2")
+
+[node name="MM_GlobalFerns_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m2_m2")
+
+[node name="MM_GlobalFerns_c_2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_2_m1")
+
+[node name="MM_GlobalFerns_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m1_m2")
+
+[node name="MM_GlobalFerns_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m3_m1")
+
+[node name="MM_GlobalFerns_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m1_0")
+
+[node name="MM_GlobalFerns_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m4_m2")
+
+[node name="MM_GlobalFerns_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m2_0")
+
+[node name="MM_GlobalFerns_c_m3_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m3_2")
+
+[node name="MM_GlobalFerns_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_0_m2")
+
+[node name="MM_GlobalFerns_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m4_0")
+
+[node name="MM_GlobalFerns_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m3_0")
+
+[node name="MM_GlobalFerns_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m3_m2")
+
+[node name="MM_GlobalFerns_c_2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_2_1")
+
+[node name="MM_GlobalFerns_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m3_1")
+
+[node name="MM_GlobalFerns_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_0_0")
+
+[node name="MM_GlobalFerns_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m1_m1")
+
+[node name="MM_GlobalFerns_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m2_2")
+
+[node name="MM_GlobalFerns_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_1_m1")
+
+[node name="MM_GlobalFerns_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_0_2")
+
+[node name="MM_GlobalFerns_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m4_m1")
+
+[node name="MM_GlobalFerns_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_m1_2")
+
+[node name="MM_GlobalFerns_c_3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_ferns_3_m2")
+
+[node name="MM_GlobalBushes_Dense_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m2_1")
+
+[node name="MM_GlobalBushes_Dense_c_m1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m1_m2")
+
+[node name="MM_GlobalBushes_Dense_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m4_1")
+
+[node name="MM_GlobalBushes_Dense_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m3_0")
+
+[node name="MM_GlobalBushes_Dense_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m3_m1")
+
+[node name="MM_GlobalBushes_Dense_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m3_1")
+
+[node name="MM_GlobalBushes_Dense_c_2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_2_1")
+
+[node name="MM_GlobalBushes_Dense_c_m4_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m4_m1")
+
+[node name="MM_GlobalBushes_Dense_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m2_m2")
+
+[node name="MM_GlobalBushes_Dense_c_2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_2_0")
+
+[node name="MM_GlobalBushes_Dense_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m2_0")
+
+[node name="MM_GlobalBushes_Dense_c_0_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_0_m2")
+
+[node name="MM_GlobalBushes_Dense_c_1_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_1_m2")
+
+[node name="MM_GlobalBushes_Dense_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_0_m1")
+
+[node name="MM_GlobalBushes_Dense_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m1_m1")
+
+[node name="MM_GlobalBushes_Dense_c_2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_2_m2")
+
+[node name="MM_GlobalBushes_Dense_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_0_1")
+
+[node name="MM_GlobalBushes_Dense_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m1_2")
+
+[node name="MM_GlobalBushes_Dense_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m3_m2")
+
+[node name="MM_GlobalBushes_Dense_c_1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_1_2")
+
+[node name="MM_GlobalBushes_Dense_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m2_m1")
+
+[node name="MM_GlobalBushes_Dense_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m1_1")
+
+[node name="MM_GlobalBushes_Dense_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m1_0")
+
+[node name="MM_GlobalBushes_Dense_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m4_0")
+
+[node name="MM_GlobalBushes_Dense_c_2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_2_m1")
+
+[node name="MM_GlobalBushes_Dense_c_m2_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m2_2")
+
+[node name="MM_GlobalBushes_Dense_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_1_1")
+
+[node name="MM_GlobalBushes_Dense_c_1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_1_0")
+
+[node name="MM_GlobalBushes_Dense_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_0_2")
+
+[node name="MM_GlobalBushes_Dense_c_m4_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m4_2")
+
+[node name="MM_GlobalBushes_Dense_c_3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_3_m2")
+
+[node name="MM_GlobalBushes_Dense_c_m4_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_m4_m2")
+
+[node name="MM_GlobalBushes_Dense_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_0_0")
+
+[node name="MM_GlobalBushes_Dense_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_1_m1")
+
+[node name="MM_GlobalBushes_Dense_c_3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 55.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_bushes_dense_3_m1")
+
+[node name="MM_RoadsideWeedsMoss_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m2_1")
+
+[node name="MM_RoadsideWeedsMoss_c_3_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_3_m3")
+
+[node name="MM_RoadsideWeedsMoss_c_m3_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m3_2")
+
+[node name="MM_RoadsideWeedsMoss_c_2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_2_m2")
+
+[node name="MM_RoadsideWeedsMoss_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_0_0")
+
+[node name="MM_RoadsideWeedsMoss_c_1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_1_0")
+
+[node name="MM_RoadsideWeedsMoss_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_1_m1")
+
+[node name="MM_RoadsideWeedsMoss_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m1_0")
+
+[node name="MM_RoadsideWeedsMoss_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m4_1")
+
+[node name="MM_RoadsideWeedsMoss_c_m3_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m3_1")
+
+[node name="MM_RoadsideWeedsMoss_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m2_0")
+
+[node name="MM_RoadsideWeedsMoss_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_0_2")
+
+[node name="MM_RoadsideWeedsMoss_c_3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.00, 0, -90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_3_m2")
+
+[node name="MM_RoadsideWeedsMoss_c_0_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.00, 0, 90.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_0_1")
+
+[node name="MM_RoadsideWeedsMoss_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m2_m1")
+
+[node name="MM_RoadsideWeedsMoss_c_2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.00, 0, -30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_2_m1")
+
+[node name="MM_RoadsideWeedsMoss_c_m4_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 150.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m4_2")
+
+[node name="MM_RoadsideWeedsMoss_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m4_0")
+
+[node name="MM_RoadsideWeedsMoss_c_m3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.00, 0, 30.00)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 0
+multimesh = ExtResource("o7_mmc_weeds_m3_0")
+
 [node name="RegionTriggers" type="Node3D" parent="." unique_id=822774081]
 
 [node name="Region_Ashgraves" type="Area3D" parent="RegionTriggers" unique_id=1569508156]
@@ -6541,6 +9416,9 @@ light_color = Color(0.28, 0.72, 1, 1)
 light_energy = 3.0
 omni_range = 11.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Label3D" type="Label3D" parent="CatacombsEntrance" unique_id=1467863773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 pixel_size = 0.0014
@@ -6579,6 +9457,9 @@ light_color = Color(1, 0.34, 0.14, 1)
 light_energy = 3.0
 omni_range = 11.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Label3D" type="Label3D" parent="NecropolisEntrance" unique_id=645723195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 pixel_size = 0.0014

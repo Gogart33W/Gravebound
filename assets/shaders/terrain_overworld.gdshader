@@ -93,85 +93,148 @@ void fragment() {
 	float rough = mix(ash_r, mud_r, soil_h_mask);
 
 	// 2. Deadwood / Forest Moss & Loam (G channel)
-	vec3 moss_raw = sample_pbr_albedo(moss_albedo, wp, 0.26, n_macro);
-	vec3 moss_col = moss_raw * vec3(0.45, 0.58, 0.40);
-	vec2 moss_n = sample_pbr_normal_xz(moss_normal, wp, 0.26);
-	float moss_r = sample_pbr_rough(moss_rough, wp, 0.26);
-	float forest_sub = height_blend_mask(height_proxy(mud_raw), height_proxy(moss_raw), smoothstep(0.28, 0.68, n_med), 0.18);
-	vec3 forest_col = mix(mud_col * vec3(0.86, 0.90, 0.80), moss_col, forest_sub);
-	float moss_w = height_blend_mask(height_proxy(col), mix(height_proxy(mud_raw), height_proxy(moss_raw), forest_sub), clamp(v_splat.g + splat_noise * step(0.02, v_splat.g), 0.0, 1.0), 0.18);
-	col = mix(col, forest_col, moss_w);
-	n_xz = mix(n_xz, mix(mud_n, moss_n, forest_sub), moss_w);
-	rough = mix(rough, mix(mud_r, moss_r, forest_sub), moss_w);
+	if (v_splat.g > 0.005) {
+		vec3 moss_raw = sample_pbr_albedo(moss_albedo, wp, 0.26, n_macro);
+		vec3 moss_col = moss_raw * vec3(0.45, 0.58, 0.40);
+		vec2 moss_n = sample_pbr_normal_xz(moss_normal, wp, 0.26);
+		float moss_r = sample_pbr_rough(moss_rough, wp, 0.26);
+		float forest_sub = height_blend_mask(height_proxy(mud_raw), height_proxy(moss_raw), smoothstep(0.28, 0.68, n_med), 0.18);
+		vec3 forest_col = mix(mud_col * vec3(0.86, 0.90, 0.80), moss_col, forest_sub);
+		float moss_w = height_blend_mask(height_proxy(col), mix(height_proxy(mud_raw), height_proxy(moss_raw), forest_sub), clamp(v_splat.g + splat_noise * step(0.02, v_splat.g), 0.0, 1.0), 0.18);
+		col = mix(col, forest_col, moss_w);
+		n_xz = mix(n_xz, mix(mud_n, moss_n, forest_sub), moss_w);
+		rough = mix(rough, mix(mud_r, moss_r, forest_sub), moss_w);
+	}
 
-	// 3. Triplanar Cliff Rock (Rock059 / Rock035 / Rock064)
-	vec3 tri_w = pow(abs(v_world_normal), vec3(4.0));
-	tri_w /= max(tri_w.x + tri_w.y + tri_w.z, 0.0001);
-	vec3 rock_zy = texture(rock_albedo, v_world_pos.zy * 0.22).rgb;
-	vec3 rock_xz = texture(rock_albedo, v_world_pos.xz * 0.22).rgb;
-	vec3 rock_xy = texture(rock_albedo, v_world_pos.xy * 0.22).rgb;
-	vec3 rock_raw = (rock_zy * tri_w.x + rock_xz * tri_w.y + rock_xy * tri_w.z) * mix(0.86, 1.14, n_macro);
-	vec3 rock_col = rock_raw * vec3(0.68, 0.72, 0.76);
+	// 3. Triplanar Cliff Rock (only sample when slope, riverbank, or un-burned volcanic needs it)
+	float slope_w = 1.0 - smoothstep(0.78, 0.93, v_world_normal.y);
+	bool need_tri_rock = slope_w > 0.005;
+	bool need_planar_rock = !need_tri_rock && ((v_splat.a > 0.005) || (v_splat.b > 0.005 && use_burned_obsidian < 0.995));
 
-	vec2 rn_zy = texture(rock_normal, v_world_pos.zy * 0.22).xy * 2.0 - 1.0;
-	vec2 rn_xz = texture(rock_normal, v_world_pos.xz * 0.22).xy * 2.0 - 1.0;
-	vec2 rn_xy = texture(rock_normal, v_world_pos.xy * 0.22).xy * 2.0 - 1.0;
-	vec3 tri_rock_n_offset = vec3(0.0, rn_zy.y, rn_zy.x) * tri_w.x
-	                       + vec3(rn_xz.x, 0.0, rn_xz.y) * tri_w.y
-	                       + vec3(rn_xy.x, rn_xy.y, 0.0) * tri_w.z;
-	float rock_r = texture(rock_rough, v_world_pos.zy * 0.22).r * tri_w.x
-	             + texture(rock_rough, v_world_pos.xz * 0.22).r * tri_w.y
-	             + texture(rock_rough, v_world_pos.xy * 0.22).r * tri_w.z;
+	vec3 rock_raw = vec3(0.45);
+	vec3 rock_col = vec3(0.32);
+	vec2 rn_xz = vec2(0.0);
+	vec3 tri_rock_n_offset = vec3(0.0);
+	float rock_r = 0.85;
+
+	if (need_tri_rock) {
+		vec3 tri_w = pow(abs(v_world_normal), vec3(4.0));
+		tri_w /= max(tri_w.x + tri_w.y + tri_w.z, 0.0001);
+
+		vec3 rock_accum = vec3(0.0);
+		float rock_r_accum = 0.0;
+
+		if (tri_w.x > 0.01) {
+			rock_accum += texture(rock_albedo, v_world_pos.zy * 0.22).rgb * tri_w.x;
+			vec2 rn_zy = texture(rock_normal, v_world_pos.zy * 0.22).xy * 2.0 - 1.0;
+			tri_rock_n_offset += vec3(0.0, rn_zy.y, rn_zy.x) * tri_w.x;
+			rock_r_accum += texture(rock_rough, v_world_pos.zy * 0.22).r * tri_w.x;
+		}
+		if (tri_w.y > 0.01 || v_splat.a > 0.005) {
+			rock_accum += texture(rock_albedo, v_world_pos.xz * 0.22).rgb * tri_w.y;
+			rn_xz = texture(rock_normal, v_world_pos.xz * 0.22).xy * 2.0 - 1.0;
+			tri_rock_n_offset += vec3(rn_xz.x, 0.0, rn_xz.y) * tri_w.y;
+			rock_r_accum += texture(rock_rough, v_world_pos.xz * 0.22).r * tri_w.y;
+		}
+		if (tri_w.z > 0.01) {
+			rock_accum += texture(rock_albedo, v_world_pos.xy * 0.22).rgb * tri_w.z;
+			vec2 rn_xy = texture(rock_normal, v_world_pos.xy * 0.22).xy * 2.0 - 1.0;
+			tri_rock_n_offset += vec3(rn_xy.x, rn_xy.y, 0.0) * tri_w.z;
+			rock_r_accum += texture(rock_rough, v_world_pos.xy * 0.22).r * tri_w.z;
+		}
+		rock_raw = rock_accum * mix(0.86, 1.14, n_macro);
+		rock_col = rock_raw * vec3(0.68, 0.72, 0.76);
+		rock_r = rock_r_accum;
+	} else if (need_planar_rock) {
+		rock_raw = texture(rock_albedo, v_world_pos.xz * 0.22).rgb * mix(0.86, 1.14, n_macro);
+		rock_col = rock_raw * vec3(0.68, 0.72, 0.76);
+		rn_xz = texture(rock_normal, v_world_pos.xz * 0.22).xy * 2.0 - 1.0;
+		rock_r = texture(rock_rough, v_world_pos.xz * 0.22).r;
+	}
 
 	// 4. Volcanic Obsidian Ridge (B channel -> burned_ground_01 or dark basalt + subtle ember veins)
-	vec3 volc_raw = mix(rock_raw * vec3(0.45, 0.40, 0.48), sample_pbr_albedo(burned_albedo, wp, 0.24, n_macro) * vec3(0.72, 0.70, 0.74), clamp(use_burned_obsidian, 0.0, 1.0));
-	vec2 volc_n = mix(rn_xz, sample_pbr_normal_xz(burned_normal, wp, 0.24), clamp(use_burned_obsidian, 0.0, 1.0));
-	float volc_r_val = mix(rock_r * 0.9, sample_pbr_rough(burned_rough, wp, 0.24), clamp(use_burned_obsidian, 0.0, 1.0));
-	float ember_vein = smoothstep(0.76, 0.92, n_med) * smoothstep(0.45, 0.80, v_splat.b);
-	vec3 volcanic_col = mix(volc_raw, volcanic_ember_color.rgb, ember_vein * 0.42);
-	float volc_w = height_blend_mask(height_proxy(col), height_proxy(volc_raw), clamp(v_splat.b + splat_noise * step(0.02, v_splat.b), 0.0, 1.0), 0.18);
-	col = mix(col, volcanic_col, volc_w);
-	n_xz = mix(n_xz, volc_n, volc_w);
-	rough = mix(rough, volc_r_val, volc_w);
+	float volc_w = 0.0;
+	float ember_vein = 0.0;
+	if (v_splat.b > 0.005) {
+		float burn_mix = clamp(use_burned_obsidian, 0.0, 1.0);
+		vec3 base_volc = (burn_mix < 0.995) ? rock_raw * vec3(0.45, 0.40, 0.48) : vec3(0.0);
+		vec2 base_vn = (burn_mix < 0.995) ? rn_xz : vec2(0.0);
+		float base_vr = (burn_mix < 0.995) ? rock_r * 0.9 : 0.8;
+
+		vec3 volc_raw = base_volc;
+		vec2 volc_n = base_vn;
+		float volc_r_val = base_vr;
+		if (burn_mix > 0.005) {
+			vec3 b_col = sample_pbr_albedo(burned_albedo, wp, 0.24, n_macro) * vec3(0.72, 0.70, 0.74);
+			vec2 b_n = sample_pbr_normal_xz(burned_normal, wp, 0.24);
+			float b_r = sample_pbr_rough(burned_rough, wp, 0.24);
+			volc_raw = mix(base_volc, b_col, burn_mix);
+			volc_n = mix(base_vn, b_n, burn_mix);
+			volc_r_val = mix(base_vr, b_r, burn_mix);
+		}
+		ember_vein = smoothstep(0.76, 0.92, n_med) * smoothstep(0.45, 0.80, v_splat.b);
+		vec3 volcanic_col = mix(volc_raw, volcanic_ember_color.rgb, ember_vein * 0.42);
+		volc_w = height_blend_mask(height_proxy(col), height_proxy(volc_raw), clamp(v_splat.b + splat_noise * step(0.02, v_splat.b), 0.0, 1.0), 0.18);
+		col = mix(col, volcanic_col, volc_w);
+		n_xz = mix(n_xz, volc_n, volc_w);
+		rough = mix(rough, volc_r_val, volc_w);
+	}
 
 	// 5. Riverbank gravel / damp mud (A channel)
-	vec3 bank_col = mix(ash_col, rock_col, 0.45) * vec3(0.84, 0.82, 0.78);
-	float bank_w = height_blend_mask(height_proxy(col), height_proxy(rock_raw), clamp(v_splat.a + splat_noise * step(0.02, v_splat.a), 0.0, 1.0), 0.16);
-	col = mix(col, bank_col, bank_w);
-	n_xz = mix(n_xz, rn_xz, bank_w * 0.5);
+	if (v_splat.a > 0.005) {
+		vec3 bank_col = mix(ash_col, rock_col, 0.45) * vec3(0.84, 0.82, 0.78);
+		float bank_w = height_blend_mask(height_proxy(col), height_proxy(rock_raw), clamp(v_splat.a + splat_noise * step(0.02, v_splat.a), 0.0, 1.0), 0.16);
+		col = mix(col, bank_col, bank_w);
+		n_xz = mix(n_xz, rn_xz, bank_w * 0.5);
+	}
 
 	// 6. Cobblestone & Mud-Rut Road (R channel -> crisp flagstones at 0.34 scale + mud ruts)
-	vec3 cobble_raw = sample_pbr_albedo(road_albedo, wp, 0.34, n_macro);
-	vec3 cobble_col = cobble_raw * vec3(0.68, 0.70, 0.74);
-	vec2 cobble_n = sample_pbr_normal_xz(road_normal, wp, 0.34);
-	float cobble_r = sample_pbr_rough(road_rough, wp, 0.34);
+	if (v_splat.r > 0.005) {
+		float cobble_patch = smoothstep(0.24, 0.60, n_med * 0.55 + n_detail * 0.45) * smoothstep(0.22, 0.72, v_splat.r);
+		cobble_patch = max(cobble_patch, smoothstep(0.87, 0.96, v_splat.r));
 
-	float cobble_patch = smoothstep(0.24, 0.60, n_med * 0.55 + n_detail * 0.45) * smoothstep(0.22, 0.72, v_splat.r);
-	cobble_patch = max(cobble_patch, smoothstep(0.87, 0.96, v_splat.r));
-	float cobble_h_blend = height_blend_mask(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_patch * 0.94, 0.18);
-	vec3 road_col = mix(mud_col * 0.92, cobble_col, cobble_h_blend);
-	vec2 road_n_xz = mix(mud_n, cobble_n, cobble_h_blend);
-	float road_r_val = mix(mud_r, cobble_r, cobble_h_blend);
+		vec3 road_col = mud_col * 0.92;
+		vec2 road_n_xz = mud_n;
+		float road_r_val = mud_r;
+		float road_h_proxy = height_proxy(mud_raw);
 
-	float road_w = height_blend_mask(height_proxy(col), mix(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_h_blend), clamp(v_splat.r + splat_noise * step(0.02, v_splat.r), 0.0, 1.0), 0.18);
-	col = mix(col, road_col, road_w);
-	n_xz = mix(n_xz, road_n_xz, road_w);
-	rough = mix(rough, road_r_val, road_w);
+		if (cobble_patch > 0.005) {
+			vec3 cobble_raw = sample_pbr_albedo(road_albedo, wp, 0.34, n_macro);
+			vec3 cobble_col = cobble_raw * vec3(0.68, 0.70, 0.74);
+			vec2 cobble_n = sample_pbr_normal_xz(road_normal, wp, 0.34);
+			float cobble_r = sample_pbr_rough(road_rough, wp, 0.34);
+			float cobble_h_blend = height_blend_mask(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_patch * 0.94, 0.18);
+			road_col = mix(road_col, cobble_col, cobble_h_blend);
+			road_n_xz = mix(mud_n, cobble_n, cobble_h_blend);
+			road_r_val = mix(mud_r, cobble_r, cobble_h_blend);
+			road_h_proxy = mix(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_h_blend);
+		}
+
+		float road_w = height_blend_mask(height_proxy(col), road_h_proxy, clamp(v_splat.r + splat_noise * step(0.02, v_splat.r), 0.0, 1.0), 0.18);
+		col = mix(col, road_col, road_w);
+		n_xz = mix(n_xz, road_n_xz, road_w);
+		rough = mix(rough, road_r_val, road_w);
+	}
 
 	// 7. Steep slope triplanar rock strata (slope threshold 0.78..0.93)
-	float slope_w = 1.0 - smoothstep(0.78, 0.93, v_world_normal.y);
-	float rock_mask = height_blend_mask(height_proxy(col), height_proxy(rock_raw), slope_w, 0.16);
-	float strata = sin(v_world_pos.y * 2.4 + n_macro * 4.5) * 0.08 + 0.96;
-	col = mix(col, rock_col * strata, clamp(rock_mask * 0.95, 0.0, 1.0));
-	rough = mix(rough, rock_r, rock_mask);
+	float rock_mask = 0.0;
+	if (need_tri_rock) {
+		rock_mask = height_blend_mask(height_proxy(col), height_proxy(rock_raw), slope_w, 0.16);
+		float strata = sin(v_world_pos.y * 2.4 + n_macro * 4.5) * 0.08 + 0.96;
+		col = mix(col, rock_col * strata, clamp(rock_mask * 0.95, 0.0, 1.0));
+		rough = mix(rough, rock_r, rock_mask);
+	}
 
 	// 8. Restricted wet shoreline sheen near water level (v_splat.a only)
-	float wetness = clamp(v_splat.a * 1.25, 0.0, 1.0) * (1.0 - smoothstep(-0.55, -0.08, v_world_pos.y));
+	float wetness = (v_splat.a > 0.005) ? (clamp(v_splat.a * 1.25, 0.0, 1.0) * (1.0 - smoothstep(-0.55, -0.08, v_world_pos.y))) : 0.0;
 	col *= mix(1.0, 0.66, wetness * 0.85);
 
 	vec3 planar_n = normalize(v_world_normal + vec3(n_xz.x, 0.0, n_xz.y) * 0.95);
-	vec3 tri_n = normalize(v_world_normal + tri_rock_n_offset * 0.95);
-	vec3 world_n = normalize(mix(planar_n, tri_n, rock_mask));
+	vec3 world_n = planar_n;
+	if (rock_mask > 0.005) {
+		vec3 tri_n = normalize(v_world_normal + tri_rock_n_offset * 0.95);
+		world_n = normalize(mix(planar_n, tri_n, rock_mask));
+	}
 	NORMAL = normalize((VIEW_MATRIX * vec4(world_n, 0.0)).xyz);
 
 	ALBEDO = col;

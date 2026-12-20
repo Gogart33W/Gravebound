@@ -724,9 +724,9 @@ shadow_enabled = true
 shadow_bias = 0.025
 shadow_normal_bias = 0.65
 shadow_blur = 1.15
-directional_shadow_mode = 2
+directional_shadow_mode = 1
 directional_shadow_blend_splits = true
-directional_shadow_max_distance = 80.0
+directional_shadow_max_distance = 52.0
 
 [node name="RimDirectionalLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.70710677, -0.3802483, 0.59616387, 0, 0.8433914, 0.53729963, -0.70710677, 0.3802483, -0.59616387, 0, 0, 0)
@@ -2520,6 +2520,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_6_22" type="Node3D" parent="NecropolisArchitecture" unique_id=1629230603 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 22)
 
@@ -2529,6 +2532,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_-18_8" type="Node3D" parent="NecropolisArchitecture" unique_id=1405986943 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 8)
 
@@ -2538,6 +2544,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_18_8" type="Node3D" parent="NecropolisArchitecture" unique_id=1758239882 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 8)
 
@@ -2547,6 +2556,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_-6_-16" type="Node3D" parent="NecropolisArchitecture" unique_id=1939561092 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -16)
 
@@ -2556,6 +2568,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_6_-16" type="Node3D" parent="NecropolisArchitecture" unique_id=1397595512 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -16)
 
@@ -2565,6 +2580,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_-11_-44" type="Node3D" parent="NecropolisArchitecture" unique_id=1535474458 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.8, -44)
 
@@ -2574,6 +2592,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_11_-44" type="Node3D" parent="NecropolisArchitecture" unique_id=686821964 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.8, -44)
 
@@ -2583,6 +2604,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_-14_-70" type="Node3D" parent="NecropolisArchitecture" unique_id=1708687947 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.5, -70)
 
@@ -2592,6 +2616,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_14_-70" type="Node3D" parent="NecropolisArchitecture" unique_id=358728308 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.5, -70)
 
@@ -2601,6 +2628,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_-14_-86" type="Node3D" parent="NecropolisArchitecture" unique_id=1963534045 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.5, -86)
 
@@ -2610,6 +2640,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_14_-86" type="Node3D" parent="NecropolisArchitecture" unique_id=1170002266 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.5, -86)
 
@@ -2619,6 +2652,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_-28_0" type="Node3D" parent="NecropolisArchitecture" unique_id=1811578801 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 0)
 
@@ -2628,6 +2664,9 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Brazier_28_0" type="Node3D" parent="NecropolisArchitecture" unique_id=1811578803 instance=ExtResource("5_fog43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
 
@@ -2637,12 +2676,18 @@ light_color = Color(1, 0.3, 0.14, 1)
 light_energy = 3.2
 omni_range = 16.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="SanctumVioletLight" type="OmniLight3D" parent="NecropolisArchitecture" unique_id=1319471164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -78)
 light_color = Color(0.75, 0.24, 0.85, 1)
 light_energy = 4.4
 omni_range = 28.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="SanctumVisPillar_0" parent="NecropolisArchitecture" unique_id=872256460 instance=ExtResource("9_girek")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 1.5, -62.844555)
 
@@ -3099,6 +3144,9 @@ light_color = Color(0.35, 0.88, 1, 1)
 light_energy = 3.0
 omni_range = 11.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Label3D" type="Label3D" parent="OverworldExit" unique_id=2132469978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 pixel_size = 0.0014
@@ -3144,6 +3192,9 @@ light_color = Color(0.45, 0.85, 1, 1)
 light_energy = 1.8
 omni_range = 5.5
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="ApparitionLabel" type="Label3D" parent="OlgerdConfessionTrigger" unique_id=1727145207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.35, 0)
 pixel_size = 0.0012

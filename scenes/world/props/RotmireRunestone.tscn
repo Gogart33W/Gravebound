@@ -84,4 +84,7 @@ light_energy = 1.8
 omni_range = 9.5
 omni_attenuation = 1.25
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [editable path="Monolith"]

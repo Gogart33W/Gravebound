@@ -157,6 +157,9 @@ light_energy = 1.8
 omni_range = 12.0
 omni_attenuation = 1.2
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [editable path="CenterObelisk"]
 [editable path="CornerCol_NE"]
 [editable path="CornerCol_NW"]

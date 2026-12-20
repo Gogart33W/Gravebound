@@ -39,5 +39,8 @@ light_energy = 1.2
 omni_range = 7.5
 omni_attenuation = 1.35
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [editable path="ClusterMain"]
 [editable path="ClusterSide"]

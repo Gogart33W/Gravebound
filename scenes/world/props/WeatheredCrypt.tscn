@@ -80,4 +80,7 @@ light_color = Color(1, 0.54, 0.18, 1)
 light_energy = 2.0
 omni_range = 9.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [editable path="Roof"]

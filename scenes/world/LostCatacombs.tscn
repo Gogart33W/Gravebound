@@ -538,9 +538,9 @@ shadow_enabled = true
 shadow_bias = 0.025
 shadow_normal_bias = 0.65
 shadow_blur = 1.15
-directional_shadow_mode = 2
+directional_shadow_mode = 1
 directional_shadow_blend_splits = true
-directional_shadow_max_distance = 80.0
+directional_shadow_max_distance = 52.0
 
 [node name="RimDirectionalLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.70710677, -0.3802483, 0.59616387, 0, 0.8433914, 0.53729963, -0.70710677, 0.3802483, -0.59616387, 0, 0, 0)
@@ -2174,6 +2174,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_26_1" type="Node3D" parent="DungeonArchitecture" unique_id=564441802 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.2, 26)
 
@@ -2183,6 +2186,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_14_-1" type="Node3D" parent="DungeonArchitecture" unique_id=1136692699 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.2, 14)
 
@@ -2192,6 +2198,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_14_1" type="Node3D" parent="DungeonArchitecture" unique_id=71687306 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.2, 14)
 
@@ -2201,6 +2210,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_2_-1" type="Node3D" parent="DungeonArchitecture" unique_id=929306590 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2.2, 2)
 
@@ -2210,6 +2222,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_2_1" type="Node3D" parent="DungeonArchitecture" unique_id=789179847 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2.2, 2)
 
@@ -2219,6 +2234,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_-10_-1" type="Node3D" parent="DungeonArchitecture" unique_id=1437609649 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2.2, -10)
 
@@ -2228,6 +2246,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_-10_1" type="Node3D" parent="DungeonArchitecture" unique_id=1699005237 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2.2, -10)
 
@@ -2237,6 +2258,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_-24_-1" type="Node3D" parent="DungeonArchitecture" unique_id=239112520 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.4, -24)
 
@@ -2246,6 +2270,9 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Torch_-24_1" type="Node3D" parent="DungeonArchitecture" unique_id=105129336 instance=ExtResource("5_nt2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.4, -24)
 
@@ -2255,24 +2282,36 @@ light_color = Color(0.28, 0.62, 1, 1)
 light_energy = 2.5
 omni_range = 13.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="WestWingLight" type="OmniLight3D" parent="DungeonArchitecture" unique_id=124956443]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 3, -2)
 light_color = Color(0.32, 0.72, 1, 1)
 light_energy = 2.8
 omni_range = 18.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="EastWingLight" type="OmniLight3D" parent="DungeonArchitecture" unique_id=707146896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 3, -2)
 light_color = Color(0.32, 0.72, 1, 1)
 light_energy = 2.8
 omni_range = 18.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="SanctumLight" type="OmniLight3D" parent="DungeonArchitecture" unique_id=621223411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -56)
 light_color = Color(0.35, 0.72, 1, 1)
 light_energy = 3.4
 omni_range = 24.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="SanctumVisPillar_0" parent="DungeonArchitecture" unique_id=872256460 instance=ExtResource("6_65tvs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, -1.5, -41.710583)
 
@@ -2948,6 +2987,9 @@ light_color = Color(0.35, 0.88, 1, 1)
 light_energy = 3.0
 omni_range = 11.0
 
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 [node name="Label3D" type="Label3D" parent="OverworldExit" unique_id=1650619018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 pixel_size = 0.0014

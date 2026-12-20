@@ -1,13 +1,18 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/rock_moss_set_01/parts/rock_moss_set_01_rock01.res" id="1_rock_lg"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/rock_moss_set_02/parts/rock_moss_set_02_rock08.res" id="2_rock_sm"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/rocks-large.glb" id="1_rock_lg"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/rock_largeA.glb" id="2_rock_sm"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="3_moss"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/fern_02/fern_02_1k.gltf" id="4_fern"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/plant_bushDetailed.glb" id="4_fern"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="5_mossy_rock"]
 
 [sub_resource type="CylinderShape3D" id="Shape_rock"]
 height = 1.6
 radius = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_bush_dark"]
+albedo_color = Color(0.24, 0.34, 0.22, 1)
+roughness = 0.9
 
 [node name="MossyBoulderCluster" type="Node3D"]
 
@@ -19,17 +24,33 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("Shape_rock")
 
-[node name="RockMain" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.95, 0, 0.25, 0, 1.0, 0, -0.25, 0, 0.95, 0, 0.35, 0)
-mesh = ExtResource("1_rock_lg")
+[node name="RockMain" parent="." instance=ExtResource("1_rock_lg")]
+transform = Transform3D(1.5, 0, 0.35, 0, 2.1, 0, -0.35, 0, 1.45, 0, -0.05, 0)
 
-[node name="RockSide" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.866025, 0, -0.5, 0, 0.9, 0, 0.5, 0, 0.866025, 1.15, 0.0, 0.85)
-mesh = ExtResource("2_rock_sm")
+[node name="rocks-large" parent="RockMain" index="0"]
+material_override = ExtResource("5_mossy_rock")
+visibility_range_end = 70.0
+
+[node name="RockSide" parent="." instance=ExtResource("2_rock_sm")]
+transform = Transform3D(1.15, 0, -0.65, 0, 1.9, 0, 0.65, 0, 1.15, 1.15, -0.04, 0.85)
+
+[node name="rock_largeA" parent="RockSide" index="0"]
+material_override = ExtResource("5_mossy_rock")
+visibility_range_end = 70.0
 
 [node name="Moss" type="MeshInstance3D" parent="."]
 transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, 0.4, 0.85, 0.2)
+visibility_range_end = 70.0
 mesh = ExtResource("3_moss")
 
 [node name="Fern" parent="." instance=ExtResource("4_fern")]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.1, 0.0, 0.9)
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -1.1, 0.0, 0.9)
+
+[node name="plant_bushDetailed" parent="Fern" index="0"]
+cast_shadow = 0
+material_override = SubResource("Mat_bush_dark")
+visibility_range_end = 55.0
+
+[editable path="RockMain"]
+[editable path="RockSide"]
+[editable path="Fern"]
