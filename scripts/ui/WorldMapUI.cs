@@ -90,15 +90,15 @@ public static class WorldMapHotspotEvaluator
             IsTravelableRegion: false),
         new(
             ZoneId: "deadwood_forest",
-            ObeliskId: "",
-            ScenePath: "",
+            ObeliskId: "obelisk_deadwood",
+            ScenePath: "res://scenes/world/ValgardOverworld.tscn",
             Title: "Deadwood Forest",
             Subtitle: "Charred timberland separating the Ashgraves from Oakhaven.",
             AnchorLeft: 0.319f,
             AnchorTop: 0.635f,
             AnchorRight: 0.442f,
             AnchorBottom: 0.692f,
-            IsTravelableRegion: false),
+            IsTravelableRegion: true),
         new(
             ZoneId: "rotmire",
             ObeliskId: "",
@@ -112,6 +112,37 @@ public static class WorldMapHotspotEvaluator
             IsTravelableRegion: false)
     };
 
+    public static int GetActiveObeliskCount(Func<string, bool>? sceneExists = null)
+    {
+        int count = 0;
+        foreach (var spec in DefaultHotspots)
+        {
+            if (spec.IsTravelableRegion &&
+                !string.IsNullOrWhiteSpace(spec.ObeliskId) &&
+                !string.IsNullOrWhiteSpace(spec.ScenePath) &&
+                (sceneExists == null || sceneExists(spec.ScenePath)))
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public static int GetActiveShardCount(Func<string, bool>? sceneExists = null)
+    {
+        Func<string, bool> exists = sceneExists ?? (_ => false);
+        int count = 1;
+        if (exists("res://scenes/world/Act2_Cragpass.tscn"))
+        {
+            count++;
+        }
+        if (exists("res://scenes/world/Act3_Rotmire.tscn"))
+        {
+            count++;
+        }
+        return count;
+    }
+
     public static WorldMapHotspotState EvaluateState(
         WorldMapHotspotSpec spec,
         string? currentZoneId,
@@ -122,8 +153,9 @@ public static class WorldMapHotspotEvaluator
             return WorldMapHotspotState.Uncharted;
         }
 
-        if (!string.IsNullOrEmpty(currentZoneId) &&
-            string.Equals(currentZoneId, spec.ZoneId, StringComparison.OrdinalIgnoreCase))
+        string normalizedCurrentZone = SaveSerializationHelper.NormalizeZoneId(currentZoneId);
+        if (!string.IsNullOrEmpty(normalizedCurrentZone) &&
+            string.Equals(normalizedCurrentZone, spec.ZoneId, StringComparison.OrdinalIgnoreCase))
         {
             return WorldMapHotspotState.Current;
         }
@@ -668,7 +700,9 @@ public partial class WorldMapUI : CanvasLayer
         }
 
         string currentTitle = SaveSerializationHelper.GetZoneDisplayName(currentZone, gm?.CurrentZonePath);
-        _statusLabel.Text = $"Region: {currentTitle}  |  Obelisks: {gm?.ActivatedObelisks.Count ?? 0}/4  |  Chalice Shards: {gm?.OwnedChaliceShards ?? 0}/1";
+        int activeObelisks = WorldMapHotspotEvaluator.GetActiveObeliskCount(p => ResourceLoader.Exists(p));
+        int activeShards = WorldMapHotspotEvaluator.GetActiveShardCount(p => ResourceLoader.Exists(p));
+        _statusLabel.Text = $"Region: {currentTitle}  |  Obelisks: {gm?.ActivatedObelisks.Count ?? 0}/{activeObelisks}  |  Chalice Shards: {gm?.OwnedChaliceShards ?? 0}/{activeShards}";
     }
 }
 

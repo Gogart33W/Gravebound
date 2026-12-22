@@ -104,7 +104,7 @@ public partial class QuestManager : Node
             IsUnlocked = true,
             RewardGold = 60,
             RewardXp = 120,
-            UnlocksQuestIds = new() { "quest_ashbloom", "quest_steel", "quest_obelisks", "quest_shard1", "quest_bounty_deadwood", "quest_rotmire_relics" },
+            UnlocksQuestIds = new() { "quest_ashbloom", "quest_steel", "quest_obelisks", "quest_shard1", "quest_bounty_deadwood" },
             Objectives = new()
             {
                 new QuestObjective
@@ -574,12 +574,24 @@ public partial class QuestManager : Node
             }
         }
 
+        if (gm != null &&
+            _quests.TryGetValue("quest_shard1", out var qs1) && qs1.IsCompleted &&
+            _quests.TryGetValue("quest_final", out var qf) && !qf.IsUnlocked &&
+            gm.OwnedChaliceShards >= GetActiveShardRequirement())
+        {
+            qf.IsUnlocked = true;
+            changed = true;
+        }
+
         if (changed && emitSignal)
         {
             EmitSignal(SignalName.QuestsUpdated);
         }
         return changed;
     }
+
+    private static int GetActiveShardRequirement() =>
+        UI.WorldMapHotspotEvaluator.GetActiveShardCount(p => ResourceLoader.Exists(p));
 
     private static int CountItemForHeroOrState(string itemId, HeroController? hero, GameManager? gm)
     {
@@ -775,10 +787,15 @@ public partial class QuestManager : Node
             }
         }
 
+        int activeShards = GetActiveShardRequirement();
         foreach (string unlockId in q.UnlocksQuestIds)
         {
             if (_quests.TryGetValue(unlockId, out var unlocked))
             {
+                if (unlockId == "quest_final" && (gm?.OwnedChaliceShards ?? 0) < activeShards)
+                {
+                    continue;
+                }
                 unlocked.IsUnlocked = true;
             }
         }
@@ -873,6 +890,11 @@ public partial class QuestManager : Node
                  string.Equals(bossId, "mor_gul", StringComparison.OrdinalIgnoreCase))
         {
             SetObjectiveProgress("quest_final", "defeat_morgul", 1);
+        }
+
+        if (GameManager.ResolveShardKeyForBoss(bossId) != null)
+        {
+            SyncRetroactiveProgress(null);
         }
     }
 

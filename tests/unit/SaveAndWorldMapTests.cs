@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Gravebound.Core;
 using Gravebound.UI;
+using Gravebound.World;
 using Xunit;
 
 namespace Gravebound.Tests;
@@ -190,7 +191,7 @@ public class SaveAndWorldMapTests
     [InlineData("lost_catacombs", 0.458f, 0.714f, 0.592f, 0.760f, true)]
     [InlineData("obsidian_necropolis", 0.596f, 0.071f, 0.757f, 0.121f, true)]
     [InlineData("whispering_woods", 0.182f, 0.211f, 0.387f, 0.258f, false)]
-    [InlineData("deadwood_forest", 0.319f, 0.635f, 0.442f, 0.692f, false)]
+    [InlineData("deadwood_forest", 0.319f, 0.635f, 0.442f, 0.692f, true)]
     [InlineData("rotmire", 0.788f, 0.876f, 0.894f, 0.921f, false)]
     public void WorldMapHotspotEvaluator_HasExactNormalizedRibbonCoordinates(
         string zoneId,
@@ -237,6 +238,18 @@ public class SaveAndWorldMapTests
         Assert.True(WorldMapHotspotEvaluator.CanFastTravel(byZone["ashgraves"], "hub_oakhaven", obelisks));
 
         Assert.Equal(WorldMapHotspotState.Locked,
+            WorldMapHotspotEvaluator.EvaluateState(byZone["deadwood_forest"], "hub_oakhaven", obelisks));
+        Assert.False(WorldMapHotspotEvaluator.CanFastTravel(byZone["deadwood_forest"], "hub_oakhaven", obelisks));
+
+        var withDeadwood = new HashSet<string>(obelisks) { "obelisk_deadwood" };
+        Assert.Equal(WorldMapHotspotState.Travelable,
+            WorldMapHotspotEvaluator.EvaluateState(byZone["deadwood_forest"], "hub_oakhaven", withDeadwood));
+        Assert.True(WorldMapHotspotEvaluator.CanFastTravel(byZone["deadwood_forest"], "hub_oakhaven", withDeadwood));
+
+        Assert.Equal(WorldMapHotspotState.Current,
+            WorldMapHotspotEvaluator.EvaluateState(byZone["deadwood_forest"], "deadwood_road", withDeadwood));
+
+        Assert.Equal(WorldMapHotspotState.Locked,
             WorldMapHotspotEvaluator.EvaluateState(byZone["lost_catacombs"], "hub_oakhaven", obelisks));
         Assert.False(WorldMapHotspotEvaluator.CanFastTravel(byZone["lost_catacombs"], "hub_oakhaven", obelisks));
 
@@ -267,5 +280,119 @@ public class SaveAndWorldMapTests
         Assert.Equal("slot_2", SaveSerializationHelper.ResolveAutoSaveSlotId(null, "slot_2", id => existing.Contains(id)));
         Assert.Equal("slot_3", SaveSerializationHelper.ResolveAutoSaveSlotId(null, "", id => existing.Contains(id)));
         Assert.Equal("slot_1", SaveSerializationHelper.ResolveAutoSaveSlotId(null, "", _ => false));
+    }
+
+    [Theory]
+    [InlineData(true, 1, 1, "horn", true, "", false, "", false, true)]
+    [InlineData(true, 1, 0, "horn", true, "", false, "", false, false)]
+    [InlineData(true, 1, 1, "horn", false, "", false, "", false, false)]
+    [InlineData(true, 0, 0, "horn", true, "", false, "quest_rotmire_relics", true, true)]
+    [InlineData(true, 0, 0, "horn", true, "", false, "quest_rotmire_relics", false, false)]
+    [InlineData(true, 0, 0, "", false, "quest_wake", true, "", false, true)]
+    [InlineData(true, 0, 0, "", false, "quest_wake", false, "", false, false)]
+    [InlineData(false, 1, 0, "horn", true, "", false, "", false, true)]
+    [InlineData(false, 0, 0, "", false, "", false, "", false, true)]
+    public void EmberGate_EvaluateUnlockConditions_EnforcesStrictAndAndOrModes(
+        bool requireAll,
+        int requiredShards,
+        int ownedShards,
+        string requiredBoss,
+        bool isBossDefeated,
+        string requiredCompletedQuest,
+        bool isQuestCompleted,
+        string requiredAcceptedQuest,
+        bool isQuestAccepted,
+        bool expected)
+    {
+        bool actual = EmberGate.EvaluateUnlockConditions(
+            requireAll,
+            requiredShards,
+            ownedShards,
+            requiredBoss,
+            isBossDefeated,
+            requiredCompletedQuest,
+            isQuestCompleted,
+            requiredAcceptedQuest,
+            isQuestAccepted);
+
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void EmberGate_FormatLockedText_HandlesNonShardAndMalformedStringsSafely()
+    {
+        Assert.Equal("Speak with Elder Olgerd first.",
+            EmberGate.FormatLockedText("Speak with Elder Olgerd first.", 0, 0, "Fallback"));
+        Assert.Equal("Bastion Postern",
+            EmberGate.FormatLockedText("Sealed by the Ember Gate — Requires {0} Chalice Shard ({1}/{0})", 0, 0, "Bastion Postern"));
+        Assert.Equal("Requires 2 Shards (1/2)",
+            EmberGate.FormatLockedText("Requires {0} Shards ({1}/{0})", 2, 1, "Fallback"));
+        Assert.Equal("Bad {2} format",
+            EmberGate.FormatLockedText("Bad {2} format", 1, 0, "Fallback"));
+    }
+
+    [Theory]
+    [InlineData(true, "horn", true, 1, 1, true)]
+    [InlineData(true, "horn", true, 1, 0, false)]
+    [InlineData(true, "horn", false, 1, 1, false)]
+    [InlineData(false, "horn", true, 1, 0, true)]
+    [InlineData(false, "", false, 0, 0, true)]
+    public void ZoneEntrance_EvaluateUnlockConditions_EnforcesStrictAndAndOrModes(
+        bool requireAll,
+        string requiredBoss,
+        bool isBossDefeated,
+        int requiredShards,
+        int ownedShards,
+        bool expected)
+    {
+        Assert.Equal(expected, ZoneEntrance.EvaluateUnlockConditions(
+            requireAll, requiredBoss, isBossDefeated, requiredShards, ownedShards));
+    }
+
+    [Fact]
+    public void GameManager_ResolveShardKeys_MapBossAndItemSourcesIdempotently()
+    {
+        Assert.Equal("shard_1", GameManager.ResolveShardKeyForItem("chalice_shard_1"));
+        Assert.Equal("shard_2", GameManager.ResolveShardKeyForItem("chalice_shard_2"));
+        Assert.Equal("shard_3", GameManager.ResolveShardKeyForItem("chalice_shard_3"));
+        Assert.Null(GameManager.ResolveShardKeyForItem("potion_health"));
+
+        Assert.Equal("shard_1", GameManager.ResolveShardKeyForBoss("horn"));
+        Assert.Equal("shard_2", GameManager.ResolveShardKeyForBoss("edrik"));
+        Assert.Equal("shard_3", GameManager.ResolveShardKeyForBoss("mother_of_rot"));
+        Assert.Null(GameManager.ResolveShardKeyForBoss("mor_gul"));
+    }
+
+    [Fact]
+    public void WorldMapHotspotEvaluator_DynamicCounters_ReflectActiveSceneScope()
+    {
+        static bool RefZoneScenesExist(string path) =>
+            path is "res://scenes/world/ValgardOverworld.tscn"
+                 or "res://scenes/world/LostCatacombs.tscn"
+                 or "res://scenes/world/ObsidianNecropolis.tscn";
+
+        Assert.Equal(5, WorldMapHotspotEvaluator.GetActiveObeliskCount(RefZoneScenesExist));
+        Assert.Equal(1, WorldMapHotspotEvaluator.GetActiveShardCount(RefZoneScenesExist));
+        Assert.Equal(2, WorldMapHotspotEvaluator.GetActiveShardCount(p =>
+            RefZoneScenesExist(p) || p == "res://scenes/world/Act2_Cragpass.tscn"));
+        Assert.Equal(3, WorldMapHotspotEvaluator.GetActiveShardCount(p =>
+            RefZoneScenesExist(p) || p == "res://scenes/world/Act2_Cragpass.tscn" || p == "res://scenes/world/Act3_Rotmire.tscn"));
+    }
+
+    [Theory]
+    [InlineData("deadwood_road", "deadwood_forest", "Deadwood Forest")]
+    [InlineData("deadwood_forest", "deadwood_forest", "Deadwood Forest")]
+    [InlineData("oakhaven", "hub_oakhaven", "Oakhaven Bastion")]
+    [InlineData("hub_oakhaven", "hub_oakhaven", "Oakhaven Bastion")]
+    [InlineData("catacombs", "lost_catacombs", "The Lost Catacombs")]
+    [InlineData("necropolis", "obsidian_necropolis", "The Obsidian Necropolis")]
+    [InlineData("whispering_woods", "whispering_woods", "The Whispering Woods & Cragpass")]
+    public void SaveSerializationHelper_NormalizeZoneIdAndGetZoneDisplayName_MapLegacyAndCanonicalIds(
+        string rawZoneId,
+        string expectedNormalized,
+        string expectedDisplayName)
+    {
+        Assert.Equal(expectedNormalized, SaveSerializationHelper.NormalizeZoneId(rawZoneId));
+        Assert.Equal(expectedDisplayName, SaveSerializationHelper.GetZoneDisplayName(rawZoneId, null));
     }
 }

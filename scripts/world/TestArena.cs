@@ -40,6 +40,8 @@ public partial class TestArena : Node3D
         if (path.EndsWith("TestArena.tscn")) return "test_arena";
         if (path.EndsWith("Ashgraves.tscn")) return "ashgraves";
         if (path.EndsWith("LostCatacombs.tscn")) return "lost_catacombs";
+        if (path.EndsWith("Act2_Cragpass.tscn")) return "whispering_woods";
+        if (path.EndsWith("Act3_Rotmire.tscn")) return "rotmire";
         if (path.EndsWith("ObsidianNecropolis.tscn")) return "obsidian_necropolis";
         return Name.ToString().ToLowerInvariant();
     }
@@ -220,7 +222,7 @@ public partial class TestArena : Node3D
             : zoneId switch
             {
                 "hub_oakhaven" => "mus_hub",
-                "ashgraves" or "deadwood_road" or "catacombs_foothills" or "rotmire" or "test_arena" => "mus_ashgraves",
+                "ashgraves" or "deadwood_forest" or "deadwood_road" or "whispering_woods" or "catacombs_foothills" or "rotmire" or "test_arena" => "mus_ashgraves",
                 "necropolis_ridge" => "mus_necropolis",
                 "lost_catacombs" => "mus_catacombs",
                 "obsidian_necropolis" => "mus_necropolis",

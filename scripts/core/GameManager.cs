@@ -46,9 +46,60 @@ public partial class GameManager : Node
 
     public HashSet<string> DefeatedBosses { get; } = new();
     public int OwnedChaliceShards { get; set; } = 0;
+    public HashSet<string> GrantedShardIds { get; } = new(StringComparer.OrdinalIgnoreCase);
     public HashSet<string> CollectedLore { get; } = new();
     public HashSet<string> CollectedWorldPickups { get; } = new();
     public HashSet<string> OpenedGates { get; } = new();
+
+    public static string? ResolveShardKeyForItem(string? itemId)
+    {
+        if (string.IsNullOrWhiteSpace(itemId))
+        {
+            return null;
+        }
+
+        return itemId.Trim().ToLowerInvariant() switch
+        {
+            "chalice_shard_1" => "shard_1",
+            "chalice_shard_2" => "shard_2",
+            "chalice_shard_3" => "shard_3",
+            _ => null
+        };
+    }
+
+    public static string? ResolveShardKeyForBoss(string? bossId)
+    {
+        if (string.IsNullOrWhiteSpace(bossId))
+        {
+            return null;
+        }
+
+        return bossId.Trim().ToLowerInvariant() switch
+        {
+            "horn" => "shard_1",
+            "edrik" => "shard_2",
+            "mother_of_rot" => "shard_3",
+            _ => null
+        };
+    }
+
+    public bool GrantChaliceShard(string? shardKey)
+    {
+        if (string.IsNullOrWhiteSpace(shardKey))
+        {
+            return false;
+        }
+
+        string normalized = shardKey.Trim().ToLowerInvariant();
+        if (!GrantedShardIds.Add(normalized))
+        {
+            return false;
+        }
+
+        CollectedWorldPickups.Add($"shard:{normalized}");
+        OwnedChaliceShards = Math.Max(OwnedChaliceShards, GrantedShardIds.Count);
+        return true;
+    }
 
     private static readonly Dictionary<string, Resource> _pinnedResources = new(StringComparer.Ordinal);
 
@@ -559,10 +610,7 @@ public partial class GameManager : Node
             return;
         }
 
-        if (OwnedChaliceShards < 1)
-        {
-            OwnedChaliceShards = 1;
-        }
+        GrantChaliceShard("shard_1");
 
         if (QuestManager.Instance?.IsQuestCompleted("quest_shard1") == true)
         {
@@ -741,6 +789,7 @@ public partial class GameManager : Node
 
         DefeatedBosses.Clear();
         OwnedChaliceShards = 0;
+        GrantedShardIds.Clear();
         CollectedLore.Clear();
         CollectedWorldPickups.Clear();
         OpenedGates.Clear();
@@ -927,9 +976,10 @@ public partial class GameManager : Node
 
     private void OnItemPickedUp(string itemId)
     {
-        if (itemId == "chalice_shard_1" && OwnedChaliceShards < 1)
+        string? shardKey = ResolveShardKeyForItem(itemId);
+        if (shardKey != null)
         {
-            OwnedChaliceShards = 1;
+            GrantChaliceShard(shardKey);
         }
         var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
         QuestManager.Instance?.OnItemPickedUp(itemId, hero);
@@ -988,9 +1038,10 @@ public partial class GameManager : Node
             ActivatedObelisks.Add(obeliskId);
             LastRespawnObeliskId = obeliskId;
         }
-        if (!string.IsNullOrEmpty(regionId))
+        string normalizedRegion = SaveSerializationHelper.NormalizeZoneId(regionId);
+        if (!string.IsNullOrEmpty(normalizedRegion))
         {
-            ActivatedRegions.Add(regionId);
+            ActivatedRegions.Add(normalizedRegion);
         }
 
         string scenePath = GetTree().CurrentScene?.SceneFilePath ?? CurrentZonePath;
@@ -999,7 +1050,7 @@ public partial class GameManager : Node
             LastRespawnZonePath = scenePath;
         }
 
-        QuestManager.Instance?.OnObeliskActivated(regionId);
+        QuestManager.Instance?.OnObeliskActivated(normalizedRegion);
         SaveSystem.Instance?.SaveGame();
     }
 
@@ -1016,9 +1067,10 @@ public partial class GameManager : Node
                 DefeatedBosses.Add("morgul");
                 isMorGul = true;
             }
-            if (string.Equals(bossId, "horn", StringComparison.OrdinalIgnoreCase) && OwnedChaliceShards < 1)
+            string? shardKey = ResolveShardKeyForBoss(bossId);
+            if (shardKey != null)
             {
-                OwnedChaliceShards = 1;
+                GrantChaliceShard(shardKey);
             }
         }
 

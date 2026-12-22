@@ -255,13 +255,31 @@ public static class SaveSerializationHelper
             SchemaVersion = data.SchemaVersion,
             SavedAtUtc = data.SavedAtUtc ?? "",
             Level = Math.Max(1, data.Level),
-            CurrentZoneId = data.CurrentZoneId ?? "",
+            CurrentZoneId = NormalizeZoneId(data.CurrentZoneId),
             CurrentZoneDisplayName = GetZoneDisplayName(data.CurrentZoneId, data.CurrentZonePath),
             ActivatedObeliskCount = data.ActivatedObelisks.Count,
             DefeatedBossCount = CountDefeatedBosses(data.DefeatedBosses),
             IsValid = true,
             IsCorrupt = false,
             FilePath = filePath
+        };
+    }
+
+    public static string NormalizeZoneId(string? zoneId)
+    {
+        if (string.IsNullOrWhiteSpace(zoneId))
+        {
+            return "";
+        }
+
+        string trimmed = zoneId.Trim().ToLowerInvariant();
+        return trimmed switch
+        {
+            "deadwood_road" => "deadwood_forest",
+            "oakhaven" => "hub_oakhaven",
+            "catacombs" => "lost_catacombs",
+            "necropolis" => "obsidian_necropolis",
+            _ => trimmed
         };
     }
 
@@ -300,13 +318,15 @@ public static class SaveSerializationHelper
 
     public static string GetZoneDisplayName(string? zoneId, string? zonePath)
     {
-        string id = zoneId?.Trim().ToLowerInvariant() ?? "";
+        string id = NormalizeZoneId(zoneId);
         if (string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(zonePath))
         {
             if (zonePath.EndsWith("ValgardOverworld.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
             else if (zonePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase)) id = "hub_oakhaven";
             else if (zonePath.EndsWith("Ashgraves.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
             else if (zonePath.EndsWith("LostCatacombs.tscn", StringComparison.OrdinalIgnoreCase)) id = "lost_catacombs";
+            else if (zonePath.EndsWith("Act2_Cragpass.tscn", StringComparison.OrdinalIgnoreCase)) id = "whispering_woods";
+            else if (zonePath.EndsWith("Act3_Rotmire.tscn", StringComparison.OrdinalIgnoreCase)) id = "rotmire";
             else if (zonePath.EndsWith("ObsidianNecropolis.tscn", StringComparison.OrdinalIgnoreCase)) id = "obsidian_necropolis";
             else if (zonePath.EndsWith("TestArena.tscn", StringComparison.OrdinalIgnoreCase)) id = "test_arena";
         }
@@ -315,7 +335,8 @@ public static class SaveSerializationHelper
         {
             "hub_oakhaven" => "Oakhaven Bastion",
             "ashgraves" => "The Ashgraves",
-            "deadwood_road" => "Deadwood Edge",
+            "deadwood_forest" => "Deadwood Forest",
+            "whispering_woods" => "The Whispering Woods & Cragpass",
             "catacombs_foothills" => "Catacombs Foothills",
             "rotmire" => "The Rotmire",
             "necropolis_ridge" => "Obsidian Ridge",
@@ -906,11 +927,13 @@ public partial class SaveSystem : Node
             }
             foreach (string s in data.ActivatedRegions)
             {
-                if (!string.IsNullOrEmpty(s)) gm.ActivatedRegions.Add(s);
+                string normalized = SaveSerializationHelper.NormalizeZoneId(s);
+                if (!string.IsNullOrEmpty(normalized)) gm.ActivatedRegions.Add(normalized);
             }
             foreach (string s in data.VisitedZones)
             {
-                if (!string.IsNullOrEmpty(s)) gm.VisitedZones.Add(s);
+                string normalized = SaveSerializationHelper.NormalizeZoneId(s);
+                if (!string.IsNullOrEmpty(normalized)) gm.VisitedZones.Add(normalized);
             }
             gm.LastRespawnObeliskId = data.LastRespawnObeliskId ?? "";
             gm.LastRespawnZonePath = string.IsNullOrEmpty(data.LastRespawnZonePath)
@@ -919,7 +942,14 @@ public partial class SaveSystem : Node
 
             foreach (string s in data.DefeatedBosses)
             {
-                if (!string.IsNullOrEmpty(s)) gm.DefeatedBosses.Add(s);
+                if (string.IsNullOrEmpty(s)) continue;
+                gm.DefeatedBosses.Add(s);
+                string? bossShardKey = GameManager.ResolveShardKeyForBoss(s);
+                if (bossShardKey != null)
+                {
+                    gm.GrantedShardIds.Add(bossShardKey);
+                    gm.CollectedWorldPickups.Add($"shard:{bossShardKey}");
+                }
             }
             gm.OwnedChaliceShards = Math.Max(0, data.OwnedChaliceShards);
             foreach (string s in data.CollectedLore)
@@ -934,7 +964,17 @@ public partial class SaveSystem : Node
                 {
                     gm.OpenedGates.Add(s[5..]);
                 }
+                else if (s.StartsWith("shard:", StringComparison.Ordinal) && s.Length > 6)
+                {
+                    gm.GrantedShardIds.Add(s[6..]);
+                }
             }
+            if (gm.OwnedChaliceShards >= 1 && gm.GrantedShardIds.Count == 0)
+            {
+                gm.GrantedShardIds.Add("shard_1");
+                gm.CollectedWorldPickups.Add("shard:shard_1");
+            }
+            gm.OwnedChaliceShards = Math.Max(gm.OwnedChaliceShards, gm.GrantedShardIds.Count);
             foreach (string gateId in data.OpenedGates)
             {
                 if (string.IsNullOrEmpty(gateId)) continue;
@@ -943,7 +983,7 @@ public partial class SaveSystem : Node
             }
 
             gm.CurrentZonePath = data.CurrentZonePath ?? "";
-            gm.CurrentZoneId = data.CurrentZoneId ?? "";
+            gm.CurrentZoneId = SaveSerializationHelper.NormalizeZoneId(data.CurrentZoneId);
 
             if (data.HasHeroPosition)
             {

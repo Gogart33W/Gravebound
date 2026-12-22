@@ -9,7 +9,7 @@ namespace Gravebound.World;
 public partial class RunicObelisk : Area3D, IInteractable
 {
     [Export] public string ObeliskId { get; set; } = "obelisk_oakhaven";
-    [Export] public string RegionId { get; set; } = "oakhaven";
+    [Export] public string RegionId { get; set; } = "hub_oakhaven";
     [Export] public string DisplayName { get; set; } = "Рунічний Обеліск";
     [Export] public float InteractRange { get; set; } = 2.9f;
 
@@ -119,7 +119,8 @@ public partial class RunicObelisk : Area3D, IInteractable
         bool wasAlreadyActivated = IsActivated;
         AudioManager.Instance?.PlaySfx("sfx_obelisk");
 
-        EventBus.Instance?.EmitObeliskActivated(ObeliskId, RegionId);
+        string normalizedRegion = SaveSerializationHelper.NormalizeZoneId(RegionId);
+        EventBus.Instance?.EmitObeliskActivated(ObeliskId, normalizedRegion);
         UpdateVisualState();
 
         if (!wasAlreadyActivated)

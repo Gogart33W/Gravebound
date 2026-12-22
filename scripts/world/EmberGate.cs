@@ -1,6 +1,8 @@
+using System;
 using Godot;
 using Gravebound.Actors;
 using Gravebound.Core;
+using Gravebound.Quests;
 using Gravebound.UI;
 
 namespace Gravebound.World;
@@ -8,31 +10,114 @@ namespace Gravebound.World;
 [GlobalClass]
 public partial class EmberGate : Area3D, IInteractable
 {
+    private const string DefaultLockedBannerFormat = "Sealed by the Ember Gate — Requires {0} Chalice Shard ({1}/{0})";
+    private const string DefaultLockedLabelFormat = "Брама Попелу\n[Потрібен Уламок Чаші: {1}/{0}]";
+
     [Export] public int RequiredShards { get; set; } = 1;
     [Export] public string RequiredBossId { get; set; } = "";
+    [Export] public string RequiredCompletedQuestId { get; set; } = "";
+    [Export] public string RequiredAcceptedQuestId { get; set; } = "";
     [Export] public bool RequireAllConditions { get; set; } = false;
     [Export] public bool AutoOpenWhenUnlocked { get; set; } = false;
     [Export] public string GateId { get; set; } = "ember_gate_necropolis";
     [Export] public float InteractRange { get; set; } = 3.2f;
+    [Export] public string ClosedInteractPrompt { get; set; } = "Брама Попелу";
     [Export] public string LockedBannerTitle { get; set; } = "Ember Gate Sealed";
-    [Export] public string LockedBannerFormat { get; set; } = "Sealed by the Ember Gate — Requires {0} Chalice Shard ({1}/{0})";
+    [Export] public string LockedBannerFormat { get; set; } = DefaultLockedBannerFormat;
     [Export] public string UnlockedBannerTitle { get; set; } = "Ember Seal Shattered";
     [Export] public string UnlockedBannerSubtitle { get; set; } = "The path to Mor-Gul's sanctum lies open.";
-    [Export] public string LockedLabelFormat { get; set; } = "Брама Попелу\n[Потрібен Уламок Чаші: {1}/{0}]";
+    [Export] public string LockedLabelFormat { get; set; } = DefaultLockedLabelFormat;
     [Export] public string UnlockedReadyLabel { get; set; } = "";
     [Export] public string OpenedLabelText { get; set; } = "Браму Відчинено";
 
-    public string InteractPrompt => IsOpened ? $"{OpenedLabelText}" : "Брама Попелу";
+    public string InteractPrompt => IsOpened
+        ? $"{OpenedLabelText}"
+        : (string.IsNullOrEmpty(ClosedInteractPrompt) ? "Брама Попелу" : ClosedInteractPrompt);
     public bool IsOpened { get; private set; }
 
     private CollisionShape3D? _barrierCollider;
+    private NavigationObstacle3D? _navObstacle;
     private MeshInstance3D? _sealBarrier;
     private Node3D? _metalGate;
     private OmniLight3D? _sealLight;
     private Label3D? _label;
     private bool _playerInRange;
+    private bool _questsSignalConnected;
     private float _initialMetalGateY;
     private double _lastLockedFeedbackSec = -10.0;
+
+    public static bool EvaluateUnlockConditions(
+        bool requireAllConditions,
+        int requiredShards,
+        int ownedShards,
+        string? requiredBossId,
+        bool isBossDefeated,
+        string? requiredCompletedQuestId,
+        bool isQuestCompleted,
+        string? requiredAcceptedQuestId,
+        bool isQuestAccepted)
+    {
+        bool needShards = requiredShards > 0;
+        bool needBoss = !string.IsNullOrEmpty(requiredBossId);
+        bool needCompletedQuest = !string.IsNullOrEmpty(requiredCompletedQuestId);
+        bool needAcceptedQuest = !string.IsNullOrEmpty(requiredAcceptedQuestId);
+
+        bool hasShards = !needShards || ownedShards >= requiredShards;
+        bool hasBoss = !needBoss || isBossDefeated;
+        bool hasCompletedQuest = !needCompletedQuest || isQuestCompleted;
+        bool hasAcceptedQuest = !needAcceptedQuest || isQuestAccepted;
+
+        if (requireAllConditions)
+        {
+            return hasShards && hasBoss && hasCompletedQuest && hasAcceptedQuest;
+        }
+
+        int activeConditions = (needShards ? 1 : 0)
+                             + (needBoss ? 1 : 0)
+                             + (needCompletedQuest ? 1 : 0)
+                             + (needAcceptedQuest ? 1 : 0);
+        if (activeConditions <= 1)
+        {
+            return hasShards && hasBoss && hasCompletedQuest && hasAcceptedQuest;
+        }
+
+        return (needShards && hasShards)
+            || (needBoss && hasBoss)
+            || (needCompletedQuest && hasCompletedQuest)
+            || (needAcceptedQuest && hasAcceptedQuest);
+    }
+
+    public static string FormatLockedText(string? format, int requiredShards, int ownedShards, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(format))
+        {
+            return fallback;
+        }
+
+        if (requiredShards <= 0)
+        {
+            if (!format.Contains("{0}", StringComparison.Ordinal) &&
+                !format.Contains("{1}", StringComparison.Ordinal))
+            {
+                return format;
+            }
+
+            if (string.Equals(format, DefaultLockedBannerFormat, StringComparison.Ordinal) ||
+                string.Equals(format, DefaultLockedLabelFormat, StringComparison.Ordinal))
+            {
+                return fallback;
+            }
+        }
+
+        try
+        {
+            return string.Format(format, Math.Max(0, requiredShards), Math.Max(0, ownedShards));
+        }
+        catch (FormatException)
+        {
+            return format;
+        }
+    }
 
     public override void _Ready()
     {
@@ -46,6 +131,9 @@ public partial class EmberGate : Area3D, IInteractable
         }
 
         _barrierCollider = GetNodeOrNull<CollisionShape3D>("GateBarrier/BarrierCollision");
+        _navObstacle = GetNodeOrNull<NavigationObstacle3D>("GateNavObstacle")
+                    ?? GetNodeOrNull<NavigationObstacle3D>("NavigationObstacle3D")
+                    ?? GetNodeOrNull<NavigationObstacle3D>("GateBarrier/NavigationObstacle3D");
         _sealBarrier = GetNodeOrNull<MeshInstance3D>("SealBarrier");
         _metalGate = GetNodeOrNull<Node3D>("MetalGate");
         _sealLight = GetNodeOrNull<OmniLight3D>("SealLight");
@@ -57,6 +145,11 @@ public partial class EmberGate : Area3D, IInteractable
 
         BodyEntered += OnBodyEntered;
         BodyExited += OnBodyExited;
+        if (QuestManager.Instance != null && IsInstanceValid(QuestManager.Instance))
+        {
+            QuestManager.Instance.QuestsUpdated += OnQuestsUpdated;
+            _questsSignalConnected = true;
+        }
 
         RefreshStateFromGameManager();
     }
@@ -65,24 +158,33 @@ public partial class EmberGate : Area3D, IInteractable
     {
         BodyEntered -= OnBodyEntered;
         BodyExited -= OnBodyExited;
+        if (_questsSignalConnected && QuestManager.Instance != null && IsInstanceValid(QuestManager.Instance))
+        {
+            QuestManager.Instance.QuestsUpdated -= OnQuestsUpdated;
+        }
+        _questsSignalConnected = false;
     }
 
     public bool IsUnlockRequirementMet()
     {
         var gm = GameManager.Instance;
+        var qm = QuestManager.Instance;
         int owned = gm?.OwnedChaliceShards ?? 0;
-        bool hasShards = RequiredShards <= 0 || owned >= RequiredShards;
-        bool hasBoss = string.IsNullOrEmpty(RequiredBossId) || (gm?.DefeatedBosses.Contains(RequiredBossId) == true);
+        bool bossDefeated = !string.IsNullOrEmpty(RequiredBossId) && (gm?.IsBossDefeated(RequiredBossId) == true);
+        bool questCompleted = !string.IsNullOrEmpty(RequiredCompletedQuestId) && (qm?.IsQuestCompleted(RequiredCompletedQuestId) == true);
+        bool questAccepted = !string.IsNullOrEmpty(RequiredAcceptedQuestId) &&
+            ((qm?.IsQuestAccepted(RequiredAcceptedQuestId) == true) || (qm?.IsQuestCompleted(RequiredAcceptedQuestId) == true));
 
-        if (RequireAllConditions)
-        {
-            return hasShards && hasBoss;
-        }
-        if (!string.IsNullOrEmpty(RequiredBossId) && RequiredShards > 0)
-        {
-            return hasBoss || hasShards;
-        }
-        return hasShards && hasBoss;
+        return EvaluateUnlockConditions(
+            RequireAllConditions,
+            RequiredShards,
+            owned,
+            RequiredBossId,
+            bossDefeated,
+            RequiredCompletedQuestId,
+            questCompleted,
+            RequiredAcceptedQuestId,
+            questAccepted);
     }
 
     public void RefreshStateFromGameManager()
@@ -101,12 +203,42 @@ public partial class EmberGate : Area3D, IInteractable
         }
     }
 
+    private void OnQuestsUpdated()
+    {
+        if (!IsInstanceValid(this) || !IsInsideTree() || IsOpened)
+        {
+            return;
+        }
+
+        if (AutoOpenWhenUnlocked && IsUnlockRequirementMet())
+        {
+            if (GameManager.Instance?.IsGateOpened(GateId) == true)
+            {
+                SetOpenedState(immediate: true);
+                return;
+            }
+
+            GameManager.Instance?.MarkGateOpened(GateId, autoSave: true);
+            AudioManager.Instance?.PlaySfx("sfx_obelisk");
+            SetOpenedState(immediate: false);
+            DebugCombatUI.ShowGlobalBanner(UnlockedBannerTitle, UnlockedBannerSubtitle, 3.5f);
+            return;
+        }
+
+        UpdateLockedLabel();
+    }
+
     private void ResetToLockedState()
     {
         IsOpened = false;
+        CollisionLayer = 8;
         if (_barrierCollider != null)
         {
             _barrierCollider.Disabled = false;
+        }
+        if (_navObstacle != null)
+        {
+            _navObstacle.AvoidanceEnabled = true;
         }
         if (_sealBarrier != null)
         {
@@ -210,7 +342,7 @@ public partial class EmberGate : Area3D, IInteractable
         }
         _lastLockedFeedbackSec = nowSec;
         int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
-        string msg = string.Format(LockedBannerFormat, RequiredShards, owned);
+        string msg = FormatLockedText(LockedBannerFormat, RequiredShards, owned, LockedBannerTitle);
         DebugCombatUI.ShowGlobalBanner(LockedBannerTitle, msg, 3.2f);
     }
 
@@ -219,9 +351,10 @@ public partial class EmberGate : Area3D, IInteractable
         if (_label == null || IsOpened) return;
         int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
         bool ready = IsUnlockRequirementMet();
+        string promptFallback = string.IsNullOrEmpty(ClosedInteractPrompt) ? "Брама Попелу" : ClosedInteractPrompt;
         _label.Text = ready && !string.IsNullOrEmpty(UnlockedReadyLabel)
             ? UnlockedReadyLabel
-            : string.Format(LockedLabelFormat, RequiredShards, owned);
+            : FormatLockedText(LockedLabelFormat, RequiredShards, owned, promptFallback);
         _label.Modulate = ready
             ? new Color(0.45f, 1.0f, 0.72f)
             : new Color(1.0f, 0.48f, 0.25f);
@@ -230,6 +363,15 @@ public partial class EmberGate : Area3D, IInteractable
     private void SetOpenedState(bool immediate)
     {
         IsOpened = true;
+        if (immediate)
+        {
+            CollisionLayer = 0;
+        }
+        else
+        {
+            SetDeferred(CollisionObject3D.PropertyName.CollisionLayer, 0u);
+        }
+
         if (_barrierCollider != null)
         {
             if (immediate)
@@ -239,6 +381,18 @@ public partial class EmberGate : Area3D, IInteractable
             else
             {
                 _barrierCollider.SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
+            }
+        }
+
+        if (_navObstacle != null)
+        {
+            if (immediate)
+            {
+                _navObstacle.AvoidanceEnabled = false;
+            }
+            else
+            {
+                _navObstacle.SetDeferred(NavigationObstacle3D.PropertyName.AvoidanceEnabled, false);
             }
         }
 

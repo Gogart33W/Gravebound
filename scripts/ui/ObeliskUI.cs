@@ -17,10 +17,11 @@ public partial class ObeliskUI : CanvasLayer
 
     private static readonly ObeliskDestination[] Destinations =
     {
-        new("obelisk_oakhaven", "oakhaven", "Oakhaven Bastion (Hub)", "res://scenes/world/ValgardOverworld.tscn"),
+        new("obelisk_oakhaven", "hub_oakhaven", "Oakhaven Bastion (Hub)", "res://scenes/world/ValgardOverworld.tscn"),
         new("obelisk_ashgraves", "ashgraves", "The Ashgraves", "res://scenes/world/ValgardOverworld.tscn"),
-        new("obelisk_catacombs", "catacombs", "The Lost Catacombs", "res://scenes/world/LostCatacombs.tscn"),
-        new("obelisk_necropolis", "necropolis", "The Obsidian Necropolis", "res://scenes/world/ObsidianNecropolis.tscn"),
+        new("obelisk_deadwood", "deadwood_forest", "Deadwood Bridge", "res://scenes/world/ValgardOverworld.tscn"),
+        new("obelisk_catacombs", "lost_catacombs", "The Lost Catacombs", "res://scenes/world/LostCatacombs.tscn"),
+        new("obelisk_necropolis", "obsidian_necropolis", "The Obsidian Necropolis", "res://scenes/world/ObsidianNecropolis.tscn"),
     };
 
     private Control _modalRoot = null!;
@@ -225,7 +226,17 @@ public partial class ObeliskUI : CanvasLayer
             _destList.AddChild(row);
         }
 
-        _anchorLabel.Text = $"Душу прив'язано до обеліска • Відкрито: {discoveredCount}/{Destinations.Length} • Прогрес збережено";
+        int activeObelisks = 0;
+        foreach (var dest in Destinations)
+        {
+            if (ResourceLoader.Exists(dest.ScenePath))
+            {
+                activeObelisks++;
+            }
+        }
+        if (activeObelisks == 0) activeObelisks = Destinations.Length;
+
+        _anchorLabel.Text = $"Душу прив'язано до обеліска • Відкрито: {discoveredCount}/{activeObelisks} • Прогрес збережено";
     }
 
     public bool TravelTo(string obeliskId)

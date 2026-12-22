@@ -14,6 +14,7 @@ public partial class ZoneEntrance : Area3D
     [Export] public float GraceSeconds { get; set; } = 0.6f;
     [Export] public string RequiredDefeatedBossId { get; set; } = "";
     [Export] public int RequiredChaliceShards { get; set; } = 0;
+    [Export] public bool RequireAllConditions { get; set; } = false;
     [Export] public string LockedBannerTitle { get; set; } = "Entrance Sealed";
     [Export] public string LockedBannerSubtitle { get; set; } = "Defeat Horn in The Lost Catacombs to claim the First Chalice Shard.";
 
@@ -24,6 +25,35 @@ public partial class ZoneEntrance : Area3D
     private bool _suppressInitialOverlap;
     private bool _transitioning;
     private double _lastLockedFeedbackSec = -10.0;
+
+    public static bool EvaluateUnlockConditions(
+        bool requireAllConditions,
+        string? requiredBossId,
+        bool isBossDefeated,
+        int requiredShards,
+        int ownedShards)
+    {
+        bool needBoss = !string.IsNullOrEmpty(requiredBossId);
+        bool needShards = requiredShards > 0;
+        if (!needBoss && !needShards)
+        {
+            return true;
+        }
+
+        bool bossOk = !needBoss || isBossDefeated;
+        bool shardsOk = !needShards || ownedShards >= requiredShards;
+        if (requireAllConditions)
+        {
+            return bossOk && shardsOk;
+        }
+
+        if (needBoss && needShards)
+        {
+            return isBossDefeated || ownedShards >= requiredShards;
+        }
+
+        return bossOk && shardsOk;
+    }
 
     public override void _Ready()
     {
@@ -63,14 +93,13 @@ public partial class ZoneEntrance : Area3D
             return false;
         }
 
-        bool bossDefeated = !string.IsNullOrEmpty(RequiredDefeatedBossId) && gm.DefeatedBosses.Contains(RequiredDefeatedBossId);
-        bool hasShards = RequiredChaliceShards > 0 && gm.OwnedChaliceShards >= RequiredChaliceShards;
-        if (!string.IsNullOrEmpty(RequiredDefeatedBossId) && RequiredChaliceShards > 0)
-        {
-            return bossDefeated || hasShards;
-        }
-        return (!string.IsNullOrEmpty(RequiredDefeatedBossId) && bossDefeated) ||
-               (RequiredChaliceShards > 0 && hasShards);
+        bool bossDefeated = !string.IsNullOrEmpty(RequiredDefeatedBossId) && gm.IsBossDefeated(RequiredDefeatedBossId);
+        return EvaluateUnlockConditions(
+            RequireAllConditions,
+            RequiredDefeatedBossId,
+            bossDefeated,
+            RequiredChaliceShards,
+            gm.OwnedChaliceShards);
     }
 
     private void ShowLockedFeedback()

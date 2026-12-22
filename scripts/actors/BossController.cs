@@ -784,10 +784,7 @@ public partial class BossController : Node
     private void GrantChaliceShard1()
     {
         var gm = GameManager.Instance;
-        if (gm != null && gm.OwnedChaliceShards < 1)
-        {
-            gm.OwnedChaliceShards = 1;
-        }
+        gm?.GrantChaliceShard("shard_1");
 
         const string shardPath = "res://data/items/chalice_shard_1.tres";
         var shard = GameManager.GetOrLoadPinnedResource<ItemData>(shardPath);

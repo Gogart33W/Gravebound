@@ -107,9 +107,11 @@ public partial class EndingScreen : Control
         if (gm.IsBossDefeated("horn")) bossCount++;
         if (gm.IsBossDefeated("mor_gul")) bossCount++;
 
+        int activeShards = WorldMapHotspotEvaluator.GetActiveShardCount(p => ResourceLoader.Exists(p));
+        int activeObelisks = WorldMapHotspotEvaluator.GetActiveObeliskCount(p => ResourceLoader.Exists(p));
         _statsSummaryLabel.Text =
-            $"Рівень героя: {gm.Level}   •   Золото: {gm.Gold}   •   Уламки Чаші: {gm.OwnedChaliceShards}/1\n" +
-            $"Подолані боси: {bossCount}/2   •   Обеліски: {gm.ActivatedObelisks.Count}/4   •   Фрагменти лору: {gm.CollectedLore.Count}/4";
+            $"Рівень героя: {gm.Level}   •   Золото: {gm.Gold}   •   Уламки Чаші: {gm.OwnedChaliceShards}/{activeShards}\n" +
+            $"Подолані боси: {bossCount}/2   •   Обеліски: {gm.ActivatedObelisks.Count}/{activeObelisks}   •   Фрагменти лору: {gm.CollectedLore.Count}/4";
     }
 
     public void ContinueExploring()
