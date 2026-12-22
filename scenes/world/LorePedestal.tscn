@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/LorePedestal.cs" id="1_lore"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/altar-stone.glb" id="2_altar"]
@@ -6,6 +6,7 @@
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="4_stone"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="5_wood"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="6_moss"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="7_mossy_rock"]
 
 [sub_resource type="CylinderShape3D" id="Shape_interact"]
 height = 2.4
@@ -48,7 +49,7 @@ script = ExtResource("1_lore")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("Shape_interact")
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -78,12 +79,17 @@ mesh = SubResource("Mesh_scroll")
 
 [node name="Moss" type="MeshInstance3D" parent="."]
 transform = Transform3D(16, 0, 0, 0, 12, 0, 0, 0, 16, -0.45, 0.04, 0.38)
+material_override = ExtResource("7_mossy_rock")
 mesh = ExtResource("6_moss")
 
 [node name="GlowLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
 light_color = Color(1, 0.82, 0.42, 1)
 light_energy = 1.6
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 omni_range = 4.8
 
 [node name="Label3D" type="Label3D" parent="."]

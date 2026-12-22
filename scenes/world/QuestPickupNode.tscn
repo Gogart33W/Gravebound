@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/altar-stone.glb" id="2_altar"]
 [ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualSwordSteel.tscn" id="3_sword"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="4_stone"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/shrub_sorrel_01/shrub_sorrel_01_1k.gltf" id="5_sorrel"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/plant_bushDetailed.glb" id="5_sorrel"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/mushrooms/Meshes/Amethyst_Deceiver_Basic.fbx" id="6_mush"]
 
 [sub_resource type="CylinderShape3D" id="Shape_interact"]
@@ -30,7 +30,7 @@ shape = SubResource("Shape_interact")
 [node name="HerbVisual" type="Node3D" parent="."]
 
 [node name="SorrelPlant" parent="HerbVisual" instance=ExtResource("5_sorrel")]
-transform = Transform3D(4.5, 0, 0, 0, 4.5, 0, 0, 0, 4.5, 0, 0, 0)
+transform = Transform3D(1.85, 0, 0, 0, 1.65, 0, 0, 0, 1.85, 0, 0, 0)
 
 [node name="EmberBloom" parent="HerbVisual" instance=ExtResource("6_mush")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.04, 0)
@@ -54,6 +54,10 @@ transform = Transform3D(1.4, 0, 0, 0, -1.4, 0, 0, 0, 1.4, 0, 1.45, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 light_color = Color(1, 0.45, 0.32, 1)
 light_energy = 1.2
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 omni_range = 4.2
 
 [node name="Label3D" type="Label3D" parent="."]

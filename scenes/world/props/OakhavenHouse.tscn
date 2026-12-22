@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick.tres" id="1_bricks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_beam_wall.tres" id="2_beam_wall"]
@@ -7,13 +7,12 @@
 [ext_resource type="Material" path="res://assets/materials/mat_emissive_window_amber.tres" id="5_window"]
 [ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="6_iron"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-high-gable.glb" id="7_roof"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/large_castle_door/large_castle_door_1k.gltf" id="8_door"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="9_lantern"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_barrel01.res" id="10_barrel"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="11_crate"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_bucket_01/wooden_bucket_01_1k.gltf" id="12_bucket"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="13_moss"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/weed_plant_02/parts/weed_plant_02_a_LOD0.res" id="14_weed"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/lantern_hanging.gltf" id="8_lantern"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/BarrelWood.tscn" id="9_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CrateWood.tscn" id="10_crate"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="11_moss"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/grass_large.glb" id="12_weed"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="13_mossy_rock"]
 
 [sub_resource type="BoxShape3D" id="Shape_house"]
 size = Vector3(6.6, 4.6, 5.0)
@@ -54,9 +53,37 @@ size = Vector3(0.76, 0.05, 0.16)
 material = ExtResource("1_bricks")
 size = Vector3(0.85, 2.5, 0.85)
 
+[sub_resource type="BoxMesh" id="Mesh_door_frame"]
+material = ExtResource("1_bricks")
+size = Vector3(1.55, 2.02, 0.22)
+
+[sub_resource type="BoxMesh" id="Mesh_door_slab"]
+material = ExtResource("3_planks")
+size = Vector3(1.26, 1.85, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_door_strap"]
+material = ExtResource("6_iron")
+size = Vector3(1.20, 0.09, 0.18)
+
+[sub_resource type="CylinderMesh" id="Mesh_bucket_body"]
+material = ExtResource("3_planks")
+top_radius = 0.22
+bottom_radius = 0.17
+height = 0.36
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_bucket_rim"]
+material = ExtResource("6_iron")
+top_radius = 0.225
+bottom_radius = 0.225
+height = 0.05
+radial_segments = 8
+rings = 1
+
 [node name="OakhavenHouse" type="Node3D"]
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -98,11 +125,27 @@ material_override = ExtResource("4_roof_mat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 5.2, -0.8)
 mesh = SubResource("Mesh_chimney")
 
-[node name="Door" parent="." instance=ExtResource("8_door")]
-transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0.02, 2.44)
+[node name="Door" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 2.44)
 
-[node name="PorchLantern" parent="." instance=ExtResource("9_lantern")]
-transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0.95, 2.3, 2.55)
+[node name="Frame" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+mesh = SubResource("Mesh_door_frame")
+
+[node name="Slab" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0.05)
+mesh = SubResource("Mesh_door_slab")
+
+[node name="StrapHigh" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0.06)
+mesh = SubResource("Mesh_door_strap")
+
+[node name="StrapLow" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0.06)
+mesh = SubResource("Mesh_door_strap")
+
+[node name="PorchLantern" parent="." instance=ExtResource("8_lantern")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0.95, 2.5, 2.55)
 
 [node name="WindowFL" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.15, 2.32)
@@ -172,32 +215,40 @@ mesh = SubResource("Mesh_mullion_v")
 [node name="MullionH" type="MeshInstance3D" parent="WindowSideR"]
 mesh = SubResource("Mesh_mullion_h")
 
-[node name="Barrel" type="MeshInstance3D" parent="."]
+[node name="Barrel" parent="." instance=ExtResource("9_barrel")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -2.5, 0, 2.85)
-mesh = ExtResource("10_barrel")
 
-[node name="Crate" parent="." instance=ExtResource("11_crate")]
+[node name="Crate" parent="." instance=ExtResource("10_crate")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 2.3, 0, 2.85)
 
-[node name="Bucket" parent="." instance=ExtResource("12_bucket")]
+[node name="Bucket" type="Node3D" parent="."]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 1.35, 0, 2.75)
+
+[node name="Body" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("Mesh_bucket_body")
+
+[node name="Rim" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Mesh_bucket_rim")
 
 [node name="RoofMoss" type="MeshInstance3D" parent="."]
 transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, -1.4, 4.85, 1.2)
-mesh = ExtResource("13_moss")
+material_override = ExtResource("13_mossy_rock")
+mesh = ExtResource("11_moss")
 
-[node name="CornerWeed" type="MeshInstance3D" parent="."]
-transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, -3.15, 0.02, 2.45)
-mesh = ExtResource("14_weed")
+[node name="CornerWeed" parent="." instance=ExtResource("12_weed")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -3.15, 0.02, 2.45)
 
 [node name="PorchLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 3.4)
 light_color = Color(1, 0.62, 0.24, 1)
 light_energy = 2.4
+shadow_enabled = false
 omni_range = 10.5
 omni_attenuation = 1.3
-
 distance_fade_enabled = true
 distance_fade_begin = 26.0
 distance_fade_length = 8.0
+
 [editable path="Roof"]

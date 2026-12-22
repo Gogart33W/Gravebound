@@ -1,14 +1,13 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="1_planks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_awning_olive.tres" id="2_olive"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_banner_crimson.tres" id="3_crimson"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/WoodenTable_01/WoodenTable_01_1k.gltf" id="4_table"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_barrel01.res" id="5_barrel"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="6_crate"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_lantern_01/wooden_lantern_01_1k.gltf" id="7_lantern"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wicker_basket_01/wicker_basket_01_1k.gltf" id="8_basket"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_bucket_01/wooden_bucket_01_1k.gltf" id="9_bucket"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="4_planks_dark"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="5_iron"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/BarrelWood.tscn" id="6_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CrateWood.tscn" id="7_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/lantern-candle.glb" id="8_lantern"]
 
 [sub_resource type="BoxShape3D" id="Shape_stall"]
 size = Vector3(2.1, 2.5, 4.0)
@@ -33,9 +32,41 @@ size = Vector3(0.10, 0.26, 3.82)
 material = ExtResource("3_crimson")
 size = Vector3(0.06, 1.5, 0.62)
 
+[sub_resource type="BoxMesh" id="Mesh_table_top"]
+material = ExtResource("1_planks")
+size = Vector3(0.75, 0.08, 1.75)
+
+[sub_resource type="BoxMesh" id="Mesh_table_leg"]
+material = ExtResource("4_planks_dark")
+size = Vector3(0.10, 0.72, 0.10)
+
+[sub_resource type="CylinderMesh" id="Mesh_basket_body"]
+material = ExtResource("1_planks")
+top_radius = 0.24
+bottom_radius = 0.18
+height = 0.32
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_bucket_body"]
+material = ExtResource("4_planks_dark")
+top_radius = 0.22
+bottom_radius = 0.17
+height = 0.36
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_bucket_rim"]
+material = ExtResource("5_iron")
+top_radius = 0.225
+bottom_radius = 0.225
+height = 0.05
+radial_segments = 8
+rings = 0
+
 [node name="MarketStall" type="Node3D"]
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -43,11 +74,51 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("Shape_stall")
 
-[node name="TableNorth" parent="." instance=ExtResource("4_table")]
-transform = Transform3D(0, 0, 1.0, 0, 1.35, 0, -1.0, 0, 0, 0, 0, -0.95)
+[node name="TableNorth" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.95)
 
-[node name="TableSouth" parent="." instance=ExtResource("4_table")]
-transform = Transform3D(0, 0, 1.0, 0, 1.35, 0, -1.0, 0, 0, 0, 0, 0.95)
+[node name="Top" type="MeshInstance3D" parent="TableNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("Mesh_table_top")
+
+[node name="LegFL" type="MeshInstance3D" parent="TableNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.36, -0.75)
+mesh = SubResource("Mesh_table_leg")
+
+[node name="LegFR" type="MeshInstance3D" parent="TableNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.36, -0.75)
+mesh = SubResource("Mesh_table_leg")
+
+[node name="LegBL" type="MeshInstance3D" parent="TableNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.36, 0.75)
+mesh = SubResource("Mesh_table_leg")
+
+[node name="LegBR" type="MeshInstance3D" parent="TableNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.36, 0.75)
+mesh = SubResource("Mesh_table_leg")
+
+[node name="TableSouth" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.95)
+
+[node name="Top" type="MeshInstance3D" parent="TableSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("Mesh_table_top")
+
+[node name="LegFL" type="MeshInstance3D" parent="TableSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.36, -0.75)
+mesh = SubResource("Mesh_table_leg")
+
+[node name="LegFR" type="MeshInstance3D" parent="TableSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.36, -0.75)
+mesh = SubResource("Mesh_table_leg")
+
+[node name="LegBL" type="MeshInstance3D" parent="TableSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.36, 0.75)
+mesh = SubResource("Mesh_table_leg")
+
+[node name="LegBR" type="MeshInstance3D" parent="TableSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.36, 0.75)
+mesh = SubResource("Mesh_table_leg")
 
 [node name="PostNW" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 1.32, -1.62)
@@ -85,31 +156,45 @@ mesh = SubResource("Mesh_trim")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 1.65, -1.95)
 mesh = SubResource("Mesh_banner")
 
-[node name="Basket1" parent="." instance=ExtResource("8_basket")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.05, 0.74, 0.55)
+[node name="Basket1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.92, 0.55)
+mesh = SubResource("Mesh_basket_body")
 
-[node name="Basket2" parent="." instance=ExtResource("8_basket")]
-transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -0.05, 0.74, -0.25)
+[node name="Basket2" parent="." instance=ExtResource("7_crate")]
+transform = Transform3D(0.55, 0, 0.2, 0, 0.55, 0, -0.2, 0, 0.55, -0.05, 0.76, -0.25)
 
-[node name="Barrel" type="MeshInstance3D" parent="."]
+[node name="Barrel" parent="." instance=ExtResource("6_barrel")]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0.95, 0, 2.05)
-mesh = ExtResource("5_barrel")
 
-[node name="Crate" parent="." instance=ExtResource("6_crate")]
+[node name="Crate" parent="." instance=ExtResource("7_crate")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 1.05, 0, -2.05)
 
-[node name="Bucket" parent="." instance=ExtResource("9_bucket")]
+[node name="Bucket" type="Node3D" parent="."]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0.75, 0, 1.55)
 
-[node name="CounterLantern" parent="." instance=ExtResource("7_lantern")]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0.15, 0.74, -1.25)
+[node name="Body" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("Mesh_bucket_body")
+
+[node name="Rim" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Mesh_bucket_rim")
+
+[node name="CounterLantern" parent="." instance=ExtResource("8_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.15, 0.76, -1.25)
+
+[node name="lantern-candle" parent="CounterLantern" index="0"]
+material_override = ExtResource("5_iron")
 
 [node name="StallLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.85, 0)
 light_color = Color(1, 0.62, 0.24, 1)
 light_energy = 2.4
+shadow_enabled = false
 omni_range = 10.0
 omni_attenuation = 1.25
 distance_fade_enabled = true
 distance_fade_begin = 26.0
 distance_fade_length = 8.0
+
+[editable path="CounterLantern"]

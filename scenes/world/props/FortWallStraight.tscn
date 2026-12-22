@@ -1,13 +1,29 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=7 format=3]
 
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_wall_thick_straight_01.res" id="1_wall"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_dark.tres" id="1_bricks"]
 
 [sub_resource type="BoxShape3D" id="Shape_wall"]
 size = Vector3(2.3, 4.7, 8.0)
 
+[sub_resource type="BoxMesh" id="Mesh_plinth"]
+material = ExtResource("1_bricks")
+size = Vector3(2.5, 0.55, 8.0)
+
+[sub_resource type="BoxMesh" id="Mesh_wall"]
+material = ExtResource("1_bricks")
+size = Vector3(2.25, 4.15, 8.0)
+
+[sub_resource type="BoxMesh" id="Mesh_cap"]
+material = ExtResource("1_bricks")
+size = Vector3(2.42, 0.26, 8.0)
+
+[sub_resource type="BoxMesh" id="Mesh_merlon"]
+material = ExtResource("1_bricks")
+size = Vector3(0.46, 0.52, 0.88)
+
 [node name="FortWallStraight" type="Node3D"]
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -15,6 +31,54 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 shape = SubResource("Shape_wall")
 
+[node name="BasePlinth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+mesh = SubResource("Mesh_plinth")
+
 [node name="WallMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -1.14, 0, -4.0)
-mesh = ExtResource("1_wall")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.075, 0)
+mesh = SubResource("Mesh_wall")
+
+[node name="ParapetCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.15, 0)
+mesh = SubResource("Mesh_cap")
+
+[node name="MerlonL_0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 4.52, -3.2)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonL_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 4.52, -1.6)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonL_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 4.52, 0.0)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonL_3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 4.52, 1.6)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonL_4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 4.52, 3.2)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonR_0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 4.52, -3.2)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonR_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 4.52, -1.6)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonR_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 4.52, 0.0)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonR_3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 4.52, 1.6)
+mesh = SubResource("Mesh_merlon")
+
+[node name="MerlonR_4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 4.52, 3.2)
+mesh = SubResource("Mesh_merlon")

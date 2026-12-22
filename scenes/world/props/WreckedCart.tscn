@@ -1,11 +1,9 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="1_wood"]
 [ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="2_iron"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_barrel01.res" id="3_barrel"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_piece01.res" id="4_broken_barrel"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="5_crate"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_axe_02/wooden_axe_02_1k.gltf" id="6_axe"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/BarrelWood.tscn" id="3_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CrateWood.tscn" id="4_crate"]
 
 [sub_resource type="BoxShape3D" id="Shape_cart"]
 size = Vector3(2.2, 1.3, 2.8)
@@ -33,9 +31,26 @@ outer_radius = 0.52
 rings = 14
 ring_segments = 6
 
+[sub_resource type="BoxMesh" id="Mesh_stave"]
+material = ExtResource("1_wood")
+size = Vector3(0.14, 0.04, 0.78)
+
+[sub_resource type="BoxMesh" id="Mesh_hoop_frag"]
+material = ExtResource("2_iron")
+size = Vector3(0.55, 0.05, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_axe_haft"]
+material = ExtResource("1_wood")
+size = Vector3(0.06, 0.78, 0.06)
+
+[sub_resource type="PrismMesh" id="Mesh_axe_blade"]
+material = ExtResource("2_iron")
+left_to_right = 0.0
+size = Vector3(0.22, 0.24, 0.04)
+
 [node name="WreckedCart" type="Node3D"]
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -77,16 +92,37 @@ mesh = SubResource("Mesh_wheel")
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.88, -0.08, 0.15)
 mesh = SubResource("Mesh_wheel")
 
-[node name="SpilledBarrel" type="MeshInstance3D" parent="."]
+[node name="SpilledBarrel" parent="." instance=ExtResource("3_barrel")]
 transform = Transform3D(0, 1, 0, -0.866025, 0, 0.5, 0.5, 0, 0.866025, 1.35, 0.38, 0.65)
-mesh = ExtResource("3_barrel")
 
-[node name="BrokenStaves" type="MeshInstance3D" parent="."]
+[node name="BrokenStaves" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.04, 1.35)
-mesh = ExtResource("4_broken_barrel")
 
-[node name="SpilledCrate" parent="." instance=ExtResource("5_crate")]
+[node name="Stave1" type="MeshInstance3D" parent="BrokenStaves"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0, 0)
+mesh = SubResource("Mesh_stave")
+
+[node name="Stave2" type="MeshInstance3D" parent="BrokenStaves"]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 0.22, 0.02, 0.14)
+mesh = SubResource("Mesh_stave")
+
+[node name="Stave3" type="MeshInstance3D" parent="BrokenStaves"]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -0.18, 0.01, -0.12)
+mesh = SubResource("Mesh_stave")
+
+[node name="HoopFrag" type="MeshInstance3D" parent="BrokenStaves"]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 0.06, 0.03, 0.08)
+mesh = SubResource("Mesh_hoop_frag")
+
+[node name="SpilledCrate" parent="." instance=ExtResource("4_crate")]
 transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0.25, 0.0, 1.65)
 
-[node name="Axe" parent="." instance=ExtResource("6_axe")]
+[node name="Axe" type="Node3D" parent="."]
 transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -0.55, 0.55, 0.2)
+
+[node name="Haft" type="MeshInstance3D" parent="Axe"]
+mesh = SubResource("Mesh_axe_haft")
+
+[node name="Blade" type="MeshInstance3D" parent="Axe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10, 0.28, 0)
+mesh = SubResource("Mesh_axe_blade")

@@ -428,14 +428,17 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.95, -0.18, 7.80)
 
 [node name="Moss_0" type="MeshInstance3D" parent="."]
 transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, -2.45, 0.16, -4.20)
+material_override = ExtResource("3_stone")
 mesh = ExtResource("7_moss")
 
 [node name="Moss_1" type="MeshInstance3D" parent="."]
 transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, 2.45, 0.16, 3.50)
+material_override = ExtResource("3_stone")
 mesh = ExtResource("7_moss")
 
 [node name="Moss_2" type="MeshInstance3D" parent="."]
 transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, -2.45, 0.16, 5.60)
+material_override = ExtResource("3_stone")
 mesh = ExtResource("7_moss")
 
 [editable path="ColNW"]

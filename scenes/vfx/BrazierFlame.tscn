@@ -90,7 +90,7 @@ radius = 0.44
 
 [node name="BrazierFlame" type="Node3D"]
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -135,5 +135,9 @@ draw_pass_1 = SubResource("QuadMesh_flame")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 light_color = Color(1, 0.54, 0.2, 1)
 light_energy = 2.4
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 omni_range = 10.5
 omni_attenuation = 1.25

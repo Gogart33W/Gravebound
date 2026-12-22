@@ -2,7 +2,7 @@
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="1_wood"]
 [ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="2_iron"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="3_lantern"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/lantern_hanging.gltf" id="3_lantern"]
 
 [sub_resource type="CylinderShape3D" id="Shape_post"]
 height = 2.6
@@ -38,7 +38,7 @@ rings = 4
 
 [node name="LanternPost" type="Node3D"]
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -59,7 +59,7 @@ transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 
 mesh = SubResource("Mesh_brace")
 
 [node name="HangingLantern" parent="." instance=ExtResource("3_lantern")]
-transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 2.52, 0.80)
+transform = Transform3D(0.58, 0, 0, 0, 0.58, 0, 0, 0, 0.58, 0, 2.52, 0.80)
 
 [node name="FlameCore" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0.80)
@@ -70,6 +70,7 @@ mesh = SubResource("Mesh_flame_core")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, 0.84)
 light_color = Color(1, 0.54, 0.18, 1)
 light_energy = 3.2
+shadow_enabled = false
 omni_range = 13.5
 omni_attenuation = 1.25
 distance_fade_enabled = true

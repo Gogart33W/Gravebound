@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick.tres" id="1_bricks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="2_planks"]
@@ -6,14 +6,9 @@
 [ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="4_iron"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-gable.glb" id="5_roof"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/BrazierFlame.tscn" id="6_brazier"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/tree_stump_01/tree_stump_01_1k.gltf" id="7_stump"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/cross_pein_hammer/cross_pein_hammer_1k.gltf" id="8_hammer"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/sledgehammer_01/sledgehammer_01_1k.gltf" id="9_sledge"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_bucket_02/wooden_bucket_02_1k.gltf" id="10_bucket"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/ornate_war_hammer/ornate_war_hammer_1k.gltf" id="11_warhammer"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/kite_shield/kite_shield_1k.gltf" id="12_shield"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/wooden_barrels_01/parts/wooden_barrels_01_barrel01.res" id="13_barrel"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf" id="14_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/stump_old.glb" id="7_stump"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/BarrelWood.tscn" id="8_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CrateWood.tscn" id="9_crate"]
 
 [sub_resource type="BoxShape3D" id="Shape_forge"]
 size = Vector3(1.6, 2.6, 4.4)
@@ -47,9 +42,49 @@ material = ExtResource("4_iron")
 left_to_right = 0.0
 size = Vector3(0.26, 0.16, 0.32)
 
+[sub_resource type="BoxMesh" id="Mesh_tool_haft"]
+material = ExtResource("2_planks")
+size = Vector3(0.05, 0.42, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_tool_head"]
+material = ExtResource("4_iron")
+size = Vector3(0.18, 0.08, 0.09)
+
+[sub_resource type="BoxMesh" id="Mesh_sledge_haft"]
+material = ExtResource("2_planks")
+size = Vector3(0.06, 0.92, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_sledge_head"]
+material = ExtResource("4_iron")
+size = Vector3(0.26, 0.12, 0.12)
+
+[sub_resource type="CylinderMesh" id="Mesh_bucket_body"]
+material = ExtResource("2_planks")
+top_radius = 0.22
+bottom_radius = 0.17
+height = 0.36
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_bucket_rim"]
+material = ExtResource("4_iron")
+top_radius = 0.225
+bottom_radius = 0.225
+height = 0.05
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_shield_plate"]
+material = ExtResource("2_planks")
+size = Vector3(0.06, 0.78, 0.56)
+
+[sub_resource type="BoxMesh" id="Mesh_shield_boss"]
+material = ExtResource("4_iron")
+size = Vector3(0.10, 0.22, 0.22)
+
 [node name="BlacksmithForge" type="Node3D"]
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -87,7 +122,10 @@ transform = Transform3D(3.8, 0, 0, 0, 2.4, 0, 0, 0, 4.6, -0.1, 2.6, 0)
 material_override = ExtResource("3_slate")
 
 [node name="AnvilStump" parent="." instance=ExtResource("7_stump")]
-transform = Transform3D(0.42, 0, 0, 0, 1.15, 0, 0, 0, 0.42, 2.25, 0.14, 0.65)
+transform = Transform3D(2.6, 0, 0, 0, 2.05, 0, 0, 0, 2.6, 2.25, 0.0, 0.65)
+
+[node name="stump_old" parent="AnvilStump" index="0"]
+material_override = ExtResource("2_planks")
 
 [node name="AnvilWaist" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0.62, 0.65)
@@ -101,36 +139,73 @@ mesh = SubResource("Mesh_anvil_face")
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 2.25, 0.80, 1.18)
 mesh = SubResource("Mesh_anvil_horn")
 
-[node name="HammerOnAnvil" parent="." instance=ExtResource("8_hammer")]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1.2, 2.26, 0.92, 0.55)
+[node name="HammerOnAnvil" type="Node3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 2.26, 0.92, 0.55)
 
-[node name="SledgeByPost" parent="." instance=ExtResource("9_sledge")]
-transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 1.4, 0.75, 1.8)
+[node name="Haft" type="MeshInstance3D" parent="HammerOnAnvil"]
+mesh = SubResource("Mesh_tool_haft")
 
-[node name="QuenchBucket" parent="." instance=ExtResource("10_bucket")]
+[node name="Head" type="MeshInstance3D" parent="HammerOnAnvil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20, 0)
+mesh = SubResource("Mesh_tool_head")
+
+[node name="SledgeByPost" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 1.4, 0.55, 1.8)
+
+[node name="Haft" type="MeshInstance3D" parent="SledgeByPost"]
+mesh = SubResource("Mesh_sledge_haft")
+
+[node name="Head" type="MeshInstance3D" parent="SledgeByPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("Mesh_sledge_head")
+
+[node name="QuenchBucket" type="Node3D" parent="."]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.85, 0, -1.35)
 
-[node name="QuenchBarrel" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0.95, 0, -1.75)
-mesh = ExtResource("13_barrel")
+[node name="Body" type="MeshInstance3D" parent="QuenchBucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("Mesh_bucket_body")
 
-[node name="Crate" parent="." instance=ExtResource("14_crate")]
+[node name="Rim" type="MeshInstance3D" parent="QuenchBucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Mesh_bucket_rim")
+
+[node name="QuenchBarrel" parent="." instance=ExtResource("8_barrel")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0.95, 0, -1.75)
+
+[node name="Crate" parent="." instance=ExtResource("9_crate")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -0.2, 0, 2.45)
 
-[node name="DisplayShield" parent="." instance=ExtResource("12_shield")]
-transform = Transform3D(0, 0, 0.65, 0, 0.65, 0, -0.65, 0, 0, -0.5, 1.45, 1.2)
+[node name="DisplayShield" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.45, 1.2)
 
-[node name="DisplayWarhammer" parent="." instance=ExtResource("11_warhammer")]
+[node name="Plate" type="MeshInstance3D" parent="DisplayShield"]
+mesh = SubResource("Mesh_shield_plate")
+
+[node name="Boss" type="MeshInstance3D" parent="DisplayShield"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.05, 0)
+mesh = SubResource("Mesh_shield_boss")
+
+[node name="DisplayWarhammer" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, -0.45, 1.0, 0.6)
+
+[node name="Haft" type="MeshInstance3D" parent="DisplayWarhammer"]
+mesh = SubResource("Mesh_sledge_haft")
+
+[node name="Head" type="MeshInstance3D" parent="DisplayWarhammer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("Mesh_sledge_head")
 
 [node name="ForgeLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.65, -0.2)
 light_color = Color(1, 0.48, 0.14, 1)
 light_energy = 3.2
+shadow_enabled = false
 omni_range = 12.0
 omni_attenuation = 1.2
-
 distance_fade_enabled = true
 distance_fade_begin = 26.0
 distance_fade_length = 8.0
+
 [editable path="Roof"]
+[editable path="AnvilStump"]

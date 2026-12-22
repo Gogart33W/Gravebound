@@ -1,10 +1,12 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/RunicObelisk.cs" id="1_obelisk"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/rock_face_02/rock_face_02_1k.gltf" id="2_monolith"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/pillar-obelisk.glb" id="2_monolith"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="3_stone"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="4_mossy_stone"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="5_moss"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/rock_largeA.glb" id="6_rock"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="7_mossy_rock"]
 
 [sub_resource type="CylinderShape3D" id="Shape_interact"]
 height = 3.2
@@ -60,7 +62,7 @@ script = ExtResource("1_obelisk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 shape = SubResource("Shape_interact")
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -73,13 +75,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
 mesh = SubResource("Mesh_plinth")
 
 [node name="PillarMesh" parent="." instance=ExtResource("2_monolith")]
-transform = Transform3D(0.38, 0, 0, 0, 1.25, 0, 0, 0, 0.38, 0.32, 0.25, 0)
+transform = Transform3D(2.4, 0, 0, 0, 2.55, 0, 0, 0, 2.4, 0, 0.25, 0)
 
-[node name="rock_face_02" parent="PillarMesh" index="0"]
+[node name="pillar-obelisk" parent="PillarMesh" index="0"]
 material_override = ExtResource("4_mossy_stone")
+
+[node name="BaseRockL" parent="." instance=ExtResource("6_rock")]
+transform = Transform3D(0.95, 0, 0.4, 0, 1.1, 0, -0.4, 0, 0.95, -0.68, 0.08, 0.42)
+
+[node name="rock_largeA" parent="BaseRockL" index="0"]
+material_override = ExtResource("7_mossy_rock")
+
+[node name="BaseRockR" parent="." instance=ExtResource("6_rock")]
+transform = Transform3D(0.85, 0, -0.5, 0, 1.0, 0, 0.5, 0, 0.85, 0.65, 0.08, -0.35)
+
+[node name="rock_largeA" parent="BaseRockR" index="0"]
+material_override = ExtResource("7_mossy_rock")
 
 [node name="Moss" type="MeshInstance3D" parent="."]
 transform = Transform3D(20, 0, 0, 0, 16, 0, 0, 0, 20, -0.3, 0.32, 0.3)
+material_override = ExtResource("7_mossy_rock")
 mesh = ExtResource("5_moss")
 
 [node name="RuneCrystal" type="MeshInstance3D" parent="."]
@@ -91,6 +106,10 @@ mesh = SubResource("Mesh_crystal")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
 light_color = Color(0.28, 0.42, 0.55, 1)
 light_energy = 0.7
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 omni_range = 7.5
 
 [node name="RuneEmbers" type="GPUParticles3D" parent="."]
@@ -112,3 +131,5 @@ font_size = 18
 outline_size = 6
 
 [editable path="PillarMesh"]
+[editable path="BaseRockL"]
+[editable path="BaseRockR"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="1_stone"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="2_bricks_broken"]
@@ -7,8 +7,10 @@
 [ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="5_noise"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/pillar-obelisk.glb" id="6_obelisk"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-column.glb" id="7_col"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/wooden_bucket_01/wooden_bucket_01_1k.gltf" id="8_bucket"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="8_wood"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="9_moss"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="10_iron"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="11_mossy_rock"]
 
 [sub_resource type="CylinderShape3D" id="Shape_base"]
 height = 1.1
@@ -19,21 +21,23 @@ material = ExtResource("1_stone")
 top_radius = 2.48
 bottom_radius = 2.72
 height = 0.26
-radial_segments = 16
+radial_segments = 12
+rings = 0
 
 [sub_resource type="CylinderMesh" id="Mesh_basin_bed"]
 material = ExtResource("2_bricks_broken")
 top_radius = 1.88
 bottom_radius = 1.95
 height = 0.20
-radial_segments = 16
+radial_segments = 12
+rings = 0
 
 [sub_resource type="TorusMesh" id="Mesh_rim_torus"]
 material = ExtResource("2_bricks_broken")
 inner_radius = 1.82
 outer_radius = 2.28
-rings = 16
-ring_segments = 10
+rings = 12
+ring_segments = 6
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fountain_water"]
 render_priority = 0
@@ -49,21 +53,23 @@ material = SubResource("ShaderMaterial_fountain_water")
 top_radius = 1.86
 bottom_radius = 1.86
 height = 0.04
-radial_segments = 24
+radial_segments = 12
+rings = 0
 
 [sub_resource type="TorusMesh" id="Mesh_rune_ring"]
 material = ExtResource("3_cyan")
 inner_radius = 0.78
 outer_radius = 0.88
-rings = 16
-ring_segments = 6
+rings = 12
+ring_segments = 5
 
 [sub_resource type="CylinderMesh" id="Mesh_center_pedestal"]
 material = ExtResource("1_stone")
 top_radius = 0.58
 bottom_radius = 0.82
 height = 0.92
-radial_segments = 12
+radial_segments = 10
+rings = 0
 
 [sub_resource type="SphereMesh" id="Mesh_rune_crystal"]
 material = ExtResource("3_cyan")
@@ -72,9 +78,25 @@ height = 0.62
 radial_segments = 6
 rings = 2
 
+[sub_resource type="CylinderMesh" id="Mesh_bucket_body"]
+material = ExtResource("8_wood")
+top_radius = 0.22
+bottom_radius = 0.17
+height = 0.36
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_bucket_rim"]
+material = ExtResource("10_iron")
+top_radius = 0.225
+bottom_radius = 0.225
+height = 0.05
+radial_segments = 8
+rings = 0
+
 [node name="RunicFountain" type="Node3D"]
 
-[node name="SolidFloor" type="StaticBody3D" parent="."]
+[node name="SolidFloor" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -143,23 +165,33 @@ transform = Transform3D(1.1, 0, 0, 0, 1.05, 0, 0, 0, 1.1, -1.52, 0.25, 1.52)
 [node name="stone-wall-column" parent="CornerCol_SW" index="0"]
 material_override = ExtResource("2_bricks_broken")
 
-[node name="Bucket" parent="." instance=ExtResource("8_bucket")]
+[node name="Bucket" type="Node3D" parent="."]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -1.95, 0, 1.85)
+
+[node name="Body" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("Mesh_bucket_body")
+
+[node name="Rim" type="MeshInstance3D" parent="Bucket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Mesh_bucket_rim")
 
 [node name="RimMoss_1" type="MeshInstance3D" parent="."]
 transform = Transform3D(18, 0, 0, 0, 14, 0, 0, 0, 18, 1.9, 0.65, 0.5)
+material_override = ExtResource("11_mossy_rock")
 mesh = ExtResource("9_moss")
 
 [node name="CyanRuneLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 light_color = Color(0.24, 0.78, 0.96, 1)
 light_energy = 1.8
+shadow_enabled = false
 omni_range = 12.0
 omni_attenuation = 1.2
-
 distance_fade_enabled = true
 distance_fade_begin = 26.0
 distance_fade_length = 8.0
+
 [editable path="CenterObelisk"]
 [editable path="CornerCol_NE"]
 [editable path="CornerCol_NW"]

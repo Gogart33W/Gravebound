@@ -1,14 +1,15 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="1_bricks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_slate_roof.tres" id="2_slate"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="3_stone"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-high-gable.glb" id="4_roof"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/large_castle_door/large_castle_door_1k.gltf" id="5_door"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/lantern_chandelier_01/lantern_chandelier_01_1k.gltf" id="6_lantern"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/rusted_spade_01/rusted_spade_01_1k.gltf" id="7_spade"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="5_wood"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/lantern_hanging.gltf" id="6_lantern"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="7_iron"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="8_moss"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/rock_moss_set_02/parts/rock_moss_set_02_rock08.res" id="9_rock"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/rock_largeA.glb" id="9_rock"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="10_mossy_rock"]
 
 [sub_resource type="BoxShape3D" id="Shape_crypt"]
 size = Vector3(4.2, 4.0, 5.4)
@@ -25,9 +26,29 @@ size = Vector3(3.9, 2.75, 5.0)
 material = ExtResource("1_bricks")
 size = Vector3(0.45, 2.9, 0.55)
 
+[sub_resource type="BoxMesh" id="Mesh_door_frame"]
+material = ExtResource("3_stone")
+size = Vector3(1.85, 2.35, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_door_slab"]
+material = ExtResource("5_wood")
+size = Vector3(1.52, 2.15, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_door_strap"]
+material = ExtResource("7_iron")
+size = Vector3(1.48, 0.10, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_spade_haft"]
+material = ExtResource("5_wood")
+size = Vector3(0.06, 1.05, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_spade_blade"]
+material = ExtResource("7_iron")
+size = Vector3(0.24, 0.30, 0.04)
+
 [node name="WeatheredCrypt" type="Node3D"]
 
-[node name="SolidBody" type="StaticBody3D" parent="."]
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -57,30 +78,59 @@ transform = Transform3D(4.1, 0, 0, 0, 1.85, 0, 0, 0, 5.2, 0, 2.9, 0)
 [node name="roof-high-gable" parent="Roof" index="0"]
 material_override = ExtResource("2_slate")
 
-[node name="CryptDoor" parent="." instance=ExtResource("5_door")]
-transform = Transform3D(0.85, 0, 0, 0, 0.82, 0, 0, 0, 0.85, 0, 0.15, 2.52)
+[node name="CryptDoor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 2.52)
+
+[node name="Frame" type="MeshInstance3D" parent="CryptDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("Mesh_door_frame")
+
+[node name="Slab" type="MeshInstance3D" parent="CryptDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0.06)
+mesh = SubResource("Mesh_door_slab")
+
+[node name="StrapHigh" type="MeshInstance3D" parent="CryptDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0.07)
+mesh = SubResource("Mesh_door_strap")
+
+[node name="StrapLow" type="MeshInstance3D" parent="CryptDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.07)
+mesh = SubResource("Mesh_door_strap")
 
 [node name="EntryLantern" parent="." instance=ExtResource("6_lantern")]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 1.25, 2.45, 2.68)
+transform = Transform3D(0.58, 0, 0, 0, 0.58, 0, 0, 0, 0.58, 1.25, 2.65, 2.68)
 
-[node name="Spade" parent="." instance=ExtResource("7_spade")]
-transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -1.65, 0.55, 2.75)
+[node name="Spade" type="Node3D" parent="."]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -1.55, 0.65, 2.68)
 
-[node name="Rubble" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.75, 0, 0, 0, 0.6, 0, 0, 0, 0.75, 2.15, 0, 2.4)
-mesh = ExtResource("9_rock")
+[node name="Haft" type="MeshInstance3D" parent="Spade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("Mesh_spade_haft")
+
+[node name="Blade" type="MeshInstance3D" parent="Spade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("Mesh_spade_blade")
+
+[node name="Rubble" parent="." instance=ExtResource("9_rock")]
+transform = Transform3D(1.15, 0, 0.4, 0, 1.4, 0, -0.4, 0, 1.15, 2.15, 0, 2.4)
+
+[node name="rock_largeA" parent="Rubble" index="0"]
+material_override = ExtResource("10_mossy_rock")
 
 [node name="RoofMoss" type="MeshInstance3D" parent="."]
 transform = Transform3D(25, 0, 0, 0, 20, 0, 0, 0, 25, -0.8, 3.45, 1.1)
+material_override = ExtResource("10_mossy_rock")
 mesh = ExtResource("8_moss")
 
 [node name="CryptLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.9, 3.0)
 light_color = Color(1, 0.54, 0.18, 1)
 light_energy = 2.0
+shadow_enabled = false
 omni_range = 9.0
-
 distance_fade_enabled = true
 distance_fade_begin = 26.0
 distance_fade_length = 8.0
+
 [editable path="Roof"]
+[editable path="Rubble"]

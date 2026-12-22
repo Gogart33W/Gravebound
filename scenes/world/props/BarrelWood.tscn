@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="2_iron"]
+
+[sub_resource type="CylinderShape3D" id="Shape_barrel"]
+height = 0.88
+radius = 0.38
+
+[sub_resource type="CylinderMesh" id="Mesh_body"]
+material = ExtResource("1_wood")
+top_radius = 0.33
+bottom_radius = 0.35
+height = 0.88
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_band"]
+material = ExtResource("2_iron")
+top_radius = 0.356
+bottom_radius = 0.356
+height = 0.07
+radial_segments = 10
+rings = 0
+
+[node name="BarrelWood" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("Shape_barrel")
+
+[node name="BarrelBody" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("Mesh_body")
+
+[node name="IronBandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20, 0)
+mesh = SubResource("Mesh_band")
+
+[node name="IronBandHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+mesh = SubResource("Mesh_band")
