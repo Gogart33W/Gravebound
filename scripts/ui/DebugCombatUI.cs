@@ -245,7 +245,7 @@ public partial class DebugCombatUI : CanvasLayer
                 "SkillEBtn",
                 "Order's Cry",
                 "[E]",
-                "🔒 Lv 8",
+                "[LOCKED] Lv 8",
                 "res://assets/ui/icons/ic_skill_cry.svg",
                 SkillLockedColor);
             skillsHBox.AddChild(_skillEBtn);
@@ -608,7 +608,7 @@ public partial class DebugCombatUI : CanvasLayer
 
         var deathTitle = new Label
         {
-            Text = "ТИ ПОЛІГ — ДУША ПОВЕРТАЄТЬСЯ ДО ОБЕЛІСКА...",
+            Text = "YOU HAVE FALLEN — RETURNING TO LAST OBELISK...",
             HorizontalAlignment = HorizontalAlignment.Center,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
@@ -1814,7 +1814,7 @@ public partial class DebugCombatUI : CanvasLayer
         {
             cdVisible = true;
             anchorTop = 0.0f;
-            targetText = $"🔒 Lv {requiredLevel}";
+            targetText = $"[LOCKED] Lv {requiredLevel}";
             targetColor = SkillLockedColor;
         }
         else if (cooldown > 0.0f)

@@ -186,10 +186,16 @@ public partial class HeroController : CharacterBody3D, IDamageable
         SkillW ??= new Skill_FlameStrike();
         SkillE ??= new Skill_OrdersCry();
 
+        string sceneKey = GetTree().CurrentScene?.SceneFilePath ?? "hero";
+        Core.GameManager.PinResource($"__skill_{sceneKey}_rmb", SkillRmb);
+        Core.GameManager.PinResource($"__skill_{sceneKey}_q", SkillQ);
+        Core.GameManager.PinResource($"__skill_{sceneKey}_w", SkillW);
+        Core.GameManager.PinResource($"__skill_{sceneKey}_e", SkillE);
+
         // NavMesh surface sits ~0.48m above Floor Y=0; keep NavigationAgent3D thresholds above 0.48m
         // so 3D waypoint/target completion never stalls on Y offset, while horizontal GroundStopDistance=0.15m governs arrival.
-        _navAgent.PathDesiredDistance = 0.70f;
-        _navAgent.TargetDesiredDistance = 0.55f;
+        _navAgent.PathDesiredDistance = 1.20f;
+        _navAgent.TargetDesiredDistance = 0.85f;
 
         if (Core.GameManager.Instance != null && Core.GameManager.Instance.HasActiveHeroState)
         {

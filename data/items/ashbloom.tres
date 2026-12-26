@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_item_data")
 Id = "ashbloom"
-ItemName = "Попелолист"
+ItemName = "Ashbloom"
 Rarity = 0
 Type = 10
 Icon = ExtResource("3_icon")
@@ -16,4 +16,4 @@ GroundVisual = ExtResource("2_visual")
 StatModifiers = {}
 GoldValue = 5
 IsQuestItem = true
-Description = "Рідкісна квітка, що проростає крізь Мертвий Попіл на Попелястих Могилах."
+Description = "A rare ember-petalled flower blooming through the Dead Ash across the Ashgraves."

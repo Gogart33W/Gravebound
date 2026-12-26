@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/items/WorldItem.cs" id="1_world_item"]
 [ext_resource type="PackedScene" path="res://scenes/items/visuals/VisualPouch.tscn" id="2_visual_pouch"]
@@ -7,27 +7,6 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
 resource_local_to_scene = true
 size = Vector3(0.9, 0.7, 0.9)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plate"]
-resource_local_to_scene = true
-content_margin_left = 8.0
-content_margin_top = 2.0
-content_margin_right = 8.0
-content_margin_bottom = 2.0
-bg_color = Color(0.0509804, 0.054902, 0.0705882, 0.88)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.85, 0.85, 0.85, 0.75)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_label"]
-resource_local_to_scene = true
-viewport_path = NodePath("LabelViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pillar"]
 render_priority = 4
@@ -62,41 +41,14 @@ visible = false
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_pillar")
 
-[node name="LabelViewport" type="SubViewport" parent="."]
-transparent_bg = true
-size = Vector2i(220, 30)
-render_target_update_mode = 1
-
-[node name="PanelContainer" type="PanelContainer" parent="LabelViewport"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_plate")
-
-[node name="Label" type="Label" parent="LabelViewport/PanelContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "ITEM NAME"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LabelSprite" type="Sprite3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
-billboard = 1
-no_depth_test = false
-fixed_size = true
-pixel_size = 0.0008
-render_priority = 10
-texture = SubResource("ViewportTexture_label")
-
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+visible = false
 billboard = 1
 fixed_size = true
 pixel_size = 0.0014
-modulate = Color(1, 1, 1, 0)
+font_size = 18
+outline_size = 6
 shaded = false
 no_depth_test = false
 text = ""
@@ -105,4 +57,8 @@ text = ""
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 light_color = Color(0.9, 0.9, 0.9, 1)
 light_energy = 0.25
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+distance_fade_length = 6.0
 omni_range = 0.85

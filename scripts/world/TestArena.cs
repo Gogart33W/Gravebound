@@ -54,6 +54,11 @@ public partial class TestArena : Node3D
 
     public override void _Ready()
     {
+        if (!string.IsNullOrEmpty(SceneFilePath))
+        {
+            Core.GameManager.GetOrLoadPinnedScene(SceneFilePath);
+        }
+
         var navRegion = GetNodeOrNull<NavigationRegion3D>("NavigationRegion3D");
         if (navRegion != null)
         {
@@ -61,7 +66,9 @@ public partial class TestArena : Node3D
             {
                 navRegion.NavigationMesh = new NavigationMesh
                 {
-                    GeometryParsedGeometryType = NavigationMesh.ParsedGeometryType.StaticColliders
+                    GeometryParsedGeometryType = NavigationMesh.ParsedGeometryType.StaticColliders,
+                    CellSize = 0.5f,
+                    CellHeight = 0.25f
                 };
             }
 
@@ -310,27 +317,25 @@ public partial class TestArena : Node3D
         SpawnPrewarmVfx(FlameProjectilePath, "EmberParticles");
         SpawnPrewarmVfx(OrderCryVfxPath, "AuraSparks");
 
-        // Pin WorldItem.tscn and prewarm loot_pillar shader without SubViewport/ViewportTexture/Tween churn.
-        Core.GameManager.GetOrLoadPinnedResource<PackedScene>(WorldItemPath);
-
-        var pillarShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(LootPillarShaderPath);
-        if (pillarShader != null)
+        // Prewarm WorldItem.tscn (Label3D + VisualPouch + LootPillar) inside the frustum without SubViewport churn.
+        var worldItemScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(WorldItemPath);
+        if (worldItemScene != null)
         {
-            var pillarMat = new ShaderMaterial { Shader = pillarShader };
-            var pillarBox = new MeshInstance3D
+            var prewarmItem = worldItemScene.Instantiate<Node3D>();
+            if (prewarmItem != null)
             {
-                Mesh = new CylinderMesh
+                var col = prewarmItem.GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+                if (col != null) col.Disabled = true;
+                var pillar = prewarmItem.GetNodeOrNull<MeshInstance3D>("LootPillar");
+                if (pillar != null) pillar.Visible = true;
+                var lbl = prewarmItem.GetNodeOrNull<Label3D>("Label3D");
+                if (lbl != null)
                 {
-                    TopRadius = 0.02f,
-                    BottomRadius = 0.05f,
-                    Height = 0.1f,
-                    RadialSegments = 8,
-                    Rings = 1
-                },
-                MaterialOverride = pillarMat,
-                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
-            };
-            _prewarmRoot.AddChild(pillarBox);
+                    lbl.Text = "WARMUP";
+                    lbl.Visible = true;
+                }
+                _prewarmRoot.AddChild(prewarmItem);
+            }
         }
 
         var shaderBox = new MeshInstance3D

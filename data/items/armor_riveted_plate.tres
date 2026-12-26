@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_item_data")
 Id = "armor_riveted_plate"
-ItemName = "Оковані Лати"
+ItemName = "Riveted Plate Armor"
 Rarity = 1
 Type = 3
 Icon = ExtResource("3_icon")
@@ -19,4 +19,4 @@ StatModifiers = {
 "max_health": 45.0
 }
 GoldValue = 90
-Description = "Міцний залізний панцир, склепаний ковалем Бранном для вартових Ордену."
+Description = "Sturdy iron plate armor riveted by Blacksmith Brann for the wardens of the Order."

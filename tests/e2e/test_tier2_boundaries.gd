@@ -161,8 +161,8 @@ func _t2_ground_01() -> void:
 		var layer_mask := h.find_first_solid_layer_mask(keep)
 		h.assert_true((layer_mask & 16) != 0, "OakhavenKeep StaticBody3D must include Layer 5 Walls (mask=16, got=%d)" % layer_mask)
 
-	# Physical solid prop push check: Hero pushing into OakhavenKeep wall at (185, 1.1, -26 -> 185, 1.1, -31) must be blocked
-	var keep_probe := await h.probe_body_walk(hero, Vector3(185.0, 1.1, -25.0), Vector3(185.0, 1.1, -32.0), 5.0, 80)
+	# Physical solid prop push check: Hero pushing into OakhavenKeep wall at (185, 2.4, -25 -> 185, 2.4, -32) must be blocked
+	var keep_probe := await h.probe_body_walk(hero, Vector3(185.0, 2.4, -25.0), Vector3(185.0, 2.4, -32.0), 5.0, 80)
 	h.assert_false(keep_probe["reached"], "Hero must NOT walk through solid OakhavenKeep wall")
 
 	# Check NPCs & Obelisks have Layer 5 solid or Interactable collider on Layer 4 (8)
@@ -216,7 +216,7 @@ func _t2_save_01() -> void:
 	h.assert_eq(gm.Gold, 432, "Failed missing load must not alter active GameManager state")
 
 	# 2. Corrupt JSON, wrong SchemaVersion, and NaN coordinates
-	var abs_dir := ProjectSettings.globalize_path("user://saves")
+	var abs_dir := h._saves_abs_dir()
 	DirAccess.make_dir_recursive_absolute(abs_dir)
 
 	var bad_payloads := {

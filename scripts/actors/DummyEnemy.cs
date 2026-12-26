@@ -1205,38 +1205,12 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         }
 
         var tween = CreateTween();
-        tween.TweenInterval(0.42);
+        tween.TweenInterval(0.55);
         tween.SetParallel(true);
-
-        foreach (var mesh in _visualMeshes)
-        {
-            if (!IsInstanceValid(mesh) || mesh.Mesh == null)
-            {
-                continue;
-            }
-
-            if (mesh.MaterialOverride is BaseMaterial3D baseOverride)
-            {
-                var dup = (BaseMaterial3D)baseOverride.Duplicate();
-                dup.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
-                mesh.MaterialOverride = dup;
-                tween.TweenProperty(dup, "albedo_color:a", 0.0f, 0.85);
-            }
-            else
-            {
-                int surfCount = mesh.Mesh.GetSurfaceCount();
-                for (int s = 0; s < surfCount; s++)
-                {
-                    if (mesh.GetActiveMaterial(s) is BaseMaterial3D surfMat)
-                    {
-                        var dup = (BaseMaterial3D)surfMat.Duplicate();
-                        dup.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
-                        mesh.SetSurfaceOverrideMaterial(s, dup);
-                        tween.TweenProperty(dup, "albedo_color:a", 0.0f, 0.85);
-                    }
-                }
-            }
-        }
+        tween.TweenProperty(this, "position:y", Position.Y - 1.15f, 0.80)
+            .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        tween.TweenProperty(this, "scale", Scale * 0.88f, 0.80)
+            .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
     }
 
     private void OnRespawnTimeout()

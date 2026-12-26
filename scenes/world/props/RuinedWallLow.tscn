@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-damaged.glb" id="1_wall"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="2_stone"]
+
+[sub_resource type="BoxShape3D" id="Shape_wall"]
+size = Vector3(4.0, 1.5, 0.8)
+
+[node name="RuinedWallLow" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Shape_wall")
+
+[node name="WallMesh" parent="." instance=ExtResource("1_wall")]
+transform = Transform3D(4.0, 0, 0, 0, 2.0, 0, 0, 0, 4.0, 0, 0, 1.6)
+
+[node name="stone-wall-damaged" parent="WallMesh" index="0"]
+material_override = ExtResource("2_stone")
+
+[editable path="WallMesh"]

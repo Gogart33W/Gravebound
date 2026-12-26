@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_item_data")
 Id = "rotmire_spore"
-ItemName = "Спори Гнилі"
+ItemName = "Rotmire Spores"
 Rarity = 0
 Type = 10
 Icon = ExtResource("3_icon")
@@ -16,4 +16,4 @@ GroundVisual = ExtResource("2_visual")
 StatModifiers = {}
 GoldValue = 8
 IsQuestItem = true
-Description = "Отруйні світні спори з Гнилого Болота, потрібні Селені для очищувального зілля."
+Description = "Luminous toxic spores gathered from the Rotmire, needed by Selena for her cleansing draught."

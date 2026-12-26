@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/wall-half.glb" id="1_mesh"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="2_mat"]
+
+[node name="CastleHalfWall" instance=ExtResource("1_mesh")]
+
+[node name="wall-half" parent="." index="0"]
+material_override = ExtResource("2_mat")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/iron-fence.glb" id="1_mesh"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="2_mat"]
+
+[node name="IronFenceLow" instance=ExtResource("1_mesh")]
+
+[node name="iron-fence" parent="." index="0"]
+material_override = ExtResource("2_mat")

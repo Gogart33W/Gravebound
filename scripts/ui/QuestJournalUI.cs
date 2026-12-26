@@ -140,18 +140,18 @@ public partial class QuestJournalUI : CanvasLayer
 
         var title = new Label
         {
-            Text = "📜 ЖУРНАЛ ОРДЕНУ [L]",
+            Text = "ORDER JOURNAL [L]",
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
         };
         title.AddThemeFontSizeOverride("font_size", 20);
         title.Modulate = new Color(0.95f, 0.82f, 0.45f);
         header.AddChild(title);
 
-        _questsTabBtn = new Button { Text = "Завдання", CustomMinimumSize = new Vector2(110, 30) };
+        _questsTabBtn = new Button { Text = "Quests", CustomMinimumSize = new Vector2(110, 30) };
         _questsTabBtn.Pressed += () => SelectTab(loreTab: false);
         header.AddChild(_questsTabBtn);
 
-        _loreTabBtn = new Button { Text = "Лор", CustomMinimumSize = new Vector2(110, 30) };
+        _loreTabBtn = new Button { Text = "Lore", CustomMinimumSize = new Vector2(110, 30) };
         _loreTabBtn.Pressed += () => SelectTab(loreTab: true);
         header.AddChild(_loreTabBtn);
 
@@ -166,7 +166,7 @@ public partial class QuestJournalUI : CanvasLayer
 
         _closeBtn = new Button
         {
-            Text = "ЗАКРИТИ [L / Esc]",
+            Text = "CLOSE [L / Esc]",
             CustomMinimumSize = new Vector2(180, 32),
             SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter
         };
@@ -244,19 +244,19 @@ public partial class QuestJournalUI : CanvasLayer
             if (!q.IsAccepted && !q.IsCompleted) continue;
             any = true;
             string badge = q.IsCompleted
-                ? "✔ ВИКОНАНО"
-                : (q.IsReadyToTurnIn ? "✦ ГОТОВО ДО ЗДАЧІ" : $"⏳ {q.CurrentAmount}/{q.TargetAmount}");
+                ? "DONE"
+                : (q.IsReadyToTurnIn ? "READY TO TURN IN" : $"ACTIVE {q.CurrentAmount}/{q.TargetAmount}");
 
             var objLines = new System.Text.StringBuilder();
             foreach (var obj in q.Objectives)
             {
-                string mark = obj.IsComplete ? "✔" : "•";
+                string mark = obj.IsComplete ? "[x]" : "*";
                 objLines.Append($"\n   {mark} {obj.Description}: {obj.CurrentAmount}/{obj.TargetAmount}");
             }
 
             var lbl = new Label
             {
-                Text = $"[{badge}] {q.Title} (від: {q.Giver}){objLines}\n   Нагорода: {q.RewardGold} Золота, {q.RewardXp} XP",
+                Text = $"[{badge}] {q.Title} (from: {q.Giver}){objLines}\n   Reward: {q.RewardGold} Gold, {q.RewardXp} XP",
                 AutowrapMode = TextServer.AutowrapMode.WordSmart
             };
             lbl.AddThemeFontSizeOverride("font_size", 13);
@@ -270,7 +270,7 @@ public partial class QuestJournalUI : CanvasLayer
         {
             var empty = new Label
             {
-                Text = "Немає активних завдань. Поговоріть з NPC в Оукхейвені (ЛКМ або [F]).",
+                Text = "No active quests. Speak with NPCs in Oakhaven (LMB or [F]).",
                 AutowrapMode = TextServer.AutowrapMode.WordSmart
             };
             empty.AddThemeFontSizeOverride("font_size", 13);
@@ -288,7 +288,7 @@ public partial class QuestJournalUI : CanvasLayer
 
             var titleLbl = new Label
             {
-                Text = unlocked ? $"📖 {lore.Title}  —  {lore.Location}" : $"🔒 [Незнайдено]  —  {lore.Location}",
+                Text = unlocked ? $"{lore.Title}  —  {lore.Location}" : $"[Undiscovered]  —  {lore.Location}",
                 AutowrapMode = TextServer.AutowrapMode.WordSmart
             };
             titleLbl.AddThemeFontSizeOverride("font_size", 14);

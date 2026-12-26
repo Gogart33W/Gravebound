@@ -1,7 +1,7 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="1_stone"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="2_bricks_broken"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="2_bricks_broken"]
 [ext_resource type="Material" path="res://assets/materials/mat_emissive_cyan_rune.tres" id="3_cyan"]
 [ext_resource type="Shader" path="res://assets/shaders/river_water.gdshader" id="4_water_shader"]
 [ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="5_noise"]
@@ -11,6 +11,7 @@
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="9_moss"]
 [ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="10_iron"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="11_mossy_rock"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="12_weathered"]
 
 [sub_resource type="CylinderShape3D" id="Shape_base"]
 height = 1.1
@@ -134,7 +135,7 @@ mesh = SubResource("Mesh_center_pedestal")
 transform = Transform3D(1.55, 0, 0, 0, 1.65, 0, 0, 0, 1.55, 0, 1.06, 0)
 
 [node name="pillar-obelisk" parent="CenterObelisk" index="0"]
-material_override = ExtResource("2_bricks_broken")
+material_override = ExtResource("12_weathered")
 
 [node name="CenterCrystal" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)

@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_item_data")
 Id = "ring_of_flame"
-ItemName = "Перстень Полум'я"
+ItemName = "Ring of Flame"
 Rarity = 3
 Type = 7
 Icon = ExtResource("3_icon")
@@ -19,4 +19,4 @@ StatModifiers = {
 "max_mana": 25.0
 }
 GoldValue = 180
-Description = "Реліквія Ордену, в яку вплавлено іскру первісного Ефірного Вогню."
+Description = "An Order relic forged with a spark of primal Aether Flame."

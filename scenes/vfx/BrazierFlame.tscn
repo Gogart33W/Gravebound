@@ -6,22 +6,24 @@
 material = ExtResource("1_iron")
 inner_radius = 0.32
 outer_radius = 0.44
-rings = 14
-ring_segments = 6
+rings = 8
+ring_segments = 4
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_bowl"]
 material = ExtResource("1_iron")
 top_radius = 0.40
 bottom_radius = 0.18
 height = 0.24
-radial_segments = 12
+radial_segments = 8
+rings = 0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_leg"]
 material = ExtResource("1_iron")
 top_radius = 0.04
 bottom_radius = 0.05
 height = 0.52
-radial_segments = 6
+radial_segments = 4
+rings = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ember"]
 albedo_color = Color(0.28, 0.10, 0.04, 1)
@@ -34,8 +36,8 @@ emission_energy_multiplier = 1.4
 material = SubResource("StandardMaterial3D_ember")
 radius = 0.14
 height = 0.08
-radial_segments = 10
-rings = 5
+radial_segments = 6
+rings = 2
 
 [sub_resource type="Gradient" id="Gradient_flame"]
 offsets = PackedFloat32Array(0, 0.35, 0.8, 1)

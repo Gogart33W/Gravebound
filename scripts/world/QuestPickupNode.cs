@@ -11,11 +11,11 @@ public partial class QuestPickupNode : Area3D, IInteractable
 {
     [Export] public string PickupId { get; set; } = "ashbloom_1";
     [Export] public string ItemId { get; set; } = "ashbloom";
-    [Export] public string PromptTitle { get; set; } = "Попелолист";
+    [Export] public string PromptTitle { get; set; } = "Ashbloom";
     [Export] public bool IsSwordShrine { get; set; } = false;
     [Export] public float InteractRange { get; set; } = 2.3f;
 
-    public string InteractPrompt => $"✦ {PromptTitle} ✦";
+    public string InteractPrompt => PromptTitle;
     public bool IsCollected => _collected || GameManager.Instance?.CollectedWorldPickups.Contains(PickupId) == true;
 
     private Node3D? _herbVisual;
@@ -54,7 +54,7 @@ public partial class QuestPickupNode : Area3D, IInteractable
 
         if (_label != null)
         {
-            _label.Text = $"✦ {PromptTitle} ✦\n[ЛКМ / F: Зібрати]";
+            _label.Text = $"{PromptTitle}\n[LMB / F: Collect]";
             _label.Modulate = IsSwordShrine
                 ? new Color(0.45f, 0.90f, 1.0f)
                 : new Color(1.0f, 0.65f, 0.48f);
@@ -138,7 +138,7 @@ public partial class QuestPickupNode : Area3D, IInteractable
 
         if (hero.Inventory != null && !hero.Inventory.TryAddItem(item))
         {
-            DebugCombatUI.ShowGlobalBanner("Рюкзак переповнений!", $"Немає місця для: {item.ItemName}", 2.5f);
+            DebugCombatUI.ShowGlobalBanner("Backpack Full!", $"No room for: {item.ItemName}", 2.5f);
             return;
         }
 
@@ -147,7 +147,7 @@ public partial class QuestPickupNode : Area3D, IInteractable
         EventBus.Instance?.EmitItemPickedUp(ItemId);
         AudioManager.Instance?.PlaySfx("sfx_pickup");
 
-        DebugCombatUI.ShowGlobalBanner($"✦ Знайдено: {item.ItemName} ✦", item.Description, 3.0f);
+        DebugCombatUI.ShowGlobalBanner($"Collected: {item.ItemName}", item.Description, 3.0f);
         MarkHiddenAndFree();
     }
 

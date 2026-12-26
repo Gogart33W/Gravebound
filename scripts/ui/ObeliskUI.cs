@@ -120,7 +120,7 @@ public partial class ObeliskUI : CanvasLayer
 
         var title = new Label
         {
-            Text = "✦ РУНІЧНІ ОБЕЛІСКИ ОРДЕНУ ✦",
+            Text = "RUNIC OBELISKS OF THE ORDER",
             HorizontalAlignment = HorizontalAlignment.Center
         };
         title.AddThemeFontSizeOverride("font_size", 20);
@@ -129,7 +129,7 @@ public partial class ObeliskUI : CanvasLayer
 
         _anchorLabel = new Label
         {
-            Text = "Точку відродження прив'язано. Гру збережено.",
+            Text = "Respawn point bound. Progress saved.",
             HorizontalAlignment = HorizontalAlignment.Center,
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
@@ -145,7 +145,7 @@ public partial class ObeliskUI : CanvasLayer
 
         _closeBtn = new Button
         {
-            Text = "ЗАКРИТИ [Esc]",
+            Text = "CLOSE [Esc]",
             CustomMinimumSize = new Vector2(180, 34),
             SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter
         };
@@ -202,7 +202,7 @@ public partial class ObeliskUI : CanvasLayer
 
             var nameLbl = new Label
             {
-                Text = discovered ? $"✦ {dest.DisplayName}" : $"🔒 {dest.DisplayName}",
+                Text = discovered ? $"[ACTIVE] {dest.DisplayName}" : $"[LOCKED] {dest.DisplayName}",
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -215,7 +215,7 @@ public partial class ObeliskUI : CanvasLayer
             var travelBtn = new Button
             {
                 CustomMinimumSize = new Vector2(165, 34),
-                Text = isHere ? "★ Ви тут" : (discovered ? "Подорожувати" : "Не відкрито"),
+                Text = isHere ? "[CURRENT]" : (discovered ? "Travel" : "Undiscovered"),
                 Disabled = !discovered || isHere
             };
 
@@ -236,7 +236,7 @@ public partial class ObeliskUI : CanvasLayer
         }
         if (activeObelisks == 0) activeObelisks = Destinations.Length;
 
-        _anchorLabel.Text = $"Душу прив'язано до обеліска • Відкрито: {discoveredCount}/{activeObelisks} • Прогрес збережено";
+        _anchorLabel.Text = $"Bound to obelisk  |  Discovered: {discoveredCount}/{activeObelisks}  |  Progress saved";
     }
 
     public bool TravelTo(string obeliskId)

@@ -44,8 +44,8 @@ public partial class OlgerdConfessionTrigger : Area3D
         AudioManager.Instance?.PlayVo("vo_olgerd_confession");
 
         DebugCombatUI.ShowGlobalBanner(
-            "СТАРІЙШИНА ОЛЬГЕРД — СПОВІДЬ",
-            "«Пробач, брате... Я був першим учнем Мор-Гула і допоміг відчинити Врата.\nОрден — моя спокута. Поклади край цьому безумству!»",
+            "ELDER OLGERD — CONFESSION",
+            "\"Forgive me, brother... I was Mor-Gul's first apprentice and helped unseal the Gate.\nThe Order is my penance. End this madness!\"",
             6.5f);
     }
 }

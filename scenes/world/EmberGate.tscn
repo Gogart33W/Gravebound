@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/EmberGate.cs" id="1_gate"]
-[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_wall_thin_gate_01.res" id="2_gate_arch"]
+[ext_resource type="Mesh" path="res://assets/models/environment/halloween/arch_mesh.res" id="2_gate_arch"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/castle/metal-gate.glb" id="3_door"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_obsidian.tres" id="4_obsidian"]
 [ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="5_noise"]
@@ -63,7 +63,7 @@ affect_navigation_mesh = false
 avoidance_enabled = true
 
 [node name="GateArch" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, -0.72, 0, 0.62, 0, 0.72, 0, 0, 2.67, 0, -0.87)
+transform = Transform3D(1.22, 0, 0, 0, 1.15, 0, 0, 0, 1.45, 0, 0, 0)
 material_override = ExtResource("4_obsidian")
 mesh = ExtResource("2_gate_arch")
 

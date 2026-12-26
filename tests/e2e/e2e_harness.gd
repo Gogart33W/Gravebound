@@ -78,6 +78,8 @@ var _expected_error_substrings: Array[String] = []
 var _pending_reason := ""
 var _saved_backup: Dictionary = {}
 
+var _e2e_save_dir := ""
+
 func _init(p_tree: SceneTree, p_shots: bool = false, p_verbose: bool = false, p_require_gpu: bool = false) -> void:
 	tree = p_tree
 	shots_enabled = p_shots
@@ -85,10 +87,20 @@ func _init(p_tree: SceneTree, p_shots: bool = false, p_verbose: bool = false, p_
 	require_gpu = p_require_gpu
 	logger = E2ELogger.new()
 	OS.add_logger(logger)
-	_backup_user_saves()
+	_e2e_save_dir = "user://saves_e2e_%d" % OS.get_process_id()
+	if ss() != null:
+		ss().SavesDirectoryOverride = _e2e_save_dir
+		ss().ResetActiveSlot()
+	clear_saves_dir()
 
 func shutdown() -> void:
-	_restore_user_saves()
+	clear_saves_dir()
+	var abs_dir := _saves_abs_dir()
+	if DirAccess.dir_exists_absolute(abs_dir):
+		DirAccess.remove_absolute(abs_dir)
+	if ss() != null:
+		ss().SavesDirectoryOverride = ""
+		ss().ResetActiveSlot()
 	if logger != null:
 		OS.remove_logger(logger)
 		logger = null
@@ -96,31 +108,16 @@ func shutdown() -> void:
 # --- Save Isolation ---
 
 func _saves_abs_dir() -> String:
+	if _e2e_save_dir != "":
+		return ProjectSettings.globalize_path(_e2e_save_dir)
 	return ProjectSettings.globalize_path("user://saves")
 
 func _backup_user_saves() -> void:
-	_saved_backup.clear()
-	var abs_dir := _saves_abs_dir()
-	if not DirAccess.dir_exists_absolute(abs_dir):
-		return
-	var dir := DirAccess.open(abs_dir)
-	if dir == null:
-		return
-	dir.list_dir_begin()
-	while true:
-		var fn := dir.get_next()
-		if fn == "":
-			break
-		if dir.current_is_dir():
-			continue
-		var full := abs_dir.path_join(fn)
-		var f := FileAccess.open(full, FileAccess.READ)
-		if f != null:
-			_saved_backup[fn] = f.get_buffer(f.get_length())
-			f.close()
-	dir.list_dir_end()
+	pass
 
 func clear_saves_dir() -> void:
+	if ss() != null:
+		ss().ResetActiveSlot()
 	var abs_dir := _saves_abs_dir()
 	if not DirAccess.dir_exists_absolute(abs_dir):
 		DirAccess.make_dir_recursive_absolute(abs_dir)
@@ -138,13 +135,7 @@ func clear_saves_dir() -> void:
 	dir.list_dir_end()
 
 func _restore_user_saves() -> void:
-	clear_saves_dir()
-	var abs_dir := _saves_abs_dir()
-	for fn in _saved_backup.keys():
-		var f := FileAccess.open(abs_dir.path_join(fn), FileAccess.WRITE)
-		if f != null:
-			f.store_buffer(_saved_backup[fn])
-			f.close()
+	pass
 
 # --- Autoload Accessors ---
 
@@ -331,9 +322,16 @@ func wait_seconds(seconds: float) -> void:
 func load_scene(scene_path: String, reset_new_game: bool = true, res: Vector2i = Vector2i(1920, 1080)) -> Dictionary:
 	await cleanup_scene()
 	set_viewport_resolution(res)
-	if reset_new_game and gm() != null:
-		gm().ResetNewGame()
-	var packed := ResourceLoader.load(scene_path) as PackedScene
+	if reset_new_game:
+		if gm() != null:
+			gm().ResetNewGame()
+		if ss() != null:
+			ss().ResetActiveSlot()
+	var packed: PackedScene = null
+	if gm() != null:
+		packed = gm().GetOrLoadPinnedScene(scene_path)
+	else:
+		packed = ResourceLoader.load(scene_path) as PackedScene
 	assert_not_null(packed, "Scene must load: " + scene_path)
 	if packed == null:
 		return {}

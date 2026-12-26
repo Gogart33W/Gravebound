@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_item_data")
 Id = "enchanted_iron_sword"
-ItemName = "Зачарований Залізний Меч"
+ItemName = "Enchanted Iron Sword"
 Rarity = 1
 Type = 0
 Icon = ExtResource("3_icon")
@@ -19,4 +19,4 @@ StatModifiers = {
 }
 GoldValue = 75
 IsQuestItem = true
-Description = "Давній клинок варти Оукхейвена, загартований іскрами Ефірного Вогню."
+Description = "An ancient Oakhaven guard blade tempered with sparks of Aether Flame."

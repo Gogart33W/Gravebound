@@ -95,14 +95,14 @@ public partial class InventoryUI : CanvasLayer
         var sep = new HSeparator();
         statsParent.AddChild(sep);
 
-        _attrHeaderLabel = new Label { Text = "Рівень 1 | Очки: 0" };
+        _attrHeaderLabel = new Label { Text = "Level 1 | Points: 0" };
         _attrHeaderLabel.AddThemeFontSizeOverride("font_size", 14);
         statsParent.AddChild(_attrHeaderLabel);
 
-        (_strLabel, _strBtn) = AddAttributeRow(statsParent, "Сила (STR)", "str");
-        (_dexLabel, _dexBtn) = AddAttributeRow(statsParent, "Спритність (DEX)", "dex");
-        (_intLabel, _intBtn) = AddAttributeRow(statsParent, "Воля (WILL)", "will");
-        (_vitLabel, _vitBtn) = AddAttributeRow(statsParent, "Живучість (VIT)", "vit");
+        (_strLabel, _strBtn) = AddAttributeRow(statsParent, "Strength (STR)", "str");
+        (_dexLabel, _dexBtn) = AddAttributeRow(statsParent, "Dexterity (DEX)", "dex");
+        (_intLabel, _intBtn) = AddAttributeRow(statsParent, "Will (WILL)", "will");
+        (_vitLabel, _vitBtn) = AddAttributeRow(statsParent, "Vitality (VIT)", "vit");
     }
 
     private static Label AddResistanceRow(Node parent, string initialText, Color color)
@@ -152,15 +152,15 @@ public partial class InventoryUI : CanvasLayer
 
         if (_attrHeaderLabel != null)
         {
-            _attrHeaderLabel.Text = $"Lv.{stats.Level} ({stats.CurrentXp}/{stats.XpToNextLevel} XP) | Очки: {stats.AttributePoints}";
+            _attrHeaderLabel.Text = $"Lv.{stats.Level} ({stats.CurrentXp}/{stats.XpToNextLevel} XP) | Points: {stats.AttributePoints}";
             _attrHeaderLabel.Modulate = stats.AttributePoints > 0 ? new Color(1.0f, 0.85f, 0.3f) : Colors.White;
         }
 
         bool canSpend = stats.AttributePoints > 0;
-        if (_strLabel != null) _strLabel.Text = $"Сила (STR): {stats.Strength}";
-        if (_dexLabel != null) _dexLabel.Text = $"Спритність (DEX): {stats.Dexterity}";
-        if (_intLabel != null) _intLabel.Text = $"Воля (WILL): {stats.Will}";
-        if (_vitLabel != null) _vitLabel.Text = $"Живучість (VIT): {stats.Vitality}";
+        if (_strLabel != null) _strLabel.Text = $"Strength (STR): {stats.Strength}";
+        if (_dexLabel != null) _dexLabel.Text = $"Dexterity (DEX): {stats.Dexterity}";
+        if (_intLabel != null) _intLabel.Text = $"Will (WILL): {stats.Will}";
+        if (_vitLabel != null) _vitLabel.Text = $"Vitality (VIT): {stats.Vitality}";
 
         if (_strBtn != null) _strBtn.Disabled = !canSpend;
         if (_dexBtn != null) _dexBtn.Disabled = !canSpend;
@@ -558,7 +558,7 @@ public partial class InventoryUI : CanvasLayer
 
             if (_capacityLabel != null)
             {
-                _capacityLabel.Text = $"Золото: {_inventory.Gold} 💰  |  Рюкзак: {filledCount} / {_inventory.Capacity}";
+                _capacityLabel.Text = $"Gold: {_inventory.Gold}  |  Backpack: {filledCount} / {_inventory.Capacity}";
             }
         }
 

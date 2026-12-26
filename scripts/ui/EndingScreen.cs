@@ -13,16 +13,16 @@ public partial class EndingScreen : Control
     private static readonly FinaleBeat[] Beats =
     {
         new(
-            "I. ЧАШУ ЕФІРНОГО ВОГНЮ ВІДНОВЛЕНО",
-            "Мор-Гул упав у попелі Обсидіанового Некрополя. Уламки Чаші злилися воєдино, і чисте полум'я Ефірного Вогню знову розігнало морок Великого Затемнення над Валґардом.",
+            "I. THE CHALICE OF AETHER FLAME RESTORED",
+            "Mor-Gul fell amid the ashes of the Obsidian Necropolis. The Chalice shards fused as one, and pure Aether Flame drove back the shadow of the Great Eclipse over Valgard.",
             new Color(1.0f, 0.72f, 0.28f)),
         new(
-            "II. ОРДЕН МОГИЛОНАРОДЖЕНИХ ВІЛЬНИЙ",
-            "Клятву предків виконано. Душі лицарів Ордену, що віками тримали варту біля рунічних обелісків, знаходять спокій, а Мертвий Попіл більше не підіймає мерців.",
+            "II. THE ORDER OF THE GRAVEBORN IS FREE",
+            "The ancestral oath is fulfilled. The souls of the Order knights who kept vigil by the runic obelisks find peace, and the Dead Ash raises the fallen no more.",
             new Color(0.45f, 0.88f, 1.0f)),
         new(
-            "III. ОСТАННІ СЛОВА СТАРІЙШИНИ ОЛЬГЕРДА",
-            "«Ти спокутував мій давній гріх і врятував Валґард, брате по попелу. Повертайся до Оукхейвена з перемогою — відтепер цей світ знову належить живим.»",
+            "III. ELDER OLGERD'S FINAL WORDS",
+            "\"You have atoned for my ancient sin and saved Valgard, ash-brother. Return to Oakhaven in triumph — this realm belongs to the living once more.\"",
             new Color(0.92f, 0.86f, 0.56f))
     };
 
@@ -87,7 +87,7 @@ public partial class EndingScreen : Control
         _beatTitleLabel.Text = beat.Title;
         _beatTitleLabel.AddThemeColorOverride("font_color", beat.AccentColor);
         _beatBodyLabel.Text = beat.Body;
-        _beatCounterLabel.Text = $"Хроніка {_currentBeat + 1} / {Beats.Length}";
+        _beatCounterLabel.Text = $"Chronicle {_currentBeat + 1} / {Beats.Length}";
 
         bool isFinalBeat = _currentBeat >= Beats.Length - 1;
         _nextBeatBtn.Visible = !isFinalBeat;
@@ -99,7 +99,7 @@ public partial class EndingScreen : Control
         var gm = GameManager.Instance;
         if (gm == null)
         {
-            _statsSummaryLabel.Text = "Кампанію Пакету A завершено.";
+            _statsSummaryLabel.Text = "Valgard Campaign Complete.";
             return;
         }
 
@@ -110,8 +110,8 @@ public partial class EndingScreen : Control
         int activeShards = WorldMapHotspotEvaluator.GetActiveShardCount(p => ResourceLoader.Exists(p));
         int activeObelisks = WorldMapHotspotEvaluator.GetActiveObeliskCount(p => ResourceLoader.Exists(p));
         _statsSummaryLabel.Text =
-            $"Рівень героя: {gm.Level}   •   Золото: {gm.Gold}   •   Уламки Чаші: {gm.OwnedChaliceShards}/{activeShards}\n" +
-            $"Подолані боси: {bossCount}/2   •   Обеліски: {gm.ActivatedObelisks.Count}/{activeObelisks}   •   Фрагменти лору: {gm.CollectedLore.Count}/4";
+            $"Hero Level: {gm.Level}  |  Gold: {gm.Gold}  |  Chalice Shards: {gm.OwnedChaliceShards}/{activeShards}\n" +
+            $"Bosses Defeated: {bossCount}/2  |  Obelisks: {gm.ActivatedObelisks.Count}/{activeObelisks}  |  Lore Entries: {gm.CollectedLore.Count}/4";
     }
 
     public void ContinueExploring()

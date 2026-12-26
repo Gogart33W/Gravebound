@@ -175,6 +175,15 @@ public partial class GameManager : Node
         return res;
     }
 
+    public static void PinResource(string key, Resource? res)
+    {
+        if (string.IsNullOrWhiteSpace(key) || res == null || !IsInstanceValid(res))
+        {
+            return;
+        }
+        _pinnedResources[key] = res;
+    }
+
     public static PackedScene? GetOrLoadPinnedScene(string path) => GetOrLoadPinnedResource<PackedScene>(path);
 
     public static LootTable? LoadLootTable(string path)
@@ -182,9 +191,22 @@ public partial class GameManager : Node
         var table = GetOrLoadPinnedResource<LootTable>(path);
         if (table?.Entries != null)
         {
+            int entryIdx = 0;
             foreach (var entry in table.Entries)
             {
-                if (entry?.Item != null && IsInstanceValid(entry.Item))
+                if (entry == null || !IsInstanceValid(entry))
+                {
+                    entryIdx++;
+                    continue;
+                }
+
+                string entryKey = !string.IsNullOrEmpty(entry.ResourcePath)
+                    ? entry.ResourcePath
+                    : $"__loot_entry_{path}_{entryIdx}";
+                _pinnedResources[entryKey] = entry;
+                entryIdx++;
+
+                if (entry.Item != null && IsInstanceValid(entry.Item))
                 {
                     if (!string.IsNullOrEmpty(entry.Item.ResourcePath))
                     {
@@ -1124,8 +1146,8 @@ public partial class GameManager : Node
         }
 
         UI.DebugCombatUI.ShowGlobalBanner(
-            "МОР-ГУЛА ЗНИЩЕНО!",
-            "Чаша Ефірного Вогню відновлена — душа Ордену вільна.",
+            "MOR-GUL VANQUISHED!",
+            "The Chalice of Aether Flame is restored — the Order's soul is free.",
             3.0f);
 
         SaveSystem.Instance?.SaveGame();

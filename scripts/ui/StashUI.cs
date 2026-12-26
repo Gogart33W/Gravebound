@@ -152,7 +152,7 @@ public partial class StashUI : CanvasLayer
         vbox.AddThemeConstantOverride("separation", 10);
         margin.AddChild(vbox);
 
-        var title = new Label { Text = "📦 СХРОН ОРДЕНУ (STASH)  •  ЛКМ або ПКМ для перенесення" };
+        var title = new Label { Text = "ORDER STASH  |  LMB or RMB to transfer" };
         title.AddThemeFontSizeOverride("font_size", 18);
         title.Modulate = new Color(0.95f, 0.82f, 0.45f);
         vbox.AddChild(title);
@@ -164,7 +164,7 @@ public partial class StashUI : CanvasLayer
         vbox.AddChild(split);
 
         var stashCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        stashCol.AddChild(new Label { Text = "СХРОН (40 слотів)" });
+        stashCol.AddChild(new Label { Text = "STASH (40 slots)" });
         var stashScroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         stashCol.AddChild(stashScroll);
         _stashGrid = new GridContainer { Columns = 8 };
@@ -176,7 +176,7 @@ public partial class StashUI : CanvasLayer
         split.AddChild(new VSeparator());
 
         var bagCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        bagCol.AddChild(new Label { Text = "РЮКЗАК ГЕРОЯ (40 слотів)" });
+        bagCol.AddChild(new Label { Text = "HERO BACKPACK (40 slots)" });
         var bagScroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         bagCol.AddChild(bagScroll);
         _bagGrid = new GridContainer { Columns = 8 };
@@ -234,7 +234,7 @@ public partial class StashUI : CanvasLayer
 
         _closeBtn = new Button
         {
-            Text = "ЗАКРИТИ [Esc]",
+            Text = "CLOSE [Esc]",
             CustomMinimumSize = new Vector2(180, 32),
             SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter
         };
@@ -298,11 +298,11 @@ public partial class StashUI : CanvasLayer
         if (gm == null || _hero == null) return false;
         if (gm.DepositFromHero(_hero, invSlot))
         {
-            _feedbackLabel.Text = "Предмет перенесено до Схрону.";
+            _feedbackLabel.Text = "Item stored in Stash.";
             RefreshUI();
             return true;
         }
-        _feedbackLabel.Text = "Схрон заповнений або слот порожній!";
+        _feedbackLabel.Text = "Stash full or slot empty!";
         return false;
     }
 
@@ -312,11 +312,11 @@ public partial class StashUI : CanvasLayer
         if (gm == null || _hero == null) return false;
         if (gm.WithdrawToHero(_hero, stashSlot))
         {
-            _feedbackLabel.Text = "Предмет забрано до рюкзака.";
+            _feedbackLabel.Text = "Item moved to Backpack.";
             RefreshUI();
             return true;
         }
-        _feedbackLabel.Text = "Рюкзак заповнений або слот порожній!";
+        _feedbackLabel.Text = "Backpack full or slot empty!";
         return false;
     }
 

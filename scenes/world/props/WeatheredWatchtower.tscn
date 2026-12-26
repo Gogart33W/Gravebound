@@ -1,6 +1,6 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=19 format=3]
 
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="1_bricks"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_dark.tres" id="1_bricks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="2_wood"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-damaged.glb" id="3_wall"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/halloween/lantern_hanging.gltf" id="4_lantern"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/BarrelWood.tscn" id="6_barrel"]
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="7_moss"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="8_mossy_rock"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="9_mossy_wall"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="10_iron"]
 
 [sub_resource type="CylinderShape3D" id="Shape_tower"]
 height = 5.0
@@ -22,7 +24,7 @@ radial_segments = 12
 rings = 1
 
 [sub_resource type="CylinderMesh" id="Mesh_plinth"]
-material = ExtResource("1_bricks")
+material = ExtResource("9_mossy_wall")
 top_radius = 2.65
 bottom_radius = 2.82
 height = 0.55
@@ -40,6 +42,18 @@ rings = 1
 [sub_resource type="BoxMesh" id="Mesh_merlon"]
 material = ExtResource("1_bricks")
 size = Vector3(0.85, 0.55, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_door_frame"]
+material = ExtResource("9_mossy_wall")
+size = Vector3(1.56, 2.32, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh_door_slab"]
+material = ExtResource("2_wood")
+size = Vector3(1.16, 2.02, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_door_strap"]
+material = ExtResource("10_iron")
+size = Vector3(1.12, 0.09, 0.20)
 
 [node name="WeatheredWatchtower" type="Node3D"]
 
@@ -79,11 +93,46 @@ mesh = SubResource("Mesh_merlon")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.32, 4.78, 0)
 mesh = SubResource("Mesh_merlon")
 
+[node name="Merlon_NW" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -1.64, 4.78, -1.64)
+mesh = SubResource("Mesh_merlon")
+
+[node name="Merlon_NE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 1.64, 4.78, -1.64)
+mesh = SubResource("Mesh_merlon")
+
+[node name="Merlon_SW" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -1.64, 4.78, 1.64)
+mesh = SubResource("Mesh_merlon")
+
+[node name="Merlon_SE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 1.64, 4.78, 1.64)
+mesh = SubResource("Mesh_merlon")
+
+[node name="TowerDoor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30, 2.52)
+
+[node name="DoorFrame" type="MeshInstance3D" parent="TowerDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+mesh = SubResource("Mesh_door_frame")
+
+[node name="DoorSlab" type="MeshInstance3D" parent="TowerDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.10)
+mesh = SubResource("Mesh_door_slab")
+
+[node name="StrapHigh" type="MeshInstance3D" parent="TowerDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0.11)
+mesh = SubResource("Mesh_door_strap")
+
+[node name="StrapLow" type="MeshInstance3D" parent="TowerDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.11)
+mesh = SubResource("Mesh_door_strap")
+
 [node name="RuinSkirt" parent="." instance=ExtResource("3_wall")]
-transform = Transform3D(2.6, 0, 0, 0, 1.4, 0, 0, 0, 1.8, 0, 0, 2.3)
+transform = Transform3D(2.6, 0, 0, 0, 1.2, 0, 0, 0, 1.6, 0, 0, -2.25)
 
 [node name="stone-wall-damaged" parent="RuinSkirt" index="0"]
-material_override = ExtResource("1_bricks")
+material_override = ExtResource("9_mossy_wall")
 
 [node name="WallLantern" parent="." instance=ExtResource("4_lantern")]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 2.95, 2.75)

@@ -1,10 +1,23 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/crypt-small.glb" id="1_crypt"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="2_brick"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_slate_roof.tres" id="3_slate"]
 
 [sub_resource type="BoxShape3D" id="Shape_tomb"]
-size = Vector3(2.7, 2.0, 2.8)
+size = Vector3(2.7, 2.9, 2.8)
+
+[sub_resource type="BoxMesh" id="Mesh_cornice"]
+size = Vector3(2.90, 0.20, 3.00)
+
+[sub_resource type="BoxMesh" id="Mesh_slope"]
+size = Vector3(1.76, 0.18, 3.04)
+
+[sub_resource type="BoxMesh" id="Mesh_ridge"]
+size = Vector3(0.40, 0.22, 3.10)
+
+[sub_resource type="BoxMesh" id="Mesh_core"]
+size = Vector3(1.85, 0.72, 2.66)
 
 [node name="CryptSmallTomb" type="Node3D"]
 
@@ -13,7 +26,7 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 shape = SubResource("Shape_tomb")
 
 [node name="TombMesh" parent="." instance=ExtResource("1_crypt")]
@@ -22,4 +35,30 @@ transform = Transform3D(2.0, 0, 0, 0, 2.0, 0, 0, 0, 2.0, 0, 0, 0)
 [node name="crypt-small" parent="TombMesh" index="0"]
 material_override = ExtResource("2_brick")
 
+[node name="RoofCornice" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+material_override = ExtResource("2_brick")
+mesh = SubResource("Mesh_cornice")
+
+[node name="RoofCore" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28, 0)
+material_override = ExtResource("2_brick")
+mesh = SubResource("Mesh_core")
+
+[node name="RoofSlopeL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.848048, -0.529919, 0, 0.529919, 0.848048, 0, 0, 0, 1, -0.74, 2.38, 0)
+material_override = ExtResource("3_slate")
+mesh = SubResource("Mesh_slope")
+
+[node name="RoofSlopeR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.848048, 0.529919, 0, -0.529919, 0.848048, 0, 0, 0, 1, 0.74, 2.38, 0)
+material_override = ExtResource("3_slate")
+mesh = SubResource("Mesh_slope")
+
+[node name="RoofRidge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.86, 0)
+material_override = ExtResource("2_brick")
+mesh = SubResource("Mesh_ridge")
+
 [editable path="TombMesh"]
+

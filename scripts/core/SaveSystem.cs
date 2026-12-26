@@ -368,6 +368,32 @@ public partial class SaveSystem : Node
 
     public string ActiveSlotId { get; private set; } = "";
     public string ActiveSlotName { get; private set; } = "";
+    public string SavesDirectoryOverride { get; set; } = "";
+
+    public void ResetActiveSlot()
+    {
+        ActiveSlotId = "";
+        ActiveSlotName = "";
+    }
+
+    public string GetActiveSavesDirectory()
+    {
+        if (!string.IsNullOrWhiteSpace(SavesDirectoryOverride))
+        {
+            return SavesDirectoryOverride.TrimEnd('/');
+        }
+        string? envDir = System.Environment.GetEnvironmentVariable("E2E_SAVE_DIR");
+        if (!string.IsNullOrWhiteSpace(envDir))
+        {
+            return envDir.TrimEnd('/');
+        }
+        return SavesDirectory;
+    }
+
+    private string GetActiveSlotFilePath(string? slotId)
+    {
+        return $"{GetActiveSavesDirectory()}/{SaveSerializationHelper.NormalizeSlotId(slotId)}.json";
+    }
 
     public override void _EnterTree()
     {
@@ -388,9 +414,9 @@ public partial class SaveSystem : Node
         }
     }
 
-    private static void EnsureSavesDirectory()
+    private void EnsureSavesDirectory()
     {
-        string absDir = ProjectSettings.GlobalizePath(SavesDirectory);
+        string absDir = ProjectSettings.GlobalizePath(GetActiveSavesDirectory());
         if (!Directory.Exists(absDir))
         {
             Directory.CreateDirectory(absDir);
@@ -448,7 +474,8 @@ public partial class SaveSystem : Node
         CleanupLegacySaveFile();
 
         var slots = new List<SaveSlotMetadata>();
-        string absDir = ProjectSettings.GlobalizePath(SavesDirectory);
+        string activeDir = GetActiveSavesDirectory();
+        string absDir = ProjectSettings.GlobalizePath(activeDir);
         if (!Directory.Exists(absDir))
         {
             return slots;
@@ -458,7 +485,7 @@ public partial class SaveSystem : Node
         {
             string fileName = Path.GetFileName(absFile);
             string slotId = Path.GetFileNameWithoutExtension(fileName);
-            string resPath = $"{SavesDirectory}/{fileName}";
+            string resPath = $"{activeDir}/{fileName}";
 
             string? json = null;
             try
@@ -548,7 +575,7 @@ public partial class SaveSystem : Node
             while (true)
             {
                 string candidateId = $"slot_{index}";
-                string candidateAbs = ProjectSettings.GlobalizePath(SaveSerializationHelper.GetSlotFilePath(candidateId));
+                string candidateAbs = ProjectSettings.GlobalizePath(GetActiveSlotFilePath(candidateId));
                 if (!File.Exists(candidateAbs))
                 {
                     break;
@@ -582,7 +609,7 @@ public partial class SaveSystem : Node
         };
 
         string json = SaveSerializationHelper.SerializeSaveData(initialData);
-        string slotPath = SaveSerializationHelper.GetSlotFilePath(newSlotId);
+        string slotPath = GetActiveSlotFilePath(newSlotId);
         WriteJsonAtomically(slotPath, json);
         return SaveSerializationHelper.ExtractMetadata(newSlotId, slotPath, json);
     }
@@ -595,7 +622,7 @@ public partial class SaveSystem : Node
         }
 
         string normalized = SaveSerializationHelper.NormalizeSlotId(slotId);
-        string slotPath = SaveSerializationHelper.GetSlotFilePath(normalized);
+        string slotPath = GetActiveSlotFilePath(normalized);
         string absPath = ProjectSettings.GlobalizePath(slotPath);
         string absTmp = absPath + ".tmp";
 
@@ -799,7 +826,7 @@ public partial class SaveSystem : Node
             string targetSlotId = SaveSerializationHelper.ResolveAutoSaveSlotId(
                 slotId,
                 ActiveSlotId,
-                candidateId => File.Exists(ProjectSettings.GlobalizePath(SaveSerializationHelper.GetSlotFilePath(candidateId))));
+                candidateId => File.Exists(ProjectSettings.GlobalizePath(GetActiveSlotFilePath(candidateId))));
 
             string targetName = ResolveSlotNameForSave(targetSlotId);
             ActiveSlotId = targetSlotId;
@@ -807,7 +834,7 @@ public partial class SaveSystem : Node
 
             var data = BuildSaveData(targetSlotId, targetName);
             string json = SaveSerializationHelper.SerializeSaveData(data);
-            string slotPath = SaveSerializationHelper.GetSlotFilePath(targetSlotId);
+            string slotPath = GetActiveSlotFilePath(targetSlotId);
             return WriteJsonAtomically(slotPath, json);
         }
         catch (Exception ex)
@@ -825,7 +852,7 @@ public partial class SaveSystem : Node
             return ActiveSlotName;
         }
 
-        string slotPath = SaveSerializationHelper.GetSlotFilePath(normalizedSlotId);
+        string slotPath = GetActiveSlotFilePath(normalizedSlotId);
         string absPath = ProjectSettings.GlobalizePath(slotPath);
         if (File.Exists(absPath))
         {
@@ -1084,7 +1111,7 @@ public partial class SaveSystem : Node
         }
 
         string normalized = SaveSerializationHelper.NormalizeSlotId(slotId);
-        string slotPath = SaveSerializationHelper.GetSlotFilePath(normalized);
+        string slotPath = GetActiveSlotFilePath(normalized);
         string absPath = ProjectSettings.GlobalizePath(slotPath);
         if (!File.Exists(absPath))
         {

@@ -11,7 +11,7 @@ namespace Gravebound.World;
 public partial class EmberGate : Area3D, IInteractable
 {
     private const string DefaultLockedBannerFormat = "Sealed by the Ember Gate — Requires {0} Chalice Shard ({1}/{0})";
-    private const string DefaultLockedLabelFormat = "Брама Попелу\n[Потрібен Уламок Чаші: {1}/{0}]";
+    private const string DefaultLockedLabelFormat = "Ember Gate\n[Chalice Shard Required: {1}/{0}]";
 
     [Export] public int RequiredShards { get; set; } = 1;
     [Export] public string RequiredBossId { get; set; } = "";
@@ -21,18 +21,18 @@ public partial class EmberGate : Area3D, IInteractable
     [Export] public bool AutoOpenWhenUnlocked { get; set; } = false;
     [Export] public string GateId { get; set; } = "ember_gate_necropolis";
     [Export] public float InteractRange { get; set; } = 3.2f;
-    [Export] public string ClosedInteractPrompt { get; set; } = "Брама Попелу";
+    [Export] public string ClosedInteractPrompt { get; set; } = "Ember Gate";
     [Export] public string LockedBannerTitle { get; set; } = "Ember Gate Sealed";
     [Export] public string LockedBannerFormat { get; set; } = DefaultLockedBannerFormat;
     [Export] public string UnlockedBannerTitle { get; set; } = "Ember Seal Shattered";
     [Export] public string UnlockedBannerSubtitle { get; set; } = "The path to Mor-Gul's sanctum lies open.";
     [Export] public string LockedLabelFormat { get; set; } = DefaultLockedLabelFormat;
     [Export] public string UnlockedReadyLabel { get; set; } = "";
-    [Export] public string OpenedLabelText { get; set; } = "Браму Відчинено";
+    [Export] public string OpenedLabelText { get; set; } = "Gate Open";
 
     public string InteractPrompt => IsOpened
         ? $"{OpenedLabelText}"
-        : (string.IsNullOrEmpty(ClosedInteractPrompt) ? "Брама Попелу" : ClosedInteractPrompt);
+        : (string.IsNullOrEmpty(ClosedInteractPrompt) ? "Ember Gate" : ClosedInteractPrompt);
     public bool IsOpened { get; private set; }
 
     private CollisionShape3D? _barrierCollider;
@@ -351,7 +351,7 @@ public partial class EmberGate : Area3D, IInteractable
         if (_label == null || IsOpened) return;
         int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
         bool ready = IsUnlockRequirementMet();
-        string promptFallback = string.IsNullOrEmpty(ClosedInteractPrompt) ? "Брама Попелу" : ClosedInteractPrompt;
+        string promptFallback = string.IsNullOrEmpty(ClosedInteractPrompt) ? "Ember Gate" : ClosedInteractPrompt;
         _label.Text = ready && !string.IsNullOrEmpty(UnlockedReadyLabel)
             ? UnlockedReadyLabel
             : FormatLockedText(LockedLabelFormat, RequiredShards, owned, promptFallback);

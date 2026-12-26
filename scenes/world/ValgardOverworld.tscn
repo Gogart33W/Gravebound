@@ -126,7 +126,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/environment/halloween/coffin.gltf" id="98_kee46"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/halloween/tree_dead_large.gltf" id="99_ein04"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/halloween/tree_dead_medium.gltf" id="100_atuh1"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/arch.gltf" id="102_12xk5"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/AbbeyArch.tscn" id="102_12xk5"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/RotmireMushroomCluster.tscn" id="103_amm64"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/RotmireRunestone.tscn" id="104_7ddra"]
 [ext_resource type="Script" path="res://scripts/items/WorldItem.cs" id="110_bsgd6"]
@@ -171,7 +171,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/RotmireBoardwalk.tscn" id="m3b_rot_bw"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="m3b_mat_monastery"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="m3b_mat_mossy_wall"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="m3b_mat_brick_broken"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/BarrelWood.tscn" id="r1_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/CrateWood.tscn" id="r1_crate"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/RoadSign.tscn" id="r1_roadsign"]
@@ -665,6 +664,24 @@
 [ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m2_m3.res" id="mm_ext_467"]
 [ext_resource type="MultiMesh" path="res://scenes/world/mm_c_wpines_m4_m2.res" id="mm_ext_468"]
 [ext_resource type="MultiMesh" path="res://scenes/world/mm_c_dw_broad_2_2.res" id="mm_ext_469"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/RuinedWallLow.tscn" id="p_ruined_low"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/path_A.gltf" id="r2_path_a"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/path_B.gltf" id="r2_path_b"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/path_C.gltf" id="r2_path_c"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/path_D.gltf" id="r2_path_d"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/IronFenceLow.tscn" id="r2_iron_fence"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/gravestone-cross.glb" id="r2_grave_cross"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/tree_dead_small.gltf" id="r2_dead_tree_sm"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/town/cart.glb" id="r2_cart"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/CastleHalfWall.tscn" id="r2_wall_half"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/WoodenTable_01/WoodenTable_01_1k.gltf" id="r2_table"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/urn-round.glb" id="r2_urn"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_ashgraves_cem_clutter.res" id="mm_cem_clutter"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_dw_ferns_c_m2_1.res" id="mm_dw_fern_m2_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_dw_ferns_c_m1_1.res" id="mm_dw_fern_m1_1"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_dw_ferns_c_m1_0.res" id="mm_dw_fern_m1_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_dw_ferns_c_0_0.res" id="mm_dw_fern_0_0"]
+[ext_resource type="MultiMesh" path="res://scenes/world/mm_dw_fences.res" id="mm_dw_fences"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3jh06"]
 sky_top_color = Color(0.09, 0.13, 0.21, 1)
@@ -683,7 +700,7 @@ ambient_light_sky_contribution = 0.45
 ambient_light_energy = 0.28
 tonemap_mode = 4
 tonemap_exposure = 1.05
-ssao_enabled = true
+ssao_enabled = false
 ssao_radius = 1.1
 ssao_intensity = 1.35
 ssao_power = 1.5
@@ -707,56 +724,59 @@ fog_depth_end = 78.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_duqa3"]
 render_priority = 0
 shader = ExtResource("4_0canb")
+shader_parameter/noise_tex = ExtResource("5_kfe4j")
+shader_parameter/use_burned_obsidian = 1.0
+shader_parameter/volcanic_ember_color = Color(0.55, 0.14, 0.05, 1)
 shader_parameter/road_albedo = ExtResource("m3b_road_diff")
 shader_parameter/road_normal = ExtResource("m3b_road_nor")
-shader_parameter/road_roughness = ExtResource("m3b_road_rgh")
+shader_parameter/road_rough = ExtResource("m3b_road_rgh")
 shader_parameter/dirt_albedo = ExtResource("m3b_dirt_diff")
 shader_parameter/dirt_normal = ExtResource("m3b_dirt_nor")
-shader_parameter/dirt_roughness = ExtResource("m3b_dirt_rgh")
+shader_parameter/dirt_rough = ExtResource("m3b_dirt_rgh")
 shader_parameter/ash_soil_albedo = ExtResource("8_4obc0")
 shader_parameter/ash_soil_normal = ExtResource("9_smyag")
-shader_parameter/ash_soil_roughness = ExtResource("10_unu3o")
+shader_parameter/ash_soil_rough = ExtResource("10_unu3o")
 shader_parameter/loam_albedo = ExtResource("5_ycnjm")
 shader_parameter/loam_normal = ExtResource("6_asjav")
-shader_parameter/loam_roughness = ExtResource("7_n125e")
+shader_parameter/loam_rough = ExtResource("7_n125e")
 shader_parameter/moss_albedo = ExtResource("11_fnh06")
 shader_parameter/moss_normal = ExtResource("12_ef6yj")
-shader_parameter/moss_roughness = ExtResource("13_kebb5")
+shader_parameter/moss_rough = ExtResource("13_kebb5")
 shader_parameter/rock_albedo = ExtResource("m3b_rock_diff")
 shader_parameter/rock_normal = ExtResource("m3b_rock_nor")
-shader_parameter/rock_roughness = ExtResource("m3b_rock_rgh")
+shader_parameter/rock_rough = ExtResource("m3b_rock_rgh")
 shader_parameter/burned_albedo = ExtResource("m3b_burn_diff")
 shader_parameter/burned_normal = ExtResource("m3b_burn_nor")
-shader_parameter/burned_roughness = ExtResource("m3b_burn_rgh")
+shader_parameter/burned_rough = ExtResource("m3b_burn_rgh")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kpqo7"]
 size = Vector3(5.2, 0.4, 14)
 [sub_resource type="BoxShape3D" id="BoxShape3D_bsgd6"]
-size = Vector3(5.2, 0.7, 6.8)
+size = Vector3(5.2, 0.4, 2.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_duqa3"]
 size = Vector3(0.7, 1.4, 14)
 [sub_resource type="BoxShape3D" id="BoxShape3D_giu6m"]
-size = Vector3(5.2, 0.7, 6.8)
+size = Vector3(5.2, 0.4, 2.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_o35wc"]
 size = Vector3(0.7, 1.4, 14)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mg3ha"]
 size = Vector3(5.8, 0.4, 24)
 [sub_resource type="BoxShape3D" id="BoxShape3D_a8nlk"]
-size = Vector3(5.8, 0.7, 6.8)
+size = Vector3(5.8, 0.4, 2.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_86w7q"]
 size = Vector3(0.7, 1.4, 24)
 [sub_resource type="BoxShape3D" id="BoxShape3D_fy4is"]
-size = Vector3(5.8, 0.7, 6.8)
+size = Vector3(5.8, 0.4, 2.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_kee46"]
 size = Vector3(0.7, 1.4, 24)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ein04"]
 size = Vector3(5.8, 0.4, 24)
 [sub_resource type="BoxShape3D" id="BoxShape3D_atuh1"]
-size = Vector3(5.8, 0.7, 6.8)
+size = Vector3(5.8, 0.4, 2.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_diole"]
 size = Vector3(0.7, 1.4, 24)
 [sub_resource type="BoxShape3D" id="BoxShape3D_12xk5"]
-size = Vector3(5.8, 0.7, 6.8)
+size = Vector3(5.8, 0.4, 2.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_amm64"]
 size = Vector3(0.7, 1.4, 24)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wqs1f"]
@@ -851,7 +871,10 @@ Range = 0.0
 transparency = 1
 cull_mode = 2
 shading_mode = 0
-albedo_color = Color(0.24, 0.72, 0.98, 0.16)
+albedo_color = Color(0.20, 0.78, 1.0, 0.46)
+emission_enabled = true
+emission = Color(0.18, 0.72, 1.0, 1.0)
+emission_energy_multiplier = 1.6
 [sub_resource type="StandardMaterial3D" id="Mat_seal_teal"]
 transparency = 1
 cull_mode = 2
@@ -884,7 +907,7 @@ size = Vector3(162.2, 12.0, 5.0)
 [sub_resource type="BoxShape3D" id="Shape_PlateauRimCliff_NW"]
 size = Vector3(57.0, 10.0, 4.5)
 [sub_resource type="BoxShape3D" id="Shape_PlateauRimCliff_SW"]
-size = Vector3(46.0, 10.0, 4.5)
+size = Vector3(28.0, 10.0, 4.5)
 [sub_resource type="BoxShape3D" id="Shape_PlateauRimCliff_SE_Div"]
 size = Vector3(5.0, 10.0, 80.0)
 [sub_resource type="BoxShape3D" id="Shape_PlateauRimCliff_NE_East"]
@@ -1134,6 +1157,238 @@ radius = 0.55
 size = Vector3(1.6, 0.9, 1.0)
 [sub_resource type="BoxShape3D" id="Shape_In_Watchtower_Chest"]
 size = Vector3(1.2, 1.0, 0.8)
+[sub_resource type="CylinderShape3D" id="Shape_In_Ashbloom2_Stump"]
+height = 1.200
+radius = 0.550
+[sub_resource type="BoxShape3D" id="Shape_In_CemPlot_Rect"]
+size = Vector3(1.800, 1.800, 1.000)
+[sub_resource type="BoxShape3D" id="Shape_In_CemFence_Inner"]
+size = Vector3(3.400, 1.300, 0.400)
+[sub_resource type="CylinderShape3D" id="Shape_In_CemDeadTree"]
+height = 3.600
+radius = 0.550
+[sub_resource type="BoxShape3D" id="Shape_In_CemCoffin"]
+size = Vector3(1.200, 1.000, 2.200)
+[sub_resource type="BoxShape3D" id="Shape_In_DW_Fence"]
+size = Vector3(2.800, 1.200, 0.450)
+[sub_resource type="BoxShape3D" id="Shape_In_DW_AmbushCart"]
+size = Vector3(2.400, 1.400, 1.600)
+[sub_resource type="BoxShape3D" id="Shape_In_DW_Crate"]
+size = Vector3(0.900, 0.900, 0.900)
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_Barrel"]
+height = 1.000
+radius = 0.480
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_Tree"]
+height = 4.000
+radius = 0.750
+[sub_resource type="BoxShape3D" id="Shape_In_DW_Log"]
+size = Vector3(0.750, 0.600, 2.200)
+[sub_resource type="BoxShape3D" id="Shape_In_OakhavenCart"]
+size = Vector3(1.100, 1.000, 1.800)
+[sub_resource type="BoxShape3D" id="Shape_In_OakhavenTable"]
+size = Vector3(1.900, 0.850, 0.850)
+[sub_resource type="BoxShape3D" id="Shape_In_OakhavenHalfWall"]
+size = Vector3(1.200, 1.400, 1.100)
+[sub_resource type="BoxShape3D" id="Shape_In_OakhavenCurb"]
+size = Vector3(2.700, 0.700, 0.650)
+[sub_resource type="BoxShape3D" id="Shape_StashChest_Solid"]
+size = Vector3(1.150, 0.900, 0.850)
+[sub_resource type="BoxMesh" id="Mesh_WT_Landing"]
+size = Vector3(5.40, 0.20, 2.60)
+[sub_resource type="BoxShape3D" id="Shape_WT_Landing"]
+size = Vector3(5.400, 0.200, 2.600)
+[sub_resource type="BoxMesh" id="Mesh_WT_Cheek"]
+size = Vector3(0.70, 1.80, 5.40)
+[sub_resource type="BoxShape3D" id="Shape_WT_Cheek"]
+size = Vector3(0.700, 1.800, 5.400)
+[sub_resource type="BoxMesh" id="Mesh_WT_W0"]
+size = Vector3(5.10, 1.80, 0.90)
+[sub_resource type="BoxMesh" id="Mesh_WT_W0_Cap"]
+size = Vector3(5.22, 0.16, 1.02)
+[sub_resource type="BoxShape3D" id="Shape_WT_W0"]
+size = Vector3(5.100, 1.800, 0.900)
+[sub_resource type="BoxMesh" id="Mesh_WT_W1"]
+size = Vector3(3.80, 1.80, 0.90)
+[sub_resource type="BoxMesh" id="Mesh_WT_W1_Cap"]
+size = Vector3(3.92, 0.16, 1.02)
+[sub_resource type="BoxShape3D" id="Shape_WT_W1"]
+size = Vector3(3.800, 1.800, 0.900)
+[sub_resource type="BoxMesh" id="Mesh_WT_W2"]
+size = Vector3(5.60, 1.80, 0.90)
+[sub_resource type="BoxMesh" id="Mesh_WT_W2_Cap"]
+size = Vector3(5.72, 0.16, 1.02)
+[sub_resource type="BoxShape3D" id="Shape_WT_W2"]
+size = Vector3(5.600, 1.800, 0.900)
+[sub_resource type="BoxMesh" id="Mesh_WT_E0"]
+size = Vector3(4.20, 1.80, 0.90)
+[sub_resource type="BoxMesh" id="Mesh_WT_E0_Cap"]
+size = Vector3(4.32, 0.16, 1.02)
+[sub_resource type="BoxShape3D" id="Shape_WT_E0"]
+size = Vector3(4.200, 1.800, 0.900)
+[sub_resource type="BoxMesh" id="Mesh_WT_E1"]
+size = Vector3(4.20, 1.80, 0.90)
+[sub_resource type="BoxMesh" id="Mesh_WT_E1_Cap"]
+size = Vector3(4.32, 0.16, 1.02)
+[sub_resource type="BoxShape3D" id="Shape_WT_E1"]
+size = Vector3(4.200, 1.800, 0.900)
+[sub_resource type="BoxMesh" id="Mesh_WT_E2"]
+size = Vector3(4.60, 1.80, 0.90)
+[sub_resource type="BoxMesh" id="Mesh_WT_E2_Cap"]
+size = Vector3(4.72, 0.16, 1.02)
+[sub_resource type="BoxShape3D" id="Shape_WT_E2"]
+size = Vector3(4.600, 1.800, 0.900)
+[sub_resource type="BoxMesh" id="Mesh_CIT_Landing"]
+size = Vector3(16.40, 0.18, 7.20)
+[sub_resource type="BoxShape3D" id="Shape_CIT_Landing"]
+size = Vector3(16.400, 0.180, 7.200)
+[sub_resource type="BoxMesh" id="Mesh_CIT_Cheek"]
+size = Vector3(0.80, 2.00, 6.80)
+[sub_resource type="BoxShape3D" id="Shape_CIT_Cheek"]
+size = Vector3(0.800, 2.000, 6.800)
+[sub_resource type="BoxMesh" id="Mesh_CIT_0"]
+size = Vector3(7.60, 2.20, 1.00)
+[sub_resource type="BoxMesh" id="Mesh_CIT_0_Cap"]
+size = Vector3(7.74, 0.18, 1.14)
+[sub_resource type="BoxShape3D" id="Shape_CIT_0"]
+size = Vector3(7.600, 2.200, 1.000)
+[sub_resource type="BoxMesh" id="Mesh_CIT_1"]
+size = Vector3(5.00, 2.20, 1.00)
+[sub_resource type="BoxMesh" id="Mesh_CIT_1_Cap"]
+size = Vector3(5.14, 0.18, 1.14)
+[sub_resource type="BoxShape3D" id="Shape_CIT_1"]
+size = Vector3(5.000, 2.200, 1.000)
+[sub_resource type="BoxMesh" id="Mesh_CIT_2"]
+size = Vector3(6.20, 2.20, 1.00)
+[sub_resource type="BoxMesh" id="Mesh_CIT_2_Cap"]
+size = Vector3(6.34, 0.18, 1.14)
+[sub_resource type="BoxShape3D" id="Shape_CIT_2"]
+size = Vector3(6.200, 2.200, 1.000)
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B0"]
+height = 1.100
+radius = 0.640
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B1"]
+height = 1.100
+radius = 0.860
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B2"]
+height = 1.100
+radius = 0.820
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B3"]
+height = 1.100
+radius = 0.870
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B4"]
+height = 1.100
+radius = 0.910
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B5"]
+height = 1.100
+radius = 0.590
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B6"]
+height = 1.100
+radius = 0.880
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B7"]
+height = 1.100
+radius = 0.540
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B8"]
+height = 1.100
+radius = 0.670
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B9"]
+height = 1.100
+radius = 0.690
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B10"]
+height = 1.100
+radius = 0.660
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B11"]
+height = 1.100
+radius = 0.800
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B12"]
+height = 1.100
+radius = 0.700
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B13"]
+height = 1.100
+radius = 0.550
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B14"]
+height = 1.100
+radius = 0.570
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B15"]
+height = 1.100
+radius = 0.810
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B16"]
+height = 1.100
+radius = 0.710
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B17"]
+height = 1.100
+radius = 0.660
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B18"]
+height = 1.100
+radius = 0.530
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B19"]
+height = 1.100
+radius = 0.800
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B20"]
+height = 1.100
+radius = 0.850
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B21"]
+height = 1.100
+radius = 0.670
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B22"]
+height = 1.100
+radius = 0.590
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B23"]
+height = 1.100
+radius = 0.890
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B24"]
+height = 1.100
+radius = 0.690
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B25"]
+height = 1.100
+radius = 0.560
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B26"]
+height = 1.100
+radius = 0.860
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B27"]
+height = 1.100
+radius = 0.650
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B28"]
+height = 1.100
+radius = 0.790
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B29"]
+height = 1.100
+radius = 0.680
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B30"]
+height = 1.100
+radius = 0.730
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B31"]
+height = 1.100
+radius = 0.830
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_B32"]
+height = 1.100
+radius = 0.530
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S0"]
+height = 1.000
+radius = 0.400
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S1"]
+height = 1.000
+radius = 0.420
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S2"]
+height = 1.000
+radius = 0.460
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S3"]
+height = 1.000
+radius = 0.400
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S4"]
+height = 1.000
+radius = 0.510
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S5"]
+height = 1.000
+radius = 0.420
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S6"]
+height = 1.000
+radius = 0.510
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S7"]
+height = 1.000
+radius = 0.400
+[sub_resource type="CylinderShape3D" id="Shape_In_DW_S8"]
+height = 1.000
+radius = 0.560
 [sub_resource type="CylinderShape3D" id="CylShape_tb_0"]
 height = 3.60
 radius = 0.70
@@ -4149,23 +4404,27 @@ transform = Transform3D(-0.229039, 0.000000, 0.973417, 0.000000, 1.000000, 0.000
 collision_mask = 0
 
 [node name="DeckShape" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
 shape = SubResource("BoxShape3D_kpqo7")
 
 [node name="Ramp_N" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.738, -10.34)
+transform = Transform3D(1, 0, 0, 0, 0.999048, 0.043619, 0, -0.043619, 0.999048, 0, -0.185, -7.95)
 shape = SubResource("BoxShape3D_bsgd6")
 
-[node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0.7, 0)
-shape = SubResource("BoxShape3D_duqa3")
-
 [node name="Ramp_S" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.738, 10.34)
+transform = Transform3D(1, 0, 0, 0, 0.999048, -0.043619, 0, 0.043619, 0.999048, 0, -0.185, 7.95)
 shape = SubResource("BoxShape3D_giu6m")
 
-[node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0.7, 0)
+[node name="Rails" type="StaticBody3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable/Rails"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0.75, 0)
+shape = SubResource("BoxShape3D_duqa3")
+
+[node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_AshgravesFord_Walkable/Rails"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0.75, 0)
 shape = SubResource("BoxShape3D_o35wc")
 
 [node name="StoneBridge_West_Walkable" type="StaticBody3D" parent="NavigationRegion3D"]
@@ -4173,23 +4432,27 @@ transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.0000
 collision_mask = 0
 
 [node name="DeckShape" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
 shape = SubResource("BoxShape3D_mg3ha")
 
 [node name="Ramp_N" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.738, -15.34)
+transform = Transform3D(1, 0, 0, 0, 0.999048, 0.043619, 0, -0.043619, 0.999048, 0, -0.185, -12.95)
 shape = SubResource("BoxShape3D_a8nlk")
 
-[node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 0.7, 0)
-shape = SubResource("BoxShape3D_86w7q")
-
 [node name="Ramp_S" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.738, 15.34)
+transform = Transform3D(1, 0, 0, 0, 0.999048, -0.043619, 0, 0.043619, 0.999048, 0, -0.185, 12.95)
 shape = SubResource("BoxShape3D_fy4is")
 
-[node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0.7, 0)
+[node name="Rails" type="StaticBody3D" parent="NavigationRegion3D/StoneBridge_West_Walkable"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable/Rails"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 0.75, 0)
+shape = SubResource("BoxShape3D_86w7q")
+
+[node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_West_Walkable/Rails"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0.75, 0)
 shape = SubResource("BoxShape3D_kee46")
 
 [node name="StoneBridge_South_Walkable" type="StaticBody3D" parent="NavigationRegion3D"]
@@ -4197,23 +4460,27 @@ transform = Transform3D(0.570396, 0.000000, -0.821370, 0.000000, 1.000000, 0.000
 collision_mask = 0
 
 [node name="DeckShape" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
 shape = SubResource("BoxShape3D_mg3ha")
 
 [node name="Ramp_N" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.738, -15.34)
+transform = Transform3D(1, 0, 0, 0, 0.999048, 0.043619, 0, -0.043619, 0.999048, 0, -0.185, -12.95)
 shape = SubResource("BoxShape3D_a8nlk")
 
-[node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 0.7, 0)
-shape = SubResource("BoxShape3D_86w7q")
-
 [node name="Ramp_S" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.738, 15.34)
+transform = Transform3D(1, 0, 0, 0, 0.999048, -0.043619, 0, 0.043619, 0.999048, 0, -0.185, 12.95)
 shape = SubResource("BoxShape3D_fy4is")
 
-[node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0.7, 0)
+[node name="Rails" type="StaticBody3D" parent="NavigationRegion3D/StoneBridge_South_Walkable"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable/Rails"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 0.75, 0)
+shape = SubResource("BoxShape3D_86w7q")
+
+[node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_South_Walkable/Rails"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0.75, 0)
 shape = SubResource("BoxShape3D_kee46")
 
 [node name="StoneBridge_East_Walkable" type="StaticBody3D" parent="NavigationRegion3D"]
@@ -4221,33 +4488,28 @@ transform = Transform3D(0.761939, 0.000000, 0.647648, 0.000000, 1.000000, 0.0000
 collision_mask = 0
 
 [node name="DeckShape" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_East_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
 shape = SubResource("BoxShape3D_kpqo7")
 
 [node name="Ramp_N" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_East_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, 0.11320321, 0, -0.11320321, 0.9935719, 0, -0.738, -10.34)
+transform = Transform3D(1, 0, 0, 0, 0.999048, 0.043619, 0, -0.043619, 0.999048, 0, -0.185, -7.95)
 shape = SubResource("BoxShape3D_bsgd6")
 
-[node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_East_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0.7, 0)
-shape = SubResource("BoxShape3D_duqa3")
-
 [node name="Ramp_S" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_East_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, -0.738, 10.34)
+transform = Transform3D(1, 0, 0, 0, 0.999048, -0.043619, 0, 0.043619, 0.999048, 0, -0.185, 7.95)
 shape = SubResource("BoxShape3D_giu6m")
 
-[node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_East_Walkable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0.7, 0)
+[node name="Rails" type="StaticBody3D" parent="NavigationRegion3D/StoneBridge_East_Walkable"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Rail_L" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_East_Walkable/Rails"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0.75, 0)
+shape = SubResource("BoxShape3D_duqa3")
+
+[node name="Rail_R" type="CollisionShape3D" parent="NavigationRegion3D/StoneBridge_East_Walkable/Rails"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0.75, 0)
 shape = SubResource("BoxShape3D_o35wc")
-
-[node name="OakhavenKeep" type="Node3D" parent="NavigationRegion3D" instance=ExtResource("24_onfbh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.0, 1.1000, -30.0)
-
-[node name="OakhavenHouse_NW" type="Node3D" parent="NavigationRegion3D" instance=ExtResource("25_2m2vu")]
-transform = Transform3D(0.864507, 0.000000, 0.502620, 0.000000, 1.000000, 0.000000, -0.502620, 0.000000, 0.864507, 164.5000, 1.1000, -23.0000)
-
-[node name="OakhavenHouse_NE" type="Node3D" parent="NavigationRegion3D" instance=ExtResource("25_2m2vu")]
-transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 204.5000, 1.1000, -13.0000)
 
 [node name="CragpassCliff_W" type="StaticBody3D" parent="NavigationRegion3D"]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -2.5000, 4.0000, -74.0000)
@@ -4290,7 +4552,7 @@ collision_mask = 0
 shape = SubResource("Shape_PlateauRimCliff_NW")
 
 [node name="PlateauRimCliff_SW" type="StaticBody3D" parent="NavigationRegion3D"]
-transform = Transform3D(-0.880471, 0.000000, -0.474100, 0.000000, 1.000000, 0.000000, 0.474100, 0.000000, -0.880471, 134.5000, 3.0000, 31.5000)
+transform = Transform3D(-0.880471, 0.000000, -0.474100, 0.000000, 1.000000, 0.000000, 0.474100, 0.000000, -0.880471, 141.5400, 3.0000, 27.7100)
 collision_layer = 16
 collision_mask = 0
 
@@ -4827,7 +5089,7 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 shape = SubResource("Shape_In_AbbeyAltar")
 
 [node name="Col_AbbeyChest" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
-transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, -151.8000, 1.0000, 89.2000)
+transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, -151.4000, 1.0000, 89.8000)
 shape = SubResource("Shape_In_AbbeyChest")
 
 [node name="Col_FallenLog_Ash_Ford" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
@@ -4857,6 +5119,358 @@ shape = SubResource("Shape_In_CampVanguardFireBasket")
 [node name="Col_Rid3_Altar" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 314.0000, 5.6500, -126.5000)
 shape = SubResource("Shape_In_Rid3_Altar")
+
+[node name="Col_Ashbloom2_Stump" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -146.0000, 1.0500, 85.0000)
+shape = SubResource("Shape_In_Ashbloom2_Stump")
+
+[node name="Col_CemPlot_NW_0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -196.0000, 1.0000, 148.2000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_NW_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -193.0000, 1.0000, 151.0000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_NW_2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -189.2000, 1.0000, 148.2000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_NW_3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -189.2000, 1.0000, 151.2000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SW_0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -198.5000, 1.0000, 162.5000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SW_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -195.5000, 1.0000, 162.5000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SW_2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -192.5000, 1.0000, 162.5000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SW_3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -198.5000, 1.0000, 165.5000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SW_4" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -195.5000, 1.0000, 165.5000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SW_5" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -192.5000, 1.0000, 165.5000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SE_0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -190.0000, 1.0000, 165.2000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SE_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -183.5000, 1.0000, 165.2000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_SE_2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -178.5000, 1.0000, 165.2000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_NE_0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -175.5000, 1.0000, 148.2000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_NE_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -175.5000, 1.0000, 151.6000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemPlot_NE_2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -175.5000, 1.0000, 155.0000)
+shape = SubResource("Shape_In_CemPlot_Rect")
+
+[node name="Col_CemInnerFence_NW" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -190.5000, 0.8500, 152.8000)
+shape = SubResource("Shape_In_CemFence_Inner")
+
+[node name="Col_CemInnerFence_SE" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -193.5000, 0.8500, 166.0000)
+shape = SubResource("Shape_In_CemFence_Inner")
+
+[node name="Col_CemDeadTree_SW" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -204.5000, 1.8000, 161.5000)
+shape = SubResource("Shape_In_CemDeadTree")
+
+[node name="Col_CemDeadTree_NE" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -174.6000, 1.8000, 146.5000)
+shape = SubResource("Shape_In_CemDeadTree")
+
+[node name="Col_CemCoffin_NE" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, -174.8000, 0.9000, 157.2000)
+shape = SubResource("Shape_In_CemCoffin")
+
+[node name="Col_DW_Fence_0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.818551, 0.000000, 0.574434, 0.000000, 1.000000, 0.000000, -0.574434, 0.000000, 0.818551, -76.0000, 1.0360, 91.0000)
+shape = SubResource("Shape_In_DW_Fence")
+
+[node name="Col_DW_Fence_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.924146, 0.000000, 0.382038, 0.000000, 1.000000, 0.000000, -0.382038, 0.000000, 0.924146, -48.0000, 1.0120, 84.0000)
+shape = SubResource("Shape_In_DW_Fence")
+
+[node name="Col_DW_Fence_2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.825311, 0.000000, 0.564679, 0.000000, 1.000000, 0.000000, -0.564679, 0.000000, 0.825311, -8.0000, 1.0870, 55.0000)
+shape = SubResource("Shape_In_DW_Fence")
+
+[node name="Col_DW_Fence_3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.841888, 0.000000, 0.539653, 0.000000, 1.000000, 0.000000, -0.539653, 0.000000, 0.841888, 18.0000, 0.9870, 43.0000)
+shape = SubResource("Shape_In_DW_Fence")
+
+[node name="Col_DW_Fence_4" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.910178, 0.000000, 0.414217, 0.000000, 1.000000, 0.000000, -0.414217, 0.000000, 0.910178, 68.0000, 1.1500, 35.0000)
+shape = SubResource("Shape_In_DW_Fence")
+
+[node name="Col_DW_B0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.50, 0.877, 103.47)
+shape = SubResource("Shape_In_DW_B0")
+
+[node name="Col_DW_B1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.54, 1.072, 103.84)
+shape = SubResource("Shape_In_DW_B1")
+
+[node name="Col_DW_B2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.40, 0.951, 86.50)
+shape = SubResource("Shape_In_DW_B2")
+
+[node name="Col_DW_B3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.96, 0.940, 92.44)
+shape = SubResource("Shape_In_DW_B3")
+
+[node name="Col_DW_B4" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.97, 1.180, 100.54)
+shape = SubResource("Shape_In_DW_B4")
+
+[node name="Col_DW_B5" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.52, 1.067, 93.97)
+shape = SubResource("Shape_In_DW_B5")
+
+[node name="Col_DW_B6" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.84, 0.949, 93.29)
+shape = SubResource("Shape_In_DW_B6")
+
+[node name="Col_DW_B7" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.95, 0.993, 96.60)
+shape = SubResource("Shape_In_DW_B7")
+
+[node name="Col_DW_B8" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.51, 0.999, 88.11)
+shape = SubResource("Shape_In_DW_B8")
+
+[node name="Col_DW_B9" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.41, 0.800, 77.24)
+shape = SubResource("Shape_In_DW_B9")
+
+[node name="Col_DW_B10" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.31, 0.939, 78.65)
+shape = SubResource("Shape_In_DW_B10")
+
+[node name="Col_DW_B11" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.85, 0.824, 80.10)
+shape = SubResource("Shape_In_DW_B11")
+
+[node name="Col_DW_B12" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.09, 0.800, 72.42)
+shape = SubResource("Shape_In_DW_B12")
+
+[node name="Col_DW_B13" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.31, 0.981, 85.21)
+shape = SubResource("Shape_In_DW_B13")
+
+[node name="Col_DW_B14" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.03, 0.810, 61.10)
+shape = SubResource("Shape_In_DW_B14")
+
+[node name="Col_DW_B15" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.60, 0.803, 68.91)
+shape = SubResource("Shape_In_DW_B15")
+
+[node name="Col_DW_B16" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.10, 0.926, 55.37)
+shape = SubResource("Shape_In_DW_B16")
+
+[node name="Col_DW_B17" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.10, 0.865, 51.71)
+shape = SubResource("Shape_In_DW_B17")
+
+[node name="Col_DW_B18" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.02, 0.852, 45.19)
+shape = SubResource("Shape_In_DW_B18")
+
+[node name="Col_DW_B19" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.69, 1.048, 42.08)
+shape = SubResource("Shape_In_DW_B19")
+
+[node name="Col_DW_B20" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.95, 0.968, 47.18)
+shape = SubResource("Shape_In_DW_B20")
+
+[node name="Col_DW_B21" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.37, 0.963, 41.88)
+shape = SubResource("Shape_In_DW_B21")
+
+[node name="Col_DW_B22" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.34, 1.052, 41.73)
+shape = SubResource("Shape_In_DW_B22")
+
+[node name="Col_DW_B23" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.83, 0.856, 49.71)
+shape = SubResource("Shape_In_DW_B23")
+
+[node name="Col_DW_B24" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.40, 0.988, 55.28)
+shape = SubResource("Shape_In_DW_B24")
+
+[node name="Col_DW_B25" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.00, 0.985, 43.51)
+shape = SubResource("Shape_In_DW_B25")
+
+[node name="Col_DW_B26" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.27, 0.931, 44.70)
+shape = SubResource("Shape_In_DW_B26")
+
+[node name="Col_DW_B27" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.79, 1.037, 37.25)
+shape = SubResource("Shape_In_DW_B27")
+
+[node name="Col_DW_B28" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.34, 0.914, 45.28)
+shape = SubResource("Shape_In_DW_B28")
+
+[node name="Col_DW_B29" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.09, 0.976, 35.07)
+shape = SubResource("Shape_In_DW_B29")
+
+[node name="Col_DW_B30" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.22, 0.960, 31.62)
+shape = SubResource("Shape_In_DW_B30")
+
+[node name="Col_DW_B31" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.69, 0.967, 33.15)
+shape = SubResource("Shape_In_DW_B31")
+
+[node name="Col_DW_B32" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.79, 0.967, 42.85)
+shape = SubResource("Shape_In_DW_B32")
+
+[node name="Col_DW_S0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.36, 1.011, 73.05)
+shape = SubResource("Shape_In_DW_S0")
+
+[node name="Col_DW_S1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.66, 0.882, 69.65)
+shape = SubResource("Shape_In_DW_S1")
+
+[node name="Col_DW_S2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.51, 1.068, 89.86)
+shape = SubResource("Shape_In_DW_S2")
+
+[node name="Col_DW_S3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.31, 1.051, 90.72)
+shape = SubResource("Shape_In_DW_S3")
+
+[node name="Col_DW_S4" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.74, 1.000, 49.77)
+shape = SubResource("Shape_In_DW_S4")
+
+[node name="Col_DW_S5" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.33, 0.900, 47.32)
+shape = SubResource("Shape_In_DW_S5")
+
+[node name="Col_DW_S6" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.28, 1.010, 44.89)
+shape = SubResource("Shape_In_DW_S6")
+
+[node name="Col_DW_S7" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.45, 1.101, 42.50)
+shape = SubResource("Shape_In_DW_S7")
+
+[node name="Col_DW_S8" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.32, 1.027, 41.75)
+shape = SubResource("Shape_In_DW_S8")
+
+[node name="Col_DW_Ambush_Cart" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(-0.642788, 0.000000, 0.766044, 0.000000, 1.000000, 0.000000, -0.766044, 0.000000, -0.642788, -34.2000, 1.1000, 65.5000)
+shape = SubResource("Shape_In_DW_AmbushCart")
+
+[node name="Col_DW_Ambush_Cart2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, -19.5000, 1.1000, 73.5000)
+shape = SubResource("Shape_In_DW_AmbushCart")
+
+[node name="Col_DW_Ambush_Barrel0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 1.0, 75.0)
+shape = SubResource("Shape_In_DW_Barrel")
+
+[node name="Col_DW_Ambush_Barrel1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.0, 1.0, 64.5)
+shape = SubResource("Shape_In_DW_Barrel")
+
+[node name="Col_DW_Ambush_Crate0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.2, 0.95, 74.2)
+shape = SubResource("Shape_In_DW_Crate")
+
+[node name="Col_DW_Ambush_Crate1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.2, 0.95, 75.8)
+shape = SubResource("Shape_In_DW_Crate")
+
+[node name="Col_DW_Ambush_Crate2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4, 0.95, 75.4)
+shape = SubResource("Shape_In_DW_Crate")
+
+[node name="Col_DW_Ambush_Log" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.669131, 0.000000, 0.743145, 0.000000, 1.000000, 0.000000, -0.743145, 0.000000, 0.669131, -35.5000, 0.8000, 67.2000)
+shape = SubResource("Shape_In_DW_Log")
+
+[node name="Col_DW_Ambush_TreeW" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 2.4, 81.5)
+shape = SubResource("Shape_In_DW_Tree")
+
+[node name="Col_DW_Ambush_TreeE" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 2.4, 58.0)
+shape = SubResource("Shape_In_DW_Tree")
+
+[node name="Col_Oak_BazaarCart" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, 198.5000, 1.6000, 1.8000)
+shape = SubResource("Shape_In_OakhavenCart")
+
+[node name="Col_Oak_ForgeHalfW_N" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 168.5000, 1.8000, -17.5000)
+shape = SubResource("Shape_In_OakhavenHalfWall")
+
+[node name="Col_Oak_ForgeHalfW_S" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 168.5000, 1.8000, -11.5000)
+shape = SubResource("Shape_In_OakhavenHalfWall")
+
+[node name="Col_Oak_ForgeTable" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 161.5000, 1.5000, -11.5000)
+shape = SubResource("Shape_In_OakhavenTable")
+
+[node name="Col_Oak_TavernTable" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.139173, 0.000000, 0.990268, 0.000000, 1.000000, 0.000000, -0.990268, 0.000000, 0.139173, 168.8000, 1.5000, -2.2000)
+shape = SubResource("Shape_In_OakhavenTable")
+
+[node name="Col_Oak_FountainCurb_0" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(-0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, -0.707107, 188.2527, 1.4500, -0.7473)
+shape = SubResource("Shape_In_OakhavenCurb")
+
+[node name="Col_Oak_FountainCurb_1" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(-0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, -0.707107, 181.7473, 1.4500, -0.7473)
+shape = SubResource("Shape_In_OakhavenCurb")
+
+[node name="Col_Oak_FountainCurb_2" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 181.7473, 1.4500, -7.2527)
+shape = SubResource("Shape_In_OakhavenCurb")
+
+[node name="Col_Oak_FountainCurb_3" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
+transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 188.2527, 1.4500, -7.2527)
+shape = SubResource("Shape_In_OakhavenCurb")
 
 [node name="SolidTreeAndBoulderColliders" type="StaticBody3D" parent="NavigationRegion3D"]
 collision_layer = 16
@@ -8844,41 +9458,65 @@ mesh = ExtResource("9_0tf4o")
 
 [node name="M3EnrichmentDressing" type="Node3D" parent="WorldArchitecture"]
 
-[node name="AwakePad_SW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -342.0000, 0.1700, 172.0000)
+[node name="AwakeRing_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_arch")]
+transform = Transform3D(0.999391, 0.000000, -0.034899, 0.000000, 0.780000, 0.000000, 0.034899, 0.000000, 0.999391, -339.7417, 0.1500, 162.6045)
 
-[node name="AwakePad_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -342.0000, 0.1700, 168.0000)
+[node name="AwakeRing_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_win")]
+transform = Transform3D(0.857167, 0.000000, 0.515038, 0.000000, 0.880000, 0.000000, -0.515038, 0.000000, 0.857167, -343.8113, 0.1500, 163.6570)
 
-[node name="AwakePad_SE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -338.0000, 0.1700, 172.0000)
+[node name="AwakeRing_WNW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_arch")]
+transform = Transform3D(0.438371, 0.000000, 0.898794, 0.000000, 0.920000, 0.000000, -0.898794, 0.000000, 0.438371, -346.6511, 0.1500, 166.7561)
 
-[node name="AwakePad_NE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -338.0000, 0.1700, 168.0000)
+[node name="AwakeRing_W" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_win")]
+transform = Transform3D(-0.121869, 0.000000, 0.992546, 0.000000, 0.850000, 0.000000, -0.992546, 0.000000, -0.121869, -347.3448, 0.1500, 170.9018)
+
+[node name="AwakeRing_SW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(-0.642788, 0.000000, 0.766044, 0.000000, 1.050000, 0.000000, -0.766044, 0.000000, -0.642788, -345.6687, 0.1500, 174.7566)
+
+[node name="AwakeRing_SSW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(-0.956305, 0.000000, 0.292372, 0.000000, 0.900000, 0.000000, -0.292372, 0.000000, -0.956305, -342.1636, 0.1500, 177.0767)
+
+[node name="AwakeRing_S" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(-0.961262, 0.000000, -0.275637, 0.000000, 0.800000, 0.000000, 0.275637, 0.000000, -0.961262, -337.9603, 0.1500, 177.1133)
+
+[node name="AwakeRing_SSE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(-0.590453, 0.000000, -0.754710, 0.000000, 0.720000, 0.000000, 0.679239, 0.000000, -0.656059, -334.4151, 0.1500, 174.8548)
+
+[node name="AwakeFlag_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_a")]
+transform = Transform3D(0.780091, 0.000000, 0.337576, 0.000000, 1.000000, 0.000000, -0.337576, 0.000000, 0.780091, -337.3370, 0.0800, 170.8652)
+
+[node name="AwakeFlag_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_b")]
+transform = Transform3D(-0.168009, 0.000000, 0.833230, 0.000000, 1.000000, 0.000000, -0.833230, 0.000000, -0.168009, -339.4178, 0.0800, 172.7388)
+
+[node name="AwakeFlag_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_c")]
+transform = Transform3D(-0.849953, 0.000000, 0.008901, 0.000000, 1.000000, 0.000000, -0.008901, 0.000000, -0.849953, -342.0808, 0.0800, 171.8736)
+
+[node name="AwakeFlag_3" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_d")]
+transform = Transform3D(-0.185422, 0.000000, -0.829529, 0.000000, 1.000000, 0.000000, 0.829529, 0.000000, -0.185422, -342.6630, 0.0800, 169.1348)
+
+[node name="AwakeFlag_4" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_a")]
+transform = Transform3D(0.772851, 0.000000, -0.353839, 0.000000, 1.000000, 0.000000, 0.353839, 0.000000, 0.772851, -340.5822, 0.0800, 167.2612)
+
+[node name="AwakeFlag_5" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_b")]
+transform = Transform3D(0.506791, 0.000000, 0.682395, 0.000000, 1.000000, 0.000000, -0.682395, 0.000000, 0.506791, -337.9192, 0.0800, 168.1264)
 
 [node name="AwakeHeroGrave" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("69_4d1qd")]
 transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -344.2000, 0.1500, 170.0000)
 
 [node name="AwakeMonolith" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("67_m34m6")]
-transform = Transform3D(1.042254, 0.000000, 0.486011, 0.000000, 1.150000, 0.000000, -0.486011, 0.000000, 1.042254, -342.5000, 0.1500, 164.5000)
+transform = Transform3D(1.042254, 0.000000, 0.486011, 0.000000, 1.150000, 0.000000, -0.486011, 0.000000, 1.042254, -342.5000, 0.1500, 164.8000)
 
 [node name="AwakeTomb_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("70_0dmnw")]
-transform = Transform3D(0.978148, 0.000000, 0.207912, 0.000000, 1.000000, 0.000000, -0.207912, 0.000000, 0.978148, -337.2000, 0.1500, 163.8000)
+transform = Transform3D(0.978148, 0.000000, 0.207912, 0.000000, 1.000000, 0.000000, -0.207912, 0.000000, 0.978148, -338.2000, 0.1500, 164.6000)
 
 [node name="AwakeTomb_S" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("68_cahw7")]
-transform = Transform3D(-0.956305, 0.000000, -0.292372, 0.000000, 1.000000, 0.000000, 0.292372, 0.000000, -0.956305, -336.5000, 0.1500, 176.2000)
-
-[node name="AwakeCairnArch_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_pil")]
-transform = Transform3D(0.669131, 0.000000, -0.743145, 0.000000, 1.000000, 0.000000, 0.743145, 0.000000, 0.669131, -345.8000, 0.1500, 165.4000)
-
-[node name="AwakeCairnButtress_SW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("60_niago")]
-transform = Transform3D(0.669131, 0.000000, 0.743145, 0.000000, 1.000000, 0.000000, -0.743145, 0.000000, 0.669131, -345.8000, 0.1500, 174.6000)
+transform = Transform3D(-0.956305, 0.000000, -0.292372, 0.000000, 1.000000, 0.000000, 0.292372, 0.000000, -0.956305, -337.5000, 0.1500, 174.8000)
 
 [node name="AwakeCairnPillar_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_pil")]
-transform = Transform3D(0.939693, 0.000000, 0.342020, 0.000000, 1.000000, 0.000000, -0.342020, 0.000000, 0.939693, -335.2000, 0.1500, 162.8000)
+transform = Transform3D(0.798739, 0.000000, 0.290717, 0.000000, 0.850000, 0.000000, -0.290717, 0.000000, 0.798739, -336.4000, 0.1500, 163.3000)
 
 [node name="AwakeCairnPillar_S" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_pil")]
-transform = Transform3D(0.939693, 0.000000, -0.342020, 0.000000, 1.000000, 0.000000, 0.342020, 0.000000, 0.939693, -335.2000, 0.1500, 177.2000)
+transform = Transform3D(0.751754, 0.000000, -0.273616, 0.000000, 0.650000, 0.000000, 0.273616, 0.000000, 0.751754, -333.6000, 0.1500, 172.8000)
 
 [node name="AwakeDeadTree_W" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("99_ein04")]
 transform = Transform3D(1.019902, 0.000000, 0.412067, 0.000000, 1.150000, 0.000000, -0.412067, 0.000000, 1.019902, -347.5000, 0.1500, 164.2000)
@@ -8916,11 +9554,14 @@ transform = Transform3D(-0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000
 [node name="RoadSign_2" parent="WorldArchitecture" instance=ExtResource("r1_roadsign")]
 transform = Transform3D(-0.766044, 0.000000, -0.642788, 0.000000, 1.000000, 0.000000, 0.642788, 0.000000, -0.766044, -255.2000, 0.4000, 124.0000)
 
-[node name="Lore1_AlcoveWall_W" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("60_niago")]
-transform = Transform3D(0.153090, 0.000000, 1.089295, 0.000000, 1.100000, 0.000000, -1.089295, 0.000000, 0.153090, -282.0000, 0.3884, 132.0000)
+[node name="Lore1_AlcoveWall_W" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.139173, 0.000000, 0.990268, 0.000000, 1.100000, 0.000000, -0.990268, 0.000000, 0.139173, -282.0000, 0.3884, 132.0000)
 
-[node name="Lore1_AlcoveWall_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("60_niago")]
-transform = Transform3D(1.089295, 0.000000, 0.153090, 0.000000, 1.100000, 0.000000, -0.153090, 0.000000, 1.089295, -278.0000, 0.3709, 128.0000)
+[node name="Lore1_AlcoveWall_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.990268, 0.000000, 0.139173, 0.000000, 1.000000, 0.000000, -0.139173, 0.000000, 0.990268, -278.0000, 0.3709, 128.0000)
+
+[node name="Lore1_AlcovePillar" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_pil")]
+transform = Transform3D(0.650000, 0.000000, 0.000000, 0.000000, 0.650000, 0.000000, 0.000000, 0.000000, 0.650000, -281.5000, 0.5600, 128.2000)
 
 [node name="Lore1_FireBasket" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r1_fire_basket")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -278.0000, 0.3337, 132.0000)
@@ -8938,40 +9579,46 @@ transform = Transform3D(1.900000, 0.000000, 0.000000, 0.000000, 1.900000, 0.0000
 transform = Transform3D(0.770362, 0.000000, 0.359226, 0.000000, 0.850000, 0.000000, -0.359226, 0.000000, 0.770362, -251.5000, 0.8390, 148.0000)
 
 [node name="CemPillar_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_pillar")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -208.0000, 0.4000, 144.0000)
+transform = Transform3D(0.777817, 0.000000, 0.777817, 0.000000, 1.050000, 0.000000, -0.777817, 0.000000, 0.777817, -208.0000, 0.4000, 144.0000)
 
 [node name="CemPillar_NE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_pillar")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -172.0000, 0.4000, 144.0000)
+transform = Transform3D(0.777817, 0.000000, -0.777817, 0.000000, 1.050000, 0.000000, 0.777817, 0.000000, 0.777817, -172.0000, 0.4000, 144.0000)
 
 [node name="CemPillar_SW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_pillar")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -208.0000, 0.4000, 176.0000)
+transform = Transform3D(0.777817, 0.000000, -0.777817, 0.000000, 1.050000, 0.000000, 0.777817, 0.000000, 0.777817, -208.0000, 0.4000, 176.0000)
 
 [node name="CemPillar_SE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_pillar")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -172.0000, 0.4000, 176.0000)
+transform = Transform3D(0.777817, 0.000000, 0.777817, 0.000000, 1.050000, 0.000000, -0.777817, 0.000000, 0.777817, -172.0000, 0.4000, 176.0000)
 
 [node name="AshgravesLanternArch_W" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("97_fy4is")]
-transform = Transform3D(-0.315649, 0.000000, 0.948876, 0.000000, 1.000000, 0.000000, -0.948876, 0.000000, -0.315649, -208.0000, 0.4000, 154.0000)
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 154.0000)
 
 [node name="CemGateFlank_W_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_pillar")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 149.2000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 151.6000)
 
 [node name="CemGateFlank_W_S" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_pillar")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 158.8000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 156.4000)
 
 [node name="CemFence_W_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -0.750000, 0.000000, 0.000000, -208.0000, 0.4000, 146.5000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 146.4000)
+
+[node name="CemFence_W_0b" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -0.750000, 0.000000, 0.000000, -208.0000, 0.4000, 149.8000)
 
 [node name="CemFence_W_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 161.2000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -0.980000, 0.000000, 0.000000, -208.0000, 0.4000, 158.3600)
 
 [node name="CemFence_W_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 165.2000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -0.980000, 0.000000, 0.000000, -208.0000, 0.4000, 162.2800)
 
 [node name="CemFence_W_3" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_broken")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 169.2000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -0.980000, 0.000000, 0.000000, -208.0000, 0.4000, 166.2000)
 
 [node name="CemFence_W_4" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -208.0000, 0.4000, 173.2000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -0.980000, 0.000000, 0.000000, -208.0000, 0.4000, 170.1200)
+
+[node name="CemFence_W_5" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -0.980000, 0.000000, 0.000000, -208.0000, 0.4000, 174.0400)
 
 [node name="CemFence_S_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -206.0000, 0.4000, 176.0000)
@@ -9001,13 +9648,13 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -174.0000, 0.4000, 176.0000)
 
 [node name="AshgravesLanternArch_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("97_fy4is")]
-transform = Transform3D(0.841511, 0.000000, 0.540240, 0.000000, 1.000000, 0.000000, -0.540240, 0.000000, 0.841511, -179.7000, 0.4000, 144.0000)
+transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, -179.7000, 0.4000, 144.0000)
 
 [node name="CemGateFlank_N_W" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_pillar")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -185.0000, 0.4000, 144.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -182.1000, 0.4000, 144.0000)
 
 [node name="CemGateFlank_N_E" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_pillar")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -174.5000, 0.4000, 144.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -177.3000, 0.4000, 144.0000)
 
 [node name="CemFence_N_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
 transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, -206.0000, 0.4000, 144.0000)
@@ -9025,67 +9672,73 @@ transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000
 transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, -190.0000, 0.4000, 144.0000)
 
 [node name="CemFence_N_5" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, -187.0000, 0.4000, 144.0000)
+transform = Transform3D(-0.780000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, -186.5000, 0.4000, 144.0000)
+
+[node name="CemFence_N_6" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
+transform = Transform3D(-0.780000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, -183.5500, 0.4000, 144.0000)
+
+[node name="CemFence_N_E0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
+transform = Transform3D(-1.150000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, -174.6500, 0.4000, 144.0000)
 
 [node name="CemGate_E" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_gate")]
 transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -172.0000, 0.4000, 160.0000)
 
 [node name="CemFence_E_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -172.0000, 0.4000, 146.0000)
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.150000, 0.000000, 0.000000, -172.0000, 0.4000, 146.3000)
 
 [node name="CemFence_E_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -172.0000, 0.4000, 150.0000)
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.150000, 0.000000, 0.000000, -172.0000, 0.4000, 150.9000)
 
 [node name="CemFence_E_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -172.0000, 0.4000, 154.0000)
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.150000, 0.000000, 0.000000, -172.0000, 0.4000, 155.5000)
 
 [node name="CemFence_E_3" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -172.0000, 0.4000, 166.0000)
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.150000, 0.000000, 0.000000, -172.0000, 0.4000, 164.5000)
 
 [node name="CemFence_E_4" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_broken")]
-transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -172.0000, 0.4000, 170.0000)
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.150000, 0.000000, 0.000000, -172.0000, 0.4000, 169.1000)
 
 [node name="CemFence_E_5" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_cem_fence")]
-transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -172.0000, 0.4000, 174.0000)
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.150000, 0.000000, 0.000000, -172.0000, 0.4000, 173.7000)
 
 [node name="CemCentralShrine" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("27_23fx2")]
-transform = Transform3D(0.951057, 0.000000, 0.309017, 0.000000, 1.000000, 0.000000, -0.309017, 0.000000, 0.951057, -196.2000, 0.4000, 153.2000)
+transform = Transform3D(0.951057, 0.000000, 0.309017, 0.000000, 1.000000, 0.000000, -0.309017, 0.000000, 0.951057, -196.2000, 0.4000, 152.5000)
 
-[node name="CemShrinePad_198_151" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -198.2000, 0.4200, 151.2000)
+[node name="CemShrineFlag_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_a")]
+transform = Transform3D(0.782518, 0.000000, 0.166329, 0.000000, 1.000000, 0.000000, -0.166329, 0.000000, 0.782518, -197.4000, 0.3600, 151.3000)
 
-[node name="CemShrinePad_194_151" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -194.2000, 0.4200, 151.2000)
+[node name="CemShrineFlag_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_b")]
+transform = Transform3D(0.166329, 0.000000, 0.782518, 0.000000, 1.000000, 0.000000, -0.782518, 0.000000, 0.166329, -195.0000, 0.3600, 151.4000)
 
-[node name="CemShrinePad_198_155" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -198.2000, 0.4200, 155.2000)
+[node name="CemShrineFlag_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_c")]
+transform = Transform3D(0.655322, 0.000000, -0.458861, 0.000000, 1.000000, 0.000000, 0.458861, 0.000000, 0.655322, -197.2000, 0.3600, 153.7000)
 
-[node name="CemShrinePad_194_155" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -194.2000, 0.4200, 155.2000)
+[node name="CemShrineFlag_3" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_path_d")]
+transform = Transform3D(-0.655322, 0.000000, 0.458861, 0.000000, 1.000000, 0.000000, -0.458861, 0.000000, -0.655322, -195.0000, 0.3600, 153.8000)
 
 [node name="CemLantern_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("61_w7o3s")]
-transform = Transform3D(0.819152, 0.000000, 0.573576, 0.000000, 1.000000, 0.000000, -0.573576, 0.000000, 0.819152, -199.5000, 0.4000, 150.0000)
+transform = Transform3D(0.819152, 0.000000, 0.573576, 0.000000, 1.000000, 0.000000, -0.573576, 0.000000, 0.819152, -199.5000, 0.4000, 152.5000)
 
 [node name="CemLantern_SE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("61_w7o3s")]
-transform = Transform3D(-0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, -0.819152, -180.5000, 0.4000, 164.5000)
+transform = Transform3D(-0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, -0.819152, -180.5000, 0.4000, 163.5000)
 
 [node name="CemMausoleum_SW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_crypt_maus")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -201.8000, 0.4000, 170.8000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -202.0000, 0.4000, 170.5000)
 
-[node name="CemTomb_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_crypt_large")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -201.5000, 0.4000, 148.5000)
+[node name="CemTomb_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_crypt_maus")]
+transform = Transform3D(-0.551543, 0.000000, 0.551543, 0.000000, 0.780000, 0.000000, -0.551543, 0.000000, -0.551543, -201.5000, 0.4000, 149.2000)
 
 [node name="CemTomb_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_crypt_small")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -192.5000, 0.4000, 148.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -192.5000, 0.4000, 147.8000)
 
 [node name="CemTomb_SE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_crypt_small")]
 transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -176.5000, 0.4000, 171.8000)
 
-[node name="CemLootWall_SE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("60_niago")]
-transform = Transform3D(0.000000, 0.000000, 0.850000, 0.000000, 0.900000, 0.000000, -0.850000, 0.000000, 0.000000, -176.5000, 0.4000, 167.2000)
+[node name="CemLootWall_SE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.000000, 0.000000, 0.850000, 0.000000, 0.850000, 0.000000, -0.750000, 0.000000, 0.000000, -176.5000, 0.4000, 167.2000)
 
 [node name="CemSkull_Alcove" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("158_skull_candle")]
-transform = Transform3D(1.159111, 0.000000, 0.310583, 0.000000, 1.200000, 0.000000, -0.310583, 0.000000, 1.159111, -200.5000, 0.4000, 166.8000)
+transform = Transform3D(1.159111, 0.000000, 0.310583, 0.000000, 1.200000, 0.000000, -0.310583, 0.000000, 1.159111, -199.5000, 0.4000, 166.5000)
 
 [node name="CemPlot_A0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("69_4d1qd")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -194.0000, 0.4000, 169.0000)
@@ -9111,8 +9764,77 @@ transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.0000
 [node name="CemPlot_B3" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("69_4d1qd")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -179.5000, 0.4000, 173.0000)
 
+[node name="CemPlot_NW_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("69_4d1qd")]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -196.0000, 0.4000, 148.2000)
+
+[node name="CemPlot_NW_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("70_0dmnw")]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -193.0000, 0.4000, 151.0000)
+
+[node name="CemPlot_NW_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("32_2yfkv")]
+transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.000000, -0.000000, 0.000000, 1.800000, -189.2000, 0.4000, 148.2000)
+
+[node name="CemPlot_NW_3" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("98_kee46")]
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, -189.2000, 0.4000, 151.2000)
+
+[node name="CemPlot_SW_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("69_4d1qd")]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -198.5000, 0.4000, 162.5000)
+
+[node name="CemPlot_SW_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("33_7dtrr")]
+transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.000000, -0.000000, 0.000000, 1.800000, -195.5000, 0.4000, 162.5000)
+
+[node name="CemPlot_SW_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("70_0dmnw")]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -192.5000, 0.4000, 162.5000)
+
+[node name="CemPlot_SW_3" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("68_cahw7")]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -198.5000, 0.4000, 165.5000)
+
+[node name="CemPlot_SW_4" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("35_p4ul7")]
+transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.000000, -0.000000, 0.000000, 1.800000, -195.5000, 0.4000, 165.5000)
+
+[node name="CemPlot_SW_5" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("36_7rn5x")]
+transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.000000, -0.000000, 0.000000, 1.800000, -192.5000, 0.4000, 165.5000)
+
+[node name="CemPlot_SE_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_grave_cross")]
+transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.000000, -0.000000, 0.000000, 1.800000, -190.0000, 0.4000, 165.2000)
+
+[node name="CemPlot_SE_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("33_7dtrr")]
+transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.000000, -0.000000, 0.000000, 1.800000, -183.5000, 0.4000, 165.2000)
+
+[node name="CemPlot_SE_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("36_7rn5x")]
+transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.000000, -0.000000, 0.000000, 1.800000, -178.5000, 0.4000, 165.2000)
+
+[node name="CemPlot_NE_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("69_4d1qd")]
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -175.5000, 0.4000, 148.2000)
+
+[node name="CemPlot_NE_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("70_0dmnw")]
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -175.5000, 0.4000, 151.6000)
+
+[node name="CemPlot_NE_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("35_p4ul7")]
+transform = Transform3D(0.000000, 0.000000, -1.800000, 0.000000, 1.800000, 0.000000, 1.800000, 0.000000, 0.000000, -175.5000, 0.4000, 155.0000)
+
+[node name="CemInnerFence_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_iron_fence")]
+transform = Transform3D(3.200000, 0.000000, 0.000000, 0.000000, 1.300000, 0.000000, -0.000000, 0.000000, 1.500000, -190.5000, 0.4000, 152.8000)
+
+[node name="CemInnerFence_SE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_iron_fence")]
+transform = Transform3D(0.000000, 0.000000, 1.500000, 0.000000, 1.300000, 0.000000, -3.200000, 0.000000, 0.000000, -193.5000, 0.4000, 166.0000)
+
+[node name="CemDeadTree_SW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("100_atuh1")]
+transform = Transform3D(0.951623, 0.000000, 0.443749, 0.000000, 1.050000, 0.000000, -0.443749, 0.000000, 0.951623, -204.5000, 0.4000, 161.5000)
+
+[node name="CemDeadTree_NE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("r2_dead_tree_sm")]
+transform = Transform3D(0.804347, 0.000000, -0.674927, 0.000000, 1.050000, 0.000000, 0.674927, 0.000000, 0.804347, -174.6000, 0.4000, 146.5000)
+
+[node name="CemCoffin_NE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("98_kee46")]
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, -174.8000, 0.4000, 157.2000)
+
 [node name="CryptsArch" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("97_fy4is")]
-transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, -260.0000, 0.6761, 72.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -248.0000, 0.8000, 63.5000)
+
+[node name="CryptsArch_WingW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.850000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -252.2000, 0.8000, 63.5000)
+
+[node name="CryptsArch_WingE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.850000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -243.8000, 0.8000, 63.5000)
 
 [node name="CryptNW_Main" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("26_0ecye")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -248.0000, 0.8000, 49.0000)
@@ -9126,11 +9848,11 @@ transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000
 [node name="CryptNW_Coffin1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("98_kee46")]
 transform = Transform3D(-0.798636, 0.000000, 0.601815, 0.000000, 1.000000, 0.000000, -0.601815, 0.000000, -0.798636, -244.5000, 0.8000, 65.5000)
 
-[node name="CryptNW_WallW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("60_niago")]
-transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, -255.0000, 0.8000, 50.5000)
+[node name="CryptNW_WallW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_arch")]
+transform = Transform3D(0.860992, 0.000000, 0.401487, 0.000000, 0.820000, 0.000000, -0.401487, 0.000000, 0.860992, -255.0000, 0.8000, 50.5000)
 
-[node name="CryptNW_WallE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("60_niago")]
-transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, -241.0000, 0.8000, 50.5000)
+[node name="CryptNW_WallE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_arch")]
+transform = Transform3D(0.860992, 0.000000, -0.401487, 0.000000, 0.820000, 0.000000, 0.401487, 0.000000, 0.860992, -241.0000, 0.8000, 50.5000)
 
 [node name="CryptNW_Lantern" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("61_w7o3s")]
 transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, -244.5000, 0.8000, 54.5000)
@@ -9139,73 +9861,94 @@ transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000
 transform = Transform3D(1.500000, 0.000000, 0.000000, 0.000000, 1.500000, 0.000000, -0.000000, 0.000000, 1.500000, -246.5000, 0.8000, 52.8000)
 
 [node name="AbbeyFloor_160_90" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -160.0000, 0.5300, 90.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -160.0000, 0.4800, 90.0000)
 
 [node name="AbbeyFloor_160_94" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -160.0000, 0.5300, 94.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -160.0000, 0.4800, 94.0000)
 
 [node name="AbbeyFloor_160_98" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -160.0000, 0.5300, 98.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -160.0000, 0.4800, 98.0000)
 
 [node name="AbbeyFloor_160_102" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -160.0000, 0.5300, 102.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -160.0000, 0.4800, 102.0000)
 
 [node name="AbbeyFloor_156_90" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -156.0000, 0.5300, 90.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -156.0000, 0.4800, 90.0000)
 
 [node name="AbbeyFloor_156_94" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -156.0000, 0.5300, 94.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -156.0000, 0.4800, 94.0000)
 
 [node name="AbbeyFloor_156_98" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -156.0000, 0.5300, 98.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -156.0000, 0.4800, 98.0000)
 
 [node name="AbbeyFloor_156_102" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -156.0000, 0.5300, 102.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -156.0000, 0.4800, 102.0000)
 
 [node name="AbbeyFloor_152_90" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -152.0000, 0.5300, 90.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -152.0000, 0.4800, 90.0000)
 
 [node name="AbbeyFloor_152_94" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -152.0000, 0.5300, 94.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -152.0000, 0.4800, 94.0000)
 
 [node name="AbbeyFloor_152_98" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -152.0000, 0.5300, 98.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -152.0000, 0.4800, 98.0000)
 
 [node name="AbbeyFloor_152_102" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_floor")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -152.0000, 0.5300, 102.0000)
-
-[node name="AbbeyApse_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_win")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -156.0000, 0.5000, 87.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -152.0000, 0.4800, 102.0000)
 
 [node name="AbbeyApse_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_wall_pil")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -160.0000, 0.5000, 87.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -160.0000, 0.5000, 88.0000)
+
+[node name="AbbeyApse_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_win")]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -156.0000, 0.5000, 88.0000)
 
 [node name="AbbeyApse_NE" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_wall_pil")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -152.0000, 0.5000, 87.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -152.0000, 0.5000, 88.0000)
+
+[node name="AbbeyWall_NW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_arch")]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -162.5000, 0.5000, 90.0000)
+
+[node name="AbbeyWall_W1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_win")]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -162.5000, 0.5000, 94.0000)
+
+[node name="AbbeyWall_W2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_arch")]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -162.5000, 0.5000, 98.0000)
 
 [node name="AbbeyWall_SW" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_win")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, -163.5000, 0.5000, 100.5000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 0.680000, 0.000000, -1.000000, 0.000000, 0.000000, -162.5000, 0.5000, 102.0000)
 
 [node name="AbbeyWall_NE0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_win")]
-transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -149.2000, 0.5000, 90.5000)
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -149.5000, 0.5000, 90.0000)
 
-[node name="AbbeyWall_NE1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_wall_pil")]
-transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, -149.2000, 0.5000, 90.0000)
+[node name="AbbeyWall_NE1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_arch")]
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 0.750000, 0.000000, 1.000000, 0.000000, 0.000000, -149.5000, 0.5000, 94.0000)
+
+[node name="AbbeyWall_SE0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, 0.000000, -149.5000, 0.5000, 98.0000)
+
+[node name="AbbeyWall_SE1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 0.700000, 0.000000, 0.900000, 0.000000, 0.000000, -149.5000, 0.5000, 102.0000)
+
+[node name="AbbeyWall_S_W" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.950000, 0.000000, 0.000000, 0.000000, 0.850000, 0.000000, -0.000000, 0.000000, 1.000000, -160.2000, 0.5000, 104.0000)
+
+[node name="AbbeyWall_S_E" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_ruined_low")]
+transform = Transform3D(0.950000, 0.000000, 0.000000, 0.000000, 0.850000, 0.000000, -0.000000, 0.000000, 1.000000, -151.8000, 0.5000, 104.0000)
 
 [node name="AbbeyPillar_0" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_pil")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -159.2000, 0.5000, 89.2000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -159.0000, 0.5000, 91.5000)
 
 [node name="AbbeyPillar_1" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_pil")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -152.2000, 0.5000, 89.2000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -153.0000, 0.5000, 91.5000)
 
 [node name="AbbeyPillar_2" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_pil")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -163.5000, 0.5000, 101.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -159.0000, 0.5000, 98.5000)
 
 [node name="AbbeyPillar_3" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("p_abbey_pil")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -151.5000, 0.5000, 102.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -153.0000, 0.5000, 98.5000)
 
 [node name="AbbeyArch" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("102_12xk5")]
-transform = Transform3D(1.221600, 0.000000, -0.444626, 0.000000, 1.250000, 0.000000, 0.444626, 0.000000, 1.221600, -157.8000, 0.5000, 104.2000)
+transform = Transform3D(1.150000, 0.000000, 0.000000, 0.000000, 1.150000, 0.000000, -0.000000, 0.000000, 1.150000, -156.0000, 0.5000, 104.0000)
 
 [node name="AbbeyAltar" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("26_r064r")]
 transform = Transform3D(1.500000, 0.000000, 0.000000, 0.000000, 1.500000, 0.000000, -0.000000, 0.000000, 1.500000, -156.0000, 0.5000, 89.2000)
@@ -9214,7 +9957,7 @@ transform = Transform3D(1.500000, 0.000000, 0.000000, 0.000000, 1.500000, 0.0000
 transform = Transform3D(1.800000, 0.000000, 0.000000, 0.000000, 1.800000, 0.000000, -0.000000, 0.000000, 1.800000, -155.3000, 1.2200, 89.3000)
 
 [node name="AbbeyChest" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("52_ef6yj")]
-transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, -151.8000, 0.5000, 89.2000)
+transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, -151.4000, 0.5000, 89.8000)
 
 [node name="AbbeyTorch_L" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("97_sf8ye")]
 transform = Transform3D(1.200000, 0.000000, 0.000000, 0.000000, 1.200000, 0.000000, -0.000000, 0.000000, 1.200000, -159.2000, 2.3000, 88.2000)
@@ -9223,10 +9966,7 @@ transform = Transform3D(1.200000, 0.000000, 0.000000, 0.000000, 1.200000, 0.0000
 transform = Transform3D(1.200000, 0.000000, 0.000000, 0.000000, 1.200000, 0.000000, -0.000000, 0.000000, 1.200000, -152.8000, 2.3000, 88.2000)
 
 [node name="AbbeyLantern_N" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("61_w7o3s")]
-transform = Transform3D(-0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, -0.707107, -152.5000, 0.5000, 91.5000)
-
-[node name="AbbeyRubbleWall" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("60_niago")]
-transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, -146.5000, 0.5000, 90.0000)
+transform = Transform3D(-0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, -0.707107, -151.4000, 0.5000, 93.2000)
 
 [node name="Ashbloom2_Stump" parent="WorldArchitecture/AshgravesDressing" instance=ExtResource("159_stump")]
 transform = Transform3D(1.738666, 0.000000, 0.465874, 0.000000, 1.800000, 0.000000, -0.465874, 0.000000, 1.738666, -146.0000, 0.5000, 85.0000)
@@ -9254,6 +9994,18 @@ transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.0000
 
 [node name="DW_Ambush_Crate0" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("r1_crate")]
 transform = Transform3D(0.927184, 0.000000, -0.374607, 0.000000, 1.000000, 0.000000, 0.374607, 0.000000, 0.927184, -21.2000, 0.5000, 74.2000)
+
+[node name="DW_Ambush_Crate1" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.951057, 0.000000, 0.309017, 0.000000, 1.000000, 0.000000, -0.309017, 0.000000, 0.951057, -24.2000, 0.5000, 75.8000)
+
+[node name="DW_Ambush_Crate2" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.882948, 0.000000, -0.469472, 0.000000, 1.000000, 0.000000, 0.469472, 0.000000, 0.882948, -20.4000, 0.5000, 75.4000)
+
+[node name="DW_Ambush_Barrel1" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(0.743145, 0.000000, 0.669131, 0.000000, 1.000000, 0.000000, -0.669131, 0.000000, 0.743145, -33.0000, 0.5000, 64.5000)
+
+[node name="DW_Ambush_Log" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("160_log")]
+transform = Transform3D(1.405174, 0.000000, 1.560604, 0.000000, 2.100000, 0.000000, -1.560604, 0.000000, 1.405174, -35.5000, 0.5000, 67.2000)
 
 [node name="DW_Ambush_Lantern" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("61_w7o3s")]
 transform = Transform3D(-0.573576, 0.000000, -0.819152, 0.000000, 1.000000, 0.000000, 0.819152, 0.000000, -0.573576, -18.0000, 0.5000, 72.0000)
@@ -9297,6 +10049,148 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 [node name="Watchtower_Stairs" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("p_stair_wt")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 34.0000, 0.7000, 24.5000)
 
+[node name="Watchtower_UpperLanding" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.2500, 1.5200, 21.1000)
+collision_mask = 0
+
+[node name="DeckMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_UpperLanding"]
+material_override = ExtResource("m3b_mat_monastery")
+mesh = SubResource("Mesh_WT_Landing")
+
+[node name="DeckCol" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_UpperLanding"]
+shape = SubResource("Shape_WT_Landing")
+
+[node name="Watchtower_Cheek_W" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 31.1000, 1.4500, 24.4000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Cheek_W"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_WT_Cheek")
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Cheek_W"]
+shape = SubResource("Shape_WT_Cheek")
+
+[node name="Watchtower_Cheek_E" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 36.9000, 1.4500, 24.4000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Cheek_E"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_WT_Cheek")
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Cheek_E"]
+shape = SubResource("Shape_WT_Cheek")
+
+[node name="Watchtower_Wing_W0" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(-0.996685, 0.000000, 0.081362, 0.000000, 1.000000, 0.000000, -0.081362, 0.000000, -0.996685, 28.6500, 1.4500, 24.0000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W0"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_WT_W0")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.920, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_WT_W0_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W0"]
+shape = SubResource("Shape_WT_W0")
+
+[node name="Watchtower_Wing_W1" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(-0.678280, 0.000000, 0.734803, 0.000000, 1.000000, 0.000000, -0.734803, 0.000000, -0.678280, 25.0000, 1.4500, 22.5000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W1"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_WT_W1")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.920, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_WT_W1_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W1"]
+shape = SubResource("Shape_WT_W1")
+
+[node name="Watchtower_Wing_W2" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, 23.8000, 1.4500, 18.5000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W2"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_WT_W2")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.920, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_WT_W2_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_W2"]
+shape = SubResource("Shape_WT_W2")
+
+[node name="Watchtower_Wing_E0" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(0.979603, 0.000000, 0.200944, 0.000000, 1.000000, 0.000000, -0.200944, 0.000000, 0.979603, 38.8500, 1.4500, 23.8000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E0"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_WT_E0")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.920, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_WT_E0_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E0"]
+shape = SubResource("Shape_WT_E0")
+
+[node name="Watchtower_Wing_E1" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(0.301131, 0.000000, 0.953583, 0.000000, 1.000000, 0.000000, -0.953583, 0.000000, 0.301131, 41.4000, 1.4500, 21.5000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E1"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_WT_E1")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.920, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_WT_E1_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E1"]
+shape = SubResource("Shape_WT_E1")
+
+[node name="Watchtower_Wing_E2" type="StaticBody3D" parent="WorldArchitecture/DeadwoodEdgeDressing"]
+transform = Transform3D(-0.178885, 0.000000, 0.983870, 0.000000, 1.000000, 0.000000, -0.983870, 0.000000, -0.178885, 41.6000, 1.4500, 17.4000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E2"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_WT_E2")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.920, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_WT_E2_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Wing_E2"]
+shape = SubResource("Shape_WT_E2")
+
+[node name="Watchtower_CornerPillar_0" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("p_abbey_pil")]
+transform = Transform3D(0.65, 0, 0, 0, 0.62, 0, 0, 0, 0.65, 31.10, 1.06, 24.20)
+
+[node name="Watchtower_CornerPillar_1" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("p_abbey_pil")]
+transform = Transform3D(0.65, 0, 0, 0, 0.62, 0, 0, 0, 0.65, 26.20, 1.53, 23.80)
+
+[node name="Watchtower_CornerPillar_2" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("p_abbey_pil")]
+transform = Transform3D(0.65, 0, 0, 0, 0.62, 0, 0, 0, 0.65, 36.90, 1.40, 24.20)
+
+[node name="Watchtower_CornerPillar_3" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("p_abbey_pil")]
+transform = Transform3D(0.65, 0, 0, 0, 0.62, 0, 0, 0, 0.65, 40.80, 1.49, 23.40)
+
+
 [node name="Watchtower_Chest" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("52_ef6yj")]
 transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, 38.2000, 1.6000, 20.0000)
 
@@ -9318,11 +10212,8 @@ transform = Transform3D(0.819152, 0.000000, 0.573576, 0.000000, 1.000000, 0.0000
 [node name="BridgeWestLantern_S" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("61_w7o3s")]
 transform = Transform3D(-0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, -0.819152, 86.5000, 0.6500, 39.2000)
 
-[node name="BridgeWestWall_N" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("60_niago")]
-transform = Transform3D(0.978148, 0.000000, 0.207912, 0.000000, 1.000000, 0.000000, -0.207912, 0.000000, 0.978148, 77.0000, 0.6504, 26.2000)
-
 [node name="StoneBridge_West_Visual" parent="WorldArchitecture" instance=ExtResource("31_3jh06")]
-transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, 102.0000, 0.6900, 34.0000)
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, 102.0000, 0.6500, 34.0000)
 
 [node name="ApproachLantern_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
 transform = Transform3D(0.819152, 0.000000, 0.573576, 0.000000, 1.000000, 0.000000, -0.573576, 0.000000, 0.819152, 125.0000, 0.7554, 27.0000)
@@ -9350,6 +10241,142 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 
 [node name="CitadelStairs" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("p_stair_cit")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 185.0000, 1.1000, -16.5000)
+
+[node name="Citadel_UpperLanding" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.0000, 2.3300, -23.1000)
+collision_mask = 0
+
+[node name="DeckMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_UpperLanding"]
+material_override = ExtResource("m3b_mat_monastery")
+mesh = SubResource("Mesh_CIT_Landing")
+
+[node name="DeckCol" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_UpperLanding"]
+shape = SubResource("Shape_CIT_Landing")
+
+[node name="Citadel_Cheek_W" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 181.4500, 1.9500, -16.5000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Cheek_W"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_CIT_Cheek")
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Cheek_W"]
+shape = SubResource("Shape_CIT_Cheek")
+
+[node name="Citadel_Cheek_E" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 188.5500, 1.9500, -16.5000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Cheek_E"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_CIT_Cheek")
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Cheek_E"]
+shape = SubResource("Shape_CIT_Cheek")
+
+[node name="Citadel_Wing_W0" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(-0.999909, 0.000000, 0.013512, 0.000000, 1.000000, 0.000000, -0.013512, 0.000000, -0.999909, 177.7000, 1.9500, -19.5500)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W0"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_CIT_0")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.120, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_CIT_0_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W0"]
+shape = SubResource("Shape_CIT_0")
+
+[node name="Citadel_Wing_W1" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(-0.583207, 0.000000, 0.812324, 0.000000, 1.000000, 0.000000, -0.812324, 0.000000, -0.583207, 172.6000, 1.9500, -21.5500)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W1"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_CIT_1")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.120, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_CIT_1_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W1"]
+shape = SubResource("Shape_CIT_1")
+
+[node name="Citadel_Wing_W2" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, 171.2000, 1.9500, -26.5000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W2"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_CIT_2")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.120, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_CIT_2_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_W2"]
+shape = SubResource("Shape_CIT_2")
+
+[node name="Citadel_Wing_E0" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(0.999909, 0.000000, 0.013512, 0.000000, 1.000000, 0.000000, -0.013512, 0.000000, 0.999909, 192.3000, 1.9500, -19.5500)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E0"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_CIT_0")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.120, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_CIT_0_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E0"]
+shape = SubResource("Shape_CIT_0")
+
+[node name="Citadel_Wing_E1" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(0.583207, 0.000000, 0.812324, 0.000000, 1.000000, 0.000000, -0.812324, 0.000000, 0.583207, 197.4000, 1.9500, -21.5500)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E1"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_CIT_1")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.120, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_CIT_1_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E1"]
+shape = SubResource("Shape_CIT_1")
+
+[node name="Citadel_Wing_E2" type="StaticBody3D" parent="WorldArchitecture/OakhavenDressing"]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, 198.8000, 1.9500, -26.5000)
+collision_layer = 16
+collision_mask = 0
+
+[node name="WallMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E2"]
+material_override = ExtResource("22_ys4yx")
+mesh = SubResource("Mesh_CIT_2")
+[node name="CapMesh" type="MeshInstance3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.120, 0)
+material_override = ExtResource("m3b_mat_mossy_wall")
+mesh = SubResource("Mesh_CIT_2_Cap")
+
+[node name="Col" type="CollisionShape3D" parent="WorldArchitecture/OakhavenDressing/Citadel_Wing_E2"]
+shape = SubResource("Shape_CIT_2")
+
+[node name="Citadel_FootLantern_W" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, 181.2000, 1.1000, -13.0000)
+
+[node name="Citadel_FootLantern_E" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, 188.8000, 1.1000, -13.0000)
+
 
 [node name="HubBrazier_4" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 177.5000, 2.4000, -25.5000)
@@ -9397,7 +10424,143 @@ transform = Transform3D(0.000000, 0.000000, -1.000000, 0.000000, 1.000000, 0.000
 transform = Transform3D(0.309017, 0.000000, -0.951057, 0.000000, 1.000000, 0.000000, 0.951057, 0.000000, 0.309017, 208.5000, 1.1000, -4.5000)
 
 [node name="MarketStall_SW" parent="WorldArchitecture" instance=ExtResource("45_duqa3")]
-transform = Transform3D(-0.406737, 0.000000, 0.913545, 0.000000, 1.000000, 0.000000, -0.913545, 0.000000, -0.406737, 169.5000, 1.1000, 11.0000)
+transform = Transform3D(-0.406737, 0.000000, 0.913545, 0.000000, 1.000000, 0.000000, -0.913545, 0.000000, -0.406737, 170.5000, 1.1000, 13.5000)
+
+[node name="Bazaar_Stall_NE" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("45_duqa3")]
+transform = Transform3D(-0.342020, 0.000000, -0.939693, 0.000000, 1.000000, 0.000000, 0.939693, 0.000000, -0.342020, 201.5000, 1.1000, -8.5000)
+
+[node name="Bazaar_Stall_SE" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("45_duqa3")]
+transform = Transform3D(0.573576, 0.000000, -0.819152, 0.000000, 1.000000, 0.000000, 0.819152, 0.000000, 0.573576, 202.0000, 1.1000, 10.5000)
+
+[node name="Bazaar_SupplyCart" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_cart")]
+transform = Transform3D(1.314146, 0.000000, -0.612796, 0.000000, 1.450000, 0.000000, 0.612796, 0.000000, 1.314146, 198.5000, 1.1000, 1.8000)
+
+[node name="Bazaar_Crate_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 204.5000, 1.1000, -7.2000)
+
+[node name="Bazaar_Crate_1" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.939693, 0.000000, -0.342020, 0.000000, 1.000000, 0.000000, 0.342020, 0.000000, 0.939693, 205.6000, 1.1000, -6.5000)
+
+[node name="Bazaar_Crate_2" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.766044, 0.000000, 0.642788, 0.000000, 1.000000, 0.000000, -0.642788, 0.000000, 0.766044, 204.0000, 1.1000, 1.8000)
+
+[node name="Bazaar_Crate_3" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.996195, 0.000000, 0.087156, 0.000000, 1.000000, 0.000000, -0.087156, 0.000000, 0.996195, 204.8000, 1.1000, 2.8000)
+
+[node name="Bazaar_Crate_4" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.978148, 0.000000, -0.207912, 0.000000, 1.000000, 0.000000, 0.207912, 0.000000, 0.978148, 204.6000, 1.1000, 8.8000)
+
+[node name="Bazaar_Crate_5" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, 205.5000, 1.1000, 9.6000)
+
+[node name="Bazaar_Barrel_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 203.2000, 1.1000, -7.8000)
+
+[node name="Bazaar_Barrel_1" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, 205.8000, 1.1000, -8.0000)
+
+[node name="Bazaar_Barrel_2" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(0.642788, 0.000000, 0.766044, 0.000000, 1.000000, 0.000000, -0.766044, 0.000000, 0.642788, 203.8000, 1.1000, 0.5000)
+
+[node name="Bazaar_Barrel_3" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(0.258819, 0.000000, 0.965926, 0.000000, 1.000000, 0.000000, -0.965926, 0.000000, 0.258819, 205.6000, 1.1000, 7.6000)
+
+[node name="Bazaar_Barrel_4" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(-0.173648, 0.000000, 0.984808, 0.000000, 1.000000, 0.000000, -0.984808, 0.000000, -0.173648, 203.4000, 1.1000, 9.8000)
+
+[node name="Bazaar_Lantern_N" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.342020, 0.000000, -0.939693, 0.000000, 1.000000, 0.000000, 0.939693, 0.000000, 0.342020, 199.5000, 1.1000, -5.0000)
+
+[node name="Bazaar_Lantern_S" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(-0.342020, 0.000000, -0.939693, 0.000000, 1.000000, 0.000000, 0.939693, 0.000000, -0.342020, 200.0000, 1.1000, 7.5000)
+
+[node name="Forge_HalfWall_N" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_wall_half")]
+transform = Transform3D(1.150000, 0.000000, 0.000000, 0.000000, 0.950000, 0.000000, -0.000000, 0.000000, 1.000000, 168.5000, 1.1000, -17.5000)
+
+[node name="Forge_HalfWall_S" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_wall_half")]
+transform = Transform3D(1.150000, 0.000000, 0.000000, 0.000000, 0.950000, 0.000000, -0.000000, 0.000000, 1.000000, 168.5000, 1.1000, -11.5000)
+
+[node name="Forge_BenchTable" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_table")]
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 161.5000, 1.1000, -11.5000)
+
+[node name="Forge_QuenchBarrel_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(0.984808, 0.000000, 0.173648, 0.000000, 1.000000, 0.000000, -0.173648, 0.000000, 0.984808, 164.2000, 1.1000, -12.0000)
+
+[node name="Forge_QuenchBarrel_1" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(0.819152, 0.000000, 0.573576, 0.000000, 1.000000, 0.000000, -0.573576, 0.000000, 0.819152, 165.1000, 1.1000, -11.6000)
+
+[node name="Forge_Crate_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.990268, 0.000000, 0.139173, 0.000000, 1.000000, 0.000000, -0.139173, 0.000000, 0.990268, 160.2000, 1.1000, -19.2000)
+
+[node name="Forge_Crate_1" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.951057, 0.000000, -0.309017, 0.000000, 1.000000, 0.000000, 0.309017, 0.000000, 0.951057, 161.3000, 1.1000, -19.5000)
+
+[node name="Forge_Urn" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_urn")]
+transform = Transform3D(1.400000, 0.000000, 0.000000, 0.000000, 1.400000, 0.000000, -0.000000, 0.000000, 1.400000, 162.8000, 1.1000, -12.2000)
+
+[node name="OakhavenTavern_Hall" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("25_2m2vu")]
+transform = Transform3D(0.139173, 0.000000, 0.990268, 0.000000, 1.000000, 0.000000, -0.990268, 0.000000, 0.139173, 162.5000, 1.1000, -2.5000)
+
+[node name="Tavern_Table" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_table")]
+transform = Transform3D(0.139173, 0.000000, 0.990268, 0.000000, 1.000000, 0.000000, -0.990268, 0.000000, 0.139173, 168.8000, 1.1000, -2.2000)
+
+[node name="Tavern_AleKeg_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 167.2000, 1.1000, -4.4000)
+
+[node name="Tavern_AleKeg_1" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
+transform = Transform3D(0.866025, 0.000000, -0.500000, 0.000000, 1.000000, 0.000000, 0.500000, 0.000000, 0.866025, 168.1000, 1.1000, -4.8000)
+
+[node name="Tavern_Crate_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.927184, 0.000000, 0.374607, 0.000000, 1.000000, 0.000000, -0.374607, 0.000000, 0.927184, 166.9000, 1.1000, -0.4000)
+
+[node name="Tavern_Crate_1" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
+transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000000, 0.173648, 0.000000, 0.984808, 166.7000, 1.1000, 0.7000)
+
+[node name="Tavern_Lantern" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, 167.5000, 1.1000, 1.5000)
+
+[node name="Quartermaster_Stall" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("45_duqa3")]
+transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.000000, -1.000000, 0.000000, 0.000000, 164.0000, 1.1000, 6.2000)
+
+[node name="Sanctuary_Statue" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("27_23fx2")]
+transform = Transform3D(-0.500000, 0.000000, -0.866025, 0.000000, 1.000000, 0.000000, 0.866025, 0.000000, -0.500000, 197.5000, 1.1000, 9.5000)
+
+[node name="Sanctuary_Banner_W" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
+transform = Transform3D(-0.550000, 0.000000, -0.952628, 0.000000, 1.150000, 0.000000, 0.952628, 0.000000, -0.550000, 196.2000, 1.1000, 8.2000)
+
+[node name="Sanctuary_Banner_E" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
+transform = Transform3D(-0.550000, 0.000000, -0.952628, 0.000000, 1.150000, 0.000000, 0.952628, 0.000000, -0.550000, 198.8000, 1.1000, 10.8000)
+
+[node name="Sanctuary_Brazier_W" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("17_rholf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.8, 1.10, 7.6)
+
+[node name="Sanctuary_Brazier_E" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("17_rholf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.2, 1.10, 11.4)
+
+[node name="Fountain_Curb_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_wall_half")]
+transform = Transform3D(-1.838478, 0.000000, -0.388909, 0.000000, 0.350000, 0.000000, 1.838478, 0.000000, -0.388909, 188.2527, 1.1000, -0.7473)
+
+[node name="Fountain_Curb_1" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_wall_half")]
+transform = Transform3D(-1.838478, 0.000000, 0.388909, 0.000000, 0.350000, 0.000000, -1.838478, 0.000000, -0.388909, 181.7473, 1.1000, -0.7473)
+
+[node name="Fountain_Curb_2" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_wall_half")]
+transform = Transform3D(1.838478, 0.000000, 0.388909, 0.000000, 0.350000, 0.000000, -1.838478, 0.000000, 0.388909, 181.7473, 1.1000, -7.2527)
+
+[node name="Fountain_Curb_3" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_wall_half")]
+transform = Transform3D(1.838478, 0.000000, -0.388909, 0.000000, 0.350000, 0.000000, 1.838478, 0.000000, 0.388909, 188.2527, 1.1000, -7.2527)
+
+[node name="Fountain_Lantern_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 179.5000, 1.1000, -9.5000)
+
+[node name="Fountain_Lantern_1" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 190.5000, 1.1000, -9.5000)
+
+[node name="Fountain_Lantern_2" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(-0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, -0.707107, 179.5000, 1.1000, 1.5000)
+
+[node name="Fountain_Lantern_3" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("61_w7o3s")]
+transform = Transform3D(-0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, -0.707107, 190.5000, 1.1000, 1.5000)
+
 
 [node name="AlchemyLanternPost" parent="WorldArchitecture" instance=ExtResource("61_w7o3s")]
 transform = Transform3D(-0.587785, 0.000000, -0.809017, 0.000000, 1.000000, 0.000000, 0.809017, 0.000000, -0.587785, 204.5000, 1.1000, 10.2000)
@@ -9604,10 +10767,10 @@ transform = Transform3D(1.845443, 0.000000, 3.146966, 0.000000, 4.400000, 0.0000
 transform = Transform3D(0.570396, 0.000000, -0.821370, 0.000000, 1.000000, 0.000000, 0.821370, 0.000000, 0.570396, 138.0000, 0.6500, 78.0000)
 
 [node name="SWCrossLantern_N" parent="WorldArchitecture" instance=ExtResource("61_w7o3s")]
-transform = Transform3D(0.800000, 0.000000, -0.600000, 0.000000, 1.000000, 0.000000, 0.600000, 0.000000, 0.800000, 153.5000, 0.6500, 65.5000)
+transform = Transform3D(0.800000, 0.000000, -0.600000, 0.000000, 1.000000, 0.000000, 0.600000, 0.000000, 0.800000, 149.0000, 0.6376, 62.5000)
 
 [node name="SWCrossLantern_S" parent="WorldArchitecture" instance=ExtResource("61_w7o3s")]
-transform = Transform3D(-0.800000, 0.000000, 0.600000, 0.000000, 1.000000, 0.000000, -0.600000, 0.000000, -0.800000, 122.0000, 0.6500, 90.5000)
+transform = Transform3D(-0.800000, 0.000000, 0.600000, 0.000000, 1.000000, 0.000000, -0.600000, 0.000000, -0.800000, 118.5000, 0.6500, 86.5000)
 
 [node name="StandingStone_0" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(0.850000, 0.000000, 0.000000, 0.000000, 1.100000, 0.000000, -0.000000, 0.000000, 0.850000, 103.5000, 1.2000, 108.0000)
@@ -9637,7 +10800,7 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 50.0000, 1.7000, 130.0000)
 
 [node name="Foo3_Lantern" parent="WorldArchitecture/M3EnrichmentDressing" instance=ExtResource("61_w7o3s")]
-transform = Transform3D(0.800000, 0.000000, -0.600000, 0.000000, 1.000000, 0.000000, 0.600000, 0.000000, 0.800000, 57.5000, 1.7000, 131.5000)
+transform = Transform3D(0.800000, 0.000000, -0.600000, 0.000000, 1.000000, 0.000000, 0.600000, 0.000000, 0.800000, 52.5000, 1.7000, 126.5000)
 
 [node name="CatacombsMouthArch" parent="WorldArchitecture" instance=ExtResource("m3b_fort_gate")]
 transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, 72.0000, 2.3000, 177.5000)
@@ -9649,7 +10812,7 @@ transform = Transform3D(-2.500000, 0.000000, 0.000000, 0.000000, 2.400000, 0.000
 transform = Transform3D(0.761939, 0.000000, 0.647648, 0.000000, 1.000000, 0.000000, -0.647648, 0.000000, 0.761939, 228.0000, 0.7500, 62.0000)
 
 [node name="SEBridgeLantern_NW" parent="WorldArchitecture" instance=ExtResource("61_w7o3s")]
-transform = Transform3D(0.800000, 0.000000, 0.600000, 0.000000, 1.000000, 0.000000, -0.600000, 0.000000, 0.800000, 219.5000, 0.7500, 52.5000)
+transform = Transform3D(0.800000, 0.000000, 0.600000, 0.000000, 1.000000, 0.000000, -0.600000, 0.000000, 0.800000, 224.0000, 0.7335, 49.5000)
 
 [node name="RotmireBankRock_0" parent="WorldArchitecture" instance=ExtResource("r1_rocks_large")]
 transform = Transform3D(3.500000, 0.000000, 0.000000, 0.000000, 4.200000, 0.000000, -0.000000, 0.000000, 3.500000, 231.0000, 0.7839, 74.5000)
@@ -12650,6 +13813,41 @@ cast_shadow = 1
 visibility_range_end = 80.0
 multimesh = ExtResource("mm_ext_469")
 
+[node name="MM_ashgraves_cem_clutter" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+cast_shadow = 0
+visibility_range_end = 60.0
+multimesh = ExtResource("mm_cem_clutter")
+
+[node name="MM_dw_ferns_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.0, 0.0, 90.0)
+cast_shadow = 0
+visibility_range_end = 45.0
+multimesh = ExtResource("mm_dw_fern_m2_1")
+
+[node name="MM_dw_ferns_c_m1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.0, 0.0, 90.0)
+cast_shadow = 0
+visibility_range_end = 45.0
+multimesh = ExtResource("mm_dw_fern_m1_1")
+
+[node name="MM_dw_ferns_c_m1_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.0, 0.0, 30.0)
+cast_shadow = 0
+visibility_range_end = 45.0
+multimesh = ExtResource("mm_dw_fern_m1_0")
+
+[node name="MM_dw_ferns_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.0, 0.0, 30.0)
+cast_shadow = 0
+visibility_range_end = 45.0
+multimesh = ExtResource("mm_dw_fern_0_0")
+
+[node name="MM_dw_fences" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+cast_shadow = 1
+visibility_range_end = 65.0
+multimesh = ExtResource("mm_dw_fences")
+
+
 [node name="RegionTriggers" type="Node3D" parent="." unique_id=822774081]
 
 [node name="Region_Ashgraves" type="Area3D" parent="RegionTriggers" unique_id=1569508156]
@@ -12826,10 +14024,10 @@ monitorable = false
 script = ExtResource("45_ycnjm")
 TargetScenePath = "res://scenes/world/Act2_Cragpass.tscn"
 TargetSpawnMarker = "SpawnFromOverworld"
-EntranceTitle = "Шепочучі Ліси й Крегпас"
+EntranceTitle = "Whispering Woods & Cragpass"
 RequiredDefeatedBossId = "horn"
-LockedBannerTitle = "Шлях Запечатано"
-LockedBannerSubtitle = "Переможіть Хорна в Загублених Катакомбах."
+LockedBannerTitle = "Passage Sealed"
+LockedBannerSubtitle = "Defeat Horn inside the Lost Catacombs."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ZoneEntrance_Cragpass"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -12857,7 +14055,7 @@ billboard = 1
 no_depth_test = false
 fixed_size = true
 modulate = Color(0.532, 0.818, 1, 1)
-text = "Шепочучі Ліси й Крегпас"
+text = "Whispering Woods & Cragpass"
 font_size = 18
 outline_size = 6
 
@@ -12869,11 +14067,11 @@ monitorable = false
 script = ExtResource("45_ycnjm")
 TargetScenePath = "res://scenes/world/Act3_Rotmire.tscn"
 TargetSpawnMarker = "SpawnFromOverworld"
-EntranceTitle = "Ротмайр (Болота)"
+EntranceTitle = "The Rotmire (Swamps)"
 RequiredDefeatedBossId = "horn"
 RequireAllConditions = true
-LockedBannerTitle = "Шлях Запечатано"
-LockedBannerSubtitle = "Переможіть Хорна в Загублених Катакомбах."
+LockedBannerTitle = "Passage Sealed"
+LockedBannerSubtitle = "Defeat Horn inside the Lost Catacombs."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ZoneEntrance_Rotmire"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -12901,7 +14099,7 @@ billboard = 1
 no_depth_test = false
 fixed_size = true
 modulate = Color(0.45, 0.92, 0.82, 1)
-text = "Ротмайр (Болота)"
+text = "The Rotmire (Swamps)"
 font_size = 18
 outline_size = 6
 
@@ -12977,7 +14175,7 @@ no_depth_test = false
 fixed_size = true
 modulate = Color(1, 0.88, 0.45, 1)
 text = "Elder Olgerd
-[ЛКМ / F: Розмова]"
+[LMB / F: Talk]"
 font_size = 18
 outline_size = 6
 
@@ -13010,7 +14208,7 @@ no_depth_test = false
 fixed_size = true
 modulate = Color(1, 0.88, 0.45, 1)
 text = "Blacksmith Brann
-[ЛКМ / F: Торгівля / Квест]"
+[LMB / F: Trade / Quests]"
 font_size = 18
 outline_size = 6
 
@@ -13043,7 +14241,7 @@ no_depth_test = false
 fixed_size = true
 modulate = Color(1, 0.88, 0.45, 1)
 text = "Alchemist Selena
-[ЛКМ / F: Торгівля / Квест]"
+[LMB / F: Trade / Quests]"
 font_size = 18
 outline_size = 6
 
@@ -13076,7 +14274,7 @@ no_depth_test = false
 fixed_size = true
 modulate = Color(1, 0.88, 0.45, 1)
 text = "Captain Torin
-[ЛКМ / F: Квест]"
+[LMB / F: Quests]"
 font_size = 18
 outline_size = 6
 
@@ -13093,6 +14291,14 @@ shape = SubResource("CylinderShape3D_21jsx")
 [node name="ChestModel" type="Node3D" parent="StashChest" unique_id=1790097265 instance=ExtResource("52_ef6yj")]
 transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0.12, 0)
 
+[node name="SolidCollider" type="StaticBody3D" parent="StashChest" groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="StashChest/SolidCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Shape_StashChest_Solid")
+
 [node name="Label3D" type="Label3D" parent="StashChest" unique_id=439308760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 pixel_size = 0.0014
@@ -13100,8 +14306,8 @@ billboard = 1
 no_depth_test = false
 fixed_size = true
 modulate = Color(0.95, 0.84, 0.48, 1)
-text = "Скриня Схрону
-[ЛКМ / F: Відкрити]"
+text = "Order Stash
+[LMB / F: Open]"
 font_size = 18
 outline_size = 6
 
@@ -13138,7 +14344,7 @@ collision_layer = 8
 collision_mask = 2
 script = ExtResource("56_jiwom")
 LoreId = "lore_1"
-DisplayTitle = "Останній запис літопису"
+DisplayTitle = "Final Chronicle Entry"
 
 [node name="LorePedestal_2" type="Area3D" parent="." unique_id=509823917 groups=["nav_bake_source"] instance=ExtResource("55_qgjiv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.0, 1.1, 4.0)
@@ -13146,7 +14352,7 @@ collision_layer = 8
 collision_mask = 2
 script = ExtResource("56_jiwom")
 LoreId = "lore_2"
-DisplayTitle = "Обітниця Ордену"
+DisplayTitle = "Vow of the Order"
 
 [node name="LorePedestal_5" type="Area3D" parent="." unique_id=1930000324 groups=["nav_bake_source"] instance=ExtResource("55_qgjiv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.0, 1.2000, -86.0)
@@ -13154,7 +14360,7 @@ collision_layer = 8
 collision_mask = 2
 script = ExtResource("56_jiwom")
 LoreId = "lore_5"
-DisplayTitle = "Лист Едріка"
+DisplayTitle = "Edric's Letter"
 
 [node name="LorePedestal_6" type="Area3D" parent="." unique_id=1930000325 groups=["nav_bake_source"] instance=ExtResource("55_qgjiv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 294.0, 0.9205, 134.0)
@@ -13162,7 +14368,7 @@ collision_layer = 8
 collision_mask = 2
 script = ExtResource("56_jiwom")
 LoreId = "lore_6"
-DisplayTitle = "Нотатки цілителів" 
+DisplayTitle = "Healers' Notes" 
 
 [node name="OakhavenSouthPosternGate" type="Area3D" parent="." instance=ExtResource("153_ember_gate_sc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.0, 1.1, 26.0)
@@ -13171,14 +14377,14 @@ RequiredShards = 0
 RequiredCompletedQuestId = "quest_wake"
 AutoOpenWhenUnlocked = true
 GateId = "oakhaven_south_postern"
-ClosedInteractPrompt = "Південна Брама Оукхейвена"
-LockedBannerTitle = "Брама Бастіону Запечатана"
-LockedBannerFormat = "Вихід зачинено — спершу поговоріть зі Старійшиною Ольгердом у Цитаделі Оукхейвена."
-UnlockedBannerTitle = "Південну Браму Відчинено"
-UnlockedBannerSubtitle = "Шлях до Загублених Катакомб відкрито."
-LockedLabelFormat = "Південна Брама
-[Завершіть завдання у Ольгерда]"
-OpenedLabelText = "Шлях до Передгір'я Катакомб"
+ClosedInteractPrompt = "Oakhaven South Gate"
+LockedBannerTitle = "Bastion Gate Sealed"
+LockedBannerFormat = "Passage locked — speak with Elder Olgerd in Oakhaven Citadel first."
+UnlockedBannerTitle = "South Gate Unlocked"
+UnlockedBannerSubtitle = "The path to the Catacombs Foothills is now open."
+LockedLabelFormat = "South Gate
+[Complete Olgerd's Quest]"
+OpenedLabelText = "Path to Catacombs Foothills"
 
 [node name="CragpassWardGate" type="Area3D" parent="." instance=ExtResource("153_ember_gate_sc")]
 transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, -1.000000, 14.0000, 1.2000, -74.0000)
@@ -13187,14 +14393,14 @@ RequiredShards = 0
 RequiredBossId = "horn"
 AutoOpenWhenUnlocked = true
 GateId = "cragpass_ward"
-ClosedInteractPrompt = "Вартова Брама Крегпасу"
-LockedBannerTitle = "Брама Крегпасу Запечатана"
-LockedBannerFormat = "Шлях на північ запечатано — спершу подолайте Хорна в Загублених Катакомбах."
-UnlockedBannerTitle = "Печать Крегпасу впала"
-UnlockedBannerSubtitle = "Шлях у Шепочучі Ліси й Крегпас відкрито."
-LockedLabelFormat = "Брама Крегпасу
-[Потрібен Хорн]"
-OpenedLabelText = "Шлях у Крегпас"
+ClosedInteractPrompt = "Cragpass Ward Gate"
+LockedBannerTitle = "Cragpass Gate Sealed"
+LockedBannerFormat = "The northern road is sealed — defeat Horn in the Lost Catacombs first."
+UnlockedBannerTitle = "Cragpass Seal Shattered"
+UnlockedBannerSubtitle = "The way to Whispering Woods & Cragpass lies open."
+LockedLabelFormat = "Cragpass Gate
+[Defeat Horn]"
+OpenedLabelText = "Path to Cragpass"
 
 [node name="RotmireSwampGate" type="Area3D" parent="." instance=ExtResource("153_ember_gate_sc")]
 transform = Transform3D(0.761939, 0.000000, 0.647648, 0.000000, 1.000000, 0.000000, -0.647648, 0.000000, 0.761939, 236.0000, 0.7500, 71.0000)
@@ -13205,14 +14411,14 @@ RequiredAcceptedQuestId = "quest_rotmire_relics"
 RequireAllConditions = true
 AutoOpenWhenUnlocked = true
 GateId = "rotmire_swamp_ward"
-ClosedInteractPrompt = "Карантинна Брама Ротмайру"
-LockedBannerTitle = "Шлях до Ротмайру Запечатано"
-LockedBannerFormat = "Потрібно здолати Хорна та взяти завдання «Гнилі реліквії» у Селени."
-UnlockedBannerTitle = "Браму Ротмайру Відчинено"
-UnlockedBannerSubtitle = "Шлях у заражені болота відкрито."
-LockedLabelFormat = "Брама Ротмайру
-[Потрібен Хорн та завдання Селени]"
-OpenedLabelText = "Шлях у Ротмайр"
+ClosedInteractPrompt = "Rotmire Quarantine Gate"
+LockedBannerTitle = "Rotmire Path Sealed"
+LockedBannerFormat = "Defeat Horn and accept Selena's 'Rotten Relics' quest first."
+UnlockedBannerTitle = "Rotmire Gate Unlocked"
+UnlockedBannerSubtitle = "The path into the blighted fens lies open."
+LockedLabelFormat = "Rotmire Gate
+[Defeat Horn & Accept Selena's Quest]"
+OpenedLabelText = "Path to The Rotmire"
 
 [node name="ObsidianPassGate" type="Area3D" parent="." unique_id=1930000319 instance=ExtResource("153_ember_gate_sc")]
 transform = Transform3D(-0.643192, 0.000000, 0.765705, 0.000000, 1.000000, 0.000000, -0.765705, 0.000000, -0.643192, 226.0000, 1.4000, -42.0000)
@@ -13223,12 +14429,12 @@ RequireAllConditions = true
 AutoOpenWhenUnlocked = true
 GateId = "obsidian_ridge_ward"
 LockedBannerTitle = "Obsidian Ridge Ward"
-LockedBannerFormat = "Прохід запечатано — Переможіть Хорна в Загублених Катакомбах та здобудьте Уламок Чаші ({1}/{0})."
-UnlockedBannerTitle = "Печать Хребта впала"
-UnlockedBannerSubtitle = "Уламок Чаші та перемога над Хорном відкрили шлях на Обсидіановий Хребет."
-LockedLabelFormat = "Бар'єр Хребта [Потрібен Хорн / {1}/{0} Уламок Чаші]"
-UnlockedReadyLabel = "Прохід Хребта [Відчиняється]"
-OpenedLabelText = "Шлях на Обсидіановий Хребет" 
+LockedBannerFormat = "Passage sealed — defeat Horn in the Lost Catacombs and claim a Chalice Shard ({1}/{0})."
+UnlockedBannerTitle = "Obsidian Ridge Seal Shattered"
+UnlockedBannerSubtitle = "The Chalice Shard and Horn's defeat unsealed the way to Obsidian Ridge."
+LockedLabelFormat = "Ridge Ward [Defeat Horn / {1}/{0} Chalice Shard]"
+UnlockedReadyLabel = "Ridge Pass [Unsealing]"
+OpenedLabelText = "Path to Obsidian Ridge" 
 
 [node name="Ashbloom_1" type="Area3D" parent="." instance=ExtResource("57_cxire")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -254.0000, 0.6924, 146.0000)
@@ -13277,7 +14483,7 @@ collision_mask = 2
 script = ExtResource("58_rjyqd")
 PickupId = "rotmire_spore_1"
 ItemId = "rotmire_spore"
-PromptTitle = "Гнила Спора (1)" 
+PromptTitle = "Rotmire Spore (1)" 
 
 [node name="RotmireSpore_2" type="Area3D" parent="." instance=ExtResource("57_cxire")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288.0000, 1.2188, 122.0000)
@@ -13286,7 +14492,7 @@ collision_mask = 2
 script = ExtResource("58_rjyqd")
 PickupId = "rotmire_spore_2"
 ItemId = "rotmire_spore"
-PromptTitle = "Гнила Спора (2)" 
+PromptTitle = "Rotmire Spore (2)" 
 
 [node name="RotmireSpore_3" type="Area3D" parent="." instance=ExtResource("57_cxire")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310.0000, 0.4695, 152.0000)
@@ -13295,7 +14501,7 @@ collision_mask = 2
 script = ExtResource("58_rjyqd")
 PickupId = "rotmire_spore_3"
 ItemId = "rotmire_spore"
-PromptTitle = "Гнила Спора (3)" 
+PromptTitle = "Rotmire Spore (3)" 
 
 [node name="CacheDrop_Cemetery" type="Area3D" parent="." unique_id=1811579101 instance=ExtResource("62_w7o3s")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -186.0000, 0.4000, 165.0000)
@@ -13303,7 +14509,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("110_bsgd6")
 Item = ExtResource("79_ring_ember")
-PersistentPickupId = "cache_ashgraves_crypts"
+PersistentPickupId = "cache_cemetery"
 
 [node name="CacheDrop_AshgravesHollow" type="Area3D" parent="." unique_id=1930000330 instance=ExtResource("62_w7o3s")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -202.0000, 0.4000, 166.0000)
@@ -13343,7 +14549,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("110_bsgd6")
 Item = ExtResource("79_ring_ember")
-PersistentPickupId = "cache_ashgraves_crypts"
+PersistentPickupId = "cache_deadwood_ambush"
 
 [node name="CacheDrop_DeadwoodGlade" type="Area3D" parent="." unique_id=1811579102 instance=ExtResource("62_w7o3s")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -63.0000, 0.5000, -9.0000)
@@ -13423,7 +14629,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 GoldDropMin = 5
 GoldDropMax = 14
 Armor = 4.0
@@ -13436,7 +14642,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 GoldDropMin = 5
 GoldDropMax = 14
 Armor = 4.0
@@ -13449,7 +14655,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 GoldDropMin = 5
 GoldDropMax = 14
 Armor = 4.0
@@ -13462,7 +14668,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 GoldDropMin = 5
 GoldDropMax = 14
 Armor = 4.0
@@ -13475,7 +14681,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 40
 GoldDropMin = 6
 GoldDropMax = 15
@@ -13489,7 +14695,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 40
 GoldDropMin = 6
 GoldDropMax = 15
@@ -13503,7 +14709,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 42
 GoldDropMin = 6
 GoldDropMax = 16
@@ -13520,7 +14726,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "miniboss_gravedigger"
-DisplayName = "Гробокоп"
+DisplayName = "Gravedigger"
 XpReward = 120
 GoldDropMin = 35
 GoldDropMax = 65
@@ -13539,7 +14745,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Вартовий"
+DisplayName = "Skeleton Guard"
 XpReward = 65
 GoldDropMin = 12
 GoldDropMax = 24
@@ -13556,7 +14762,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 42
 GoldDropMin = 6
 GoldDropMax = 16
@@ -13573,7 +14779,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 42
 GoldDropMin = 6
 GoldDropMax = 16
@@ -13590,7 +14796,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 52
 GoldDropMin = 6
 GoldDropMax = 15
@@ -13605,7 +14811,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 XpReward = 48
 GoldDropMin = 5
 GoldDropMax = 14
@@ -13638,7 +14844,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 52
 GoldDropMin = 6
 GoldDropMax = 15
@@ -13653,7 +14859,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 XpReward = 48
 GoldDropMin = 5
 GoldDropMax = 14
@@ -13668,7 +14874,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 XpReward = 48
 GoldDropMin = 5
 GoldDropMax = 14
@@ -13683,7 +14889,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 55
 GoldDropMin = 6
 GoldDropMax = 16
@@ -13702,7 +14908,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 65
 GoldDropMin = 6
 GoldDropMax = 16
@@ -13721,7 +14927,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 XpReward = 60
 GoldDropMin = 5
 GoldDropMax = 14
@@ -13736,7 +14942,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 62
 GoldDropMin = 6
 GoldDropMax = 15
@@ -13751,7 +14957,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "miniboss_deadwood_stalker"
-DisplayName = "Ловець Мертволісся"
+DisplayName = "Deadwood Stalker"
 XpReward = 175
 GoldDropMin = 35
 GoldDropMax = 65
@@ -13769,7 +14975,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 42
 GoldDropMin = 6
 GoldDropMax = 16
@@ -13786,7 +14992,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 42
 GoldDropMin = 6
 GoldDropMax = 16
@@ -13805,7 +15011,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 55
 GoldDropMin = 8
 GoldDropMax = 18
@@ -13824,7 +15030,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 55
 GoldDropMin = 8
 GoldDropMax = 18
@@ -13843,7 +15049,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "necromancer"
-DisplayName = "Некромант-Маг"
+DisplayName = "Necromancer Mage"
 XpReward = 95
 GoldDropMin = 15
 GoldDropMax = 28
@@ -13859,7 +15065,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 65
 GoldDropMin = 10
 GoldDropMax = 22
@@ -13878,7 +15084,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 XpReward = 78
 GoldDropMin = 5
 GoldDropMax = 14
@@ -13893,7 +15099,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Елітний Кістяк"
+DisplayName = "Skeleton Champion"
 XpReward = 130
 GoldDropMin = 22
 GoldDropMax = 40
@@ -13910,7 +15116,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 62
 GoldDropMin = 6
 GoldDropMax = 15
@@ -13925,7 +15131,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 GoldDropMin = 5
 GoldDropMax = 14
 Armor = 4.0
@@ -13938,7 +15144,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 GoldDropMin = 5
 GoldDropMax = 14
 Armor = 4.0
@@ -13951,7 +15157,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 78
 GoldDropMin = 6
 GoldDropMax = 15
@@ -13966,7 +15172,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 GoldDropMin = 5
 GoldDropMax = 14
 Armor = 4.0
@@ -13980,7 +15186,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 82
 GoldDropMin = 14
 GoldDropMax = 26
@@ -13999,7 +15205,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Воїн-Скелет"
+DisplayName = "Skeleton Warrior"
 XpReward = 40
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14016,7 +15222,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 42
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14036,7 +15242,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Вартовий"
+DisplayName = "Skeleton Guard"
 XpReward = 75
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14054,7 +15260,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 42
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14074,7 +15280,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Упир"
+DisplayName = "Ghoul"
 XpReward = 48
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14092,7 +15298,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "miniboss_cryptkeeper"
-DisplayName = "Хранитель Склепу"
+DisplayName = "Crypt Keeper"
 XpReward = 150
 GoldDropMin = 35
 GoldDropMax = 65
@@ -14110,7 +15316,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Воїн-Скелет"
+DisplayName = "Skeleton Warrior"
 XpReward = 40
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14127,7 +15333,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Воїн-Скелет"
+DisplayName = "Skeleton Warrior"
 XpReward = 40
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14144,7 +15350,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "necromancer"
-DisplayName = "Некромант"
+DisplayName = "Necromancer"
 XpReward = 85
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14164,7 +15370,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Вартовий"
+DisplayName = "Skeleton Guard"
 XpReward = 95
 GoldDropMin = 12
 GoldDropMax = 24
@@ -14182,7 +15388,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 78
 GoldDropMin = 6
 GoldDropMax = 15
@@ -14197,7 +15403,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "miniboss_rotmire_matriarch"
-DisplayName = "Матріарх Гнилолісся"
+DisplayName = "Rotmire Matriarch"
 XpReward = 220
 GoldDropMin = 35
 GoldDropMax = 65
@@ -14218,7 +15424,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Болотний Упир"
+DisplayName = "Swamp Ghoul"
 XpReward = 48
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14236,7 +15442,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Болотний Упир"
+DisplayName = "Swamp Ghoul"
 XpReward = 48
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14254,7 +15460,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Болотний Упир"
+DisplayName = "Swamp Ghoul"
 XpReward = 48
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14272,7 +15478,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "ghoul"
-DisplayName = "Болотний Упир"
+DisplayName = "Swamp Ghoul"
 XpReward = 48
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14290,7 +15496,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "necromancer"
-DisplayName = "Некромант"
+DisplayName = "Necromancer"
 XpReward = 85
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14310,7 +15516,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "miniboss_ashforged_warden"
-DisplayName = "Попелястий Страж"
+DisplayName = "Ashen Warden"
 XpReward = 210
 GoldDropMin = 35
 GoldDropMax = 65
@@ -14328,7 +15534,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Елітний Кістяк"
+DisplayName = "Skeleton Champion"
 XpReward = 110
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14346,7 +15552,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Елітний Кістяк"
+DisplayName = "Skeleton Champion"
 XpReward = 110
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14364,7 +15570,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "necromancer"
-DisplayName = "Некромант"
+DisplayName = "Necromancer"
 XpReward = 85
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14402,7 +15608,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "death_knight"
-DisplayName = "Лицар Смерті"
+DisplayName = "Death Knight"
 XpReward = 160
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14420,7 +15626,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Воїн-Скелет"
+DisplayName = "Skeleton Warrior"
 XpReward = 40
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14437,7 +15643,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Лучник"
+DisplayName = "Skeleton Archer"
 XpReward = 42
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14457,7 +15663,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Елітний Кістяк"
+DisplayName = "Skeleton Champion"
 XpReward = 130
 GoldDropMin = 22
 GoldDropMax = 40
@@ -14474,7 +15680,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "death_knight"
-DisplayName = "Лицар Смерті"
+DisplayName = "Death Knight"
 XpReward = 180
 GoldDropMin = 30
 GoldDropMax = 55
@@ -14492,7 +15698,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "necromancer"
-DisplayName = "Некромант"
+DisplayName = "Necromancer"
 XpReward = 85
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14512,7 +15718,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "necromancer"
-DisplayName = "Некромант"
+DisplayName = "Necromancer"
 XpReward = 85
 GoldDropMin = 10
 GoldDropMax = 22
@@ -14532,7 +15738,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Елітний Кістяк"
+DisplayName = "Skeleton Champion"
 XpReward = 135
 GoldDropMin = 24
 GoldDropMax = 42
@@ -14550,7 +15756,7 @@ collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
 EnemyTypeId = "necromancer"
-DisplayName = "Некромант-Маг"
+DisplayName = "Necromancer Mage"
 XpReward = 110
 GoldDropMin = 20
 GoldDropMax = 36
@@ -14693,11 +15899,13 @@ material_override = ExtResource("83_kpqo7")
 
 [editable path="OakhavenSouthPosternGate"]
 [node name="GateArch" parent="OakhavenSouthPosternGate" index="4"]
-material_override = ExtResource("r1_mat_castle_brick")
+material_override = ExtResource("22_ys4yx")
 [node name="SealBarrier" parent="OakhavenSouthPosternGate" index="6"]
 material_override = SubResource("Mat_seal_cyan")
 [node name="SealLight" parent="OakhavenSouthPosternGate" index="9"]
 light_color = Color(0.28, 0.72, 1, 1)
+light_energy = 2.4
+omni_range = 6.5
 
 [editable path="CragpassWardGate"]
 [node name="GateArch" parent="CragpassWardGate" index="4"]
@@ -14803,10 +16011,6 @@ material_override = ExtResource("53_unu3o")
 [node name="coffin" parent="WorldArchitecture/AshgravesDressing/CryptNW_Coffin1" index="0"]
 material_override = ExtResource("58_o35wc")
 
-[editable path="WorldArchitecture/AshgravesDressing/AbbeyArch"]
-[node name="arch" parent="WorldArchitecture/AshgravesDressing/AbbeyArch" index="0"]
-material_override = ExtResource("53_unu3o")
-
 [editable path="WorldArchitecture/AshgravesDressing/AbbeyAltar"]
 [node name="altar-stone" parent="WorldArchitecture/AshgravesDressing/AbbeyAltar" index="0"]
 material_override = ExtResource("m3b_mat_monastery")
@@ -14887,3 +16091,10 @@ material_override = ExtResource("56_giu6m")
 material_override = ExtResource("58_o35wc")
 [node name="chest_gold_lid" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Chest/chest_gold" index="0"]
 material_override = ExtResource("56_giu6m")
+[editable path="WorldArchitecture/OakhavenDressing/Sanctuary_Banner_W"]
+[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/Sanctuary_Banner_W" index="0"]
+material_override = ExtResource("155_banner_crim")
+
+[editable path="WorldArchitecture/OakhavenDressing/Sanctuary_Banner_E"]
+[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/Sanctuary_Banner_E" index="0"]
+material_override = ExtResource("155_banner_crim")

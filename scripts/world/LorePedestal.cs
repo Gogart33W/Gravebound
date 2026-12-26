@@ -10,10 +10,10 @@ namespace Gravebound.World;
 public partial class LorePedestal : Area3D, IInteractable
 {
     [Export] public string LoreId { get; set; } = "lore_1";
-    [Export] public string DisplayTitle { get; set; } = "Давній запис";
+    [Export] public string DisplayTitle { get; set; } = "Ancient Record";
     [Export] public float InteractRange { get; set; } = 2.4f;
 
-    public string InteractPrompt => $"📖 {DisplayTitle}";
+    public string InteractPrompt => DisplayTitle;
     public bool IsCollected =>
         GameManager.Instance?.CollectedWorldPickups.Contains($"lore:{LoreId}") == true ||
         QuestManager.Instance?.IsLoreUnlocked(LoreId) == true;
@@ -103,12 +103,12 @@ public partial class LorePedestal : Area3D, IInteractable
 
         var entry = qm?.GetLore(LoreId);
         string title = entry?.Title ?? DisplayTitle;
-        string excerpt = entry?.Text ?? "Запис додано до Журналу [L].";
+        string excerpt = entry?.Text ?? "Record added to Journal [L].";
         if (excerpt.Length > 140)
         {
             excerpt = excerpt[..137] + "...";
         }
-        DebugCombatUI.ShowGlobalBanner($"📖 {title} (Журнал [L])", excerpt, 4.5f);
+        DebugCombatUI.ShowGlobalBanner($"{title} (Journal [L])", excerpt, 4.5f);
 
         UpdateVisualState();
     }
@@ -129,8 +129,8 @@ public partial class LorePedestal : Area3D, IInteractable
             var entry = QuestManager.Instance?.GetLore(LoreId);
             string title = entry?.Title ?? DisplayTitle;
             _label.Text = collected
-                ? $"📖 {title}\n[Прочитано • Журнал L]"
-                : $"📖 {title}\n[ЛКМ / F: Прочитати]";
+                ? $"{title}\n[Read - Journal L]"
+                : $"{title}\n[LMB / F: Read]";
             _label.Modulate = _playerInRange
                 ? new Color(0.45f, 1.0f, 0.72f)
                 : (collected ? new Color(0.65f, 0.65f, 0.72f) : new Color(0.98f, 0.86f, 0.44f));

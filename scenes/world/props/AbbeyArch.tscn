@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/arch.gltf" id="1_arch"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="2_stone"]
+
+[sub_resource type="BoxShape3D" id="Shape_arch_pier"]
+size = Vector3(1.05, 4.4, 1.05)
+
+[node name="AbbeyArch" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="PierL" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.60, 2.2, 0)
+shape = SubResource("Shape_arch_pier")
+
+[node name="PierR" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.60, 2.2, 0)
+shape = SubResource("Shape_arch_pier")
+
+[node name="ArchMesh" parent="." instance=ExtResource("1_arch")]
+
+[node name="arch" parent="ArchMesh" index="0"]
+material_override = ExtResource("2_stone")
+
+[editable path="ArchMesh"]

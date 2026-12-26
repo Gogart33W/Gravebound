@@ -10,10 +10,10 @@ public partial class RunicObelisk : Area3D, IInteractable
 {
     [Export] public string ObeliskId { get; set; } = "obelisk_oakhaven";
     [Export] public string RegionId { get; set; } = "hub_oakhaven";
-    [Export] public string DisplayName { get; set; } = "Рунічний Обеліск";
+    [Export] public string DisplayName { get; set; } = "Runic Obelisk";
     [Export] public float InteractRange { get; set; } = 2.9f;
 
-    public string InteractPrompt => $"✦ {DisplayName} ✦";
+    public string InteractPrompt => DisplayName;
     public bool IsActivated => GameManager.Instance?.ActivatedObelisks.Contains(ObeliskId) == true;
 
     private Label3D? _label;
@@ -126,8 +126,8 @@ public partial class RunicObelisk : Area3D, IInteractable
         if (!wasAlreadyActivated)
         {
             DebugCombatUI.ShowGlobalBanner(
-                $"✦ {DisplayName} запалено! ✦",
-                "Точку відродження прив'язано та гру збережено.",
+                $"{DisplayName} Kindled",
+                "Respawn point bound and progress saved.",
                 3.2f);
         }
 
@@ -154,8 +154,8 @@ public partial class RunicObelisk : Area3D, IInteractable
         }
         if (_label != null)
         {
-            string stateStr = active ? "Активний • [ЛКМ / F: Подорож]" : "Неактивний • [ЛКМ / F: Запалити]";
-            _label.Text = $"✦ {DisplayName} ✦\n{stateStr}";
+            string stateStr = active ? "[Active - LMB / F: Fast Travel]" : "[Inactive - LMB / F: Kindle]";
+            _label.Text = $"{DisplayName}\n{stateStr}";
             _label.Modulate = _playerInRange
                 ? new Color(0.45f, 1.0f, 0.72f)
                 : (active ? new Color(0.45f, 0.88f, 1.0f) : new Color(0.78f, 0.82f, 0.88f));

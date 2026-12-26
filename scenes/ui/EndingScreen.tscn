@@ -90,7 +90,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.80, 0.42, 1)
 theme_override_fonts/font = ExtResource("3_serif_bold")
 theme_override_font_sizes/font_size = 32
-text = "ФІНАЛ: СВІТАНОК ВАЛҐАРДА"
+text = "FINALE: DAWN OVER VALGARD"
 horizontal_alignment = 1
 
 [node name="BeatCounterLabel" type="Label" parent="CenterContainer/FinaleFrame/VBox"]
@@ -98,7 +98,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.72, 0.80, 0.95)
 theme_override_font_sizes/font_size = 12
-text = "Хроніка 1 / 3"
+text = "Chronicle 1 / 3"
 horizontal_alignment = 1
 
 [node name="Sep1" type="HSeparator" parent="CenterContainer/FinaleFrame/VBox"]
@@ -119,7 +119,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_serif_bold")
 theme_override_font_sizes/font_size = 20
-text = "I. ЧАШУ ЕФІРНОГО ВОГНЮ ВІДНОВЛЕНО"
+text = "I. THE CHALICE OF AETHER FLAME RESTORED"
 horizontal_alignment = 1
 
 [node name="BeatBodyLabel" type="Label" parent="CenterContainer/FinaleFrame/VBox/BeatCard/VBox"]
@@ -145,7 +145,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.78, 0.44, 1)
 theme_override_fonts/font = ExtResource("4_sans_bold")
 theme_override_font_sizes/font_size = 13
-text = "ПІДСУМОК ПОХОДУ"
+text = "CAMPAIGN SUMMARY"
 horizontal_alignment = 1
 
 [node name="StatsSummaryLabel" type="Label" parent="CenterContainer/FinaleFrame/VBox/StatsCard/VBox"]
@@ -164,16 +164,16 @@ alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 40)
 layout_mode = 2
-text = "Далі ▶"
+text = "Next >"
 
 [node name="ContinueButton" type="Button" parent="CenterContainer/FinaleFrame/VBox/ButtonsRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 40)
 layout_mode = 2
-text = "Продовжити гру (Continue Exploring)"
+text = "Continue Exploring"
 
 [node name="MainMenuButton" type="Button" parent="CenterContainer/FinaleFrame/VBox/ButtonsRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 40)
 layout_mode = 2
-text = "Головне меню (Main Menu)"
+text = "Main Menu"

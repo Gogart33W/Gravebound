@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_item_data")
 Id = "potion_greater_elixir"
-ItemName = "Великий Еліксир"
+ItemName = "Greater Elixir"
 Rarity = 1
 Type = 10
 Icon = ExtResource("3_icon")
@@ -17,4 +17,4 @@ StatModifiers = {
 "heal_amount": 150.0
 }
 GoldValue = 65
-Description = "Концентрований настій попелолисту й ефірної води, що миттєво відновлює сили."
+Description = "A concentrated draught of Ashbloom and aether water that swiftly restores vitality."

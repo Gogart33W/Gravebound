@@ -82,11 +82,7 @@ public partial class EnemyHealthBar3D : Node3D
         {
             _sprite3D.Texture = null;
         }
-        if (_viewportTexture != null)
-        {
-            _viewportTexture.Dispose();
-            _viewportTexture = null;
-        }
+        _viewportTexture = null;
         _health = null;
         _equipment = null;
         _hero = null;

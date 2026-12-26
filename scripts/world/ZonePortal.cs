@@ -8,11 +8,11 @@ namespace Gravebound.World;
 public partial class ZonePortal : Area3D, IInteractable
 {
     [Export(PropertyHint.File, "*.tscn")] public string TargetScenePath { get; set; } = "";
-    [Export] public string PortalName { get; set; } = "Портал";
+    [Export] public string PortalName { get; set; } = "Portal";
     [Export] public string TargetSpawnMarker { get; set; } = "";
     [Export] public float InteractRange { get; set; } = 2.6f;
 
-    public string InteractPrompt => $"✦ {PortalName} ✦";
+    public string InteractPrompt => PortalName;
 
     private Label3D? _label;
     private bool _playerInRange;
@@ -32,7 +32,7 @@ public partial class ZonePortal : Area3D, IInteractable
         _label = GetNodeOrNull<Label3D>("Label3D");
         if (_label != null)
         {
-            _label.Text = $"✦ {PortalName} ✦\n[ЛКМ / F: Перейти]";
+            _label.Text = $"{PortalName}\n[LMB / F: Enter]";
             _label.Modulate = new Color(0.45f, 0.85f, 1.0f);
         }
 

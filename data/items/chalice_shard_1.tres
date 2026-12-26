@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_item_data")
 Id = "chalice_shard_1"
-ItemName = "Перший Уламок Чаші"
+ItemName = "First Chalice Shard"
 Rarity = 3
 Type = 10
 Icon = ExtResource("3_icon")
@@ -17,4 +17,4 @@ GroundVisual = ExtResource("4_ground")
 StatModifiers = {}
 GoldValue = 0
 IsQuestItem = true
-Description = "Уламок розбитої Чаші Ефірного Вогню, що палав у серці Катакомб."
+Description = "A fractured shard of the Chalice of Aether Flame, burning within the Lost Catacombs."

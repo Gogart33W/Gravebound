@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/wall_pillar.gltf.glb" id="1_wall"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="2_brick"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="2_brick"]
 
 [sub_resource type="BoxShape3D" id="Shape_wall"]
 size = Vector3(4.0, 4.0, 1.5)

@@ -94,13 +94,13 @@ public partial class QuestManager : Node
     {
         _quests.Clear();
 
-        // 1. Prologue: Пробудження в Попелі (Elder Olgerd)
+        // 1. Prologue: Awakening in Ashes (Elder Olgerd)
         _quests["quest_wake"] = new QuestEntry
         {
             Id = "quest_wake",
-            Title = "Пробудження в Попелі",
-            Giver = "Старійшина Ольгерд",
-            Description = "«Якщо чуєш мене — ти ще належиш Ордену. Знищ 5 скелетів у пустках і дістанься бастіону Оукхейвен.»",
+            Title = "Awakening in Ashes",
+            Giver = "Elder Olgerd",
+            Description = "\"If you hear me — you still belong to the Order. Slay 5 skeletons in the ash wastes and reach Oakhaven Bastion.\"",
             IsUnlocked = true,
             RewardGold = 60,
             RewardXp = 120,
@@ -110,25 +110,25 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "reach_oakhaven",
-                    Description = "Дістатися Оукхейвена",
+                    Description = "Reach Oakhaven Bastion",
                     TargetAmount = 1
                 },
                 new QuestObjective
                 {
                     Key = "kill_skeleton",
-                    Description = "Знищити скелетів",
+                    Description = "Slay skeletons",
                     TargetAmount = 5
                 }
             }
         };
 
-        // 2. Act I: Сталь для Варти (Blacksmith Brann)
+        // 2. Act I: Steel for the Guard (Blacksmith Brann)
         _quests["quest_steel"] = new QuestEntry
         {
             Id = "quest_steel",
-            Title = "Сталь для Варти",
-            Giver = "Коваль Бранн",
-            Description = "«У Загублених Катакомбах лишився Зачарований Залізний Меч. Принеси його — викую тобі справжні лати.»",
+            Title = "Steel for the Guard",
+            Giver = "Blacksmith Brann",
+            Description = "\"An Enchanted Iron Sword remains lost within the Lost Catacombs. Bring it to me and I will forge you true plate armor.\"",
             IsUnlocked = false,
             RewardGold = 100,
             RewardXp = 200,
@@ -139,7 +139,7 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "collect_enchanted_iron_sword",
-                    Description = "Знайти Зачарований Залізний Меч",
+                    Description = "Find the Enchanted Iron Sword",
                     TargetAmount = 1,
                     RequiredItemId = "enchanted_iron_sword",
                     ConsumeItemOnTurnIn = true
@@ -147,13 +147,13 @@ public partial class QuestManager : Node
             }
         };
 
-        // 3. Act I: Попелолист (Alchemist Selena)
+        // 3. Act I: Ashbloom (Alchemist Selena)
         _quests["quest_ashbloom"] = new QuestEntry
         {
             Id = "quest_ashbloom",
-            Title = "Попелолист",
-            Giver = "Алхімік Селена",
-            Description = "«Мені потрібні 5 квіток Попелолисту з Попелястих Могил, щоб зварити зілля проти Мертвого Попелу.»",
+            Title = "Ashbloom",
+            Giver = "Alchemist Selena",
+            Description = "\"I need 5 Ashbloom flowers from the Ashgraves to brew a draught against the Dead Ash.\"",
             IsUnlocked = false,
             RewardGold = 80,
             RewardXp = 150,
@@ -164,7 +164,7 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "collect_ashbloom",
-                    Description = "Зібрати Попелолист",
+                    Description = "Gather Ashbloom",
                     TargetAmount = 5,
                     RequiredItemId = "ashbloom",
                     ConsumeItemOnTurnIn = true
@@ -172,13 +172,13 @@ public partial class QuestManager : Node
             }
         };
 
-        // 4. Act I: Обеліски Предків (Elder Olgerd)
+        // 4. Act I: Obelisks of the Ancestors (Elder Olgerd)
         _quests["quest_obelisks"] = new QuestEntry
         {
             Id = "quest_obelisks",
-            Title = "Обеліски Предків",
-            Giver = "Старійшина Ольгерд",
-            Description = "«Запали рунічні обеліски у 3 різних регіонах Валґарда, щоб душі Ордену могли тримати зв'язок.»",
+            Title = "Obelisks of the Ancestors",
+            Giver = "Elder Olgerd",
+            Description = "\"Kindle runic obelisks across 3 distinct regions of Valgard so the Order's souls may hold the tether.\"",
             IsUnlocked = false,
             RewardGold = 150,
             RewardXp = 300,
@@ -189,19 +189,19 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "activate_obelisk_region",
-                    Description = "Активувати обеліски в регіонах",
+                    Description = "Kindle obelisks across regions",
                     TargetAmount = 3
                 }
             }
         };
 
-        // 5. Act I: Перший Уламок (Elder Olgerd)
+        // 5. Act I: The First Shard (Elder Olgerd)
         _quests["quest_shard1"] = new QuestEntry
         {
             Id = "quest_shard1",
-            Title = "Перший Уламок",
-            Giver = "Старійшина Ольгерд",
-            Description = "«Хорн, Хранитель Могил, стереже Перший Уламок Чаші у Катакомбах. Подолай його та принеси Уламок.»",
+            Title = "The First Shard",
+            Giver = "Elder Olgerd",
+            Description = "\"Horn, Keeper of Graves, guards the First Chalice Shard inside the Lost Catacombs. Vanquish him and claim the Shard.\"",
             IsUnlocked = false,
             RewardGold = 250,
             RewardXp = 450,
@@ -213,13 +213,13 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "defeat_horn",
-                    Description = "Перемогти Хорна",
+                    Description = "Defeat Horn",
                     TargetAmount = 1
                 },
                 new QuestObjective
                 {
                     Key = "collect_chalice_shard_1",
-                    Description = "Принести Перший Уламок Чаші",
+                    Description = "Claim the First Chalice Shard",
                     TargetAmount = 1,
                     RequiredItemId = "chalice_shard_1",
                     ConsumeItemOnTurnIn = true
@@ -227,13 +227,13 @@ public partial class QuestManager : Node
             }
         };
 
-        // 6. Finale: Брама Некрополя (Elder Olgerd)
+        // 6. Finale: Gate of the Necropolis (Elder Olgerd)
         _quests["quest_final"] = new QuestEntry
         {
             Id = "quest_final",
-            Title = "Брама Некрополя",
-            Giver = "Старійшина Ольгерд",
-            Description = "«Відчини Браму Попелу Уламком Чаші в Обсидіановому Некрополі та знищ Мор-Гула назавжди.»",
+            Title = "Gate of the Necropolis",
+            Giver = "Elder Olgerd",
+            Description = "\"Unseal the Ember Gate with the Chalice Shard in the Obsidian Necropolis and destroy Mor-Gul once and for all.\"",
             IsUnlocked = false,
             RewardGold = 0,
             RewardXp = 0,
@@ -242,19 +242,19 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "defeat_morgul",
-                    Description = "Знищити Мор-Гула в Некрополі",
+                    Description = "Vanquish Mor-Gul in the Necropolis",
                     TargetAmount = 1
                 }
             }
         };
 
-        // 7. Side Quest: Полювання в Мертволіссі (Captain Torin)
+        // 7. Side Quest: Deadwood Bounty (Captain Torin)
         _quests["quest_bounty_deadwood"] = new QuestEntry
         {
             Id = "quest_bounty_deadwood",
-            Title = "Полювання в Мертволіссі",
-            Giver = "Капітан Торін",
-            Description = "«На північ від тракту Мертволісся з'явився ватажок упирів. Знищ Ловця Мертволісся та розжени його зграю, щоб убезпечити дорогу.»",
+            Title = "Deadwood Hunt",
+            Giver = "Captain Torin",
+            Description = "\"North of Deadwood Road, a ghoul alpha stalks the woods. Slay the Deadwood Stalker and cull his pack to secure the road.\"",
             IsUnlocked = false,
             RewardGold = 180,
             RewardXp = 320,
@@ -265,25 +265,25 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "kill_miniboss_deadwood_stalker",
-                    Description = "Знищити Ловця Мертволісся",
+                    Description = "Slay the Deadwood Stalker",
                     TargetAmount = 1
                 },
                 new QuestObjective
                 {
                     Key = "kill_ghoul",
-                    Description = "Знищити упирів",
+                    Description = "Slay ghouls",
                     TargetAmount = 4
                 }
             }
         };
 
-        // 8. Side Quest: Гнилі реліквії (Alchemist Selena)
+        // 8. Side Quest: Rotten Relics (Alchemist Selena)
         _quests["quest_rotmire_relics"] = new QuestEntry
         {
             Id = "quest_rotmire_relics",
-            Title = "Гнилі реліквії",
-            Giver = "Алхімік Селена",
-            Description = "«Східні болота Ротмайру заражені зіпсутим Ефіром. Збери 3 спори Гнилі та здолай Матріарха Боліт, перш ніж морок дістанеться стін.»",
+            Title = "Rotten Relics",
+            Giver = "Alchemist Selena",
+            Description = "\"The eastern Rotmire fens are choked with corrupted Aether. Gather 3 Rotmire Spores and slay the Rotmire Matriarch before the blight reaches our walls.\"",
             IsUnlocked = false,
             RewardGold = 240,
             RewardXp = 420,
@@ -294,7 +294,7 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "collect_rotmire_spore",
-                    Description = "Зібрати спори Гнилі",
+                    Description = "Gather Rotmire Spores",
                     TargetAmount = 3,
                     RequiredItemId = "rotmire_spore",
                     ConsumeItemOnTurnIn = true
@@ -302,19 +302,19 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "kill_miniboss_rotmire_matriarch",
-                    Description = "Знищити Матріарха Боліт",
+                    Description = "Slay the Rotmire Matriarch",
                     TargetAmount = 1
                 }
             }
         };
 
-        // 9. Side Quest: Прорив Обсидіанового Хребта (Captain Torin)
+        // 9. Side Quest: Ridge Vanguard Breach (Captain Torin)
         _quests["quest_ridge_vanguard"] = new QuestEntry
         {
             Id = "quest_ridge_vanguard",
-            Title = "Прорив Обсидіанового Хребта",
-            Giver = "Капітан Торін",
-            Description = "«Печать Хребта впала, та передові загони Мор-Гула тримають перевал. Знищ Капітана Хребта й Попелястого Вартового у військовому таборі.»",
+            Title = "Breach of Obsidian Ridge",
+            Giver = "Captain Torin",
+            Description = "\"The Ridge seal has fallen, yet Mor-Gul's vanguard holds the pass. Slay the Ridge Captain and the Ashen Warden at the war camp.\"",
             IsUnlocked = false,
             RewardGold = 320,
             RewardXp = 550,
@@ -325,13 +325,13 @@ public partial class QuestManager : Node
                 new QuestObjective
                 {
                     Key = "kill_miniboss_ridge_captain",
-                    Description = "Знищити Капітана Хребта",
+                    Description = "Slay the Ridge Captain",
                     TargetAmount = 1
                 },
                 new QuestObjective
                 {
                     Key = "kill_miniboss_ashforged_warden",
-                    Description = "Знищити Попелястого Вартового",
+                    Description = "Slay the Ashen Warden",
                     TargetAmount = 1
                 }
             }
@@ -345,57 +345,57 @@ public partial class QuestManager : Node
         _lore.Add(new LoreEntry
         {
             Id = "lore_1",
-            Title = "Останній запис літопису",
-            Location = "Попелясті Могили (The Ashgraves)",
-            Text = "День помер опівдні. Не від хмар — від попелу, що впав з розколотого неба. Ми чули, як дзвін Оукхейвена пробив тричі й замовк. Ті, кого накрив Мертвий Попіл, підвелися знову, та в їхніх очах не лишилося ні пам'яті, ні спокою."
+            Title = "Final Chronicle Entry",
+            Location = "The Ashgraves",
+            Text = "Daylight died at noon. Not from stormclouds — from ash falling out of a sundered sky. We heard Oakhaven's bell toll thrice and fall silent. Those buried beneath the Dead Ash rose again, yet neither memory nor peace remained in their eyes."
         });
 
         _lore.Add(new LoreEntry
         {
             Id = "lore_2",
-            Title = "Обітниця Ордену",
-            Location = "Бастіон Оукхейвен (Oakhaven Bastion)",
-            Text = "«Смерть не візьме нас, доки попіл панує над Валґардом. Ми поляжемо в пилу — і повстанемо зі сталі. Наш клинок — закон спокою, наша броня — попіл предків.» — Клятва Могилонароджених на жертовнику Ефірного Вогню."
+            Title = "Vow of the Order",
+            Location = "Oakhaven Bastion",
+            Text = "\"Death shall not claim us while ash reigns over Valgard. We fall in dust — and rise in steel. Our blade is the law of rest; our armor, the ash of our forebears.\" — Oath of the Graveborn upon the altar of Aether Flame."
         });
 
         _lore.Add(new LoreEntry
         {
             Id = "lore_3",
-            Title = "Щоденник Мор-Гула, ч. 1",
-            Location = "Загублені Катакомби (Lost Catacombs)",
-            Text = "Вони називають мене зрадником, бо бояться переступити межу смерті. Я не прагну руїни Валґарду — я шукаю вічність без згасання. Якщо Чаша утримувала рівновагу, то жива душа архімага всередині неї зробить Вогонь незгасним."
+            Title = "Mor-Gul's Journal, Part I",
+            Location = "Lost Catacombs",
+            Text = "They call me traitor because they fear crossing the threshold of death. I seek not Valgard's ruin — I seek eternity without fading. If the Chalice held the balance, then a living archmage's soul within it will make the Flame undying."
         });
 
         _lore.Add(new LoreEntry
         {
             Id = "lore_4",
-            Title = "Щоденник Мор-Гула, ч. 2",
-            Location = "Загублені Катакомби (Lost Catacombs)",
-            Text = "Печать майже завершена, але мій перший учень відмовився ступити за поріг Врат. Він поклявся зупинити мене, навіть якщо доведеться прив'язати власну душу до каменю обелісків. Нехай іде — попіл розсудить, хто з нас врятує Валґард."
+            Title = "Mor-Gul's Journal, Part II",
+            Location = "Lost Catacombs",
+            Text = "The seal is nearly complete, yet my first apprentice refused to step beyond the Gate. He swore to stop me, even if he must bind his own soul to the obelisk stones. Let him try — the ash will judge which of us saves Valgard."
         });
 
         _lore.Add(new LoreEntry
         {
             Id = "lore_5",
-            Title = "Лист Едріка",
-            Location = "Шепотливі Ліси та Кряж (Whispering Woods & Cragpass)",
-            Text = "Я тримав перевал біля старої вежі сім днів, поки попіл не засипав джерела. Ми надсилали гонців до Оукхейвена, та ворота не відчинилися. Коли сила Ордену згасла в серцях варти, я прийняв Ефір Попелу, щоб хоч так втримати варту на Кряжі."
+            Title = "Edric's Letter",
+            Location = "Whispering Woods & Cragpass",
+            Text = "I held the pass by the old tower for seven days until ash buried the springs. We sent runners to Oakhaven, yet the gates never opened. When the Order's fire died in my garrison's hearts, I took the Ash Aether to hold Cragpass alone."
         });
 
         _lore.Add(new LoreEntry
         {
             Id = "lore_6",
-            Title = "Нотатки цілителів",
-            Location = "Гниле Болото (The Rotmire)",
-            Text = "Живий Вогонь не вмирає миттєво — без нагляду він загниває. У східних трясовинах іскри Ефіру в'їлися в коріння та гриби, перетворивши цілющу воду на зелений гній. Навіть рунічні камені тут дихають отруйним холодом."
+            Title = "Healers' Notes",
+            Location = "The Rotmire",
+            Text = "Living Flame does not die swiftly — untended, it festers. In the eastern marshes, Aether sparks seeped into roots and fungi, turning healing springs into green bile. Even the runic stones here breathe a venomous chill."
         });
 
         _lore.Add(new LoreEntry
         {
             Id = "lore_7",
-            Title = "Останній указ Мор-Гула",
-            Location = "Обсидіановий Некрополь (Obsidian Necropolis)",
-            Text = "«Хто увійде в двір Некрополя без Уламка Чаші — хай стане попелом під ногами Лицарів Смерті. Усім гарнізонам Хребта тримати перевал до завершення ритуалу Вічного Полум'я.»"
+            Title = "Mor-Gul's Final Edict",
+            Location = "Obsidian Necropolis",
+            Text = "\"Whoever enters the Necropolis courtyard without a Chalice Shard shall burn to ash beneath the Death Knights' tread. All Ridge garrisons are to hold the pass until the ritual of Eternal Flame is complete.\""
         });
     }
 

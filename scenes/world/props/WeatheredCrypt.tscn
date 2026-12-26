@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3]
 
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="1_bricks"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="1_bricks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_slate_roof.tres" id="2_slate"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="3_stone"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/town/roof-high-gable.glb" id="4_roof"]

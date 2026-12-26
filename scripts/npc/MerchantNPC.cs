@@ -13,9 +13,9 @@ namespace Gravebound.NPC;
 [GlobalClass]
 public partial class MerchantNPC : Area3D, IInteractable
 {
-    [Export] public string NpcName { get; set; } = "Торговець";
-    [Export] public string NpcRole { get; set; } = "Житель табору";
-    [Export(PropertyHint.MultilineText)] public string Greeting { get; set; } = "Вітаю у таборі Оукхейвен, воїне.";
+    [Export] public string NpcName { get; set; } = "Merchant";
+    [Export] public string NpcRole { get; set; } = "Bastion Resident";
+    [Export(PropertyHint.MultilineText)] public string Greeting { get; set; } = "Welcome to Oakhaven Bastion, warrior.";
     [Export] public string QuestId { get; set; } = "";
     [Export] public string[] QuestIds { get; set; } = Array.Empty<string>();
     [Export] public bool HasShop { get; set; } = true;
@@ -25,7 +25,7 @@ public partial class MerchantNPC : Area3D, IInteractable
     [Export] public string NpcVisualPreset { get; set; } = "";
     [Export] public float InteractRange { get; set; } = 2.6f;
 
-    public string InteractPrompt => HasShop ? $"{NpcName} — Торгівля / Квести" : $"{NpcName} — Розмова";
+    public string InteractPrompt => HasShop ? $"{NpcName} — Trade / Quests" : $"{NpcName} — Talk";
 
     private Label3D? _label;
     private Label3D? _questMarker;
@@ -52,8 +52,8 @@ public partial class MerchantNPC : Area3D, IInteractable
         _label = GetNodeOrNull<Label3D>("Label3D");
         if (_label != null)
         {
-            string action = HasShop ? "Торгівля / Квест" : "Розмова";
-            _label.Text = $"{NpcName}\n[ЛКМ / F: {action}]";
+            string action = HasShop ? "Trade / Quests" : "Talk";
+            _label.Text = $"{NpcName}\n[LMB / F: {action}]";
             _label.Modulate = new Color(1.0f, 0.88f, 0.45f);
         }
 

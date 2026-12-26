@@ -96,6 +96,19 @@ quickbar_4={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="Ground"
+3d_physics/layer_2="Hero"
+3d_physics/layer_3="Enemies"
+3d_physics/layer_4="Interactables"
+3d_physics/layer_5="Walls"
+
+[navigation]
+
+3d/default_cell_size=0.5
+3d/merge_rasterizer_cell_scale=0.02
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -104,16 +117,5 @@ common/physics_interpolation=true
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-anti_aliasing/quality/msaa_3d=0
-anti_aliasing/quality/screen_space_aa=1
-lights_and_shadows/directional_shadow/size=4096
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
-lights_and_shadows/positional_shadow/atlas_size=4096
-
-[layer_names]
-
-3d_physics/layer_1="Ground"
-3d_physics/layer_2="Hero"
-3d_physics/layer_3="Enemies"
-3d_physics/layer_4="Interactables"
-3d_physics/layer_5="Walls"
+anti_aliasing/quality/screen_space_aa=1

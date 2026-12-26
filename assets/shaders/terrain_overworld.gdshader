@@ -198,17 +198,17 @@ void fragment() {
 		n_xz = mix(n_xz, rn_xz, bank_w * 0.5);
 	}
 
-	// 6. Cobblestone Plazas & Mud-Rut Roads (R channel: separate damp center ruts from weathered flagstones)
+	// 6. Cobblestone Plazas & Worn Mud-Cobble Roads (R channel: dark stone in center, feathered mud verges, zero bright border ring)
 	if (v_splat.r > 0.005) {
-		// Plazas (v_splat.r >= 0.86) are paved flagstones; mid-road center (0.62..0.85) gets damp wagon ruts, verges (0.28..0.62) get weathered border stones
-		float is_plaza = smoothstep(0.85, 0.93, v_splat.r);
-		float center_rut = smoothstep(0.58, 0.80, v_splat.r) * (1.0 - is_plaza);
-		float verge_stone = smoothstep(0.24, 0.56, v_splat.r) * (1.0 - smoothstep(0.66, 0.84, v_splat.r));
-		float cobble_noise = smoothstep(0.30, 0.68, n_med * 0.55 + n_detail * 0.45);
-		float cobble_patch = clamp(max(is_plaza * 0.96, verge_stone * cobble_noise * 0.88 + center_rut * smoothstep(0.52, 0.82, n_detail) * 0.42), 0.0, 1.0);
+		float road_mask = clamp(v_splat.r + splat_noise * smoothstep(0.04, 0.30, v_splat.r) * 0.90, 0.0, 1.0);
+		float is_plaza = smoothstep(0.84, 0.93, road_mask);
+		float center_track = smoothstep(0.38, 0.72, road_mask);
+		float cobble_noise = smoothstep(0.28, 0.70, n_med * 0.60 + n_detail * 0.40);
+		float rut_wear = smoothstep(0.56, 0.82, road_mask) * (1.0 - is_plaza) * smoothstep(0.45, 0.78, n_med);
+		float cobble_patch = clamp(max(is_plaza * 0.94, center_track * cobble_noise * mix(0.82, 0.42, rut_wear)), 0.0, 1.0);
 
-		vec3 rut_col = mud_col * vec3(0.82, 0.80, 0.78);
-		float rut_r = clamp(mix(mud_r, 0.48, center_rut * 0.65), 0.36, 0.88);
+		vec3 rut_col = mud_col * vec3(0.76, 0.72, 0.68);
+		float rut_r = clamp(mix(mud_r, 0.50, center_track * 0.50), 0.38, 0.88);
 		vec3 road_col = rut_col;
 		vec2 road_n_xz = mud_n;
 		float road_r_val = rut_r;
@@ -216,17 +216,18 @@ void fragment() {
 
 		if (cobble_patch > 0.005) {
 			vec3 cobble_raw = sample_pbr_albedo(road_albedo, wp, 0.42, n_macro);
-			vec3 cobble_col = cobble_raw * vec3(0.52, 0.54, 0.58);
+			vec3 cobble_col = cobble_raw * vec3(0.34, 0.36, 0.40);
 			vec2 cobble_n = sample_pbr_normal_xz(road_normal, wp, 0.42);
 			float cobble_r = sample_pbr_rough(road_rough, wp, 0.42);
-			float cobble_h_blend = height_blend_mask(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_patch, 0.16);
+			float cobble_h_blend = height_blend_mask(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_patch, 0.24);
 			road_col = mix(road_col, cobble_col, cobble_h_blend);
 			road_n_xz = mix(mud_n, cobble_n, cobble_h_blend);
 			road_r_val = mix(rut_r, cobble_r, cobble_h_blend);
 			road_h_proxy = mix(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_h_blend);
 		}
 
-		float road_w = height_blend_mask(height_proxy(col), road_h_proxy, clamp(v_splat.r + splat_noise * step(0.02, v_splat.r), 0.0, 1.0), 0.18);
+		float soft_edge = smoothstep(0.05, 0.88, road_mask);
+		float road_w = height_blend_mask(height_proxy(col), road_h_proxy, soft_edge, 0.34);
 		col = mix(col, road_col, road_w);
 		n_xz = mix(n_xz, road_n_xz, road_w);
 		rough = mix(rough, road_r_val, road_w);

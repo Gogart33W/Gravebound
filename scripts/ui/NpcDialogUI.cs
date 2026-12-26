@@ -225,7 +225,7 @@ public partial class NpcDialogUI : CanvasLayer
         vbox.AddChild(_shopColumns);
 
         var buyCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        var buyHeader = new Label { Text = "🛒 КУПИТИ (ЛКМ або ПКМ)" };
+        var buyHeader = new Label { Text = "BUY (LMB or RMB)" };
         buyHeader.AddThemeFontSizeOverride("font_size", 14);
         buyHeader.Modulate = new Color(0.88f, 0.78f, 0.52f);
         buyCol.AddChild(buyHeader);
@@ -237,7 +237,7 @@ public partial class NpcDialogUI : CanvasLayer
         _shopColumns.AddChild(buyCol);
 
         var sellCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        var sellHeader = new Label { Text = "💰 ПРОДАТИ З РЮКЗАКА (ЛКМ або ПКМ)" };
+        var sellHeader = new Label { Text = "SELL FROM BACKPACK (LMB or RMB)" };
         sellHeader.AddThemeFontSizeOverride("font_size", 14);
         sellHeader.Modulate = new Color(0.88f, 0.78f, 0.52f);
         sellCol.AddChild(sellHeader);
@@ -254,7 +254,7 @@ public partial class NpcDialogUI : CanvasLayer
 
         _closeBtn = new Button
         {
-            Text = "ЗАКРИТИ [Esc]",
+            Text = "CLOSE [Esc]",
             CustomMinimumSize = new Vector2(180, 32),
             SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter
         };
@@ -372,7 +372,7 @@ public partial class NpcDialogUI : CanvasLayer
     {
         if (IsOpen)
         {
-            _goldLabel.Text = $"💰 {newGold} Золота";
+            _goldLabel.Text = $"{newGold} Gold";
         }
     }
 
@@ -387,7 +387,7 @@ public partial class NpcDialogUI : CanvasLayer
     private void RefreshUI()
     {
         int gold = _hero?.Inventory?.Gold ?? 0;
-        _goldLabel.Text = $"💰 {gold} Золота";
+        _goldLabel.Text = $"{gold} Gold";
 
         RefreshQuestSection();
         RefreshShopSection();
@@ -434,7 +434,7 @@ public partial class NpcDialogUI : CanvasLayer
         {
             foreach (var vq in visibleQuests)
             {
-                string tag = vq.IsCompleted ? "✔" : (vq.IsReadyToTurnIn ? "[?]" : (vq.IsAccepted ? "⏳" : "[!]"));
+                string tag = vq.IsCompleted ? "[DONE]" : (vq.IsReadyToTurnIn ? "[?]" : (vq.IsAccepted ? "[...]" : "[!]"));
                 var tabBtn = new Button
                 {
                     Text = $"{tag} {vq.Title}",
@@ -451,30 +451,30 @@ public partial class NpcDialogUI : CanvasLayer
         }
 
         string rewardText = FormatRewardText(selected);
-        _questTitle.Text = $"📜 {selected.Title} ({selected.CurrentAmount}/{selected.TargetAmount})";
+        _questTitle.Text = $"{selected.Title} ({selected.CurrentAmount}/{selected.TargetAmount})";
 
         if (selected.IsCompleted)
         {
-            _questDesc.Text = "Завдання виконано! Дякую за службу.";
-            _questBtn.Text = "✔ ВИКОНАНО";
+            _questDesc.Text = "Quest complete! Thank you for your service.";
+            _questBtn.Text = "[DONE]";
             _questBtn.Disabled = true;
         }
         else if (selected.IsReadyToTurnIn)
         {
-            _questDesc.Text = $"{selected.Description}\nНагорода: {rewardText}";
-            _questBtn.Text = "✦ ЗДАТИ ЗАВДАННЯ";
+            _questDesc.Text = $"{selected.Description}\nReward: {rewardText}";
+            _questBtn.Text = "TURN IN QUEST";
             _questBtn.Disabled = false;
         }
         else if (selected.IsAccepted)
         {
-            _questDesc.Text = $"{selected.Description}\nЦілі: {selected.ObjectiveText}";
-            _questBtn.Text = "⏳ У ПРОЦЕСІ";
+            _questDesc.Text = $"{selected.Description}\nObjectives: {selected.ObjectiveText}";
+            _questBtn.Text = "IN PROGRESS";
             _questBtn.Disabled = true;
         }
         else
         {
-            _questDesc.Text = $"{selected.Description}\nНагорода: {rewardText}";
-            _questBtn.Text = "✦ ПРИЙНЯТИ ЗАВДАННЯ";
+            _questDesc.Text = $"{selected.Description}\nReward: {rewardText}";
+            _questBtn.Text = "ACCEPT QUEST";
             _questBtn.Disabled = false;
         }
     }
@@ -482,7 +482,7 @@ public partial class NpcDialogUI : CanvasLayer
     private static string FormatRewardText(QuestEntry q)
     {
         var parts = new List<string>();
-        if (q.RewardGold > 0) parts.Add($"+{q.RewardGold} Золота");
+        if (q.RewardGold > 0) parts.Add($"+{q.RewardGold} Gold");
         if (q.RewardXp > 0) parts.Add($"+{q.RewardXp} XP");
         if (!string.IsNullOrEmpty(q.RewardItemId))
         {
@@ -490,7 +490,7 @@ public partial class NpcDialogUI : CanvasLayer
             string itemName = item?.ItemName ?? q.RewardItemId;
             parts.Add(q.RewardItemCount > 1 ? $"{q.RewardItemCount}x {itemName}" : itemName);
         }
-        return parts.Count > 0 ? string.Join(", ", parts) : "Фінал";
+        return parts.Count > 0 ? string.Join(", ", parts) : "Finale";
     }
 
     private void RefreshShopSection()
@@ -502,7 +502,7 @@ public partial class NpcDialogUI : CanvasLayer
         foreach (var item in _wares)
         {
             int price = item.GoldValue;
-            var btn = CreateTradeRowButton(item, $"{item.ItemName}  ({price} 💰)", disabled: false);
+            var btn = CreateTradeRowButton(item, $"{item.ItemName} ({price}g)", disabled: false);
             btn.Pressed += () => BuyItem(item, price);
             btn.GuiInput += (ev) =>
             {
@@ -526,8 +526,8 @@ public partial class NpcDialogUI : CanvasLayer
                 int sellPrice = Mathf.Max(1, item.GoldValue / 2);
                 bool blocked = item.IsQuestItem;
                 string rowText = blocked
-                    ? $"{item.ItemName}  (Квестовий предмет)"
-                    : $"{item.ItemName}  (+{sellPrice} 💰)";
+                    ? $"{item.ItemName} (Quest Item)"
+                    : $"{item.ItemName} (+{sellPrice}g)";
 
                 var btn = CreateTradeRowButton(item, rowText, disabled: blocked);
                 if (!blocked)
@@ -585,18 +585,18 @@ public partial class NpcDialogUI : CanvasLayer
         {
             if (QuestManager.Instance?.AcceptQuest(_activeQuestId) == true)
             {
-                _feedbackLabel.Text = $"Прийнято квест: {q.Title}";
+                _feedbackLabel.Text = $"Quest accepted: {q.Title}";
             }
         }
         else if (q.IsReadyToTurnIn)
         {
             if (QuestManager.Instance?.CompleteQuest(_activeQuestId, _hero) == true)
             {
-                _feedbackLabel.Text = $"Квест виконано! {FormatRewardText(q)}";
+                _feedbackLabel.Text = $"Quest complete! {FormatRewardText(q)}";
             }
             else
             {
-                _feedbackLabel.Text = "Не вистачає квестових предметів у рюкзаку!";
+                _feedbackLabel.Text = "Missing required quest items in backpack!";
             }
         }
         RefreshUI();
@@ -609,18 +609,18 @@ public partial class NpcDialogUI : CanvasLayer
 
         if (inv.Gold < price)
         {
-            _feedbackLabel.Text = "Недостатньо золота!";
+            _feedbackLabel.Text = "Not enough gold!";
             return false;
         }
         if (!inv.TryAddItem(item))
         {
-            _feedbackLabel.Text = "Рюкзак переповнений!";
+            _feedbackLabel.Text = "Backpack is full!";
             return false;
         }
         inv.TrySpendGold(price);
         _tooltip?.HideTooltip();
         AudioManager.Instance?.PlaySfx("sfx_ui_click");
-        _feedbackLabel.Text = $"Куплено: {item.ItemName}";
+        _feedbackLabel.Text = $"Purchased: {item.ItemName}";
         RefreshUI();
         return true;
     }
@@ -636,7 +636,7 @@ public partial class NpcDialogUI : CanvasLayer
         inv.AddGold(sellPrice);
         _tooltip?.HideTooltip();
         AudioManager.Instance?.PlaySfx("sfx_ui_click");
-        _feedbackLabel.Text = $"Продано {item.ItemName} за {sellPrice} золота!";
+        _feedbackLabel.Text = $"Sold {item.ItemName} for {sellPrice} gold!";
         RefreshUI();
         return true;
     }

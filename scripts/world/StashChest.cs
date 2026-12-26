@@ -7,10 +7,10 @@ namespace Gravebound.World;
 [GlobalClass]
 public partial class StashChest : Area3D, IInteractable
 {
-    [Export] public string ChestName { get; set; } = "Скриня Схрону";
+    [Export] public string ChestName { get; set; } = "Order Stash";
     [Export] public float InteractRange { get; set; } = 2.5f;
 
-    public string InteractPrompt => $"{ChestName} [ЛКМ / F]";
+    public string InteractPrompt => $"{ChestName} [LMB / F]";
 
     private Label3D? _label;
     private bool _playerInRange;
@@ -25,7 +25,7 @@ public partial class StashChest : Area3D, IInteractable
         _label = GetNodeOrNull<Label3D>("Label3D");
         if (_label != null)
         {
-            _label.Text = $"📦 {ChestName}\n[ЛКМ / F: Відкрити]";
+            _label.Text = $"{ChestName}\n[LMB / F: Open]";
             _label.Modulate = new Color(0.95f, 0.84f, 0.48f);
         }
 

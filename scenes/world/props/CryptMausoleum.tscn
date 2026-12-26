@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/environment/halloween/crypt.gltf" id="1_crypt"]
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="2_brick"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_stone_wall.tres" id="2_brick"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="3_moss"]
 
 [sub_resource type="BoxShape3D" id="Shape_maus"]
