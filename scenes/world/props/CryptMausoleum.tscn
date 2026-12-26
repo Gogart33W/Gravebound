@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/crypt.gltf" id="1_crypt"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick_broken.tres" id="2_brick"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="3_moss"]
+
+[sub_resource type="BoxShape3D" id="Shape_maus"]
+size = Vector3(4.6, 5.2, 6.2)
+
+[node name="CryptMausoleum" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("Shape_maus")
+
+[node name="CryptMesh" parent="." instance=ExtResource("1_crypt")]
+transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 0, 0, 0)
+
+[node name="crypt" parent="CryptMesh" index="0"]
+material_override = ExtResource("2_brick")
+
+[editable path="CryptMesh"]

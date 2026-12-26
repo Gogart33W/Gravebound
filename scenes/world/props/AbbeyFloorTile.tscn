@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/floor_tile_large.gltf.glb" id="1_tile"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="2_floor"]
+
+[node name="AbbeyFloorTile" type="Node3D"]
+
+[node name="TileMesh" parent="." instance=ExtResource("1_tile")]
+
+[node name="floor_tile_large" parent="TileMesh" index="0"]
+material_override = ExtResource("2_floor")
+
+[editable path="TileMesh"]

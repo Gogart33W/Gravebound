@@ -18,7 +18,7 @@
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="16_mossy_rock"]
 
 [sub_resource type="BoxShape3D" id="Shape_keep"]
-size = Vector3(11.6, 5.5, 5.2)
+size = Vector3(11.6, 7.0, 5.2)
 
 [sub_resource type="BoxMesh" id="Mesh_plinth_skirt"]
 material = ExtResource("1_bricks")
@@ -103,7 +103,7 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
 shape = SubResource("Shape_keep")
 
 [node name="PlinthSkirt" type="MeshInstance3D" parent="."]

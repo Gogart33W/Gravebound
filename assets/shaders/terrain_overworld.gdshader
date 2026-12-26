@@ -19,6 +19,10 @@ uniform sampler2D moss_albedo : source_color, filter_linear_mipmap_anisotropic, 
 uniform sampler2D moss_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D moss_rough : filter_linear_mipmap_anisotropic, repeat_enable;
 
+uniform sampler2D loam_albedo : source_color, hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D loam_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D loam_rough : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+
 uniform sampler2D rock_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_rough : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -75,35 +79,41 @@ void fragment() {
 	float n_detail = texture(noise_tex, wp * 0.42).r;
 	float splat_noise = (n_med * 0.45 + n_detail * 0.55 - 0.5) * 0.28;
 
-	// 1. Base Ashgraves / forest mud soil (cool dark-fantasy grading)
+	// 1. Base Ashgraves / cold dark-fantasy earth (Ground024 + darkened mud)
 	vec3 ash_raw = sample_pbr_albedo(ash_soil_albedo, wp, 0.24, n_macro);
-	vec3 ash_col = ash_raw * vec3(0.56, 0.58, 0.60);
+	vec3 ash_col = ash_raw * vec3(0.46, 0.48, 0.54);
 	vec2 ash_n = sample_pbr_normal_xz(ash_soil_normal, wp, 0.24);
 	float ash_r = sample_pbr_rough(ash_soil_rough, wp, 0.24);
 
 	vec3 mud_raw = sample_pbr_albedo(dirt_albedo, wp, 0.24, n_macro);
-	vec3 mud_col = mud_raw * vec3(0.60, 0.56, 0.50);
+	vec3 mud_col = mud_raw * vec3(0.38, 0.36, 0.33);
 	vec2 mud_n = sample_pbr_normal_xz(dirt_normal, wp, 0.24);
 	float mud_r = sample_pbr_rough(dirt_rough, wp, 0.24);
 
-	float soil_mix = clamp(n_macro * 0.65 + (n_med - 0.5) * 0.35, 0.0, 1.0);
-	float soil_h_mask = height_blend_mask(height_proxy(ash_raw), height_proxy(mud_raw), soil_mix * 0.62, 0.18);
+	float soil_mix = clamp(n_macro * 0.60 + (n_med - 0.5) * 0.35, 0.0, 1.0);
+	float soil_h_mask = height_blend_mask(height_proxy(ash_raw), height_proxy(mud_raw), soil_mix * 0.42, 0.18);
 	vec3 col = mix(ash_col, mud_col, soil_h_mask);
 	vec2 n_xz = mix(ash_n, mud_n, soil_h_mask);
 	float rough = mix(ash_r, mud_r, soil_h_mask);
 
-	// 2. Deadwood / Forest Moss & Loam (G channel)
+	// 2. Deadwood / Forest Loam (Ground068) & Deep Moss (Moss002) (G channel)
 	if (v_splat.g > 0.005) {
+		vec3 loam_raw = sample_pbr_albedo(loam_albedo, wp, 0.24, n_macro);
+		vec3 loam_col = loam_raw * vec3(0.38, 0.40, 0.37);
+		vec2 loam_n = sample_pbr_normal_xz(loam_normal, wp, 0.24);
+		float loam_r = sample_pbr_rough(loam_rough, wp, 0.24);
+
 		vec3 moss_raw = sample_pbr_albedo(moss_albedo, wp, 0.26, n_macro);
-		vec3 moss_col = moss_raw * vec3(0.45, 0.58, 0.40);
+		vec3 moss_col = moss_raw * vec3(0.24, 0.29, 0.21);
 		vec2 moss_n = sample_pbr_normal_xz(moss_normal, wp, 0.26);
 		float moss_r = sample_pbr_rough(moss_rough, wp, 0.26);
-		float forest_sub = height_blend_mask(height_proxy(mud_raw), height_proxy(moss_raw), smoothstep(0.28, 0.68, n_med), 0.18);
-		vec3 forest_col = mix(mud_col * vec3(0.86, 0.90, 0.80), moss_col, forest_sub);
-		float moss_w = height_blend_mask(height_proxy(col), mix(height_proxy(mud_raw), height_proxy(moss_raw), forest_sub), clamp(v_splat.g + splat_noise * step(0.02, v_splat.g), 0.0, 1.0), 0.18);
+
+		float forest_sub = height_blend_mask(height_proxy(loam_raw), height_proxy(moss_raw), smoothstep(0.42, 0.80, n_med), 0.18);
+		vec3 forest_col = mix(loam_col, moss_col, forest_sub);
+		float moss_w = height_blend_mask(height_proxy(col), mix(height_proxy(loam_raw), height_proxy(moss_raw), forest_sub), clamp(v_splat.g + splat_noise * step(0.02, v_splat.g), 0.0, 1.0), 0.18);
 		col = mix(col, forest_col, moss_w);
-		n_xz = mix(n_xz, mix(mud_n, moss_n, forest_sub), moss_w);
-		rough = mix(rough, mix(mud_r, moss_r, forest_sub), moss_w);
+		n_xz = mix(n_xz, mix(loam_n, moss_n, forest_sub), moss_w);
+		rough = mix(rough, mix(loam_r, moss_r, forest_sub), moss_w);
 	}
 
 	// 3. Triplanar Cliff Rock (only sample when slope, riverbank, or un-burned volcanic needs it)
@@ -143,16 +153,16 @@ void fragment() {
 			rock_r_accum += texture(rock_rough, v_world_pos.xy * 0.22).r * tri_w.z;
 		}
 		rock_raw = rock_accum * mix(0.86, 1.14, n_macro);
-		rock_col = rock_raw * vec3(0.68, 0.72, 0.76);
+		rock_col = rock_raw * vec3(0.56, 0.60, 0.66);
 		rock_r = rock_r_accum;
 	} else if (need_planar_rock) {
 		rock_raw = texture(rock_albedo, v_world_pos.xz * 0.22).rgb * mix(0.86, 1.14, n_macro);
-		rock_col = rock_raw * vec3(0.68, 0.72, 0.76);
+		rock_col = rock_raw * vec3(0.56, 0.60, 0.66);
 		rn_xz = texture(rock_normal, v_world_pos.xz * 0.22).xy * 2.0 - 1.0;
 		rock_r = texture(rock_rough, v_world_pos.xz * 0.22).r;
 	}
 
-	// 4. Volcanic Obsidian Ridge (B channel -> burned_ground_01 or dark basalt + subtle ember veins)
+	// 4. Volcanic Obsidian Ridge & Burned Ash Alcoves (B channel -> burned_ground_01)
 	float volc_w = 0.0;
 	float ember_vein = 0.0;
 	if (v_splat.b > 0.005) {
@@ -165,7 +175,7 @@ void fragment() {
 		vec2 volc_n = base_vn;
 		float volc_r_val = base_vr;
 		if (burn_mix > 0.005) {
-			vec3 b_col = sample_pbr_albedo(burned_albedo, wp, 0.24, n_macro) * vec3(0.72, 0.70, 0.74);
+			vec3 b_col = sample_pbr_albedo(burned_albedo, wp, 0.24, n_macro) * vec3(0.56, 0.54, 0.58);
 			vec2 b_n = sample_pbr_normal_xz(burned_normal, wp, 0.24);
 			float b_r = sample_pbr_rough(burned_rough, wp, 0.24);
 			volc_raw = mix(base_volc, b_col, burn_mix);
@@ -182,31 +192,37 @@ void fragment() {
 
 	// 5. Riverbank gravel / damp mud (A channel)
 	if (v_splat.a > 0.005) {
-		vec3 bank_col = mix(ash_col, rock_col, 0.45) * vec3(0.84, 0.82, 0.78);
+		vec3 bank_col = mix(ash_col, rock_col, 0.45) * vec3(0.78, 0.78, 0.76);
 		float bank_w = height_blend_mask(height_proxy(col), height_proxy(rock_raw), clamp(v_splat.a + splat_noise * step(0.02, v_splat.a), 0.0, 1.0), 0.16);
 		col = mix(col, bank_col, bank_w);
 		n_xz = mix(n_xz, rn_xz, bank_w * 0.5);
 	}
 
-	// 6. Cobblestone & Mud-Rut Road (R channel -> crisp flagstones at 0.34 scale + mud ruts)
+	// 6. Cobblestone Plazas & Mud-Rut Roads (R channel: separate damp center ruts from weathered flagstones)
 	if (v_splat.r > 0.005) {
-		float cobble_patch = smoothstep(0.24, 0.60, n_med * 0.55 + n_detail * 0.45) * smoothstep(0.22, 0.72, v_splat.r);
-		cobble_patch = max(cobble_patch, smoothstep(0.87, 0.96, v_splat.r));
+		// Plazas (v_splat.r >= 0.86) are paved flagstones; mid-road center (0.62..0.85) gets damp wagon ruts, verges (0.28..0.62) get weathered border stones
+		float is_plaza = smoothstep(0.85, 0.93, v_splat.r);
+		float center_rut = smoothstep(0.58, 0.80, v_splat.r) * (1.0 - is_plaza);
+		float verge_stone = smoothstep(0.24, 0.56, v_splat.r) * (1.0 - smoothstep(0.66, 0.84, v_splat.r));
+		float cobble_noise = smoothstep(0.30, 0.68, n_med * 0.55 + n_detail * 0.45);
+		float cobble_patch = clamp(max(is_plaza * 0.96, verge_stone * cobble_noise * 0.88 + center_rut * smoothstep(0.52, 0.82, n_detail) * 0.42), 0.0, 1.0);
 
-		vec3 road_col = mud_col * 0.92;
+		vec3 rut_col = mud_col * vec3(0.82, 0.80, 0.78);
+		float rut_r = clamp(mix(mud_r, 0.48, center_rut * 0.65), 0.36, 0.88);
+		vec3 road_col = rut_col;
 		vec2 road_n_xz = mud_n;
-		float road_r_val = mud_r;
+		float road_r_val = rut_r;
 		float road_h_proxy = height_proxy(mud_raw);
 
 		if (cobble_patch > 0.005) {
-			vec3 cobble_raw = sample_pbr_albedo(road_albedo, wp, 0.34, n_macro);
-			vec3 cobble_col = cobble_raw * vec3(0.68, 0.70, 0.74);
-			vec2 cobble_n = sample_pbr_normal_xz(road_normal, wp, 0.34);
-			float cobble_r = sample_pbr_rough(road_rough, wp, 0.34);
-			float cobble_h_blend = height_blend_mask(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_patch * 0.94, 0.18);
+			vec3 cobble_raw = sample_pbr_albedo(road_albedo, wp, 0.42, n_macro);
+			vec3 cobble_col = cobble_raw * vec3(0.52, 0.54, 0.58);
+			vec2 cobble_n = sample_pbr_normal_xz(road_normal, wp, 0.42);
+			float cobble_r = sample_pbr_rough(road_rough, wp, 0.42);
+			float cobble_h_blend = height_blend_mask(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_patch, 0.16);
 			road_col = mix(road_col, cobble_col, cobble_h_blend);
 			road_n_xz = mix(mud_n, cobble_n, cobble_h_blend);
-			road_r_val = mix(mud_r, cobble_r, cobble_h_blend);
+			road_r_val = mix(rut_r, cobble_r, cobble_h_blend);
 			road_h_proxy = mix(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_h_blend);
 		}
 

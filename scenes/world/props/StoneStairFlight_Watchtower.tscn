@@ -1,0 +1,92 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_monastery_floor.tres" id="1_step"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick.tres" id="2_cheek"]
+
+[sub_resource type="BoxShape3D" id="Shape_ramp"]
+size = Vector3(4.2, 0.32, 5.4)
+
+[sub_resource type="BoxShape3D" id="Shape_cheek"]
+size = Vector3(0.45, 1.45, 5.2)
+
+[sub_resource type="BoxMesh" id="Mesh_step_0"]
+material = ExtResource("1_step")
+size = Vector3(4.2, 0.18, 0.90)
+
+[sub_resource type="BoxMesh" id="Mesh_step_1"]
+material = ExtResource("1_step")
+size = Vector3(4.2, 0.36, 0.90)
+
+[sub_resource type="BoxMesh" id="Mesh_step_2"]
+material = ExtResource("1_step")
+size = Vector3(4.2, 0.56, 0.90)
+
+[sub_resource type="BoxMesh" id="Mesh_step_3"]
+material = ExtResource("1_step")
+size = Vector3(4.2, 0.76, 0.90)
+
+[sub_resource type="BoxMesh" id="Mesh_step_4"]
+material = ExtResource("1_step")
+size = Vector3(4.2, 0.90, 0.90)
+
+[sub_resource type="BoxMesh" id="Mesh_step_5"]
+material = ExtResource("1_step")
+size = Vector3(4.2, 0.95, 0.90)
+
+[sub_resource type="BoxMesh" id="Mesh_cheek"]
+material = ExtResource("2_cheek")
+size = Vector3(0.45, 1.38, 5.2)
+
+[node name="StoneStairFlight_Watchtower" type="Node3D"]
+
+[node name="WalkableRamp" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="RampShape" type="CollisionShape3D" parent="WalkableRamp"]
+transform = Transform3D(1, 0, 0, 0, 0.984196, -0.177084, 0, 0.177084, 0.984196, 0, 0.38, 0)
+shape = SubResource("Shape_ramp")
+
+[node name="SolidCheeks" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CheekL" type="CollisionShape3D" parent="SolidCheeks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.725, 0)
+shape = SubResource("Shape_cheek")
+
+[node name="CheekR" type="CollisionShape3D" parent="SolidCheeks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.725, 0)
+shape = SubResource("Shape_cheek")
+
+[node name="Step0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 2.10)
+mesh = SubResource("Mesh_step_0")
+
+[node name="Step1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 1.26)
+mesh = SubResource("Mesh_step_1")
+
+[node name="Step2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.42)
+mesh = SubResource("Mesh_step_2")
+
+[node name="Step3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -0.42)
+mesh = SubResource("Mesh_step_3")
+
+[node name="Step4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -1.26)
+mesh = SubResource("Mesh_step_4")
+
+[node name="Step5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, -2.10)
+mesh = SubResource("Mesh_step_5")
+
+[node name="CheekWallL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.69, 0)
+mesh = SubResource("Mesh_cheek")
+
+[node name="CheekWallR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.69, 0)
+mesh = SubResource("Mesh_cheek")

@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/fence_gate.gltf" id="1_gate"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="2_iron"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="3_stone"]
+
+[sub_resource type="BoxShape3D" id="Shape_post"]
+size = Vector3(0.6, 3.0, 0.6)
+
+[node name="CemeteryFenceGate" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="PostL" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.5, 0)
+shape = SubResource("Shape_post")
+
+[node name="PostR" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.5, 0)
+shape = SubResource("Shape_post")
+
+[node name="IronGate" parent="." instance=ExtResource("1_gate")]
+
+[node name="fence_gate" parent="IronGate" index="0"]
+material_override = ExtResource("3_stone")
+
+[node name="fence_gate_left" parent="IronGate/fence_gate" index="0"]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 1.5, 0, 0)
+material_override = ExtResource("2_iron")
+
+[node name="fence_gate_right" parent="IronGate/fence_gate" index="1"]
+transform = Transform3D(0.34202, 0, -0.939693, 0, 1, 0, 0.939693, 0, 0.34202, -1.5, 0, 0)
+material_override = ExtResource("2_iron")
+
+[editable path="IronGate"]

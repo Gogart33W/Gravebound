@@ -26,8 +26,8 @@ size = Vector3(0.06, 0.06, 0.68)
 [sub_resource type="StandardMaterial3D" id="Mat_flame_core"]
 albedo_color = Color(0.98, 0.62, 0.24, 1)
 emission_enabled = true
-emission = Color(1, 0.54, 0.16, 1)
-emission_energy_multiplier = 1.35
+emission = Color(1, 0.52, 0.16, 1)
+emission_energy_multiplier = 2.6
 
 [sub_resource type="SphereMesh" id="Mesh_flame_core"]
 material = SubResource("Mat_flame_core")
@@ -68,11 +68,11 @@ mesh = SubResource("Mesh_flame_core")
 
 [node name="WarmLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, 0.84)
-light_color = Color(1, 0.54, 0.18, 1)
-light_energy = 3.2
+light_color = Color(1, 0.5, 0.16, 1)
+light_energy = 3.8
 shadow_enabled = false
-omni_range = 13.5
-omni_attenuation = 1.25
+omni_range = 13.0
+omni_attenuation = 1.35
 distance_fade_enabled = true
 distance_fade_begin = 26.0
 distance_fade_length = 8.0

@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/halloween/fence_pillar.gltf" id="1_pillar"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-column.glb" id="2_col"]
+[ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="3_iron"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_weathered.tres" id="4_stone"]
+
+[sub_resource type="CylinderShape3D" id="Shape_pillar"]
+height = 2.8
+radius = 0.4
+
+[node name="CemeteryFencePillar" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("Shape_pillar")
+
+[node name="StoneBase" parent="." instance=ExtResource("2_col")]
+transform = Transform3D(0.95, 0, 0, 0, 0.72, 0, 0, 0, 1.45, 0, 0, 0.58)
+
+[node name="stone-wall-column" parent="StoneBase" index="0"]
+material_override = ExtResource("4_stone")
+
+[node name="IronPillar" parent="." instance=ExtResource("1_pillar")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0.42, 0)
+
+[node name="fence_pillar" parent="IronPillar" index="0"]
+material_override = ExtResource("3_iron")
+
+[editable path="StoneBase"]
+[editable path="IronPillar"]

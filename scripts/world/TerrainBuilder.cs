@@ -191,19 +191,21 @@ public partial class TerrainBuilder : Node3D
     private static readonly PlateauSpec[] Plateaus =
     {
         // Ashgraves landmarks
-        new(-340.0f, 170.0f, 14.0f, 26.0f, 0.30f), // Beat 1: Awakening Barrow (HeroSpawn)
+        new(-340.0f, 170.0f, 11.0f, 20.0f, 0.15f), // Beat 1: Sunken Awakening Cairn (HeroSpawn)
         new(-260.0f, 130.0f, 11.0f, 20.0f, 0.40f), // Beat 2: Ashgraves Crossroads + obelisk_ashgraves + LorePedestal_1
-        new(-190.0f, 160.0f, 16.0f, 26.0f, 0.40f), // Beat 3: Fenced Cemetery Compound
+        new(-190.0f, 160.0f, 22.0f, 31.0f, 0.40f), // Beat 3: Flat 36x32m Fenced Cemetery Compound
         new(-248.0f, 60.0f, 12.0f, 22.0f, 0.80f),  // Beat 4: NW Forgotten Crypts
-        new(-156.0f, 96.0f, 14.0f, 24.0f, 0.50f),  // Beat 5: Ruined Abbey Courtyard
+        new(-156.0f, 96.0f, 15.0f, 25.0f, 0.50f),  // Beat 5: Ruined Gothic Stone Abbey
         // Deadwood Road & Stalker Glade
         new(-26.0f, 70.0f, 11.0f, 20.0f, 0.50f),   // Beat 7: Deadwood Merchant Ambush
         new(-60.0f, -6.0f, 13.0f, 23.0f, 0.50f),   // Beat 7: Deadwood Stalker Glade
-        new(32.0f, 32.0f, 12.0f, 22.0f, 0.70f),    // Beat 8: Roadside Watchtower
+        new(32.0f, 20.0f, 8.0f, 14.0f, 1.60f),     // Beat 8: Elevated Watchtower Overlook (north of road)
+        new(32.0f, 32.0f, 5.5f, 10.5f, 0.70f),     // Beat 8: Watchtower Road Junction (flat 0.70m)
         new(14.0f, -80.0f, 12.0f, 22.0f, 1.20f),   // Beat 8: CragpassWardGate & ZoneEntrance_Cragpass
         new(82.0f, 34.0f, 9.0f, 17.0f, 0.65f),     // Beat 9: West-Bank obelisk_deadwood Plaza
-        // Oakhaven Bastion (large raised plateau)
+        // Oakhaven Bastion (large raised plateau + elevated Keep Citadel)
         new(185.0f, -4.0f, 40.0f, 56.0f, 1.10f),   // Beat 10: Oakhaven Bastion Courtyard
+        new(185.0f, -30.0f, 11.0f, 16.0f, 2.40f),  // Beat 10: Oakhaven Keep Citadel Terrace
         // Catacombs Foothills (Stage 2)
         new(96.0f, 108.0f, 11.0f, 21.0f, 1.20f),   // Standing Stones Wayshrine
         new(54.0f, 134.0f, 10.0f, 20.0f, 1.70f),   // Foothill Switchback
@@ -319,7 +321,7 @@ public partial class TerrainBuilder : Node3D
         if (pt.X < -120.0f && pt.Y < 142.0f) return 0.45f;
 
         // Ashgraves West
-        if (pt.X < -320.0f) return 0.30f;
+        if (pt.X < -320.0f) return 0.15f;
         if (pt.X < -285.0f) return 0.35f;
         return 0.40f;
     }
@@ -433,6 +435,14 @@ public partial class TerrainBuilder : Node3D
             }
         }
 
+        // Guarantee entire 36x32m rectangular Ashgraves Cemetery compound (X in [-208,-172], Z in [144,176]) sits flat at Y=0.40m
+        float cemBoxDist = Mathf.Max(Mathf.Abs(x + 190.0f) - 18.5f, Mathf.Abs(z - 160.0f) - 16.5f);
+        if (cemBoxDist < 5.0f)
+        {
+            float cemW = 1.0f - SmoothStep(0.0f, 5.0f, cemBoxDist);
+            h = Mathf.Lerp(h, 0.40f, cemW);
+        }
+
         // 5. Carve Main River, Ashgraves Creek, and Eastern River Branch channels with 25-35 deg rocky embankments
         if (riverDist < 10.2f)
         {
@@ -489,14 +499,16 @@ public partial class TerrainBuilder : Node3D
 
         // R = road/cobble (roads max 0.85 for cobble+mud ruts, Oakhaven courtyard & key plazas up to 0.92-1.0)
         float roadDist = NearestRoadDistanceAndHeight(p, out _);
-        float roadW = (1.0f - SmoothStep(2.4f, 5.2f, roadDist)) * 0.85f;
+        float roadW = (1.0f - SmoothStep(2.0f, 4.6f, roadDist)) * 0.85f;
 
-        // Oakhaven courtyard, Ashgraves Crossroads, and West-Bank Obelisk Plaza cobble boosts
+        // Oakhaven courtyard, Awakening Cairn circle (r=7m), Ashgraves Crossroads, Ruined Abbey, and West-Bank Obelisk Plaza cobble boosts
         float hubDist = p.DistanceTo(new Vector2(185.0f, -4.0f));
         float hubCobble = 1.0f - SmoothStep(32.0f, 42.0f, hubDist);
+        float awakeCobble = (1.0f - SmoothStep(5.0f, 7.0f, p.DistanceTo(new Vector2(-340.0f, 170.0f)))) * 0.92f;
         float crossCobble = (1.0f - SmoothStep(7.5f, 12.5f, p.DistanceTo(new Vector2(-260.0f, 130.0f)))) * 0.92f;
+        float abbeyCobble = (1.0f - SmoothStep(7.0f, 11.5f, p.DistanceTo(new Vector2(-156.0f, 96.0f)))) * 0.90f;
         float westObeliskCobble = (1.0f - SmoothStep(7.0f, 11.5f, p.DistanceTo(new Vector2(82.0f, 34.0f)))) * 0.95f;
-        roadW = Mathf.Max(roadW, Mathf.Max(hubCobble, Mathf.Max(crossCobble, westObeliskCobble)));
+        roadW = Mathf.Max(roadW, Mathf.Max(hubCobble, Mathf.Max(awakeCobble, Mathf.Max(crossCobble, Mathf.Max(abbeyCobble, westObeliskCobble)))));
 
         // Moss/forest floor: Deadwood Forest, NW Cragpass woods, SE Bridge approach, Ashgraves Cemetery shade
         float deadwoodW = 1.0f - SmoothStep(65.0f, 110.0f, p.DistanceTo(new Vector2(-20.0f, 20.0f)));

@@ -1,22 +1,18 @@
 extends RefCounted
 class_name E2EHarness
 
-const SHOTS_DIR := "/tmp/gravebound_e2e_shots"
-const ARENA_SCENE_PATH := "res://scenes/world/TestArena.tscn"
-const HERO_SCENE_PATH := "res://scenes/actors/Hero.tscn"
-const DUMMY_SCENE_PATH := "res://scenes/actors/DummyEnemy.tscn"
-const WORLD_ITEM_SCENE_PATH := "res://scenes/items/WorldItem.tscn"
+const OVERWORLD_PATH := "res://scenes/world/ValgardOverworld.tscn"
+const CATACOMBS_PATH := "res://scenes/world/LostCatacombs.tscn"
+const NECROPOLIS_PATH := "res://scenes/world/ObsidianNecropolis.tscn"
+const CRAGPASS_PATH := "res://scenes/world/Act2_Cragpass.tscn"
+const ROTMIRE_PATH := "res://scenes/world/Act3_Rotmire.tscn"
+const MAIN_MENU_PATH := "res://scenes/ui/MainMenu.tscn"
+const ENDING_PATH := "res://scenes/ui/EndingScreen.tscn"
 
-const ALL_ITEM_PATHS := [
-	"res://data/items/armor_steel.tres",
-	"res://data/items/boots_steel.tres",
-	"res://data/items/gloves_steel.tres",
-	"res://data/items/helmet_knight.tres",
-	"res://data/items/helmet_skull.tres",
-	"res://data/items/potion_health.tres",
-	"res://data/items/shield_wooden.tres",
-	"res://data/items/sword_obsidian.tres",
-	"res://data/items/sword_rusty.tres",
+const FORBIDDEN_EMOJIS := [
+	"🎯", "⚔", "🏃", "🎒", "📜", "❤", "💧", "🛡", "ᛯ",
+	"🔥", "❄", "🧪", "✕", "📦", "🛒", "💰", "✔", "⏳",
+	"🔒", "★", "📖", "✦"
 ]
 
 class E2ELogger extends Logger:
@@ -56,6 +52,13 @@ class E2ELogger extends Logger:
 		_mutex.unlock()
 		return copy
 
+	func pop_warnings() -> Array[String]:
+		_mutex.lock()
+		var copy: Array[String] = warnings.duplicate()
+		warnings.clear()
+		_mutex.unlock()
+		return copy
+
 	func clear() -> void:
 		_mutex.lock()
 		errors.clear()
@@ -66,28 +69,104 @@ var tree: SceneTree
 var logger: E2ELogger
 var shots_enabled := false
 var verbose := false
+var require_gpu := false
 
 var results: Array[Dictionary] = []
 var _current_test := {}
 var _current_failures: Array[String] = []
 var _expected_error_substrings: Array[String] = []
+var _pending_reason := ""
+var _saved_backup: Dictionary = {}
 
-func _init(p_tree: SceneTree, p_shots: bool = false, p_verbose: bool = false) -> void:
+func _init(p_tree: SceneTree, p_shots: bool = false, p_verbose: bool = false, p_require_gpu: bool = false) -> void:
 	tree = p_tree
 	shots_enabled = p_shots
 	verbose = p_verbose
+	require_gpu = p_require_gpu
 	logger = E2ELogger.new()
 	OS.add_logger(logger)
+	_backup_user_saves()
 
 func shutdown() -> void:
+	_restore_user_saves()
 	if logger != null:
 		OS.remove_logger(logger)
 		logger = null
+
+# --- Save Isolation ---
+
+func _saves_abs_dir() -> String:
+	return ProjectSettings.globalize_path("user://saves")
+
+func _backup_user_saves() -> void:
+	_saved_backup.clear()
+	var abs_dir := _saves_abs_dir()
+	if not DirAccess.dir_exists_absolute(abs_dir):
+		return
+	var dir := DirAccess.open(abs_dir)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	while true:
+		var fn := dir.get_next()
+		if fn == "":
+			break
+		if dir.current_is_dir():
+			continue
+		var full := abs_dir.path_join(fn)
+		var f := FileAccess.open(full, FileAccess.READ)
+		if f != null:
+			_saved_backup[fn] = f.get_buffer(f.get_length())
+			f.close()
+	dir.list_dir_end()
+
+func clear_saves_dir() -> void:
+	var abs_dir := _saves_abs_dir()
+	if not DirAccess.dir_exists_absolute(abs_dir):
+		DirAccess.make_dir_recursive_absolute(abs_dir)
+		return
+	var dir := DirAccess.open(abs_dir)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	while true:
+		var fn := dir.get_next()
+		if fn == "":
+			break
+		if not dir.current_is_dir():
+			DirAccess.remove_absolute(abs_dir.path_join(fn))
+	dir.list_dir_end()
+
+func _restore_user_saves() -> void:
+	clear_saves_dir()
+	var abs_dir := _saves_abs_dir()
+	for fn in _saved_backup.keys():
+		var f := FileAccess.open(abs_dir.path_join(fn), FileAccess.WRITE)
+		if f != null:
+			f.store_buffer(_saved_backup[fn])
+			f.close()
+
+# --- Autoload Accessors ---
+
+func gm() -> Node:
+	return tree.root.get_node_or_null("GameManager")
+
+func qm() -> Node:
+	return tree.root.get_node_or_null("QuestManager")
+
+func ss() -> Node:
+	return tree.root.get_node_or_null("SaveSystem")
+
+func eb() -> Node:
+	return tree.root.get_node_or_null("EventBus")
+
+# --- Test Lifecycle ---
 
 func begin_test(tier: int, test_id: String, feature_id: String, title: String) -> void:
 	logger.clear()
 	_current_failures.clear()
 	_expected_error_substrings.clear()
+	_pending_reason = ""
 	_current_test = {
 		"tier": tier,
 		"id": test_id,
@@ -98,12 +177,14 @@ func begin_test(tier: int, test_id: String, feature_id: String, title: String) -
 func allow_expected_error(substring: String) -> void:
 	_expected_error_substrings.append(substring)
 
+func mark_pending(reason: String) -> void:
+	_pending_reason = reason
+
 func pop_captured_errors() -> Array[String]:
 	return logger.pop_errors()
 
-func end_test() -> bool:
+func end_test() -> String:
 	var errs := logger.pop_errors()
-	var unexpected_errs: Array[String] = []
 	for err in errs:
 		var expected := false
 		for sub in _expected_error_substrings:
@@ -111,36 +192,41 @@ func end_test() -> bool:
 				expected = true
 				break
 		if not expected:
-			unexpected_errs.append(err)
+			_current_failures.append("Runtime error: " + err)
 
-	for uerr in unexpected_errs:
-		_current_failures.append("Unexpected Godot runtime/script/shader error: " + uerr)
+	var status := "PASS"
+	if not _current_failures.is_empty():
+		status = "FAIL"
+	elif _pending_reason != "":
+		status = "PENDING"
 
-	var passed := _current_failures.is_empty()
 	var record := {
 		"tier": _current_test.get("tier", 0),
 		"id": _current_test.get("id", "?"),
 		"feature": _current_test.get("feature", "?"),
 		"title": _current_test.get("title", ""),
-		"passed": passed,
+		"status": status,
+		"passed": status == "PASS",
+		"pending": status == "PENDING",
+		"pending_reason": _pending_reason,
 		"failures": _current_failures.duplicate(),
 	}
 	results.append(record)
 
-	var status := "PASS" if passed else "FAIL"
-	print("[%s] [T%d][%s] %s — %s" % [
-		status,
-		record["tier"],
-		record["feature"],
-		record["id"],
-		record["title"],
-	])
-	if not passed:
-		for f in _current_failures:
-			print("       -> %s" % f)
+	if status == "PENDING":
+		print("[PENDING] [T%d][%s] %s — %s (%s)" % [
+			record["tier"], record["feature"], record["id"], record["title"], _pending_reason
+		])
+	else:
+		print("[%s] [T%d][%s] %s — %s" % [
+			status, record["tier"], record["feature"], record["id"], record["title"]
+		])
+		if status == "FAIL":
+			for f in _current_failures:
+				print("       -> %s" % f)
 
 	_current_test = {}
-	return passed
+	return status
 
 # --- Assertions ---
 
@@ -161,19 +247,15 @@ func assert_false(cond: bool, msg: String) -> bool:
 	return true
 
 func assert_not_null(val: Variant, msg: String) -> bool:
-	if val == null:
-		_current_failures.append("Expected non-null: " + msg)
-		return false
-	if val is Object and not is_instance_valid(val):
-		_current_failures.append("Expected valid object instance: " + msg)
+	if val == null or (val is Object and not is_instance_valid(val)):
+		_current_failures.append("Expected non-null valid object: " + msg)
 		return false
 	return true
 
 func assert_null(val: Variant, msg: String) -> bool:
-	if val != null:
-		if not (val is Object) or is_instance_valid(val):
-			_current_failures.append("Expected null, got %s: %s" % [str(val), msg])
-			return false
+	if val != null and (not (val is Object) or is_instance_valid(val)):
+		_current_failures.append("Expected null, got %s: %s" % [str(val), msg])
+		return false
 	return true
 
 func assert_eq(actual: Variant, expected: Variant, msg: String) -> bool:
@@ -227,12 +309,6 @@ func assert_contains(haystack: String, needle: String, msg: String) -> bool:
 		return false
 	return true
 
-func assert_not_contains(haystack: String, needle: String, msg: String) -> bool:
-	if haystack.find(needle) != -1:
-		_current_failures.append("%s (did not expect '%s' in '%s')" % [msg, needle, haystack])
-		return false
-	return true
-
 # --- Scene & Lifecycle Helpers ---
 
 func set_viewport_resolution(res: Vector2i) -> void:
@@ -241,63 +317,6 @@ func set_viewport_resolution(res: Vector2i) -> void:
 			DisplayServer.window_set_size(res)
 	if tree.root.size != res:
 		tree.root.size = res
-
-func reset_world_state() -> void:
-	for wi in tree.get_nodes_in_group("WorldItems"):
-		if is_instance_valid(wi):
-			wi.queue_free()
-
-var _arena_packed: PackedScene = null
-var _active_arena: Node = null
-
-func load_arena(res: Vector2i = Vector2i(1600, 900)) -> Dictionary:
-	await cleanup_arena()
-	set_viewport_resolution(res)
-	reset_world_state()
-	if _arena_packed == null:
-		_arena_packed = ResourceLoader.load(ARENA_SCENE_PATH) as PackedScene
-	assert_not_null(_arena_packed, "TestArena.tscn PackedScene must load")
-	if _arena_packed == null:
-		return {}
-	var scene := _arena_packed.instantiate()
-	assert_not_null(scene, "TestArena.tscn must instantiate")
-	if scene == null:
-		return {}
-	_active_arena = scene
-	tree.root.add_child(scene)
-	tree.current_scene = scene
-	await wait_frames(4, 3)
-
-	var hero := tree.get_first_node_in_group("Hero")
-	var cam_rig := scene.get_node_or_null("IsoCameraRig")
-	var cam3d := tree.root.get_camera_3d()
-	var hud := scene.get_node_or_null("DebugCombatUI")
-	var inv_ui := scene.get_node_or_null("InventoryUI")
-	var nav_region := scene.get_node_or_null("NavigationRegion3D")
-	var dummies := tree.get_nodes_in_group("Enemies")
-
-	return {
-		"scene": scene,
-		"hero": hero,
-		"cam_rig": cam_rig,
-		"cam3d": cam3d,
-		"hud": hud,
-		"inv_ui": inv_ui,
-		"nav_region": nav_region,
-		"dummies": dummies,
-	}
-
-func cleanup_arena() -> void:
-	for wi in tree.get_nodes_in_group("WorldItems"):
-		if is_instance_valid(wi):
-			wi.queue_free()
-	if _active_arena != null and is_instance_valid(_active_arena):
-		_active_arena.queue_free()
-	_active_arena = null
-	if tree.current_scene != null and is_instance_valid(tree.current_scene):
-		tree.current_scene.queue_free()
-	tree.current_scene = null
-	await wait_frames(3, 1)
 
 func wait_frames(proc_frames: int = 2, phys_frames: int = 2) -> void:
 	for _i in range(proc_frames):
@@ -309,223 +328,141 @@ func wait_seconds(seconds: float) -> void:
 	var timer := tree.create_timer(seconds)
 	await timer.timeout
 
-# --- Input Simulation Helpers ---
+func load_scene(scene_path: String, reset_new_game: bool = true, res: Vector2i = Vector2i(1920, 1080)) -> Dictionary:
+	await cleanup_scene()
+	set_viewport_resolution(res)
+	if reset_new_game and gm() != null:
+		gm().ResetNewGame()
+	var packed := ResourceLoader.load(scene_path) as PackedScene
+	assert_not_null(packed, "Scene must load: " + scene_path)
+	if packed == null:
+		return {}
+	var scene := packed.instantiate()
+	assert_not_null(scene, "Scene must instantiate: " + scene_path)
+	if scene == null:
+		return {}
+	tree.root.add_child(scene)
+	tree.current_scene = scene
+	await wait_frames(4, 3)
+	return get_scene_context()
 
-func warp_and_move_mouse(pos: Vector2) -> void:
-	tree.root.warp_mouse(pos)
-	var motion := InputEventMouseMotion.new()
-	motion.position = pos
-	motion.global_position = pos
-	Input.parse_input_event(motion)
+func get_scene_context() -> Dictionary:
+	var scene := tree.current_scene
+	if scene == null:
+		return {}
+	return {
+		"scene": scene,
+		"hero": tree.get_first_node_in_group("Hero"),
+		"cam_rig": scene.get_node_or_null("IsoCameraRig"),
+		"cam3d": tree.root.get_camera_3d(),
+		"hud": scene.get_node_or_null("DebugCombatUI"),
+		"inv_ui": scene.get_node_or_null("InventoryUI"),
+		"nav_region": scene.get_node_or_null("NavigationRegion3D"),
+	}
 
-func send_mouse_button(button: MouseButton, pos: Vector2, pressed: bool) -> void:
-	warp_and_move_mouse(pos)
-	var mb := InputEventMouseButton.new()
-	mb.button_index = button
-	mb.pressed = pressed
-	mb.position = pos
-	mb.global_position = pos
-	Input.parse_input_event(mb)
+func cleanup_scene() -> void:
+	tree.paused = false
+	for wi in tree.get_nodes_in_group("WorldItems"):
+		if is_instance_valid(wi):
+			wi.queue_free()
+	if tree.current_scene != null and is_instance_valid(tree.current_scene):
+		tree.current_scene.queue_free()
+	tree.current_scene = null
+	await wait_frames(3, 1)
 
-func click_screen(pos: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
-	send_mouse_button(button, pos, true)
-	await wait_frames(1, 2)
-	send_mouse_button(button, pos, false)
-	await wait_frames(1, 1)
+# --- Input & Traversal Helpers ---
 
-func click_world_point(cam3d: Camera3D, world_pos: Vector3, button: MouseButton = MOUSE_BUTTON_LEFT) -> Vector2:
+func click_world_point(cam3d: Camera3D, world_pos: Vector3, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
 	var screen_pos := cam3d.unproject_position(world_pos)
-	await click_screen(screen_pos, button)
-	return screen_pos
-
-func scroll_wheel(pos: Vector2, up: bool, steps: int = 1) -> void:
-	warp_and_move_mouse(pos)
-	for _i in range(steps):
-		var mb := InputEventMouseButton.new()
-		mb.button_index = MOUSE_BUTTON_WHEEL_UP if up else MOUSE_BUTTON_WHEEL_DOWN
-		mb.pressed = true
-		mb.position = pos
-		mb.global_position = pos
-		Input.parse_input_event(mb)
-		await wait_frames(1, 1)
-
-func send_key(keycode: Key, pressed: bool) -> void:
-	var ev := InputEventKey.new()
-	ev.keycode = keycode
-	ev.physical_keycode = keycode
-	ev.pressed = pressed
-	Input.parse_input_event(ev)
+	tree.root.warp_mouse(screen_pos)
+	var mb_down := InputEventMouseButton.new()
+	mb_down.button_index = button
+	mb_down.pressed = true
+	mb_down.position = screen_pos
+	mb_down.global_position = screen_pos
+	Input.parse_input_event(mb_down)
+	await wait_frames(1, 2)
+	var mb_up := InputEventMouseButton.new()
+	mb_up.button_index = button
+	mb_up.pressed = false
+	mb_up.position = screen_pos
+	mb_up.global_position = screen_pos
+	Input.parse_input_event(mb_up)
+	await wait_frames(1, 1)
 
 func tap_key(keycode: Key) -> void:
-	send_key(keycode, true)
+	var ev_d := InputEventKey.new()
+	ev_d.keycode = keycode
+	ev_d.physical_keycode = keycode
+	ev_d.pressed = true
+	Input.parse_input_event(ev_d)
 	await wait_frames(1, 1)
-	send_key(keycode, false)
+	var ev_u := InputEventKey.new()
+	ev_u.keycode = keycode
+	ev_u.physical_keycode = keycode
+	ev_u.pressed = false
+	Input.parse_input_event(ev_u)
 	await wait_frames(1, 1)
 
-func canvas_to_input_pos(ctrl: Control, canvas_pos: Vector2) -> Vector2:
-	if DisplayServer.get_name() == "headless":
-		return ctrl.get_viewport().get_final_transform() * canvas_pos
-	return canvas_pos
+func probe_body_walk(hero: CharacterBody3D, start_pos: Vector3, end_pos: Vector3, speed: float = 5.0, max_steps: int = 120) -> Dictionary:
+	hero.CancelNavigation()
+	hero.global_position = start_pos
+	hero.velocity = Vector3.ZERO
+	hero.reset_physics_interpolation()
+	await wait_frames(1, 3)
 
-func hover_control(ctrl: Control) -> void:
-	var rect := ctrl.get_global_rect()
-	var canvas_center := rect.position + rect.size * 0.5
-	if DisplayServer.get_name() != "headless":
-		tree.root.warp_mouse(canvas_center)
-	else:
-		warp_and_move_mouse(canvas_to_input_pos(ctrl, canvas_center))
+	var max_dy := 0.0
+	var prev_y := hero.global_position.y
+	var reached := false
+	var min_progress := 999999.0
+	var dt := 1.0 / 60.0
 
-func send_control_right_click(ctrl: Control) -> void:
-	var rect := ctrl.get_global_rect()
-	var canvas_center := rect.position + rect.size * 0.5
-	var input_pos := canvas_to_input_pos(ctrl, canvas_center)
-	if DisplayServer.get_name() != "headless":
-		tree.root.warp_mouse(canvas_center)
-		await wait_frames(1, 0)
-		var mb_down := InputEventMouseButton.new()
-		mb_down.button_index = MOUSE_BUTTON_RIGHT
-		mb_down.pressed = true
-		mb_down.position = canvas_center
-		mb_down.global_position = canvas_center
-		Input.parse_input_event(mb_down)
-		await wait_frames(1, 1)
-		var mb_up := InputEventMouseButton.new()
-		mb_up.button_index = MOUSE_BUTTON_RIGHT
-		mb_up.pressed = false
-		mb_up.position = canvas_center
-		mb_up.global_position = canvas_center
-		Input.parse_input_event(mb_up)
-		await wait_frames(1, 1)
-	else:
-		await click_screen(input_pos, MOUSE_BUTTON_RIGHT)
-
-# --- 3D Mesh / Skeleton / Material Helpers ---
-
-func collect_mesh_instances(node: Node) -> Array[MeshInstance3D]:
-	var out: Array[MeshInstance3D] = []
-	if node is MeshInstance3D:
-		out.append(node)
-	for child in node.get_children():
-		out.append_array(collect_mesh_instances(child))
-	return out
-
-func compute_world_aabb(meshes: Array[MeshInstance3D]) -> AABB:
-	var initialized := false
-	var combined := AABB()
-	for m in meshes:
-		if not m.visible or m.mesh == null:
-			continue
-		var local_aabb := m.mesh.get_aabb()
-		var xf := m.global_transform
-		var corners := [
-			local_aabb.position,
-			local_aabb.position + Vector3(local_aabb.size.x, 0, 0),
-			local_aabb.position + Vector3(0, local_aabb.size.y, 0),
-			local_aabb.position + Vector3(0, 0, local_aabb.size.z),
-			local_aabb.position + Vector3(local_aabb.size.x, local_aabb.size.y, 0),
-			local_aabb.position + Vector3(local_aabb.size.x, 0, local_aabb.size.z),
-			local_aabb.position + Vector3(0, local_aabb.size.y, local_aabb.size.z),
-			local_aabb.position + local_aabb.size,
-		]
-		for c in corners:
-			var wc: Vector3 = xf * c
-			if not initialized:
-				combined = AABB(wc, Vector3.ZERO)
-				initialized = true
-			else:
-				combined = combined.expand(wc)
-	return combined
-
-func get_bone_world_transform(skel: Skeleton3D, bone_name: String) -> Transform3D:
-	var idx := skel.find_bone(bone_name)
-	if idx == -1:
-		return Transform3D.IDENTITY
-	return skel.global_transform * skel.get_bone_global_pose(idx)
-
-func compute_sword_palm_dot(skel: Skeleton3D, sword_vis: Node3D) -> float:
-	var p_idx := skel.find_bone("index_01_r")
-	var p_pnk := skel.find_bone("pinky_01_r")
-	if p_idx == -1 or p_pnk == -1:
-		return 0.0
-	var pos_idx := (skel.global_transform * skel.get_bone_global_pose(p_idx)).origin
-	var pos_pnk := (skel.global_transform * skel.get_bone_global_pose(p_pnk)).origin
-	var palm_axis := (pos_idx - pos_pnk).normalized()
-	var meshes := collect_mesh_instances(sword_vis)
-	if meshes.is_empty() or meshes[0].mesh == null:
-		return 0.0
-	var mi := meshes[0]
-	var aabb := mi.mesh.get_aabb()
-	var max_axis := Vector3.RIGHT
-	if aabb.size.y >= aabb.size.x and aabb.size.y >= aabb.size.z:
-		max_axis = Vector3.UP
-	elif aabb.size.z >= aabb.size.x and aabb.size.z >= aabb.size.y:
-		max_axis = Vector3.BACK
-	var geom_dir := (mi.global_transform.basis * max_axis).normalized()
-	var center_dir := (mi.global_transform * aabb.get_center() - mi.global_transform.origin).normalized()
-	if center_dir.length_squared() > 0.001 and geom_dir.dot(center_dir) < 0.0:
-		geom_dir = -geom_dir
-	return palm_axis.dot(geom_dir)
-
-# --- UI & Text Helpers ---
-
-func has_cyrillic(text: String) -> bool:
-	for i in range(text.length()):
-		var cp := text.unicode_at(i)
-		if cp >= 0x0400 and cp <= 0x04FF:
-			return true
-	return false
-
-func has_fallback_emoji(text: String) -> bool:
-	const FORBIDDEN_CHARS := ["🎯", "⚔", "🏃", "🎒", "📜", "❤", "💧", "🛡", "ᛯ", "🔥", "❄", "🧪", "✕"]
-	for ch in FORBIDDEN_CHARS:
-		if text.find(ch) != -1:
-			return true
-	return false
-
-func collect_visible_labels(node: Node) -> Array[Label]:
-	var out: Array[Label] = []
-	if node is Control and not node.is_visible_in_tree():
-		return out
-	if node is Label:
-		out.append(node)
-	for child in node.get_children():
-		out.append_array(collect_visible_labels(child))
-	return out
-
-func control_within_viewport(ctrl: Control, _vp_size: Vector2 = Vector2.ZERO) -> bool:
-	var vp := ctrl.get_viewport_rect().size
-	var r := ctrl.get_global_rect()
-	return r.position.x >= -0.5 and r.position.y >= -0.5 and (r.position.x + r.size.x) <= (vp.x + 0.5) and (r.position.y + r.size.y) <= (vp.y + 0.5)
-
-# --- Screenshot Capture Helper ---
-
-func save_screenshot(name: String) -> String:
-	if not shots_enabled or DisplayServer.get_name() == "headless":
-		return ""
-	DirAccess.make_dir_recursive_absolute(SHOTS_DIR)
-	await wait_frames(3, 1)
-	var tex := tree.root.get_texture()
-	if tex == null:
-		fail("Viewport texture is null during screenshot capture: " + name)
-		return ""
-	var img := tex.get_image()
-	if img == null or img.is_empty():
-		fail("Captured viewport image is empty: " + name)
-		return ""
-	var path := "%s/%s.png" % [SHOTS_DIR, name]
-	var err := img.save_png(path)
-	assert_eq(err, OK, "save_png must succeed for " + path)
-	# Basic non-uniformity check (must not be a blank solid screen)
-	var w := img.get_width()
-	var h := img.get_height()
-	var c0 := img.get_pixel(0, 0)
-	var varied := false
-	for sx in [w / 4, w / 2, (w * 3) / 4]:
-		for sy in [h / 4, h / 2, (h * 3) / 4]:
-			if img.get_pixel(sx, sy) != c0:
-				varied = true
-				break
-		if varied:
+	for _step in range(max_steps):
+		var flat_delta := Vector2(end_pos.x - hero.global_position.x, end_pos.z - hero.global_position.z)
+		var dist := flat_delta.length()
+		min_progress = minf(min_progress, dist)
+		if dist <= 0.65:
+			reached = true
 			break
-	assert_true(varied, "Screenshot must contain rendered pixels, not uniform solid color: " + name)
-	return path
+		var dir2 := flat_delta / dist
+		hero.velocity = Vector3(dir2.x * speed, -4.0, dir2.y * speed)
+		hero.move_and_slide()
+		await tree.physics_frame
+		var dy := absf(hero.global_position.y - prev_y)
+		if dy > max_dy:
+			max_dy = dy
+		prev_y = hero.global_position.y
+
+	hero.velocity = Vector3.ZERO
+	return {
+		"reached": reached,
+		"final_pos": hero.global_position,
+		"dist_to_end": Vector2(end_pos.x - hero.global_position.x, end_pos.z - hero.global_position.z).length(),
+		"max_dy_per_tick": max_dy,
+	}
+
+# --- Inspection Helpers ---
+
+func find_forbidden_glyphs(text: String) -> Array[String]:
+	var found: Array[String] = []
+	for ch in FORBIDDEN_EMOJIS:
+		if text.find(ch) != -1:
+			found.append(ch)
+	return found
+
+func collect_all_labels_recursive(node: Node) -> Array[Node]:
+	var out: Array[Node] = []
+	if node is Label or node is Button or node is Label3D:
+		out.append(node)
+	for child in node.get_children():
+		out.append_array(collect_all_labels_recursive(child))
+	return out
+
+func find_first_solid_layer_mask(node: Node) -> int:
+	if node is StaticBody3D:
+		return int(node.collision_layer)
+	for child in node.get_children():
+		var m := find_first_solid_layer_mask(child)
+		if m != 0:
+			return m
+	return 0
