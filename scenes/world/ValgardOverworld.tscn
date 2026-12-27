@@ -120,7 +120,7 @@
 [ext_resource type="Resource" path="res://data/items/sword_obsidian.tres" id="82_sword_obsidian"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="83_kpqo7"]
 [ext_resource type="Material" path="res://assets/materials/mat_emissive_window_amber.tres" id="95_a8nlk"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/banner_red.gltf.glb" id="96_86w7q"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/BannerStand.tscn" id="p_banner_stand"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/AshgravesLanternArch.tscn" id="97_fy4is"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/torch_lit.gltf.glb" id="97_sf8ye"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/halloween/coffin.gltf" id="98_kee46"]
@@ -5514,10 +5514,6 @@ shape = SubResource("Shape_In_DW_Barrel")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.9000, 1.6000, 5.2000)
 shape = SubResource("Shape_In_DW_Barrel")
 
-[node name="Col_Oak_PlazaNE_Banner" type="CollisionShape3D" parent="NavigationRegion3D/InlineSolidPropColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.5000, 1.6000, -14.0000)
-shape = SubResource("Shape_In_DW_Barrel")
-
 [node name="SolidTreeAndBoulderColliders" type="StaticBody3D" parent="NavigationRegion3D"]
 collision_layer = 16
 collision_mask = 0
@@ -10485,11 +10481,11 @@ transform = Transform3D(0.848048, 0.000000, -0.529919, 0.000000, 1.000000, 0.000
 [node name="ApproachParapet_S" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("60_niago")]
 transform = Transform3D(0.829038, 0.000000, -0.559193, 0.000000, 1.000000, 0.000000, 0.559193, 0.000000, 0.829038, 141.5000, 0.9274, 25.5000)
 
-[node name="ApproachBanner_L" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
+[node name="ApproachBanner_L" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("p_banner_stand")]
 transform = Transform3D(0.942025, 0.000000, -0.659613, 0.000000, 1.150000, 0.000000, 0.659613, 0.000000, 0.942025, 150.5000, 1.1000, 9.5000)
 
-[node name="ApproachBanner_R" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
-transform = Transform3D(0.942025, 0.000000, -0.659613, 0.000000, 1.150000, 0.000000, 0.659613, 0.000000, 0.942025, 155.2000, 1.1000, 17.0000)
+[node name="ApproachBanner_R" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("p_banner_stand")]
+transform = Transform3D(0.942025, 0.000000, -0.659613, 0.000000, 1.150000, 0.000000, 0.659613, 0.000000, 0.942025, 153.6000, 1.1000, 16.3000)
 
 [node name="OakhavenKeep" parent="WorldArchitecture" instance=ExtResource("24_onfbh")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 185.0000, 2.4000, -30.0000)
@@ -10639,12 +10635,6 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 [node name="HubBrazier_5" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 192.5000, 2.4000, -25.5000)
 
-[node name="HubBanner_KeepL" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
-transform = Transform3D(1.100000, 0.000000, 0.000000, 0.000000, 1.150000, 0.000000, -0.000000, 0.000000, 1.100000, 177.2000, 2.4000, -25.2000)
-
-[node name="HubBanner_KeepR" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
-transform = Transform3D(1.100000, 0.000000, 0.000000, 0.000000, 1.150000, 0.000000, -0.000000, 0.000000, 1.100000, 192.8000, 2.4000, -25.2000)
-
 [node name="HubBarrel_0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
 transform = Transform3D(0.913545, 0.000000, 0.406737, 0.000000, 1.000000, 0.000000, -0.406737, 0.000000, 0.913545, 176.2000, 2.4000, -28.0000)
 
@@ -10780,11 +10770,11 @@ transform = Transform3D(0.000000, 0.000000, 1.000000, 0.000000, 1.000000, 0.0000
 [node name="Sanctuary_Statue" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("27_23fx2")]
 transform = Transform3D(-0.500000, 0.000000, -0.866025, 0.000000, 1.000000, 0.000000, 0.866025, 0.000000, -0.500000, 197.5000, 1.1000, 9.5000)
 
-[node name="Sanctuary_Banner_W" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
-transform = Transform3D(-0.550000, 0.000000, -0.952628, 0.000000, 1.150000, 0.000000, 0.952628, 0.000000, -0.550000, 196.2000, 1.1000, 8.2000)
+[node name="Sanctuary_Banner_W" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("p_banner_stand")]
+transform = Transform3D(-0.550000, 0.000000, -0.952628, 0.000000, 1.100000, 0.000000, 0.952628, 0.000000, -0.550000, 195.0000, 1.1000, 8.8000)
 
-[node name="Sanctuary_Banner_E" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
-transform = Transform3D(-0.550000, 0.000000, -0.952628, 0.000000, 1.150000, 0.000000, 0.952628, 0.000000, -0.550000, 198.8000, 1.1000, 10.8000)
+[node name="Sanctuary_Banner_E" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("p_banner_stand")]
+transform = Transform3D(-0.550000, 0.000000, -0.952628, 0.000000, 1.100000, 0.000000, 0.952628, 0.000000, -0.550000, 197.8000, 1.1000, 12.2000)
 
 [node name="Sanctuary_Brazier_W" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("17_rholf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.8, 1.10, 7.6)
@@ -10861,8 +10851,8 @@ transform = Transform3D(0.866025, 0.000000, -0.500000, 0.000000, 1.000000, 0.000
 [node name="Plaza_NE_Crate0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_crate")]
 transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, 195.2000, 1.1000, -12.6000)
 
-[node name="Plaza_NE_Banner" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
-transform = Transform3D(1.100000, 0.000000, 0.000000, 0.000000, 1.150000, 0.000000, 0.000000, 0.000000, 1.100000, 193.5000, 1.1000, -14.0000)
+[node name="Plaza_NE_Banner" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("p_banner_stand")]
+transform = Transform3D(1.100000, 0.000000, 0.000000, 0.000000, 1.100000, 0.000000, 0.000000, 0.000000, 1.100000, 193.5000, 1.1000, -14.0000)
 
 [node name="Plaza_SE_Bench0" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r2_wall_half")]
 transform = Transform3D(1.272792, 0.000000, -0.318198, 0.000000, 0.350000, 0.000000, 1.272792, 0.000000, 0.318198, 191.5000, 1.1000, 5.8000)
@@ -10910,10 +10900,10 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 [node name="HubBrazier_3" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 190.0000, 1.1000, 1.0000)
 
-[node name="HubBanner_SWL" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
+[node name="HubBanner_SWL" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("p_banner_stand")]
 transform = Transform3D(-0.499390, 0.000000, 0.980107, 0.000000, 1.150000, 0.000000, -0.980107, 0.000000, -0.499390, 160.2000, 1.1000, 4.0000)
 
-[node name="HubBanner_SWR" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("96_86w7q")]
+[node name="HubBanner_SWR" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("p_banner_stand")]
 transform = Transform3D(-0.499390, 0.000000, 0.980107, 0.000000, 1.150000, 0.000000, -0.980107, 0.000000, -0.499390, 162.5000, 1.1000, 14.2000)
 
 [node name="HubBarrel_2" parent="WorldArchitecture/OakhavenDressing" instance=ExtResource("r1_barrel")]
@@ -16355,30 +16345,6 @@ material_override = ExtResource("56_giu6m")
 [node name="altar-stone" parent="WorldArchitecture/DeadwoodEdgeDressing/Glade_Altar" index="0"]
 material_override = ExtResource("m3b_mat_mossy_wall")
 
-[editable path="WorldArchitecture/OakhavenDressing/ApproachBanner_L"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/ApproachBanner_L" index="0"]
-material_override = ExtResource("155_banner_crim")
-
-[editable path="WorldArchitecture/OakhavenDressing/ApproachBanner_R"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/ApproachBanner_R" index="0"]
-material_override = ExtResource("155_banner_crim")
-
-[editable path="WorldArchitecture/OakhavenDressing/HubBanner_KeepL"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/HubBanner_KeepL" index="0"]
-material_override = ExtResource("155_banner_crim")
-
-[editable path="WorldArchitecture/OakhavenDressing/HubBanner_KeepR"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/HubBanner_KeepR" index="0"]
-material_override = ExtResource("155_banner_crim")
-
-[editable path="WorldArchitecture/OakhavenDressing/HubBanner_SWL"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/HubBanner_SWL" index="0"]
-material_override = ExtResource("155_banner_crim")
-
-[editable path="WorldArchitecture/OakhavenDressing/HubBanner_SWR"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/HubBanner_SWR" index="0"]
-material_override = ExtResource("155_banner_crim")
-
 [editable path="WorldArchitecture/RoadSign_1"]
 [node name="Label3D" parent="WorldArchitecture/RoadSign_1" index="4"]
 text = "-> Oakhaven Bastion (East)"
@@ -16411,13 +16377,6 @@ material_override = ExtResource("56_giu6m")
 material_override = ExtResource("58_o35wc")
 [node name="chest_gold_lid" parent="WorldArchitecture/DeadwoodEdgeDressing/Watchtower_Chest/chest_gold" index="0"]
 material_override = ExtResource("56_giu6m")
-[editable path="WorldArchitecture/OakhavenDressing/Sanctuary_Banner_W"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/Sanctuary_Banner_W" index="0"]
-material_override = ExtResource("155_banner_crim")
-
-[editable path="WorldArchitecture/OakhavenDressing/Sanctuary_Banner_E"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/Sanctuary_Banner_E" index="0"]
-material_override = ExtResource("155_banner_crim")
 
 [editable path="WorldArchitecture/AshgravesDressing/AwakeFlag_0"]
 [node name="path_A" parent="WorldArchitecture/AshgravesDressing/AwakeFlag_0" index="0"]
@@ -16556,10 +16515,6 @@ material_override = ExtResource("53_unu3o")
 [editable path="WorldArchitecture/OakhavenDressing/Plaza_SE_Candles"]
 [node name="candle-multiple" parent="WorldArchitecture/OakhavenDressing/Plaza_SE_Candles" index="0"]
 material_override = ExtResource("m3b_mat_monastery")
-
-[editable path="WorldArchitecture/OakhavenDressing/Plaza_NE_Banner"]
-[node name="banner_red" parent="WorldArchitecture/OakhavenDressing/Plaza_NE_Banner" index="0"]
-material_override = ExtResource("155_banner_crim")
 
 [editable path="WorldArchitecture/OakhavenDressing/Plaza_NE_NoticeSign"]
 [node name="Label3D" parent="WorldArchitecture/OakhavenDressing/Plaza_NE_NoticeSign" index="4"]

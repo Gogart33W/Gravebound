@@ -331,6 +331,7 @@ public partial class EnemyHealthBar3D : Node3D
         });
 
         Rect2 hotbarRect = DebugCombatUI.Instance?.GetBottomHotbarRect() ?? default;
+        List<Rect2>? topRects = DebugCombatUI.Instance?.GetHudTopExclusionRects();
         PlacedScratch.Clear();
 
         for (int i = 0; i < LayoutScratch.Count; i++)
@@ -339,16 +340,20 @@ public partial class EnemyHealthBar3D : Node3D
             Vector2 basePos = LayoutScratch[i].ScreenPos;
 
             float targetX = Mathf.Clamp(basePos.X, 64.0f, vp.X - 64.0f);
-            float targetY = Mathf.Clamp(basePos.Y, 20.0f, vp.Y - 20.0f);
-
+            float maxAllowedY = vp.Y - 20.0f;
             if (hotbarRect.Size.X > 1.0f &&
                 targetX + 56.0f > hotbarRect.Position.X &&
-                targetX - 56.0f < hotbarRect.End.X &&
-                targetY + 12.0f > hotbarRect.Position.Y)
+                targetX - 56.0f < hotbarRect.End.X)
             {
-                targetY = Mathf.Min(targetY, hotbarRect.Position.Y - 14.0f);
+                maxAllowedY = Mathf.Min(maxAllowedY, hotbarRect.Position.Y - 14.0f);
             }
+            maxAllowedY = Mathf.Max(20.0f, maxAllowedY);
 
+            float targetY = Mathf.Clamp(basePos.Y, 20.0f, maxAllowedY);
+            targetY = Mathf.Min(maxAllowedY, PushBelowTopHud(targetX, targetY, topRects));
+
+            float candidateUp = targetY;
+            bool upBlocked = false;
             bool moved = true;
             int guard = 0;
             while (moved && guard++ < 8)
@@ -357,19 +362,68 @@ public partial class EnemyHealthBar3D : Node3D
                 for (int j = 0; j < PlacedScratch.Count; j++)
                 {
                     if (Mathf.Abs(targetX - PlacedScratch[j].X) < 108.0f &&
-                        Mathf.Abs(targetY - PlacedScratch[j].Y) < 25.0f)
+                        Mathf.Abs(candidateUp - PlacedScratch[j].Y) < 25.0f)
                     {
-                        float nextY = Mathf.Max(basePos.Y - 120.0f, PlacedScratch[j].Y - 25.0f);
-                        if (nextY < targetY - 0.1f)
+                        float nextY = PlacedScratch[j].Y - 25.0f;
+                        if (nextY < 20.0f ||
+                            nextY < basePos.Y - 120.0f - 0.1f ||
+                            PushBelowTopHud(targetX, nextY, topRects) > nextY + 0.1f)
                         {
-                            targetY = nextY;
+                            upBlocked = true;
+                            moved = false;
+                            break;
+                        }
+                        if (nextY < candidateUp - 0.1f)
+                        {
+                            candidateUp = nextY;
                             moved = true;
                         }
                     }
                 }
             }
 
-            targetY = Mathf.Max(20.0f, targetY);
+            if (!upBlocked)
+            {
+                targetY = candidateUp;
+            }
+            else
+            {
+                float candidateDown = targetY;
+                float maxDownY = Mathf.Max(basePos.Y, targetY) + 120.0f;
+                bool downBlocked = false;
+                moved = true;
+                guard = 0;
+                while (moved && guard++ < 8)
+                {
+                    moved = false;
+                    for (int j = 0; j < PlacedScratch.Count; j++)
+                    {
+                        if (Mathf.Abs(targetX - PlacedScratch[j].X) < 108.0f &&
+                            Mathf.Abs(candidateDown - PlacedScratch[j].Y) < 25.0f)
+                        {
+                            float nextY = PushBelowTopHud(targetX, PlacedScratch[j].Y + 25.0f, topRects);
+                            if (nextY > maxAllowedY + 0.1f || nextY > maxDownY + 0.1f)
+                            {
+                                downBlocked = true;
+                                moved = false;
+                                break;
+                            }
+                            if (nextY > candidateDown + 0.1f)
+                            {
+                                candidateDown = nextY;
+                                moved = true;
+                            }
+                        }
+                    }
+                }
+
+                if (!downBlocked)
+                {
+                    targetY = candidateDown;
+                }
+            }
+
+            targetY = Mathf.Clamp(targetY, 20.0f, maxAllowedY);
             PlacedScratch.Add(new Vector2(targetX, targetY));
 
             Vector2 desiredOffsetPx = new Vector2(targetX - basePos.X, basePos.Y - targetY);
@@ -385,6 +439,45 @@ public partial class EnemyHealthBar3D : Node3D
 
             bar._sprite3D.Offset = bar._currentOffsetPx / screenPxPerSpritePx;
         }
+    }
+
+    private static float PushBelowTopHud(float targetX, float targetY, List<Rect2>? topRects)
+    {
+        if (topRects == null || topRects.Count == 0)
+        {
+            return targetY;
+        }
+
+        for (int pass = 0; pass < topRects.Count; pass++)
+        {
+            bool pushed = false;
+            for (int r = 0; r < topRects.Count; r++)
+            {
+                Rect2 rect = topRects[r];
+                if (rect.Size.X <= 1.0f || rect.Size.Y <= 1.0f)
+                {
+                    continue;
+                }
+                if (targetX + 56.0f > rect.Position.X - 4.0f &&
+                    targetX - 56.0f < rect.End.X + 4.0f &&
+                    targetY + 12.0f > rect.Position.Y - 4.0f &&
+                    targetY - 12.0f < rect.End.Y + 4.0f)
+                {
+                    float belowY = rect.End.Y + 16.0f;
+                    if (belowY > targetY)
+                    {
+                        targetY = belowY;
+                        pushed = true;
+                    }
+                }
+            }
+            if (!pushed)
+            {
+                break;
+            }
+        }
+
+        return targetY;
     }
 
     private void OnHeroStatsChanged()
