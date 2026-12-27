@@ -1,6 +1,7 @@
 extends RefCounted
 
 const E2EHarness = preload("res://tests/e2e/e2e_harness.gd")
+const ValidatorLib = preload("res://tests/tools/scene_validator_lib.gd")
 
 var h: E2EHarness
 
@@ -16,6 +17,7 @@ func run_all(feature_filter: String = "") -> void:
 		["SHOP", "T2_SHOP_01", "Merchant rejects 0-gold buy, full-40-bag buy, and quest-item selling", _t2_shop_01],
 		["SAVE", "T2_SAVE_01", "SaveSystem safely rejects missing, corrupt JSON, wrong schema, and NaN coordinates", _t2_save_01],
 		["HYGIENE", "T2_STRANDED_01", "Scene hygiene: zero duplicate unique_ids, zero stranded Act 2/3 nodes, zero banned scans", _t2_stranded_01],
+		["LAYOUT", "T2_LAYOUT_01", "Automated mathematical scene validator (V1..V6) reports 0 violations on ValgardOverworld", _t2_layout_01],
 	]
 
 	for entry in tests:
@@ -296,3 +298,17 @@ func _t2_stranded_01() -> void:
 			h.assert_eq(txt.find(pat), -1, "Scene %s must not reference banned asset '%s'" % [sp.get_file(), pat])
 
 	await h.cleanup_scene()
+
+func _t2_layout_01() -> void:
+	var ctx := await h.load_scene(E2EHarness.OVERWORLD_PATH, true)
+	var scene: Node = ctx["scene"]
+	var res := ValidatorLib.validate_scene(scene, "overworld", E2EHarness.OVERWORLD_PATH)
+	var vlist: Array = res["violations"]
+	if vlist.size() > 0:
+		var sample: Array[String] = []
+		for i in range(mini(10, vlist.size())):
+			var v: Dictionary = vlist[i]
+			sample.append("[%s] %s: %s" % [v["check"], v["node"], v["msg"]])
+		h.fail("ValgardOverworld layout violations (%d total). First 10: %s" % [vlist.size(), "; ".join(sample)])
+	await h.cleanup_scene()
+

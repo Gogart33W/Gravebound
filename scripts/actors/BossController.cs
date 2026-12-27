@@ -117,6 +117,14 @@ public partial class BossController : Node
         _health = _body.GetNodeOrNull<HealthComponent>("HealthComponent");
         _navAgent = _body.GetNodeOrNull<NavigationAgent3D>("NavigationAgent3D");
 
+        if (_navAgent != null)
+        {
+            _navAgent.PathDesiredDistance = Mathf.Max(_navAgent.PathDesiredDistance, 1.25f);
+            _navAgent.TargetDesiredDistance = Mathf.Max(_navAgent.TargetDesiredDistance, 0.90f);
+        }
+        _body.FloorSnapLength = Mathf.Max(_body.FloorSnapLength, 0.25f);
+        _body.FloorMaxAngle = Mathf.Max(_body.FloorMaxAngle, 0.8378f);
+
         if (_health != null)
         {
             _health.HealthChanged += OnHealthChanged;
@@ -544,6 +552,7 @@ public partial class BossController : Node
         }
 
         _body.GlobalPosition = new Vector3(candidate.X, _body.GlobalPosition.Y, candidate.Z);
+        _body.ResetPhysicsInterpolation();
         SpawnBurstVfx(OrderCryVfxPath, _body.GlobalPosition, 1.0f);
         AudioManager.Instance?.PlaySfx("sfx_obelisk", -16.0f);
     }
@@ -867,6 +876,7 @@ public partial class BossController : Node
         _health?.ResetHealth();
         _body.GlobalPosition = _spawnPosition;
         _body.Velocity = Vector3.Zero;
+        _body.ResetPhysicsInterpolation();
         _dummy?.PlayAnimation(_dummy.IdleAnimName, force: true);
         GD.Print($"[BossController] {BossDisplayName} encounter reset.");
     }
@@ -908,15 +918,53 @@ public partial class BossController : Node
         if (_body == null) return;
 
         _repathTimer -= dt;
-        if (_navAgent != null && _repathTimer <= 0.0f)
+        if (_navAgent != null)
         {
-            _repathTimer = 0.15f;
-            _navAgent.TargetPosition = targetPos;
+            float targetShiftSq = _navAgent.TargetPosition.DistanceSquaredTo(targetPos);
+            Vector3[] curPath = _navAgent.GetCurrentNavigationPath();
+            bool hasPath = curPath != null && curPath.Length > 0;
+            if (!hasPath || (_repathTimer <= 0.0f && targetShiftSq > 0.04f) || targetShiftSq > 0.64f)
+            {
+                _repathTimer = 0.15f;
+                _navAgent.TargetPosition = targetPos;
+            }
         }
 
-        Vector3 nextPos = (_navAgent != null && !_navAgent.IsNavigationFinished())
-            ? _navAgent.GetNextPathPosition()
-            : targetPos;
+        Vector3 nextPos = targetPos;
+        if (_navAgent != null && !_navAgent.IsNavigationFinished())
+        {
+            nextPos = _navAgent.GetNextPathPosition();
+            Vector3[] path = _navAgent.GetCurrentNavigationPath();
+            int idx = _navAgent.GetCurrentNavigationPathIndex();
+            if (path != null && idx >= 0 && idx < path.Length)
+            {
+                while (idx < path.Length - 1)
+                {
+                    float dHoriz = FlatDistance(_body.GlobalPosition, path[idx]);
+                    if (dHoriz < 0.65f)
+                    {
+                        idx++;
+                        continue;
+                    }
+                    if (dHoriz < 1.35f)
+                    {
+                        Vector3 seg = path[idx + 1] - path[idx];
+                        seg.Y = 0.0f;
+                        Vector3 toWp = path[idx] - _body.GlobalPosition;
+                        toWp.Y = 0.0f;
+                        if (seg.LengthSquared() > 0.001f && toWp.Dot(seg) < 0.0f)
+                        {
+                            idx++;
+                            continue;
+                        }
+                    }
+                    break;
+                }
+                nextPos = (idx >= path.Length - 1 && FlatDistance(_body.GlobalPosition, path[idx]) < 0.65f)
+                    ? targetPos
+                    : path[idx];
+            }
+        }
 
         Vector3 dir = nextPos - _body.GlobalPosition;
         dir.Y = 0.0f;

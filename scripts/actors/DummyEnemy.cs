@@ -134,6 +134,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
                 _animPlayer.Active = true;
             }
             ai?.SetHibernated(false);
+            ResetPhysicsInterpolation();
         }
     }
 
@@ -1236,6 +1237,7 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
         {
             _animPlayer.Active = true;
         }
+        ResetPhysicsInterpolation();
         var collider = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
         if (collider != null)
         {

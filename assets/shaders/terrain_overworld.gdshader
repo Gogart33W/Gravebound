@@ -38,16 +38,27 @@ varying vec3 v_world_pos;
 varying vec3 v_world_normal;
 varying vec4 v_splat;
 
+vec2 rot_uv(vec2 wp, float scale) {
+	// ~37 deg rotation to break grid tiling periodicity
+	return vec2(wp.x * 0.7986 - wp.y * 0.6018, wp.x * 0.6018 + wp.y * 0.7986) * scale;
+}
+
 vec3 sample_pbr_albedo(sampler2D tex, vec2 wp, float scale, float n_macro) {
-	return texture(tex, wp * scale).rgb * mix(0.84, 1.16, n_macro);
+	vec3 a = texture(tex, wp * scale).rgb;
+	vec3 b = texture(tex, rot_uv(wp, scale * 0.47)).rgb;
+	return mix(a, b, 0.42) * mix(0.84, 1.16, n_macro);
 }
 
 vec2 sample_pbr_normal_xz(sampler2D tex, vec2 wp, float scale) {
-	return texture(tex, wp * scale).xy * 2.0 - 1.0;
+	vec2 a = texture(tex, wp * scale).xy * 2.0 - 1.0;
+	vec2 b = texture(tex, rot_uv(wp, scale * 0.47)).xy * 2.0 - 1.0;
+	return mix(a, b, 0.35);
 }
 
 float sample_pbr_rough(sampler2D tex, vec2 wp, float scale) {
-	return texture(tex, wp * scale).r;
+	float a = texture(tex, wp * scale).r;
+	float b = texture(tex, rot_uv(wp, scale * 0.47)).r;
+	return mix(a, b, 0.40);
 }
 
 float height_proxy(vec3 col) {
@@ -116,14 +127,14 @@ void fragment() {
 
 		float forest_sub = height_blend_mask(height_proxy(loam_raw), height_proxy(moss_raw), smoothstep(0.42, 0.80, n_med), 0.18);
 		vec3 forest_col = mix(loam_col, moss_col, forest_sub);
-		float moss_w = height_blend_mask(height_proxy(col), mix(height_proxy(loam_raw), height_proxy(moss_raw), forest_sub), clamp(v_splat.g + splat_noise * step(0.02, v_splat.g), 0.0, 1.0), 0.18);
+		float moss_w = height_blend_mask(height_proxy(col), mix(height_proxy(loam_raw), height_proxy(moss_raw), forest_sub), clamp(v_splat.g + splat_noise * smoothstep(0.01, 0.14, v_splat.g), 0.0, 1.0), 0.18);
 		col = mix(col, forest_col, moss_w);
 		n_xz = mix(n_xz, mix(loam_n, moss_n, forest_sub), moss_w);
 		rough = mix(rough, mix(loam_r, moss_r, forest_sub), moss_w);
 	}
 
 	// 3. Triplanar Cliff Rock (only sample when slope, riverbank, or un-burned volcanic needs it)
-	float slope_w = 1.0 - smoothstep(0.78, 0.93, v_world_normal.y);
+	float slope_w = 1.0 - smoothstep(0.76, 0.91, v_world_normal.y);
 	bool need_tri_rock = slope_w > 0.005;
 	bool need_planar_rock = !need_tri_rock && ((v_splat.a > 0.005) || (v_splat.b > 0.005 && use_burned_obsidian < 0.995));
 
@@ -190,7 +201,7 @@ void fragment() {
 		}
 		ember_vein = smoothstep(0.76, 0.92, n_med) * smoothstep(0.45, 0.80, v_splat.b);
 		vec3 volcanic_col = mix(volc_raw, volcanic_ember_color.rgb, ember_vein * 0.42);
-		volc_w = height_blend_mask(height_proxy(col), height_proxy(volc_raw), clamp(v_splat.b + splat_noise * step(0.02, v_splat.b), 0.0, 1.0), 0.18);
+		volc_w = height_blend_mask(height_proxy(col), height_proxy(volc_raw), clamp(v_splat.b + splat_noise * smoothstep(0.01, 0.14, v_splat.b), 0.0, 1.0), 0.18);
 		col = mix(col, volcanic_col, volc_w);
 		n_xz = mix(n_xz, volc_n, volc_w);
 		rough = mix(rough, volc_r_val, volc_w);
@@ -199,7 +210,7 @@ void fragment() {
 	// 5. Riverbank gravel / damp mud (A channel)
 	if (v_splat.a > 0.005) {
 		vec3 bank_col = mix(ash_col, rock_col, 0.45) * vec3(0.78, 0.78, 0.76);
-		float bank_w = height_blend_mask(height_proxy(col), height_proxy(rock_raw), clamp(v_splat.a + splat_noise * step(0.02, v_splat.a), 0.0, 1.0), 0.16);
+		float bank_w = height_blend_mask(height_proxy(col), height_proxy(rock_raw), clamp(v_splat.a + splat_noise * smoothstep(0.01, 0.14, v_splat.a), 0.0, 1.0), 0.16);
 		col = mix(col, bank_col, bank_w);
 		n_xz = mix(n_xz, rn_xz, bank_w * 0.5);
 	}
@@ -210,15 +221,15 @@ void fragment() {
 		float edge_fade = smoothstep(0.005, 0.14, v_splat.r);
 		float road_mask = clamp(v_splat.r + edge_perturb * edge_fade, 0.0, 1.0);
 
-		float is_plaza = smoothstep(0.84, 0.93, v_splat.r);
+		float is_plaza = smoothstep(0.74, 0.90, v_splat.r);
 		float plaza_wear = smoothstep(0.64, 0.88, n_macro * 0.58 + n_edge * 0.42);
 		float center_track = smoothstep(0.36, 0.74, road_mask);
 		float cobble_noise = smoothstep(0.30, 0.72, n_edge * 0.55 + n_detail * 0.45);
 		float rut_wear = smoothstep(0.56, 0.82, road_mask) * (1.0 - is_plaza) * smoothstep(0.45, 0.78, n_med);
-		float cobble_patch = clamp(max(is_plaza * mix(0.92, 0.62, plaza_wear), center_track * cobble_noise * mix(0.82, 0.40, rut_wear)), 0.0, 1.0);
+		float cobble_patch = clamp(max(is_plaza * mix(0.92, 0.66, plaza_wear), center_track * cobble_noise * mix(0.82, 0.40, rut_wear)), 0.0, 1.0);
 
-		float shoulder_t = smoothstep(0.18, 0.58, road_mask);
-		vec3 shoulder_dirt = mix(ash_col * 0.82, mud_col * vec3(0.76, 0.72, 0.68), shoulder_t);
+		float shoulder_t = smoothstep(0.18, 0.58, road_mask) * (1.0 - is_plaza * 0.75);
+		vec3 shoulder_dirt = mix(ash_col * 0.88, mud_col * vec3(0.76, 0.72, 0.68), shoulder_t);
 		float rut_r = clamp(mix(mud_r, 0.54, center_track * 0.45), 0.42, 0.90);
 		vec3 road_col = shoulder_dirt;
 		vec2 road_n_xz = mix(ash_n, mud_n, shoulder_t);
@@ -245,24 +256,23 @@ void fragment() {
 	}
 
 	// 6b. Organic moss, fallen leaves & damp dirt near plateau/wall skirts & plaza edges
-	float skirt_slope = smoothstep(0.992, 0.89, v_world_normal.y) * (1.0 - slope_w);
-	float plaza_edge_noise = smoothstep(0.62, 0.86, n_macro * 0.55 + n_edge * 0.45) * step(0.82, v_splat.r);
-	float breakup_mask = clamp(max(skirt_slope * 0.85, plaza_edge_noise * 0.52) * smoothstep(0.32, 0.72, n_edge * 0.65 + n_detail * 0.35), 0.0, 1.0);
+	float skirt_slope = smoothstep(0.95, 0.84, v_world_normal.y) * (1.0 - slope_w);
+	float plaza_edge_noise = smoothstep(0.62, 0.86, n_macro * 0.55 + n_edge * 0.45) * smoothstep(0.76, 0.90, v_splat.r);
+	float breakup_mask = clamp(max(skirt_slope * 0.65, plaza_edge_noise * 0.45) * smoothstep(0.32, 0.72, n_edge * 0.65 + n_detail * 0.35), 0.0, 1.0);
 	if (breakup_mask > 0.005) {
 		vec3 leaf_dirt_col = mud_col * vec3(0.72, 0.68, 0.62);
 		vec3 skirt_moss_col = sample_pbr_albedo(moss_albedo, wp, 0.26, n_macro) * vec3(0.24, 0.29, 0.21);
 		float moss_vs_leaf = smoothstep(0.45, 0.76, n_med);
 		vec3 skirt_col = mix(leaf_dirt_col, skirt_moss_col, moss_vs_leaf);
-		col = mix(col, skirt_col, breakup_mask * 0.68);
-		rough = mix(rough, mix(mud_r, 0.90, moss_vs_leaf), breakup_mask * 0.65);
+		col = mix(col, skirt_col, breakup_mask * 0.62);
+		rough = mix(rough, mix(mud_r, 0.90, moss_vs_leaf), breakup_mask * 0.60);
 	}
 
-	// 7. Steep slope triplanar rock strata (slope threshold 0.78..0.93)
+	// 7. Steep slope triplanar rock (smooth, no elevation sin-wave strata)
 	float rock_mask = 0.0;
 	if (need_tri_rock) {
 		rock_mask = height_blend_mask(height_proxy(col), height_proxy(rock_raw), slope_w, 0.16);
-		float strata = sin(v_world_pos.y * 2.4 + n_macro * 4.5) * 0.08 + 0.96;
-		col = mix(col, rock_col * strata, clamp(rock_mask * 0.95, 0.0, 1.0));
+		col = mix(col, rock_col, clamp(rock_mask * 0.95, 0.0, 1.0));
 		rough = mix(rough, rock_r, rock_mask);
 	}
 

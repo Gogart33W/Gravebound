@@ -17,6 +17,20 @@ public partial class TerrainBuilder : Node3D
 
     public float GetHeightAt(float x, float z) => SampleHeight(x, z);
     public float GetRoadDistance(float x, float z) => NearestRoadDistanceAndHeight(new Vector2(x, z), out _);
+    public Godot.Collections.Array GetRoadPolylines()
+    {
+        var result = new Godot.Collections.Array();
+        for (int i = 0; i < RoadPolylines.Length; i++)
+        {
+            var pts = new Godot.Collections.Array();
+            for (int j = 0; j < RoadPolylines[i].Length; j++)
+            {
+                pts.Add(RoadPolylines[i][j]);
+            }
+            result.Add(pts);
+        }
+        return result;
+    }
     public ArrayMesh CreateTerrainMesh() => BuildTerrainMesh();
     public ConcavePolygonShape3D CreateTerrainShape(ArrayMesh mesh) => mesh.CreateTrimeshShape();
     public ArrayMesh CreateWaterMesh() => BuildWaterMesh();
@@ -106,16 +120,22 @@ public partial class TerrainBuilder : Node3D
 
     private static readonly Vector2[][] RoadPolylines =
     {
-        // 1. Main Spine Road (Beats 1 -> 10): Awakening -> Crossroads -> Cemetery -> Abbey -> Creek Bridge -> Ambush -> Watchtower -> West-Bank Obelisk -> Main Bridge -> Oakhaven Bastion
+        // 1. Main Spine Road (Beats 1 -> 10): Awakening -> Crossroads -> Cemetery (W & N perp gates) -> Abbey (W & E gates) -> Creek Bridge -> Ambush -> Watchtower Junction -> Main Bridge -> Oakhaven West Gatehouse
         new[]
         {
             new Vector2(-340.0f, 170.0f),
             new Vector2(-300.0f, 152.0f),
             new Vector2(-260.0f, 130.0f),
             new Vector2(-226.0f, 148.0f),
-            new Vector2(-190.0f, 160.0f),
-            new Vector2(-172.0f, 132.0f),
+            new Vector2(-214.0f, 154.0f),
+            new Vector2(-208.0f, 154.0f),
+            new Vector2(-184.0f, 154.0f),
+            new Vector2(-184.0f, 144.0f),
+            new Vector2(-184.0f, 126.0f),
+            new Vector2(-172.0f, 96.0f),
+            new Vector2(-166.0f, 96.0f),
             new Vector2(-156.0f, 96.0f),
+            new Vector2(-146.0f, 96.0f),
             new Vector2(-128.0f, 102.0f),
             new Vector2(-111.0f, 108.6f),
             new Vector2(-100.0f, 106.0f),
@@ -128,18 +148,19 @@ public partial class TerrainBuilder : Node3D
             new Vector2(82.0f, 34.0f),
             new Vector2(102.0f, 34.0f),
             new Vector2(122.0f, 34.0f),
-            new Vector2(144.0f, 18.0f),
-            new Vector2(158.0f, 10.0f),
-            new Vector2(185.0f, -4.0f)
+            new Vector2(136.0f, 10.0f),
+            new Vector2(140.0f, -6.0f),
+            new Vector2(153.0f, -6.0f)
         },
-        // 2. Beat 4 NW Forgotten Crypts Loop
+        // 2. Beat 4 NW Forgotten Crypts Loop (passes south of Crypt Forecourt Gate at (-248, 62), merges outside Abbey West Gate)
         new[]
         {
             new Vector2(-260.0f, 130.0f),
             new Vector2(-276.0f, 94.0f),
-            new Vector2(-248.0f, 60.0f),
-            new Vector2(-202.0f, 66.0f),
-            new Vector2(-156.0f, 96.0f)
+            new Vector2(-248.0f, 68.0f),
+            new Vector2(-202.0f, 68.0f),
+            new Vector2(-174.0f, 96.0f),
+            new Vector2(-166.0f, 96.0f)
         },
         // 3. Beat 7 Deadwood Stalker Glade Spur
         new[]
@@ -148,18 +169,20 @@ public partial class TerrainBuilder : Node3D
             new Vector2(-42.0f, 34.0f),
             new Vector2(-60.0f, -6.0f)
         },
-        // 4. Beat 8 Cragpass Gate Spur
+        // 4. Beat 8 Cragpass Gate Spur (bypasses Watchtower shifted east to (43, 18))
         new[]
         {
             new Vector2(32.0f, 32.0f),
-            new Vector2(22.0f, -22.0f),
+            new Vector2(20.0f, 18.0f),
+            new Vector2(16.0f, -22.0f),
             new Vector2(14.0f, -74.0f),
             new Vector2(14.0f, -90.0f)
         },
-        // 5. Stage 2 Foothills: South Postern -> SW Foothills Crossing (138, 78) -> Standing Stones -> Catacombs Entrance
+        // 5. Stage 2 Foothills: South Postern (176, 26) -> SW Foothills Crossing (138, 78) -> Standing Stones -> Catacombs Entrance
         new[]
         {
             new Vector2(176.0f, 26.0f),
+            new Vector2(176.0f, 38.0f),
             new Vector2(170.0f, 50.0f),
             new Vector2(152.4f, 68.0f),
             new Vector2(138.0f, 78.0f),
@@ -168,19 +191,20 @@ public partial class TerrainBuilder : Node3D
             new Vector2(54.0f, 134.0f),
             new Vector2(72.0f, 174.0f)
         },
-        // 6. Stage 4 SE Bridge Stub -> RotmireSwampGate -> ZoneEntrance_Rotmire
+        // 6. Stage 4 SE Gatehouse (209, 18) -> SE Bridge -> RotmireSwampGate -> ZoneEntrance_Rotmire
         new[]
         {
-            new Vector2(198.0f, 12.0f),
+            new Vector2(209.0f, 18.0f),
+            new Vector2(215.0f, 24.0f),
             new Vector2(221.2f, 54.0f),
             new Vector2(228.0f, 62.0f),
             new Vector2(234.8f, 70.0f),
             new Vector2(242.0f, 74.0f)
         },
-        // 7. Stage 5 NE Ridge: Oakhaven NE -> ObsidianPassGate -> Vanguard -> Switchbacks -> NecropolisEntrance
+        // 7. Stage 5 NE Gatehouse (209, -30) -> ObsidianPassGate -> Vanguard -> Switchbacks -> NecropolisEntrance
         new[]
         {
-            new Vector2(204.0f, -22.0f),
+            new Vector2(209.0f, -30.0f),
             new Vector2(226.0f, -42.0f),
             new Vector2(254.0f, -64.0f),
             new Vector2(284.0f, -92.0f),
@@ -193,30 +217,30 @@ public partial class TerrainBuilder : Node3D
     {
         // Ashgraves landmarks
         new(-340.0f, 170.0f, 11.0f, 20.0f, 0.15f), // Beat 1: Sunken Awakening Cairn (HeroSpawn)
-        new(-260.0f, 130.0f, 11.0f, 20.0f, 0.40f), // Beat 2: Ashgraves Crossroads + obelisk_ashgraves + LorePedestal_1
+        new(-260.0f, 130.0f, 12.0f, 22.0f, 0.40f), // Beat 2: Ashgraves Crossroads + obelisk_ashgraves + LorePedestal_1 shrine
         new(-190.0f, 160.0f, 22.0f, 31.0f, 0.40f), // Beat 3: Flat 36x32m Fenced Cemetery Compound
-        new(-248.0f, 60.0f, 12.0f, 22.0f, 0.80f),  // Beat 4: NW Forgotten Crypts
-        new(-156.0f, 96.0f, 15.0f, 25.0f, 0.50f),  // Beat 5: Ruined Gothic Stone Abbey
+        new(-248.0f, 56.0f, 14.0f, 24.0f, 0.80f),  // Beat 4: NW Forgotten Crypts Forecourt
+        new(-156.0f, 96.0f, 16.0f, 26.0f, 0.50f),  // Beat 5: Ruined Gothic Stone Abbey (20x20m)
         // Deadwood Road & Stalker Glade
         new(-26.0f, 70.0f, 11.0f, 20.0f, 0.50f),   // Beat 7: Deadwood Merchant Ambush
-        new(-60.0f, -6.0f, 13.0f, 23.0f, 0.50f),   // Beat 7: Deadwood Stalker Glade
-        new(32.0f, 20.0f, 8.0f, 14.0f, 1.60f),     // Beat 8: Elevated Watchtower Overlook (north of road)
+        new(-60.0f, -6.0f, 14.0f, 24.0f, 0.50f),   // Beat 7: Deadwood Stalker Glade (flared clearing)
+        new(43.0f, 18.0f, 4.5f, 8.0f, 1.60f),      // Beat 8: Elevated Watchtower Overlook (east of road, exposes Watchtower_Stairs)
         new(32.0f, 32.0f, 5.5f, 10.5f, 0.70f),     // Beat 8: Watchtower Road Junction (flat 0.70m)
-        new(14.0f, -80.0f, 12.0f, 22.0f, 1.20f),   // Beat 8: CragpassWardGate & ZoneEntrance_Cragpass
-        new(82.0f, 34.0f, 9.0f, 17.0f, 0.65f),     // Beat 9: West-Bank obelisk_deadwood Plaza
-        // Oakhaven Bastion (large raised plateau + elevated Keep Citadel)
-        new(185.0f, -4.0f, 40.0f, 56.0f, 1.10f),   // Beat 10: Oakhaven Bastion Courtyard
-        new(185.0f, -30.0f, 11.0f, 16.0f, 2.40f),  // Beat 10: Oakhaven Keep Citadel Terrace
+        new(14.0f, -80.0f, 14.0f, 24.0f, 1.20f),   // Beat 8: CragpassWardGate & ZoneEntrance_Cragpass
+        new(82.0f, 30.0f, 10.0f, 18.0f, 0.65f),    // Beat 9: West-Bank obelisk_deadwood Plaza + Bridgehead
+        // Oakhaven Bastion (symmetric octagon centered (185, -6) + elevated Keep Citadel)
+        new(185.0f, -6.0f, 40.0f, 56.0f, 1.10f),   // Beat 10: Oakhaven Bastion Courtyard & Wall Ring
+        new(185.0f, -26.5f, 7.0f, 10.8f, 2.40f),  // Beat 10: Oakhaven Keep Citadel Terrace
         // Catacombs Foothills (Stage 2)
         new(96.0f, 108.0f, 11.0f, 21.0f, 1.20f),   // Standing Stones Wayshrine
         new(54.0f, 134.0f, 10.0f, 20.0f, 1.70f),   // Foothill Switchback
-        new(72.0f, 174.0f, 13.0f, 25.0f, 2.30f),   // CatacombsEntrance + SpawnFromCatacombs
+        new(72.0f, 174.0f, 14.0f, 26.0f, 2.30f),   // CatacombsEntrance + SpawnFromCatacombs
         // Obsidian Ridge (Stage 5)
         new(226.0f, -42.0f, 10.0f, 19.0f, 1.40f),  // ObsidianPassGate
         new(254.0f, -64.0f, 10.0f, 20.0f, 2.30f),  // Ridge Vanguard Camp
         new(284.0f, -92.0f, 10.0f, 20.0f, 3.80f),  // Ruined Watch-Post
         new(314.0f, -122.0f, 10.0f, 20.0f, 5.20f), // Volcanic Switchback
-        new(344.0f, -158.0f, 13.0f, 26.0f, 6.80f)  // NecropolisEntrance + SpawnFromNecropolis
+        new(344.0f, -158.0f, 14.0f, 26.0f, 6.80f)  // NecropolisEntrance + SpawnFromNecropolis
     };
 
     private static float SmoothStep(float edge0, float edge1, float x)
@@ -288,7 +312,7 @@ public partial class TerrainBuilder : Node3D
         if (pt.X > 215.0f && pt.Y > 45.0f) return 0.75f;
 
         // Oakhaven Bastion plateau & courtyard approaches
-        if (pt.X >= 152.0f && pt.X <= 212.0f && pt.Y >= -30.0f && pt.Y <= 30.0f) return 1.10f;
+        if (pt.X >= 150.0f && pt.X <= 215.0f && pt.Y >= -34.0f && pt.Y <= 30.0f) return 1.10f;
         if (pt.X > 165.0f && pt.Y > 40.0f && pt.Y < 58.0f) return 0.90f; // South Postern descent
 
         // Stage 2 Foothills & SW Crossing
@@ -298,13 +322,13 @@ public partial class TerrainBuilder : Node3D
         if (pt.X > 62.0f && pt.X < 84.0f && pt.Y > 160.0f) return 2.30f;
 
         // Main River Bridge, Oakhaven Approach ramp, & West-Bank Obelisk Plaza
-        if (pt.X > 136.0f && pt.X < 152.0f && pt.Y > 12.0f && pt.Y < 26.0f) return 0.85f;
+        if (pt.X > 136.0f && pt.X < 150.0f && pt.Y > 10.0f && pt.Y < 26.0f) return 0.85f;
         if (pt.X >= 50.0f && pt.X <= 128.0f && pt.Y >= 26.0f && pt.Y <= 48.0f) return 0.65f;
 
         // Cragpass Spur & Watchtower
         if (pt.Y < -65.0f && pt.X > 0.0f && pt.X < 30.0f) return 1.20f;
         if (pt.Y < -10.0f && pt.X > 10.0f && pt.X < 35.0f) return 0.95f;
-        if (pt.X > 24.0f && pt.X < 40.0f && pt.Y > 24.0f && pt.Y < 40.0f) return 0.70f;
+        if (pt.X > 16.0f && pt.X < 40.0f && pt.Y > 12.0f && pt.Y < 40.0f) return 0.70f;
 
         // Deadwood Road & Stalker Glade
         if (pt.X > -4.0f && pt.X < 12.0f && pt.Y > 44.0f && pt.Y < 60.0f) return 0.60f;
@@ -318,7 +342,7 @@ public partial class TerrainBuilder : Node3D
         if (pt.X < -230.0f && pt.Y < 75.0f) return 0.80f;
         if (pt.X < -265.0f && pt.Y < 105.0f) return 0.60f;
         if (pt.X < -190.0f && pt.Y < 80.0f) return 0.65f;
-        if (pt.X < -145.0f && pt.Y < 106.0f) return 0.50f;
+        if (pt.X < -140.0f && pt.Y < 106.0f) return 0.50f;
         if (pt.X < -120.0f && pt.Y < 142.0f) return 0.45f;
 
         // Ashgraves West
@@ -388,9 +412,9 @@ public partial class TerrainBuilder : Node3D
             }
         }
 
-        float hubSuppress = 1.0f - SmoothStep(38.0f, 46.0f, p.DistanceTo(new Vector2(185.0f, -4.0f)));
+        float hubSuppress = 1.0f - SmoothStep(46.0f, 58.0f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
 
-        // 2b. Terraced rocky escarpments outside roads, plateaus, bridgeheads, and waterways
+        // 2b. Smooth rolling rocky escarpments outside roads, plateaus, bridgeheads, and waterways (no quantized terrace steps)
         float offRoadMask = SmoothStep(6.0f, 13.0f, roadDist);
         float offRiverMask = SmoothStep(8.5f, 13.5f, riverDist)
                            * SmoothStep(5.0f, 8.5f, creekDist)
@@ -398,13 +422,11 @@ public partial class TerrainBuilder : Node3D
         float escMask = offRoadMask * (1.0f - plateauMask) * (1.0f - bridgeSuppress) * (1.0f - hubSuppress) * offRiverMask;
         if (escMask > 0.001f)
         {
-            float ridgeWave = Mathf.Sin(x * 0.052f + Mathf.Cos(z * 0.046f) * 1.3f);
-            float ridge = 1.0f - Mathf.Abs(ridgeWave);
-            float scaled = ridge * 3.0f;
-            float frac = scaled - Mathf.Floor(scaled);
-            float terrace = (Mathf.Floor(scaled) + SmoothStep(0.15f, 0.55f, frac)) / 3.0f;
-            float escAmp = 1.45f + nwMask * 2.4f + neMask * 2.8f + shMask * 1.4f;
-            h += terrace * escAmp * escMask;
+            float rollA = 0.5f + 0.5f * Mathf.Sin(x * 0.026f + Mathf.Cos(z * 0.024f) * 1.1f);
+            float rollB = 0.5f + 0.5f * Mathf.Cos((x - z) * 0.018f);
+            float smoothRidge = rollA * 0.65f + rollB * 0.35f;
+            float escAmp = 1.35f + nwMask * 2.2f + neMask * 2.6f + shMask * 1.3f;
+            h += smoothRidge * escAmp * escMask;
         }
 
         // 3. Smooth road corridors with 0.12m road rut & 0.10m grassy verge shoulders
@@ -442,6 +464,12 @@ public partial class TerrainBuilder : Node3D
         {
             float cemW = 1.0f - SmoothStep(0.0f, 5.0f, cemBoxDist);
             h = Mathf.Lerp(h, 0.40f, cemW);
+        }
+
+        // Keep inland non-riverbed terrain safely above the -0.20m water plane (prevents inland puddles like Deadwood SW)
+        if (offRiverMask > 0.001f)
+        {
+            h = Mathf.Lerp(h, Mathf.Max(h, 0.12f), offRiverMask);
         }
 
         // 5. Carve Main River, Ashgraves Creek, and Eastern River Branch channels with 25-35 deg rocky embankments
@@ -502,14 +530,20 @@ public partial class TerrainBuilder : Node3D
         float roadDist = NearestRoadDistanceAndHeight(p, out _);
         float roadW = (1.0f - SmoothStep(1.8f, 5.8f, roadDist)) * 0.88f;
 
-        // Oakhaven courtyard, Awakening Cairn circle (r=7m), Ashgraves Crossroads, Ruined Abbey, and West-Bank Obelisk Plaza cobble boosts
-        float hubDist = p.DistanceTo(new Vector2(185.0f, -4.0f));
-        float hubCobble = 1.0f - SmoothStep(32.0f, 42.0f, hubDist);
-        float awakeCobble = (1.0f - SmoothStep(5.0f, 7.0f, p.DistanceTo(new Vector2(-340.0f, 170.0f)))) * 0.92f;
-        float crossCobble = (1.0f - SmoothStep(7.5f, 12.5f, p.DistanceTo(new Vector2(-260.0f, 130.0f)))) * 0.92f;
-        float abbeyCobble = (1.0f - SmoothStep(7.0f, 11.5f, p.DistanceTo(new Vector2(-156.0f, 96.0f)))) * 0.90f;
-        float westObeliskCobble = (1.0f - SmoothStep(7.0f, 11.5f, p.DistanceTo(new Vector2(82.0f, 34.0f)))) * 0.95f;
-        roadW = Mathf.Max(roadW, Mathf.Max(hubCobble, Mathf.Max(awakeCobble, Mathf.Max(crossCobble, Mathf.Max(abbeyCobble, westObeliskCobble)))));
+        // Oakhaven courtyard, Awakening Cairn circle (r=7m), Ashgraves Crossroads, Ruined Abbey, West-Bank Obelisk Plaza & terminal forecourts
+        float hubDist = p.DistanceTo(new Vector2(185.0f, -6.0f));
+        float hubCobble = 1.0f - SmoothStep(27.0f, 34.0f, hubDist);
+        float awakeCobble = (1.0f - SmoothStep(5.0f, 8.0f, p.DistanceTo(new Vector2(-340.0f, 170.0f)))) * 0.92f;
+        float crossCobble = (1.0f - SmoothStep(7.0f, 12.0f, p.DistanceTo(new Vector2(-260.0f, 130.0f)))) * 0.92f;
+        float abbeyCobble = (1.0f - SmoothStep(7.0f, 12.0f, p.DistanceTo(new Vector2(-156.0f, 96.0f)))) * 0.90f;
+        float westObeliskCobble = (1.0f - SmoothStep(5.5f, 10.5f, p.DistanceTo(new Vector2(82.0f, 28.0f)))) * 0.92f;
+        float cragForecourt = (1.0f - SmoothStep(5.5f, 12.0f, p.DistanceTo(new Vector2(14.0f, -88.0f)))) * 0.72f;
+        float catForecourt = (1.0f - SmoothStep(6.5f, 13.0f, p.DistanceTo(new Vector2(72.0f, 174.0f)))) * 0.78f;
+        float necForecourt = (1.0f - SmoothStep(6.5f, 13.5f, p.DistanceTo(new Vector2(344.0f, -158.0f)))) * 0.76f;
+        float gladeFlare = (1.0f - SmoothStep(5.0f, 13.0f, p.DistanceTo(new Vector2(-60.0f, -6.0f)))) * 0.48f;
+        roadW = Mathf.Max(roadW, Mathf.Max(hubCobble, Mathf.Max(awakeCobble, Mathf.Max(crossCobble,
+            Mathf.Max(abbeyCobble, Mathf.Max(westObeliskCobble, Mathf.Max(cragForecourt,
+            Mathf.Max(catForecourt, Mathf.Max(necForecourt, gladeFlare)))))))));
 
         // Moss/forest floor: Deadwood Forest, NW Cragpass woods, SE Bridge approach, Ashgraves Cemetery shade
         float deadwoodW = 1.0f - SmoothStep(65.0f, 110.0f, p.DistanceTo(new Vector2(-20.0f, 20.0f)));
@@ -521,11 +555,11 @@ public partial class TerrainBuilder : Node3D
         // Volcanic ash/obsidian on Obsidian Ridge NE (full 0..1) + localized Ashbloom burned alcoves (capped <= 0.42 so ember veins stay off)
         float volcMask = SmoothStep(200.0f, 255.0f, x) * SmoothStep(-18.0f, -85.0f, z);
         float ashbloomMask = 0.0f;
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.5f, 7.0f, p.DistanceTo(new Vector2(-254.0f, 146.0f))));
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.5f, 7.0f, p.DistanceTo(new Vector2(-182.0f, 168.0f))));
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.5f, 7.0f, p.DistanceTo(new Vector2(-148.0f, 86.0f))));
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.5f, 7.0f, p.DistanceTo(new Vector2(-248.0f, 60.0f))));
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.5f, 7.0f, p.DistanceTo(new Vector2(-164.0f, 88.0f))));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-254.0f, 150.0f))));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-182.0f, 168.0f))));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-144.0f, 84.0f))));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-258.0f, 61.0f))));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-168.0f, 108.0f))));
         float volcW = Mathf.Clamp(Mathf.Max(volcMask, ashbloomMask * 0.42f), 0.0f, 1.0f);
         mossW *= (1.0f - volcW);
 

@@ -7,7 +7,7 @@
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="5_mossy_rock"]
 
 [sub_resource type="BoxShape3D" id="Shape_pillar"]
-size = Vector3(1.8, 5.2, 1.5)
+size = Vector3(1.5, 5.2, 1.5)
 
 [sub_resource type="BoxMesh" id="Mesh_bracket"]
 material = ExtResource("2_iron")
@@ -34,20 +34,20 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="PillarL" type="CollisionShape3D" parent="SolidBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 2.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 2.6, 0)
 shape = SubResource("Shape_pillar")
 
 [node name="PillarR" type="CollisionShape3D" parent="SolidBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 2.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 2.6, 0)
 shape = SubResource("Shape_pillar")
 
 [node name="GateMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, -0.72, 0, 0.62, 0, 0.72, 0, 0, 2.67, 0, -0.87)
+transform = Transform3D(0, 0, -0.94, 0, 0.68, 0, 0.94, 0, 0, 3.49, 0, -1.14)
 material_override = ExtResource("4_bricks")
 mesh = ExtResource("1_gate")
 
 [node name="LanternL" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 3.3, 0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 3.6, 1.05)
 
 [node name="Bracket" type="MeshInstance3D" parent="LanternL"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.20)
@@ -63,7 +63,7 @@ cast_shadow = 0
 mesh = SubResource("Mesh_ember")
 
 [node name="LanternR" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 3.3, 0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 3.6, 1.05)
 
 [node name="Bracket" type="MeshInstance3D" parent="LanternR"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.20)
@@ -79,7 +79,7 @@ cast_shadow = 0
 mesh = SubResource("Mesh_ember")
 
 [node name="ArchWarmLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.35)
 light_color = Color(1, 0.56, 0.2, 1)
 light_energy = 1.4
 shadow_enabled = false
@@ -90,6 +90,6 @@ distance_fade_begin = 26.0
 distance_fade_length = 8.0
 
 [node name="Moss" type="MeshInstance3D" parent="."]
-transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, -1.3, 4.2, 0.1)
+transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, -1.6, 4.6, 0.1)
 material_override = ExtResource("5_mossy_rock")
 mesh = ExtResource("3_moss")

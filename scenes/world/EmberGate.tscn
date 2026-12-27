@@ -9,13 +9,13 @@
 [ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="7_iron"]
 
 [sub_resource type="BoxShape3D" id="Shape_interact"]
-size = Vector3(5.2, 3.4, 3.0)
+size = Vector3(5.8, 3.4, 3.2)
 
 [sub_resource type="BoxShape3D" id="Shape_barrier"]
-size = Vector3(4.8, 3.4, 0.9)
+size = Vector3(5.6, 3.6, 0.9)
 
 [sub_resource type="BoxShape3D" id="Shape_arch_pier"]
-size = Vector3(1.3, 4.6, 1.5)
+size = Vector3(1.3, 4.8, 1.5)
 
 [sub_resource type="StandardMaterial3D" id="Mat_seal"]
 transparency = 1
@@ -25,7 +25,7 @@ albedo_color = Color(0.96, 0.30, 0.08, 0.14)
 
 [sub_resource type="BoxMesh" id="Mesh_seal"]
 material = SubResource("Mat_seal")
-size = Vector3(2.7, 3.05, 0.03)
+size = Vector3(3.6, 3.25, 0.03)
 
 [node name="EmberGate" type="Area3D"]
 collision_layer = 8
@@ -41,7 +41,7 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="BarrierCollision" type="CollisionShape3D" parent="GateBarrier"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 shape = SubResource("Shape_barrier")
 
 [node name="ArchSolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
@@ -49,40 +49,40 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="PierL" type="CollisionShape3D" parent="ArchSolidBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 2.4, 0)
 shape = SubResource("Shape_arch_pier")
 
 [node name="PierR" type="CollisionShape3D" parent="ArchSolidBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 2.4, 0)
 shape = SubResource("Shape_arch_pier")
 
 [node name="GateNavObstacle" type="NavigationObstacle3D" parent="."]
 height = 3.4
-vertices = PackedVector3Array(-2.4, 0, -0.5, 2.4, 0, -0.5, 2.4, 0, 0.5, -2.4, 0, 0.5)
+vertices = PackedVector3Array(-2.8, 0, -0.5, 2.8, 0, -0.5, 2.8, 0, 0.5, -2.8, 0, 0.5)
 affect_navigation_mesh = false
 avoidance_enabled = true
 
 [node name="GateArch" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.22, 0, 0, 0, 1.15, 0, 0, 0, 1.45, 0, 0, 0)
+transform = Transform3D(1.50, 0, 0, 0, 1.22, 0, 0, 0, 1.45, 0, 0, 0)
 material_override = ExtResource("4_obsidian")
 mesh = ExtResource("2_gate_arch")
 
 [node name="MetalGate" parent="." instance=ExtResource("3_door")]
-transform = Transform3D(0, 0, -4.6, 0, 4.3, 0, 2.6, 0, 0, 0, 0, 0.05)
+transform = Transform3D(0, 0, -5.6, 0, 4.6, 0, 2.6, 0, 0, 0, 0, 0.05)
 
 [node name="metal-gate" parent="MetalGate" index="0"]
 material_override = ExtResource("7_iron")
 
 [node name="SealBarrier" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -0.24)
 cast_shadow = 0
 mesh = SubResource("Mesh_seal")
 
 [node name="BrazierL" parent="." instance=ExtResource("6_brazier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0, 1.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.40, 0, 1.05)
 
 [node name="BrazierR" parent="." instance=ExtResource("6_brazier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 0, 1.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.40, 0, 1.05)
 
 [node name="SealLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0.3)
