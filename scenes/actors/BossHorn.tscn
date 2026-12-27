@@ -21,7 +21,7 @@ collision_mask = 17
 script = ExtResource("1_dummy")
 ResetsOnDeath = false
 EnemyTypeId = "horn"
-DisplayName = "Хорн, Хранитель Могил"
+DisplayName = "Horn, Keeper of Graves"
 IsBoss = true
 XpReward = 450
 GoldDropMin = 120
@@ -82,7 +82,7 @@ MaxHealth = 950.0
 
 [node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
-EnemyName = "Хорн, Хранитель Могил"
+EnemyName = "Horn, Keeper of Graves"
 
 [node name="BossController" type="Node" parent="."]
 script = ExtResource("10_boss")

@@ -52,8 +52,7 @@ public partial class MerchantNPC : Area3D, IInteractable
         _label = GetNodeOrNull<Label3D>("Label3D");
         if (_label != null)
         {
-            string action = HasShop ? "Trade / Quests" : "Talk";
-            _label.Text = $"{NpcName}\n[LMB / F: {action}]";
+            _label.Text = NpcName;
             _label.Modulate = new Color(1.0f, 0.88f, 0.45f);
         }
 
@@ -66,10 +65,10 @@ public partial class MerchantNPC : Area3D, IInteractable
                 Position = new Vector3(0.0f, 2.85f, 0.0f),
                 Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
                 FixedSize = true,
-                PixelSize = 0.0022f,
+                PixelSize = 0.0011f,
                 NoDepthTest = false,
                 FontSize = 28,
-                OutlineSize = 8,
+                OutlineSize = 6,
                 Visible = false
             };
             AddChild(_questMarker);
@@ -77,6 +76,8 @@ public partial class MerchantNPC : Area3D, IInteractable
         else
         {
             _questMarker.NoDepthTest = false;
+            _questMarker.PixelSize = 0.0011f;
+            _questMarker.OutlineSize = 6;
         }
 
         if (Portrait == null && !string.IsNullOrEmpty(PortraitPath))
@@ -604,7 +605,12 @@ public partial class MerchantNPC : Area3D, IInteractable
         if (body is HeroController)
         {
             _playerInRange = true;
-            if (_label != null) _label.Modulate = new Color(0.4f, 1.0f, 0.65f);
+            if (_label != null)
+            {
+                string action = HasShop ? "Trade / Quests" : "Talk";
+                _label.Text = $"{NpcName}\n[LMB / F: {action}]";
+                _label.Modulate = new Color(0.4f, 1.0f, 0.65f);
+            }
         }
     }
 
@@ -613,7 +619,11 @@ public partial class MerchantNPC : Area3D, IInteractable
         if (body is HeroController)
         {
             _playerInRange = false;
-            if (_label != null) _label.Modulate = new Color(1.0f, 0.88f, 0.45f);
+            if (_label != null)
+            {
+                _label.Text = NpcName;
+                _label.Modulate = new Color(1.0f, 0.88f, 0.45f);
+            }
         }
     }
 

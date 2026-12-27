@@ -21,7 +21,7 @@ collision_mask = 17
 script = ExtResource("1_dummy")
 ResetsOnDeath = false
 EnemyTypeId = "skeleton"
-DisplayName = "Скелет-Воїн"
+DisplayName = "Skeleton Warrior"
 XpReward = 35
 GoldDropMin = 5
 GoldDropMax = 14
@@ -82,7 +82,7 @@ MaxHealth = 95.0
 
 [node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
-EnemyName = "Скелет-Воїн"
+EnemyName = "Skeleton Warrior"
 
 [node name="EnemyAI" type="Node" parent="."]
 script = ExtResource("10_ai")

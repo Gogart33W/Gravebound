@@ -703,7 +703,7 @@ public partial class InventoryUI : CanvasLayer
         {
             if (item.IsQuestItem)
             {
-                ShowFeedback("Квестовий предмет не можна використати напряму.", isWarning: true);
+                ShowFeedback("Quest items cannot be used directly.", isWarning: true);
                 return;
             }
 

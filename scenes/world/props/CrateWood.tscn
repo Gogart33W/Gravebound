@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_weathered.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="1_wood"]
 
 [sub_resource type="BoxShape3D" id="Shape_crate"]
 size = Vector3(0.86, 0.86, 0.86)

@@ -25,7 +25,7 @@ public partial class StashChest : Area3D, IInteractable
         _label = GetNodeOrNull<Label3D>("Label3D");
         if (_label != null)
         {
-            _label.Text = $"{ChestName}\n[LMB / F: Open]";
+            _label.Text = ChestName;
             _label.Modulate = new Color(0.95f, 0.84f, 0.48f);
         }
 
@@ -53,7 +53,11 @@ public partial class StashChest : Area3D, IInteractable
         if (body is HeroController)
         {
             _playerInRange = true;
-            if (_label != null) _label.Modulate = new Color(0.45f, 1.0f, 0.65f);
+            if (_label != null)
+            {
+                _label.Text = $"{ChestName}\n[LMB / F: Open]";
+                _label.Modulate = new Color(0.45f, 1.0f, 0.65f);
+            }
         }
     }
 
@@ -62,7 +66,11 @@ public partial class StashChest : Area3D, IInteractable
         if (body is HeroController)
         {
             _playerInRange = false;
-            if (_label != null) _label.Modulate = new Color(0.95f, 0.84f, 0.48f);
+            if (_label != null)
+            {
+                _label.Text = ChestName;
+                _label.Modulate = new Color(0.95f, 0.84f, 0.48f);
+            }
         }
     }
 

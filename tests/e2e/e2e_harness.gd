@@ -446,6 +446,12 @@ func find_forbidden_glyphs(text: String) -> Array[String]:
 	for ch in FORBIDDEN_EMOJIS:
 		if text.find(ch) != -1:
 			found.append(ch)
+	for i in text.length():
+		var code := text.unicode_at(i)
+		if code >= 0x0400 and code <= 0x04FF:
+			var c := text.substr(i, 1)
+			if not found.has(c):
+				found.append(c)
 	return found
 
 func collect_all_labels_recursive(node: Node) -> Array[Node]:

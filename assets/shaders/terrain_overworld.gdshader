@@ -74,10 +74,16 @@ void vertex() {
 
 void fragment() {
 	vec2 wp = v_world_pos.xz;
-	float n_macro = texture(noise_tex, wp * 0.022).r;
+	vec2 warp_vec = vec2(
+		texture(noise_tex, wp * 0.032).r - 0.5,
+		texture(noise_tex, wp * 0.032 + vec2(0.37, 0.71)).r - 0.5
+	);
+	vec2 wp_warp = wp + warp_vec * 2.6;
+	float n_macro = texture(noise_tex, wp_warp * 0.022).r;
+	float n_edge = texture(noise_tex, wp_warp * 0.075).r;
 	float n_med = texture(noise_tex, wp * 0.095).r;
 	float n_detail = texture(noise_tex, wp * 0.42).r;
-	float splat_noise = (n_med * 0.45 + n_detail * 0.55 - 0.5) * 0.28;
+	float splat_noise = (n_edge * 0.55 + n_detail * 0.45 - 0.5) * 0.34;
 
 	// 1. Base Ashgraves / cold dark-fantasy earth (Ground024 + darkened mud)
 	vec3 ash_raw = sample_pbr_albedo(ash_soil_albedo, wp, 0.24, n_macro);
@@ -198,21 +204,26 @@ void fragment() {
 		n_xz = mix(n_xz, rn_xz, bank_w * 0.5);
 	}
 
-	// 6. Cobblestone Plazas & Worn Mud-Cobble Roads (R channel: dark stone in center, feathered mud verges, zero bright border ring)
+	// 6. Cobblestone Plazas & Worn Mud-Cobble Roads (R channel: feathered dirt shoulder -> worn cobble -> broken-up plaza)
 	if (v_splat.r > 0.005) {
-		float road_mask = clamp(v_splat.r + splat_noise * smoothstep(0.04, 0.30, v_splat.r) * 0.90, 0.0, 1.0);
-		float is_plaza = smoothstep(0.84, 0.93, road_mask);
-		float center_track = smoothstep(0.38, 0.72, road_mask);
-		float cobble_noise = smoothstep(0.28, 0.70, n_med * 0.60 + n_detail * 0.40);
-		float rut_wear = smoothstep(0.56, 0.82, road_mask) * (1.0 - is_plaza) * smoothstep(0.45, 0.78, n_med);
-		float cobble_patch = clamp(max(is_plaza * 0.94, center_track * cobble_noise * mix(0.82, 0.42, rut_wear)), 0.0, 1.0);
+		float edge_perturb = (n_edge - 0.5) * 0.44 + (n_macro - 0.5) * 0.24 + (n_detail - 0.5) * 0.14;
+		float edge_fade = smoothstep(0.005, 0.14, v_splat.r);
+		float road_mask = clamp(v_splat.r + edge_perturb * edge_fade, 0.0, 1.0);
 
-		vec3 rut_col = mud_col * vec3(0.76, 0.72, 0.68);
-		float rut_r = clamp(mix(mud_r, 0.50, center_track * 0.50), 0.38, 0.88);
-		vec3 road_col = rut_col;
-		vec2 road_n_xz = mud_n;
+		float is_plaza = smoothstep(0.84, 0.93, v_splat.r);
+		float plaza_wear = smoothstep(0.64, 0.88, n_macro * 0.58 + n_edge * 0.42);
+		float center_track = smoothstep(0.36, 0.74, road_mask);
+		float cobble_noise = smoothstep(0.30, 0.72, n_edge * 0.55 + n_detail * 0.45);
+		float rut_wear = smoothstep(0.56, 0.82, road_mask) * (1.0 - is_plaza) * smoothstep(0.45, 0.78, n_med);
+		float cobble_patch = clamp(max(is_plaza * mix(0.92, 0.62, plaza_wear), center_track * cobble_noise * mix(0.82, 0.40, rut_wear)), 0.0, 1.0);
+
+		float shoulder_t = smoothstep(0.18, 0.58, road_mask);
+		vec3 shoulder_dirt = mix(ash_col * 0.82, mud_col * vec3(0.76, 0.72, 0.68), shoulder_t);
+		float rut_r = clamp(mix(mud_r, 0.54, center_track * 0.45), 0.42, 0.90);
+		vec3 road_col = shoulder_dirt;
+		vec2 road_n_xz = mix(ash_n, mud_n, shoulder_t);
 		float road_r_val = rut_r;
-		float road_h_proxy = height_proxy(mud_raw);
+		float road_h_proxy = mix(height_proxy(ash_raw), height_proxy(mud_raw), shoulder_t);
 
 		if (cobble_patch > 0.005) {
 			vec3 cobble_raw = sample_pbr_albedo(road_albedo, wp, 0.42, n_macro);
@@ -221,16 +232,29 @@ void fragment() {
 			float cobble_r = sample_pbr_rough(road_rough, wp, 0.42);
 			float cobble_h_blend = height_blend_mask(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_patch, 0.24);
 			road_col = mix(road_col, cobble_col, cobble_h_blend);
-			road_n_xz = mix(mud_n, cobble_n, cobble_h_blend);
+			road_n_xz = mix(road_n_xz, cobble_n, cobble_h_blend);
 			road_r_val = mix(rut_r, cobble_r, cobble_h_blend);
-			road_h_proxy = mix(height_proxy(mud_raw), height_proxy(cobble_raw), cobble_h_blend);
+			road_h_proxy = mix(road_h_proxy, height_proxy(cobble_raw), cobble_h_blend);
 		}
 
-		float soft_edge = smoothstep(0.05, 0.88, road_mask);
-		float road_w = height_blend_mask(height_proxy(col), road_h_proxy, soft_edge, 0.34);
+		float soft_edge = smoothstep(0.04, 0.62, road_mask);
+		float road_w = height_blend_mask(height_proxy(col), road_h_proxy, soft_edge, 0.28);
 		col = mix(col, road_col, road_w);
 		n_xz = mix(n_xz, road_n_xz, road_w);
 		rough = mix(rough, road_r_val, road_w);
+	}
+
+	// 6b. Organic moss, fallen leaves & damp dirt near plateau/wall skirts & plaza edges
+	float skirt_slope = smoothstep(0.992, 0.89, v_world_normal.y) * (1.0 - slope_w);
+	float plaza_edge_noise = smoothstep(0.62, 0.86, n_macro * 0.55 + n_edge * 0.45) * step(0.82, v_splat.r);
+	float breakup_mask = clamp(max(skirt_slope * 0.85, plaza_edge_noise * 0.52) * smoothstep(0.32, 0.72, n_edge * 0.65 + n_detail * 0.35), 0.0, 1.0);
+	if (breakup_mask > 0.005) {
+		vec3 leaf_dirt_col = mud_col * vec3(0.72, 0.68, 0.62);
+		vec3 skirt_moss_col = sample_pbr_albedo(moss_albedo, wp, 0.26, n_macro) * vec3(0.24, 0.29, 0.21);
+		float moss_vs_leaf = smoothstep(0.45, 0.76, n_med);
+		vec3 skirt_col = mix(leaf_dirt_col, skirt_moss_col, moss_vs_leaf);
+		col = mix(col, skirt_col, breakup_mask * 0.68);
+		rough = mix(rough, mix(mud_r, 0.90, moss_vs_leaf), breakup_mask * 0.65);
 	}
 
 	// 7. Steep slope triplanar rock strata (slope threshold 0.78..0.93)

@@ -128,9 +128,16 @@ public partial class LorePedestal : Area3D, IInteractable
         {
             var entry = QuestManager.Instance?.GetLore(LoreId);
             string title = entry?.Title ?? DisplayTitle;
-            _label.Text = collected
-                ? $"{title}\n[Read - Journal L]"
-                : $"{title}\n[LMB / F: Read]";
+            if (_playerInRange)
+            {
+                _label.Text = collected
+                    ? $"{title}\n[Read - Journal L]"
+                    : $"{title}\n[LMB / F: Read]";
+            }
+            else
+            {
+                _label.Text = title;
+            }
             _label.Modulate = _playerInRange
                 ? new Color(0.45f, 1.0f, 0.72f)
                 : (collected ? new Color(0.65f, 0.65f, 0.72f) : new Color(0.98f, 0.86f, 0.44f));

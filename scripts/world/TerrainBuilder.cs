@@ -16,6 +16,7 @@ public partial class TerrainBuilder : Node3D
     public const int QuadsZ = 334;
 
     public float GetHeightAt(float x, float z) => SampleHeight(x, z);
+    public float GetRoadDistance(float x, float z) => NearestRoadDistanceAndHeight(new Vector2(x, z), out _);
     public ArrayMesh CreateTerrainMesh() => BuildTerrainMesh();
     public ConcavePolygonShape3D CreateTerrainShape(ArrayMesh mesh) => mesh.CreateTrimeshShape();
     public ArrayMesh CreateWaterMesh() => BuildWaterMesh();
@@ -497,9 +498,9 @@ public partial class TerrainBuilder : Node3D
     {
         Vector2 p = new(x, z);
 
-        // R = road/cobble (roads max 0.85 for cobble+mud ruts, Oakhaven courtyard & key plazas up to 0.92-1.0)
+        // R = road/cobble (roads max 0.88 with 4m feather skirt for organic shader edge breakup)
         float roadDist = NearestRoadDistanceAndHeight(p, out _);
-        float roadW = (1.0f - SmoothStep(2.0f, 4.6f, roadDist)) * 0.85f;
+        float roadW = (1.0f - SmoothStep(1.8f, 5.8f, roadDist)) * 0.88f;
 
         // Oakhaven courtyard, Awakening Cairn circle (r=7m), Ashgraves Crossroads, Ruined Abbey, and West-Bank Obelisk Plaza cobble boosts
         float hubDist = p.DistanceTo(new Vector2(185.0f, -4.0f));
@@ -539,7 +540,7 @@ public partial class TerrainBuilder : Node3D
         }
 
         // Suppress moss/ash directly on roads
-        mossW *= (1.0f - roadW * 0.85f);
+        mossW *= (1.0f - roadW * 0.78f);
         volcW *= (1.0f - roadW * 0.65f);
 
         return new Color(

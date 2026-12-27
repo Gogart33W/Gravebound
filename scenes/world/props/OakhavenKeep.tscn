@@ -58,7 +58,7 @@ size = Vector3(0.88, 0.06, 0.16)
 
 [sub_resource type="BoxMesh" id="Mesh_awning"]
 material = ExtResource("6_awning")
-size = Vector3(3.6, 0.12, 1.8)
+size = Vector3(2.9, 0.12, 1.8)
 
 [sub_resource type="BoxMesh" id="Mesh_banner"]
 material = ExtResource("7_banner")
@@ -266,7 +266,7 @@ mesh = SubResource("Mesh_mullion_v")
 mesh = SubResource("Mesh_mullion_h")
 
 [node name="SideAwning" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -3.6, 2.45, 3.1)
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -3.85, 2.45, 3.1)
 mesh = SubResource("Mesh_awning")
 
 [node name="BannerL" type="MeshInstance3D" parent="."]

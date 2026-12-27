@@ -79,6 +79,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
     public EquipmentVisuals? Visuals => _equipmentVisuals;
     public StatsComponent? Stats => _statsComponent;
     public Node3D? CurrentAttackTarget => _attackTarget;
+    public Node3D? HoveredEnemy { get; private set; }
     public float BaseAttackDamage => _baseAttackDamage;
 
     public event System.Action<Node3D>? TargetEngaged;
@@ -108,6 +109,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private bool _isHoldingLmb;
     private float _holdRepathTimer;
     private bool _isSingleAttack;
+    private float _hoverRaycastTimer;
 
     // Dash state
     private bool _isDashing;
@@ -527,6 +529,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
             _isHoldingLmb = false;
             _isNavigating = false;
             _attackTarget = null;
+            HoveredEnemy = null;
             _itemTarget = null;
             _interactTarget = null;
             _isSingleAttack = false;
@@ -549,6 +552,11 @@ public partial class HeroController : CharacterBody3D, IDamageable
         {
             _isHoldingLmb = false;
             _holdRepathTimer = 0.0f;
+            HoveredEnemy = null;
+        }
+        else
+        {
+            UpdateHoveredEnemy(dt);
         }
 
         // Handle active dash
@@ -1230,6 +1238,72 @@ public partial class HeroController : CharacterBody3D, IDamageable
         }
 
         return GlobalPosition - (GlobalTransform.Basis.Z * 4.0f);
+    }
+
+    private void UpdateHoveredEnemy(float dt)
+    {
+        if (IsDead || IsModalUiOpen(GetTree()))
+        {
+            HoveredEnemy = null;
+            return;
+        }
+
+        _hoverRaycastTimer -= dt;
+        if (_hoverRaycastTimer > 0.0f)
+        {
+            return;
+        }
+        _hoverRaycastTimer = 0.05f;
+
+        Viewport? viewport = GetViewport();
+        if (viewport == null || viewport.GuiGetHoveredControl() != null)
+        {
+            HoveredEnemy = null;
+            return;
+        }
+
+        Camera3D? camera = viewport.GetCamera3D();
+        World3D? world3D = GetWorld3D();
+        if (camera == null || !IsInstanceValid(camera) || world3D == null)
+        {
+            HoveredEnemy = null;
+            return;
+        }
+
+        Vector2 mousePos = viewport.GetMousePosition();
+        Vector3 rayOrigin = camera.ProjectRayOrigin(mousePos);
+        Vector3 rayNormal = camera.ProjectRayNormal(mousePos);
+        Vector3 rayEnd = rayOrigin + (rayNormal * 1000.0f);
+
+        PhysicsDirectSpaceState3D spaceState = world3D.DirectSpaceState;
+        PhysicsRayQueryParameters3D query = PhysicsRayQueryParameters3D.Create(rayOrigin, rayEnd, CombatRaycastMask);
+        query.CollideWithAreas = true;
+
+        var result = spaceState.IntersectRay(query);
+        if (result.Count > 0 && result.TryGetValue("collider", out Variant colliderVar))
+        {
+            IDamageable? damageable = FindDamageableTarget(colliderVar.AsGodotObject(), out Node3D? targetNode3D);
+            if (damageable != null && targetNode3D != null && targetNode3D != this && IsInstanceValid(targetNode3D))
+            {
+                bool isAlive = true;
+                if (targetNode3D is DummyEnemy dummy)
+                {
+                    isAlive = !dummy.IsDead && dummy.Visible;
+                }
+                else if (targetNode3D.GetNodeOrNull<HealthComponent>("HealthComponent") is HealthComponent hp)
+                {
+                    isAlive = !hp.IsDead;
+                }
+
+                if (isAlive)
+                {
+                    HoveredEnemy = targetNode3D;
+                    return;
+                }
+            }
+        }
+
+        HoveredEnemy = null;
     }
 
     private void SetTargetFromMouse(bool isClick)

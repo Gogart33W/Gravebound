@@ -154,8 +154,15 @@ public partial class RunicObelisk : Area3D, IInteractable
         }
         if (_label != null)
         {
-            string stateStr = active ? "[Active - LMB / F: Fast Travel]" : "[Inactive - LMB / F: Kindle]";
-            _label.Text = $"{DisplayName}\n{stateStr}";
+            if (_playerInRange)
+            {
+                string stateStr = active ? "[LMB / F: Fast Travel]" : "[LMB / F: Kindle]";
+                _label.Text = $"{DisplayName}\n{stateStr}";
+            }
+            else
+            {
+                _label.Text = DisplayName;
+            }
             _label.Modulate = _playerInRange
                 ? new Color(0.45f, 1.0f, 0.72f)
                 : (active ? new Color(0.45f, 0.88f, 1.0f) : new Color(0.78f, 0.82f, 0.88f));

@@ -49,7 +49,7 @@ MaxHealth = 120.0
 
 [node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
-EnemyName = "Повсталий Воїн"
+EnemyName = "Risen Warrior"
 
 [node name="EnemyAI" type="Node" parent="."]
 script = ExtResource("8_ai")

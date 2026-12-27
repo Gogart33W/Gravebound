@@ -54,7 +54,7 @@ public partial class QuestPickupNode : Area3D, IInteractable
 
         if (_label != null)
         {
-            _label.Text = $"{PromptTitle}\n[LMB / F: Collect]";
+            _label.Text = PromptTitle;
             _label.Modulate = IsSwordShrine
                 ? new Color(0.45f, 0.90f, 1.0f)
                 : new Color(1.0f, 0.65f, 0.48f);
@@ -86,7 +86,11 @@ public partial class QuestPickupNode : Area3D, IInteractable
         if (body is HeroController && !_collected)
         {
             _playerInRange = true;
-            if (_label != null) _label.Modulate = new Color(0.45f, 1.0f, 0.72f);
+            if (_label != null)
+            {
+                _label.Text = $"{PromptTitle}\n[LMB / F: Collect]";
+                _label.Modulate = new Color(0.45f, 1.0f, 0.72f);
+            }
         }
     }
 
@@ -97,6 +101,7 @@ public partial class QuestPickupNode : Area3D, IInteractable
             _playerInRange = false;
             if (_label != null)
             {
+                _label.Text = PromptTitle;
                 _label.Modulate = IsSwordShrine
                     ? new Color(0.45f, 0.90f, 1.0f)
                     : new Color(1.0f, 0.65f, 0.48f);

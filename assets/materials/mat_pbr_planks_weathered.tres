@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/environment/WoodSiding005/WoodSiding005_1K-JPG_Roughness.jpg" id="3_rgh"]
 
 [resource]
-albedo_color = Color(0.84, 0.80, 0.74, 1)
+albedo_color = Color(0.56, 0.54, 0.51, 1)
 albedo_texture = ExtResource("1_col")
 roughness_texture = ExtResource("3_rgh")
 normal_enabled = true

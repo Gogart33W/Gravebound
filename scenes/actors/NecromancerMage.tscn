@@ -20,7 +20,7 @@ collision_mask = 17
 script = ExtResource("1_dummy")
 ResetsOnDeath = false
 EnemyTypeId = "necromancer"
-DisplayName = "Некромант-Маг"
+DisplayName = "Necromancer Mage"
 XpReward = 75
 GoldDropMin = 15
 GoldDropMax = 28
@@ -80,7 +80,7 @@ MaxHealth = 130.0
 
 [node name="EnemyHealthBar3D" parent="." instance=ExtResource("5_health_bar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
-EnemyName = "Некромант-Маг"
+EnemyName = "Necromancer Mage"
 
 [node name="EnemyAI" type="Node" parent="."]
 script = ExtResource("9_ai")

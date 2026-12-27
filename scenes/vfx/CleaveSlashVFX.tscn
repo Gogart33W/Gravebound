@@ -8,9 +8,6 @@ render_priority = 5
 shader = ExtResource("1_shader")
 shader_parameter/core_color = Color(1, 0.88, 0.55, 1)
 shader_parameter/trail_color = Color(0.95, 0.3, 0.12, 1)
-shader_parameter/arc_angle_rad = 2.618
-shader_parameter/sweep_progress = 0.0
-shader_parameter/fade_alpha = 1.0
 shader_parameter/noise_tex = ExtResource("2_noise")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_arc"]

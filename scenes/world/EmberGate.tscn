@@ -74,7 +74,7 @@ transform = Transform3D(0, 0, -4.6, 0, 4.3, 0, 2.6, 0, 0, 0, 0, 0.05)
 material_override = ExtResource("7_iron")
 
 [node name="SealBarrier" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.24)
 cast_shadow = 0
 mesh = SubResource("Mesh_seal")
 
@@ -98,11 +98,11 @@ omni_range = 8.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.75, 0)
 billboard = 1
 fixed_size = true
-pixel_size = 0.0015
+pixel_size = 0.00058
 no_depth_test = false
-text = "Брама Попелу
-[Потрібен Уламок Чаші: 0/1]"
-font_size = 18
+text = "Ember Gate
+[Chalice Shard Required: 0/1]"
+font_size = 24
 outline_size = 6
 
 [editable path="MetalGate"]

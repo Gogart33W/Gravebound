@@ -72,6 +72,37 @@ public partial class DebugCombatUI : CanvasLayer
     public double BossBarValue => _bossHealthBar?.Value ?? 0.0;
     public double BossBarMax => _bossHealthBar?.MaxValue ?? 0.0;
 
+    public Rect2 GetBottomHotbarRect()
+    {
+        var panel = GetNodeOrNull<Control>("Control/Panel");
+        return (panel != null && IsInstanceValid(panel) && panel.Visible)
+            ? panel.GetGlobalRect()
+            : default;
+    }
+
+    public System.Collections.Generic.List<Rect2> GetHudTopExclusionRects()
+    {
+        var rects = new System.Collections.Generic.List<Rect2>(4);
+        var topRight = GetNodeOrNull<Control>("Control/TopRightBar");
+        if (topRight != null && IsInstanceValid(topRight) && topRight.Visible)
+        {
+            rects.Add(topRight.GetGlobalRect());
+        }
+        if (_targetPanel != null && IsInstanceValid(_targetPanel) && _targetPanel.Visible)
+        {
+            rects.Add(_targetPanel.GetGlobalRect());
+        }
+        if (_bossPanel != null && IsInstanceValid(_bossPanel) && _bossPanel.Visible)
+        {
+            rects.Add(_bossPanel.GetGlobalRect());
+        }
+        if (_bannerPanel != null && IsInstanceValid(_bannerPanel) && _bannerPanel.Visible)
+        {
+            rects.Add(_bannerPanel.GetGlobalRect());
+        }
+        return rects;
+    }
+
     // Banner & Death Respawn Overlay
     private PanelContainer? _bannerPanel;
     private Label? _bannerTitleLabel;

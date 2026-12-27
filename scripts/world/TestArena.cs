@@ -96,12 +96,14 @@ public partial class TestArena : Node3D
         SetProcess(true);
     }
 
-    private const float MaxWorldLabelDistanceSq = 22.0f * 22.0f;
+    private const float MaxWorldLabelDistance = 16.5f;
+    private const float MaxLandmarkLabelDistance = 24.0f;
+    private const float ReferenceHalfFovTan = 0.4877326f; // tan(26 deg)
     private const float EnemyHibernateDistanceSq = 45.0f * 45.0f;
     private const float EnemyWakeDistanceSq = 42.0f * 42.0f;
     private const float EnemyHideDistanceSq = 55.0f * 55.0f;
     private readonly System.Collections.Generic.List<Label3D> _worldLabels = new();
-    private double _labelCullTimer;
+    private readonly System.Collections.Generic.Dictionary<ulong, (float BasePixelSize, bool IsLandmark)> _labelMeta = new();
     private double _enemyHibernateTimer;
     private Vector3 _lastHibernateHeroPos = new(float.NaN, float.NaN, float.NaN);
 
@@ -152,6 +154,7 @@ public partial class TestArena : Node3D
     private void CollectWorldLabels()
     {
         _worldLabels.Clear();
+        _labelMeta.Clear();
         CollectLabelsRecursive(this);
         UpdateWorldLabelDistances();
     }
@@ -164,7 +167,10 @@ public partial class TestArena : Node3D
             if (lbl.Visible && parent is not Items.WorldItem && !(parent is NPC.MerchantNPC && lbl.Name == "QuestMarker"))
             {
                 lbl.NoDepthTest = false;
+                lbl.FixedSize = true;
+                bool isLandmark = parent is EmberGate || parent is ZoneEntrance;
                 _worldLabels.Add(lbl);
+                _labelMeta[lbl.GetInstanceId()] = (lbl.PixelSize, isLandmark);
             }
         }
         foreach (Node child in node.GetChildren())
@@ -180,17 +186,23 @@ public partial class TestArena : Node3D
             return;
         }
 
-        Node3D? refNode = GetViewport()?.GetCamera3D();
-        if (refNode == null || !IsInstanceValid(refNode))
-        {
-            refNode = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
-        }
-        if (refNode == null || !IsInstanceValid(refNode))
+        Camera3D? cam = GetViewport()?.GetCamera3D();
+        Node3D? hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
+        Node3D? distRef = (hero != null && IsInstanceValid(hero)) ? hero : cam;
+        if (distRef == null || !IsInstanceValid(distRef))
         {
             return;
         }
 
-        Vector3 refPos = refNode.GlobalPosition;
+        bool hasCam = cam != null && IsInstanceValid(cam);
+        Vector2 vpSize = hasCam ? cam!.GetViewport().GetVisibleRect().Size : Vector2.Zero;
+        float halfFovTan = hasCam ? Mathf.Tan(Mathf.DegToRad(cam!.Fov * 0.5f)) : ReferenceHalfFovTan;
+        float fovFactor = halfFovTan > 0.001f ? (halfFovTan / ReferenceHalfFovTan) : 1.0f;
+
+        Rect2 hotbarRect = UI.DebugCombatUI.Instance?.GetBottomHotbarRect() ?? default;
+        var topRects = UI.DebugCombatUI.Instance?.GetHudTopExclusionRects();
+
+        Vector3 refPos = distRef.GlobalPosition;
         for (int i = _worldLabels.Count - 1; i >= 0; i--)
         {
             Label3D lbl = _worldLabels[i];
@@ -199,7 +211,128 @@ public partial class TestArena : Node3D
                 _worldLabels.RemoveAt(i);
                 continue;
             }
-            lbl.Visible = lbl.GlobalPosition.DistanceSquaredTo(refPos) <= MaxWorldLabelDistanceSq;
+
+            if (lbl.GetParent() is Node3D parent3D && !parent3D.Visible)
+            {
+                lbl.Visible = false;
+                continue;
+            }
+
+            ulong id = lbl.GetInstanceId();
+            (float basePixelSize, bool isLandmark) = _labelMeta.TryGetValue(id, out var meta)
+                ? meta
+                : (lbl.PixelSize, false);
+
+            float maxDist = isLandmark ? MaxLandmarkLabelDistance : MaxWorldLabelDistance;
+            float dist = lbl.GlobalPosition.DistanceTo(refPos);
+            if (dist > maxDist)
+            {
+                lbl.Visible = false;
+                continue;
+            }
+
+            if (hasCam && cam!.IsPositionBehind(lbl.GlobalPosition))
+            {
+                lbl.Visible = false;
+                continue;
+            }
+
+            float tDist = Mathf.Clamp((dist - 6.0f) / Mathf.Max(1.0f, maxDist - 6.0f), 0.0f, 1.0f);
+            float distScale = Mathf.Lerp(1.0f, 0.72f, tDist);
+            float alpha = 1.0f - Mathf.SmoothStep(0.48f, 1.0f, tDist);
+            float effectivePixelSize = basePixelSize * distScale * fovFactor;
+            lbl.PixelSize = effectivePixelSize;
+
+            if (hasCam && vpSize.X > 1.0f && vpSize.Y > 1.0f)
+            {
+                Vector2 screenPos = cam!.UnprojectPosition(lbl.GlobalPosition);
+                if (screenPos.X < -45.0f || screenPos.X > vpSize.X + 45.0f ||
+                    screenPos.Y < -35.0f || screenPos.Y > vpSize.Y + 35.0f)
+                {
+                    lbl.Visible = false;
+                    continue;
+                }
+
+                float screenPxPerUnit = Mathf.Max(0.001f, effectivePixelSize * vpSize.Y / (2.0f * halfFovTan));
+                float linePx = lbl.FontSize * screenPxPerUnit;
+
+                string txt = lbl.Text ?? "";
+                int lines = 1;
+                int maxLen = 0;
+                int curLen = 0;
+                for (int c = 0; c < txt.Length; c++)
+                {
+                    if (txt[c] == '\n')
+                    {
+                        if (curLen > maxLen) maxLen = curLen;
+                        curLen = 0;
+                        lines++;
+                    }
+                    else
+                    {
+                        curLen++;
+                    }
+                }
+                if (curLen > maxLen) maxLen = curLen;
+
+                float halfW = Mathf.Max(28.0f, maxLen * linePx * 0.28f + 10.0f);
+                float halfH = Mathf.Max(10.0f, lines * linePx * 0.62f + 4.0f);
+
+                float targetX = Mathf.Clamp(screenPos.X, halfW + 14.0f, vpSize.X - halfW - 14.0f);
+                float targetY = Mathf.Clamp(screenPos.Y, halfH + 14.0f, vpSize.Y - halfH - 14.0f);
+
+                if (hotbarRect.Size.X > 1.0f)
+                {
+                    var labelRect = new Rect2(targetX - halfW, targetY - halfH, halfW * 2.0f, halfH * 2.0f);
+                    if (labelRect.Intersects(hotbarRect.Grow(8.0f)))
+                    {
+                        if (screenPos.Y > hotbarRect.Position.Y + 80.0f)
+                        {
+                            alpha = 0.0f;
+                        }
+                        else
+                        {
+                            targetY = Mathf.Max(halfH + 14.0f, Mathf.Min(targetY, hotbarRect.Position.Y - halfH - 10.0f));
+                        }
+                    }
+                }
+
+                if (alpha > 0.01f && topRects != null)
+                {
+                    for (int r = 0; r < topRects.Count; r++)
+                    {
+                        var labelRect = new Rect2(targetX - halfW, targetY - halfH, halfW * 2.0f, halfH * 2.0f);
+                        if (labelRect.Intersects(topRects[r].Grow(6.0f)))
+                        {
+                            float pushedY = topRects[r].End.Y + halfH + 8.0f;
+                            if (hotbarRect.Size.X > 1.0f && pushedY + halfH > hotbarRect.Position.Y - 8.0f)
+                            {
+                                alpha = 0.0f;
+                                break;
+                            }
+                            targetY = Mathf.Max(targetY, pushedY);
+                        }
+                    }
+                }
+
+                lbl.Offset = new Vector2(
+                    (targetX - screenPos.X) / screenPxPerUnit,
+                    (screenPos.Y - targetY) / screenPxPerUnit);
+            }
+            else
+            {
+                lbl.Offset = Vector2.Zero;
+            }
+
+            if (alpha <= 0.01f)
+            {
+                lbl.Visible = false;
+                continue;
+            }
+
+            lbl.Visible = true;
+            lbl.Modulate = new Color(lbl.Modulate.R, lbl.Modulate.G, lbl.Modulate.B, alpha);
+            lbl.OutlineModulate = new Color(lbl.OutlineModulate.R, lbl.OutlineModulate.G, lbl.OutlineModulate.B, alpha);
         }
     }
 
@@ -211,6 +344,7 @@ public partial class TestArena : Node3D
         }
         _prewarmRoot = null;
         _worldLabels.Clear();
+        _labelMeta.Clear();
         SetProcess(false);
     }
 
@@ -267,12 +401,7 @@ public partial class TestArena : Node3D
             }
         }
 
-        _labelCullTimer -= delta;
-        if (_labelCullTimer <= 0.0)
-        {
-            _labelCullTimer = 0.15;
-            UpdateWorldLabelDistances();
-        }
+        UpdateWorldLabelDistances();
 
         _enemyHibernateTimer -= delta;
         var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
@@ -390,6 +519,17 @@ public partial class TestArena : Node3D
             {
                 area.Monitoring = false;
                 area.Monitorable = false;
+            }
+        }
+
+        if (scenePath == CleaveVfxPath)
+        {
+            var arcMesh = inst.GetNodeOrNull<MeshInstance3D>("ArcMesh");
+            if (arcMesh != null)
+            {
+                arcMesh.SetInstanceShaderParameter("arc_angle_rad", 2.618f);
+                arcMesh.SetInstanceShaderParameter("sweep_progress", 0.5f);
+                arcMesh.SetInstanceShaderParameter("fade_alpha", 1.0f);
             }
         }
 
