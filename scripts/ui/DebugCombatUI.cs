@@ -66,6 +66,12 @@ public partial class DebugCombatUI : CanvasLayer
 
     public static DebugCombatUI? Instance { get; private set; }
 
+    private PanelContainer? _spectatorHudPanel;
+    private Button? _spectatorToggleButton;
+    private Label? _spectatorSpeedLabel;
+    private Label? _spectatorHintLabel;
+    private Core.SpectatorCamera? _connectedSpectatorCamera;
+
     public bool IsBossBarVisible => _bossPanel != null && _bossPanel.Visible;
     public string BossBarNameText => _bossNameLabel?.Text ?? "";
     public string BossBarPhaseText => _bossPhaseLabel?.Text ?? "";
@@ -82,7 +88,11 @@ public partial class DebugCombatUI : CanvasLayer
 
     public System.Collections.Generic.List<Rect2> GetHudTopExclusionRects()
     {
-        var rects = new System.Collections.Generic.List<Rect2>(4);
+        var rects = new System.Collections.Generic.List<Rect2>(5);
+        if (_spectatorHudPanel != null && IsInstanceValid(_spectatorHudPanel) && _spectatorHudPanel.Visible)
+        {
+            rects.Add(_spectatorHudPanel.GetGlobalRect());
+        }
         var topRight = GetNodeOrNull<Control>("Control/TopRightBar");
         if (topRight != null && IsInstanceValid(topRight) && topRight.Visible)
         {
@@ -227,6 +237,7 @@ public partial class DebugCombatUI : CanvasLayer
 
         _targetPanel.Visible = false;
         SyncLootLabelDisplay();
+        RefreshSpectatorHud();
 
         CallDeferred(nameof(InitHeroConnections));
     }
@@ -424,6 +435,180 @@ public partial class DebugCombatUI : CanvasLayer
         BuildPauseSlotsOverlay();
         BuildBossHudPanel();
         BuildBannerAndDeathOverlay();
+        BuildSpectatorHudBar();
+    }
+
+    private void BuildSpectatorHudBar()
+    {
+        var rootCtrl = GetNodeOrNull<Control>("Control");
+        if (rootCtrl == null)
+        {
+            return;
+        }
+
+        var barStyle = new StyleBoxFlat
+        {
+            BgColor = new Color(0.055f, 0.052f, 0.072f, 0.92f),
+            BorderWidthLeft = 1,
+            BorderWidthTop = 1,
+            BorderWidthRight = 1,
+            BorderWidthBottom = 1,
+            BorderColor = new Color(0.76f, 0.58f, 0.28f, 0.90f),
+            CornerRadiusTopLeft = 6,
+            CornerRadiusTopRight = 6,
+            CornerRadiusBottomRight = 6,
+            CornerRadiusBottomLeft = 6,
+            ContentMarginLeft = 12.0f,
+            ContentMarginTop = 7.0f,
+            ContentMarginRight = 12.0f,
+            ContentMarginBottom = 7.0f
+        };
+
+        _spectatorHudPanel = new PanelContainer
+        {
+            Name = "SpectatorHudBar",
+            Visible = false,
+            Position = new Vector2(14.0f, 14.0f),
+            GrowHorizontal = Control.GrowDirection.End,
+            GrowVertical = Control.GrowDirection.End,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _spectatorHudPanel.AddThemeStyleboxOverride("panel", barStyle);
+        rootCtrl.AddChild(_spectatorHudPanel);
+
+        var hbox = new HBoxContainer
+        {
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Alignment = BoxContainer.AlignmentMode.Begin
+        };
+        hbox.AddThemeConstantOverride("separation", 12);
+        _spectatorHudPanel.AddChild(hbox);
+
+        _spectatorToggleButton = new Button
+        {
+            Name = "SpectatorToggleButton",
+            Text = "Switch to Player Mode [F9]",
+            CustomMinimumSize = new Vector2(198, 32),
+            FocusMode = Control.FocusModeEnum.None
+        };
+        _spectatorToggleButton.Pressed += OnSpectatorToggleButtonPressed;
+        hbox.AddChild(_spectatorToggleButton);
+
+        _spectatorSpeedLabel = new Label
+        {
+            Name = "SpectatorSpeedLabel",
+            Text = "Speed: 18 m/s",
+            VerticalAlignment = VerticalAlignment.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _spectatorSpeedLabel.AddThemeFontSizeOverride("font_size", 12);
+        _spectatorSpeedLabel.AddThemeColorOverride("font_color", new Color(0.95f, 0.80f, 0.42f, 1.0f));
+        hbox.AddChild(_spectatorSpeedLabel);
+
+        _spectatorHintLabel = new Label
+        {
+            Name = "SpectatorHintLabel",
+            Text = "WASD Move | E/Space Up | Q/Shift Down | RMB Look | Scroll Speed",
+            VerticalAlignment = VerticalAlignment.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        _spectatorHintLabel.AddThemeFontSizeOverride("font_size", 11);
+        _spectatorHintLabel.AddThemeColorOverride("font_color", new Color(0.78f, 0.80f, 0.86f, 0.92f));
+        hbox.AddChild(_spectatorHintLabel);
+    }
+
+    public void RefreshSpectatorHud()
+    {
+        bool isSession = Core.GameManager.Instance?.IsSpectatorSession == true;
+        bool isSpectator = Core.GameManager.Instance?.IsSpectatorMode == true;
+
+        if (_spectatorHudPanel != null && IsInstanceValid(_spectatorHudPanel))
+        {
+            _spectatorHudPanel.Visible = isSession || isSpectator;
+        }
+
+        if (_spectatorToggleButton != null && IsInstanceValid(_spectatorToggleButton))
+        {
+            _spectatorToggleButton.Text = isSpectator
+                ? "Switch to Player Mode [F9]"
+                : "Back to Spectator [F9]";
+        }
+
+        if (_spectatorSpeedLabel != null && IsInstanceValid(_spectatorSpeedLabel))
+        {
+            _spectatorSpeedLabel.Visible = isSpectator;
+        }
+
+        if (_spectatorHintLabel != null && IsInstanceValid(_spectatorHintLabel))
+        {
+            _spectatorHintLabel.Visible = isSpectator;
+        }
+
+        SyncSpectatorCameraConnection();
+
+        var bottomPanel = GetNodeOrNull<Control>("Control/Panel");
+        if (bottomPanel != null && IsInstanceValid(bottomPanel))
+        {
+            bottomPanel.Visible = !isSpectator;
+        }
+
+        if (isSpectator)
+        {
+            if (_targetPanel != null && IsInstanceValid(_targetPanel)) _targetPanel.Visible = false;
+            if (_bossPanel != null && IsInstanceValid(_bossPanel)) _bossPanel.Visible = false;
+            if (_deathOverlay != null && IsInstanceValid(_deathOverlay)) _deathOverlay.Visible = false;
+        }
+
+        if (_journalButton != null && IsInstanceValid(_journalButton)) _journalButton.Visible = !isSpectator;
+        if (_mapButton != null && IsInstanceValid(_mapButton)) _mapButton.Visible = !isSpectator;
+        if (_inventoryButton != null && IsInstanceValid(_inventoryButton)) _inventoryButton.Visible = !isSpectator;
+        if (_menuButton != null && IsInstanceValid(_menuButton)) _menuButton.Visible = true;
+    }
+
+    private void SyncSpectatorCameraConnection()
+    {
+        var arena = GetTree()?.CurrentScene as World.TestArena;
+        Core.SpectatorCamera? cam = arena?.GetSpectatorCamera();
+        if (cam != _connectedSpectatorCamera)
+        {
+            if (_connectedSpectatorCamera != null && IsInstanceValid(_connectedSpectatorCamera))
+            {
+                _connectedSpectatorCamera.SpeedChanged -= OnSpectatorSpeedChanged;
+            }
+            _connectedSpectatorCamera = cam;
+            if (_connectedSpectatorCamera != null && IsInstanceValid(_connectedSpectatorCamera))
+            {
+                _connectedSpectatorCamera.SpeedChanged += OnSpectatorSpeedChanged;
+                OnSpectatorSpeedChanged(_connectedSpectatorCamera.CurrentSpeed);
+            }
+        }
+        else if (_connectedSpectatorCamera != null && IsInstanceValid(_connectedSpectatorCamera))
+        {
+            OnSpectatorSpeedChanged(_connectedSpectatorCamera.CurrentSpeed);
+        }
+    }
+
+    private void OnSpectatorSpeedChanged(float speed)
+    {
+        if (_spectatorSpeedLabel != null && IsInstanceValid(_spectatorSpeedLabel))
+        {
+            string formatted = speed < 10.0f ? $"{speed:0.#}" : $"{Mathf.RoundToInt(speed)}";
+            _spectatorSpeedLabel.Text = $"Speed: {formatted} m/s";
+        }
+    }
+
+    private void OnSpectatorToggleButtonPressed()
+    {
+        if (GetTree().Paused || IsAnyOtherModalOpen())
+        {
+            return;
+        }
+
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        if (GetTree().CurrentScene is World.TestArena arena)
+        {
+            arena.ToggleSpectatorMode();
+        }
     }
 
     private void BuildPauseSlotsOverlay()
@@ -975,12 +1160,27 @@ public partial class DebugCombatUI : CanvasLayer
             zoneName = arena.GetEffectiveZoneDisplayName();
         }
 
+        if (Core.GameManager.Instance?.IsSpectatorMode == true)
+        {
+            _pauseSubtitle.Text = $"Gravebound — {zoneName}  |  Spectator Mode";
+            return;
+        }
+
         string slotName = Core.SaveSystem.Instance?.ActiveSlotName ?? "";
         if (string.IsNullOrWhiteSpace(slotName))
         {
-            slotName = !string.IsNullOrWhiteSpace(Core.SaveSystem.Instance?.ActiveSlotId)
-                ? Core.SaveSystem.Instance.ActiveSlotId
-                : "Slot 1 (Auto)";
+            if (!string.IsNullOrWhiteSpace(Core.SaveSystem.Instance?.ActiveSlotId))
+            {
+                slotName = Core.SaveSystem.Instance.ActiveSlotId;
+            }
+            else if (Core.GameManager.Instance?.IsSpectatorSession == true)
+            {
+                slotName = "Spectator Session (Unsaved)";
+            }
+            else
+            {
+                slotName = "Slot 1 (Auto)";
+            }
         }
         _pauseSubtitle.Text = $"Gravebound — {zoneName}  |  Slot: {slotName}";
     }
@@ -989,6 +1189,17 @@ public partial class DebugCombatUI : CanvasLayer
     {
         DisconnectHeroConnections();
 
+        if (_connectedSpectatorCamera != null && IsInstanceValid(_connectedSpectatorCamera))
+        {
+            _connectedSpectatorCamera.SpeedChanged -= OnSpectatorSpeedChanged;
+        }
+        _connectedSpectatorCamera = null;
+
+        if (Input.MouseMode == Input.MouseModeEnum.Captured)
+        {
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+        }
+
         if (_playerDiedConnected && Core.EventBus.Instance != null && IsInstanceValid(Core.EventBus.Instance))
         {
             Core.EventBus.Instance.PlayerDied -= OnEventPlayerDied;
@@ -996,6 +1207,7 @@ public partial class DebugCombatUI : CanvasLayer
         }
         _playerDiedConnected = false;
 
+        if (_spectatorToggleButton != null) _spectatorToggleButton.Pressed -= OnSpectatorToggleButtonPressed;
         if (_inventoryButton != null) _inventoryButton.Pressed -= OnInventoryButtonPressed;
         if (_journalButton != null) _journalButton.Pressed -= OnJournalButtonPressed;
         if (_mapButton != null) _mapButton.Pressed -= OnMapButtonPressed;
@@ -1167,6 +1379,12 @@ public partial class DebugCombatUI : CanvasLayer
 
         if (paused)
         {
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+            if (GetTree().CurrentScene is World.TestArena arena)
+            {
+                arena.GetSpectatorCamera()?.ReleaseLook();
+            }
+
             UpdatePauseSubtitle();
             var mode = DisplayServer.WindowGetMode();
             bool isFs = mode == DisplayServer.WindowMode.Fullscreen ||
@@ -1181,16 +1399,25 @@ public partial class DebugCombatUI : CanvasLayer
                 if (_musicSlider != null) _musicSlider.SetValueNoSignal(audio.MusicVolume);
                 if (_sfxSlider != null) _sfxSlider.SetValueNoSignal(audio.SfxVolume);
             }
+            bool isSpectator = Core.GameManager.Instance?.IsSpectatorMode == true;
             if (_saveButton != null)
             {
                 _saveButton.Text = "Save Game";
+                _saveButton.Disabled = isSpectator;
+                _saveButton.TooltipText = isSpectator ? "Switch to Player Mode before saving." : "";
+            }
+            if (_slotsButton != null)
+            {
+                _slotsButton.Disabled = isSpectator;
+                _slotsButton.TooltipText = isSpectator ? "Switch to Player Mode before saving or loading." : "";
             }
         }
     }
 
     private void OnInventoryButtonPressed()
     {
-        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true)
+        if (GetTree().Paused || Core.GameManager.Instance?.IsSpectatorMode == true ||
+            NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true)
         {
             return;
         }
@@ -1202,14 +1429,16 @@ public partial class DebugCombatUI : CanvasLayer
 
     private void OnJournalButtonPressed()
     {
-        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true) return;
+        if (GetTree().Paused || Core.GameManager.Instance?.IsSpectatorMode == true ||
+            NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true) return;
         Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         QuestJournalUI.Instance?.Toggle();
     }
 
     private void OnMapButtonPressed()
     {
-        if (GetTree().Paused || NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true) return;
+        if (GetTree().Paused || Core.GameManager.Instance?.IsSpectatorMode == true ||
+            NpcDialogUI.Instance?.IsOpen == true || StashUI.Instance?.IsOpen == true || ObeliskUI.Instance?.IsOpen == true) return;
         Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         WorldMapUI.Instance?.Toggle();
     }
@@ -1536,6 +1765,8 @@ public partial class DebugCombatUI : CanvasLayer
     {
         Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
         SetPaused(false);
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        Core.GameManager.Instance?.ExitSpectatorSession();
         const string mainMenuPath = "res://scenes/ui/MainMenu.tscn";
         if (Core.GameManager.Instance != null)
         {
@@ -1710,6 +1941,12 @@ public partial class DebugCombatUI : CanvasLayer
 
         if (GetTree().Paused)
         {
+            return;
+        }
+
+        if (Core.GameManager.Instance?.IsSpectatorMode == true)
+        {
+            SyncSpectatorCameraConnection();
             return;
         }
 

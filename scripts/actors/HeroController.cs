@@ -148,10 +148,15 @@ public partial class HeroController : CharacterBody3D, IDamageable
     private float? _pendingFacingAngle;
     private float _stunTimer;
     private Vector3 _knockbackVelocity;
+    private uint _savedCollisionLayer = 2u;
+    private uint _savedCollisionMask = 17u;
+    private bool _spectatorInactive;
 
     public override void _Ready()
     {
         AddToGroup("Hero");
+        _savedCollisionLayer = CollisionLayer;
+        _savedCollisionMask = CollisionMask;
         _navAgent = GetNode<NavigationAgent3D>("NavigationAgent3D");
         _animator = GetNodeOrNull<HeroAnimator>("HeroAnimator");
         _healthComponent = GetNodeOrNull<HealthComponent>("HealthComponent");
@@ -388,7 +393,7 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (IsDead || IsModalUiOpen(GetTree()))
+        if (_spectatorInactive || Core.GameManager.Instance?.IsSpectatorMode == true || IsDead || IsModalUiOpen(GetTree()))
         {
             _isHoldingLmb = false;
             return;
@@ -472,6 +477,11 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
     public override void _PhysicsProcess(double delta)
     {
+        if (_spectatorInactive || Core.GameManager.Instance?.IsSpectatorMode == true)
+        {
+            return;
+        }
+
         float dt = (float)delta;
 
         if (_attackCooldownTimer > 0.0f)
@@ -1558,6 +1568,48 @@ public partial class HeroController : CharacterBody3D, IDamageable
         }
     }
 
+    public void SetSpectatorInactive(bool inactive)
+    {
+        _spectatorInactive = inactive;
+        if (inactive)
+        {
+            CancelNavigation();
+            _isDashing = false;
+            _dashTimeRemaining = 0.0f;
+            _castLockTimer = 0.0f;
+            _stunTimer = 0.0f;
+            _knockbackVelocity = Vector3.Zero;
+            HoveredEnemy = null;
+            Visible = false;
+            SetProcess(false);
+            SetPhysicsProcess(false);
+            SetProcessUnhandledInput(false);
+            var col = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+            if (col != null)
+            {
+                col.Disabled = true;
+            }
+            CollisionLayer = 0u;
+            CollisionMask = 0u;
+        }
+        else
+        {
+            CollisionLayer = _savedCollisionLayer != 0u ? _savedCollisionLayer : 2u;
+            CollisionMask = _savedCollisionMask != 0u ? _savedCollisionMask : 17u;
+            var col = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+            if (col != null)
+            {
+                col.Disabled = false;
+            }
+            Visible = true;
+            CancelNavigation();
+            ResetPhysicsInterpolation();
+            SetProcess(true);
+            SetPhysicsProcess(true);
+            SetProcessUnhandledInput(true);
+        }
+    }
+
     private void OnHeroLevelUp(int newLevel)
     {
         UpdateEquipmentStats();
@@ -1568,7 +1620,8 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
     public void ApplyStunAndKnockback(float stunSeconds, Vector3 knockbackVelocity)
     {
-        if (IsDead || (_healthComponent != null && _healthComponent.IsInvulnerable))
+        if (_spectatorInactive || Core.GameManager.Instance?.IsSpectatorMode == true ||
+            IsDead || (_healthComponent != null && _healthComponent.IsInvulnerable))
         {
             return;
         }
@@ -1594,7 +1647,8 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
     public void TakeDamage(float amount, DamageType damageType)
     {
-        if (IsDead || amount <= 0.0f)
+        if (_spectatorInactive || Core.GameManager.Instance?.IsSpectatorMode == true ||
+            IsDead || amount <= 0.0f)
         {
             return;
         }

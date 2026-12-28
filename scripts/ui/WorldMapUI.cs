@@ -268,7 +268,7 @@ public partial class WorldMapUI : CanvasLayer
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (GetTree().Paused)
+        if (GetTree().Paused || GameManager.Instance?.IsSpectatorMode == true)
         {
             return;
         }

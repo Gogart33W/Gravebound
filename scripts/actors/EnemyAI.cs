@@ -212,7 +212,7 @@ public partial class EnemyAI : Node
 
         float distFromSpawn = FlatDistance(_body.GlobalPosition, _spawnPosition);
 
-        if (_hero == null || _hero.IsDead)
+        if (_hero == null || _hero.IsDead || Core.GameManager.Instance?.IsSpectatorMode == true)
         {
             if (distFromSpawn > 1.5f)
             {

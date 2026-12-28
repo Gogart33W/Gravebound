@@ -133,7 +133,7 @@ public partial class FloorTrap : Area3D
 
     private void HitHero(HeroController hero)
     {
-        if (_hitHeroThisCycle || hero.IsDead)
+        if (_hitHeroThisCycle || hero.IsDead || GameManager.Instance?.IsSpectatorMode == true)
         {
             return;
         }

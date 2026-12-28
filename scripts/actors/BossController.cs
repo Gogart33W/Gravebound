@@ -341,7 +341,8 @@ public partial class BossController : Node
         if (_fireRingTickTimer <= 0.0f)
         {
             _fireRingTickTimer = 0.5f;
-            if (_hero != null && IsInstanceValid(_hero) && !_hero.IsDead)
+            if (GameManager.Instance?.IsSpectatorMode != true &&
+                _hero != null && IsInstanceValid(_hero) && !_hero.IsDead)
             {
                 float dist = FlatDistance(_hero.GlobalPosition, ArenaCenter);
                 if (dist > _currentSafeRadius && dist <= ArenaRadius + 6.0f)
@@ -360,6 +361,13 @@ public partial class BossController : Node
         }
 
         float dt = (float)delta;
+        if (GameManager.Instance?.IsSpectatorMode == true)
+        {
+            MoveWithGravity(Vector3.Zero, dt);
+            _dummy?.PlayAnimation(_dummy.IdleAnimName);
+            return;
+        }
+
         if (_attackTimer > 0.0f) _attackTimer -= dt;
         if (_specialTimer > 0.0f) _specialTimer -= dt;
         if (_secondaryTimer > 0.0f) _secondaryTimer -= dt;

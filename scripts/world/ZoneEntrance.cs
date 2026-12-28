@@ -154,7 +154,7 @@ public partial class ZoneEntrance : Area3D
             return;
         }
 
-        if (_transitioning || string.IsNullOrWhiteSpace(TargetScenePath))
+        if (_transitioning || string.IsNullOrWhiteSpace(TargetScenePath) || GameManager.Instance?.IsSpectatorMode == true)
         {
             return;
         }
@@ -188,7 +188,7 @@ public partial class ZoneEntrance : Area3D
 
     private void TryTriggerFromOverlappingBodies()
     {
-        if (_transitioning || _suppressInitialOverlap || string.IsNullOrWhiteSpace(TargetScenePath))
+        if (_transitioning || _suppressInitialOverlap || string.IsNullOrWhiteSpace(TargetScenePath) || GameManager.Instance?.IsSpectatorMode == true)
         {
             return;
         }
@@ -215,7 +215,7 @@ public partial class ZoneEntrance : Area3D
 
     public void TriggerTransition(HeroController? hero = null)
     {
-        if (_transitioning || string.IsNullOrWhiteSpace(TargetScenePath))
+        if (_transitioning || string.IsNullOrWhiteSpace(TargetScenePath) || GameManager.Instance?.IsSpectatorMode == true)
         {
             return;
         }

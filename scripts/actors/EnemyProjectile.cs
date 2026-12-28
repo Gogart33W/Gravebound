@@ -139,6 +139,10 @@ public partial class EnemyProjectile : Area3D
 
         if (body is HeroController hero)
         {
+            if (Core.GameManager.Instance?.IsSpectatorMode == true)
+            {
+                return;
+            }
             HitHero(hero);
             return;
         }
@@ -158,7 +162,8 @@ public partial class EnemyProjectile : Area3D
         GlobalPosition += _direction * step;
         _distanceTraveled += step;
 
-        if (GetTree().GetFirstNodeInGroup("Hero") is HeroController hero &&
+        if (Core.GameManager.Instance?.IsSpectatorMode != true &&
+            GetTree().GetFirstNodeInGroup("Hero") is HeroController hero &&
             IsInstanceValid(hero) &&
             !hero.IsDead)
         {

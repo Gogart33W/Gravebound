@@ -26,6 +26,7 @@ public partial class TestArena : Node3D
 
     private Node3D? _prewarmRoot;
     private int _prewarmFramesRemaining;
+    private Core.SpectatorCamera? _spectatorCamera;
 
     public static void ClearStaticCaches()
     {
@@ -52,6 +53,236 @@ public partial class TestArena : Node3D
     {
         if (!string.IsNullOrEmpty(ZoneDisplayName)) return ZoneDisplayName;
         return Core.SaveSerializationHelper.GetZoneDisplayName(GetEffectiveZoneId(), SceneFilePath);
+    }
+
+    public Core.SpectatorCamera? GetSpectatorCamera() => _spectatorCamera;
+
+    public Vector3 GetStreamingFocusPosition()
+    {
+        if (Core.GameManager.Instance?.IsSpectatorMode == true)
+        {
+            Camera3D? cam = GetViewport()?.GetCamera3D();
+            if (cam != null && IsInstanceValid(cam))
+            {
+                return cam.GlobalPosition;
+            }
+            if (_spectatorCamera != null && IsInstanceValid(_spectatorCamera))
+            {
+                return _spectatorCamera.GlobalPosition;
+            }
+        }
+
+        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
+        if (hero != null && IsInstanceValid(hero))
+        {
+            return hero.GlobalPosition;
+        }
+
+        Camera3D? fallbackCam = GetViewport()?.GetCamera3D();
+        if (fallbackCam != null && IsInstanceValid(fallbackCam))
+        {
+            return fallbackCam.GlobalPosition;
+        }
+
+        return Vector3.Zero;
+    }
+
+    private Core.SpectatorCamera EnsureSpectatorCamera()
+    {
+        if (_spectatorCamera != null && IsInstanceValid(_spectatorCamera))
+        {
+            return _spectatorCamera;
+        }
+
+        _spectatorCamera = GetNodeOrNull<Core.SpectatorCamera>("SpectatorCamera");
+        if (_spectatorCamera == null)
+        {
+            _spectatorCamera = new Core.SpectatorCamera { Name = "SpectatorCamera" };
+            AddChild(_spectatorCamera);
+        }
+
+        return _spectatorCamera;
+    }
+
+    public void ToggleSpectatorMode()
+    {
+        var gm = Core.GameManager.Instance;
+        if (gm == null)
+        {
+            return;
+        }
+
+        bool nextSpectator = !gm.IsSpectatorMode;
+        gm.IsSpectatorSession = true;
+        ApplySpectatorMode(nextSpectator, snapHeroToCamera: !nextSpectator, fromInitialSpawn: false);
+    }
+
+    private void ApplySpectatorMode(bool spectatorMode, bool snapHeroToCamera, bool fromInitialSpawn)
+    {
+        var gm = Core.GameManager.Instance;
+        if (gm != null)
+        {
+            gm.IsSpectatorMode = spectatorMode;
+        }
+
+        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Actors.HeroController;
+        var isoCam = GetNodeOrNull<Core.IsoCamera>("IsoCameraRig")
+            ?? FindChild("IsoCameraRig", true, false) as Core.IsoCamera;
+        Core.SpectatorCamera specCam = EnsureSpectatorCamera();
+
+        if (spectatorMode)
+        {
+            foreach (Node node in GetTree().GetNodesInGroup("Bosses"))
+            {
+                if (node is Actors.BossController boss && IsInstanceValid(boss) && boss.IsEngaged)
+                {
+                    boss.ResetEncounter();
+                }
+            }
+
+            Transform3D startTf;
+            float fov = 52.0f;
+            Camera3D? isoCam3D = isoCam?.GetCamera3D();
+            if (isoCam3D != null && IsInstanceValid(isoCam3D))
+            {
+                fov = isoCam3D.Fov;
+                startTf = isoCam3D.GlobalTransform;
+                if (fromInitialSpawn)
+                {
+                    startTf.Origin += startTf.Basis.Z * 3.5f + new Vector3(0.0f, 2.0f, 0.0f);
+                }
+            }
+            else
+            {
+                Node3D? spawn = GetNodeOrNull<Node3D>("HeroSpawn") ?? hero;
+                Vector3 target = spawn != null ? spawn.GlobalPosition : Vector3.Zero;
+                startTf = new Transform3D(Basis.Identity, target + new Vector3(-4.0f, 10.0f, 10.0f))
+                    .LookingAt(target, Vector3.Up);
+            }
+
+            isoCam?.SetCameraActive(false);
+            hero?.SetSpectatorInactive(true);
+            specCam.ActivateFromTransform(startTf, fov);
+        }
+        else
+        {
+            Vector3 camPos = IsInstanceValid(specCam) ? specCam.GlobalPosition : GetStreamingFocusPosition();
+            specCam.SetActive(false);
+
+            if (hero != null && IsInstanceValid(hero))
+            {
+                if (snapHeroToCamera)
+                {
+                    Vector3 groundPos = ResolveSafeGroundPosition(camPos);
+                    hero.GlobalPosition = groundPos + new Vector3(0.0f, 0.05f, 0.0f);
+                    hero.ResetPhysicsInterpolation();
+                }
+                hero.SetSpectatorInactive(false);
+            }
+
+            isoCam?.SetCameraActive(true);
+            isoCam?.SnapToTarget();
+
+            if (snapHeroToCamera && hero != null && IsInstanceValid(hero))
+            {
+                RegionTrigger.ResolveAndApplyAtHero(this, hero, suppressBanner: false, forceRefreshMusic: true);
+                TryTriggerAwakeningQuest(gm?.CurrentZoneId ?? GetEffectiveZoneId());
+            }
+        }
+
+        UpdateEnemyHibernation();
+        UpdateWorldLabelDistances();
+        UI.DebugCombatUI.Instance?.RefreshSpectatorHud();
+    }
+
+    public Vector3 ResolveSafeGroundPosition(Vector3 camPos)
+    {
+        PhysicsDirectSpaceState3D? spaceState = GetWorld3D()?.DirectSpaceState;
+        Vector3? hitPos = RaycastLayer1Ground(spaceState, camPos + new Vector3(0.0f, 1.5f, 0.0f), camPos - new Vector3(0.0f, 250.0f, 0.0f));
+        if (!hitPos.HasValue)
+        {
+            hitPos = RaycastLayer1Ground(spaceState, camPos + new Vector3(0.0f, 150.0f, 0.0f), camPos - new Vector3(0.0f, 150.0f, 0.0f));
+        }
+
+        Rid navMap = GetWorld3D()?.NavigationMap ?? default;
+        bool hasNav = navMap.IsValid && NavigationServer3D.MapGetIterationId(navMap) > 0;
+        if (hasNav)
+        {
+            Vector3 probe = hitPos ?? camPos;
+            Vector3 navPos = NavigationServer3D.MapGetClosestPoint(navMap, probe);
+            if (navPos.IsFinite())
+            {
+                if (hitPos.HasValue)
+                {
+                    float flatDist = new Vector2(hitPos.Value.X - navPos.X, hitPos.Value.Z - navPos.Z).Length();
+                    float dy = Mathf.Abs(hitPos.Value.Y - navPos.Y);
+                    if (flatDist <= 1.0f && dy <= 0.95f)
+                    {
+                        return hitPos.Value;
+                    }
+                }
+
+                Vector3? navGroundHit = RaycastLayer1Ground(
+                    spaceState,
+                    new Vector3(navPos.X, navPos.Y + 2.5f, navPos.Z),
+                    new Vector3(navPos.X, navPos.Y - 4.0f, navPos.Z));
+                if (navGroundHit.HasValue)
+                {
+                    return navGroundHit.Value;
+                }
+
+                return navPos;
+            }
+        }
+
+        if (hitPos.HasValue)
+        {
+            return hitPos.Value;
+        }
+
+        if (GetEffectiveZoneId() == "ashgraves" && (SceneFilePath ?? "").EndsWith("ValgardOverworld.tscn"))
+        {
+            return new Vector3(camPos.X, TerrainBuilder.SampleHeight(camPos.X, camPos.Z), camPos.Z);
+        }
+
+        Node3D? fallbackSpawn = GetNodeOrNull<Node3D>("HeroSpawn");
+        return fallbackSpawn != null ? fallbackSpawn.GlobalPosition : new Vector3(0.0f, 0.1f, 0.0f);
+    }
+
+    private static Vector3? RaycastLayer1Ground(PhysicsDirectSpaceState3D? spaceState, Vector3 from, Vector3 to)
+    {
+        if (spaceState == null)
+        {
+            return null;
+        }
+
+        var query = PhysicsRayQueryParameters3D.Create(from, to, 1u);
+        query.HitBackFaces = false;
+        query.HitFromInside = false;
+        var result = spaceState.IntersectRay(query);
+        if (result != null && result.Count > 0 && result.TryGetValue("position", out Variant posVar))
+        {
+            Vector3 normal = result.TryGetValue("normal", out Variant nVar) ? nVar.AsVector3() : Vector3.Up;
+            if (normal.Y >= 0.55f)
+            {
+                return posVar.AsVector3();
+            }
+        }
+        return null;
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event is InputEventKey keyEvent &&
+            keyEvent.Pressed &&
+            !keyEvent.Echo &&
+            (keyEvent.Keycode == Key.F9 || keyEvent.PhysicalKeycode == Key.F9) &&
+            !Actors.HeroController.IsModalUiOpen(GetTree()) &&
+            Core.GameManager.Instance?.IsSpectatorSession == true)
+        {
+            ToggleSpectatorMode();
+            GetViewport()?.SetInputAsHandled();
+        }
     }
 
     public override void _Ready()
@@ -91,11 +322,18 @@ public partial class TestArena : Node3D
                 160.0f);
         }
 
+        if (Core.GameManager.Instance?.IsSpectatorSession == true)
+        {
+            EnsureSpectatorCamera();
+            ApplySpectatorMode(Core.GameManager.Instance.IsSpectatorMode, snapHeroToCamera: false, fromInitialSpawn: true);
+        }
+
         PrewarmResources();
         CallDeferred(nameof(CollectWorldLabels));
         CallDeferred(nameof(NotifyZoneEntered));
         CallDeferred(nameof(UpdateEnemyHibernation));
         SetProcess(true);
+        SetProcessUnhandledInput(true);
     }
 
     private const float MaxWorldLabelDistance = 16.5f;
@@ -104,21 +342,24 @@ public partial class TestArena : Node3D
     private const float EnemyHibernateDistanceSq = 50.0f * 50.0f;
     private const float EnemyWakeDistanceSq = 46.0f * 46.0f;
     private const float EnemyHideDistanceSq = 85.0f * 85.0f;
+    private const float SpectatorEnemyHibernateDistanceSq = 74.0f * 74.0f;
+    private const float SpectatorEnemyWakeDistanceSq = 68.0f * 68.0f;
+    private const float SpectatorEnemyHideDistanceSq = 110.0f * 110.0f;
     private readonly System.Collections.Generic.List<Label3D> _worldLabels = new();
     private readonly System.Collections.Generic.Dictionary<ulong, (float BasePixelSize, bool IsLandmark)> _labelMeta = new();
     private double _enemyHibernateTimer;
-    private Vector3 _lastHibernateHeroPos = new(float.NaN, float.NaN, float.NaN);
+    private Vector3 _lastHibernateFocusPos = new(float.NaN, float.NaN, float.NaN);
 
     private void UpdateEnemyHibernation()
     {
-        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
-        if (hero == null || !IsInstanceValid(hero))
-        {
-            return;
-        }
+        Vector3 focusPos = GetStreamingFocusPosition();
+        _lastHibernateFocusPos = focusPos;
 
-        Vector3 heroPos = hero.GlobalPosition;
-        _lastHibernateHeroPos = heroPos;
+        bool isSpectator = Core.GameManager.Instance?.IsSpectatorMode == true;
+        float wakeDistSq = isSpectator ? SpectatorEnemyWakeDistanceSq : EnemyWakeDistanceSq;
+        float hibDistSq = isSpectator ? SpectatorEnemyHibernateDistanceSq : EnemyHibernateDistanceSq;
+        float hideDistSq = isSpectator ? SpectatorEnemyHideDistanceSq : EnemyHideDistanceSq;
+
         foreach (Node node in GetTree().GetNodesInGroup("Enemies"))
         {
             if (node is not Actors.DummyEnemy enemy || !IsInstanceValid(enemy) || enemy.IsDead)
@@ -131,20 +372,20 @@ public partial class TestArena : Node3D
             }
 
             Vector3 ep = enemy.GlobalPosition;
-            float dx = ep.X - heroPos.X;
-            float dz = ep.Z - heroPos.Z;
+            float dx = ep.X - focusPos.X;
+            float dz = ep.Z - focusPos.Z;
             float distSq = dx * dx + dz * dz;
 
-            if (distSq <= EnemyWakeDistanceSq)
+            if (distSq <= wakeDistSq)
             {
                 if (enemy.IsHibernated || !enemy.Visible)
                 {
                     enemy.SetHibernated(false, false);
                 }
             }
-            else if (distSq > EnemyHibernateDistanceSq)
+            else if (distSq > hibDistSq)
             {
-                enemy.SetHibernated(true, distSq > EnemyHideDistanceSq);
+                enemy.SetHibernated(true, distSq > hideDistSq);
             }
             else if (!enemy.Visible)
             {
@@ -188,15 +429,16 @@ public partial class TestArena : Node3D
             return;
         }
 
+        bool isSpectator = Core.GameManager.Instance?.IsSpectatorMode == true;
         Camera3D? cam = GetViewport()?.GetCamera3D();
         Node3D? hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
-        Node3D? distRef = (hero != null && IsInstanceValid(hero)) ? hero : cam;
-        if (distRef == null || !IsInstanceValid(distRef))
+        bool hasCam = cam != null && IsInstanceValid(cam);
+        bool hasHero = !isSpectator && hero != null && IsInstanceValid(hero);
+        if (!hasCam && !hasHero)
         {
             return;
         }
 
-        bool hasCam = cam != null && IsInstanceValid(cam);
         Vector2 vpSize = hasCam ? cam!.GetViewport().GetVisibleRect().Size : Vector2.Zero;
         float halfFovTan = hasCam ? Mathf.Tan(Mathf.DegToRad(cam!.Fov * 0.5f)) : ReferenceHalfFovTan;
         float fovFactor = halfFovTan > 0.001f ? (halfFovTan / ReferenceHalfFovTan) : 1.0f;
@@ -204,7 +446,7 @@ public partial class TestArena : Node3D
         Rect2 hotbarRect = UI.DebugCombatUI.Instance?.GetBottomHotbarRect() ?? default;
         var topRects = UI.DebugCombatUI.Instance?.GetHudTopExclusionRects();
 
-        Vector3 refPos = distRef.GlobalPosition;
+        Vector3 refPos = GetStreamingFocusPosition();
         for (int i = _worldLabels.Count - 1; i >= 0; i--)
         {
             Label3D lbl = _worldLabels[i];
@@ -225,7 +467,7 @@ public partial class TestArena : Node3D
                 ? meta
                 : (lbl.PixelSize, false);
 
-            float maxDist = isLandmark ? MaxLandmarkLabelDistance : MaxWorldLabelDistance;
+            float maxDist = (isLandmark ? MaxLandmarkLabelDistance : MaxWorldLabelDistance) * (isSpectator ? 1.35f : 1.0f);
             float dist = lbl.GlobalPosition.DistanceTo(refPos);
             if (dist > maxDist)
             {
@@ -348,6 +590,7 @@ public partial class TestArena : Node3D
         _worldLabels.Clear();
         _labelMeta.Clear();
         SetProcess(false);
+        SetProcessUnhandledInput(false);
     }
 
     private void NotifyZoneEntered()
@@ -372,6 +615,19 @@ public partial class TestArena : Node3D
                 _ => $"mus_{zoneId}"
             };
         Core.AudioManager.Instance?.PlayMusic(trackName);
+
+        if (Core.GameManager.Instance?.IsSpectatorMode != true)
+        {
+            TryTriggerAwakeningQuest(zoneId);
+        }
+    }
+
+    private static void TryTriggerAwakeningQuest(string zoneId)
+    {
+        if (Core.GameManager.Instance?.IsSpectatorMode == true)
+        {
+            return;
+        }
 
         if (zoneId == "ashgraves" && Quests.QuestManager.Instance != null)
         {
@@ -406,10 +662,10 @@ public partial class TestArena : Node3D
         UpdateWorldLabelDistances();
 
         _enemyHibernateTimer -= delta;
-        var hero = GetTree()?.GetFirstNodeInGroup("Hero") as Node3D;
-        bool heroTeleported = hero != null && IsInstanceValid(hero) &&
-            (float.IsNaN(_lastHibernateHeroPos.X) || _lastHibernateHeroPos.DistanceSquaredTo(hero.GlobalPosition) > 144.0f);
-        if (heroTeleported || _enemyHibernateTimer <= 0.0)
+        Vector3 focusPos = GetStreamingFocusPosition();
+        bool focusMovedFar = float.IsNaN(_lastHibernateFocusPos.X) ||
+            _lastHibernateFocusPos.DistanceSquaredTo(focusPos) > 144.0f;
+        if (focusMovedFar || _enemyHibernateTimer <= 0.0)
         {
             _enemyHibernateTimer = 0.25;
             UpdateEnemyHibernation();
@@ -434,10 +690,10 @@ public partial class TestArena : Node3D
             return;
         }
 
-        var hero = GetTree().GetFirstNodeInGroup("Hero") as Node3D;
-        Vector3 prewarmPos = (hero != null && IsInstanceValid(hero))
-            ? hero.GlobalPosition + new Vector3(0.0f, 0.05f, 0.0f)
-            : new Vector3(0.0f, 0.05f, 0.0f);
+        Vector3 prewarmPos = (Core.GameManager.Instance?.IsSpectatorMode == true &&
+                              _spectatorCamera != null && IsInstanceValid(_spectatorCamera))
+            ? _spectatorCamera.GlobalPosition - _spectatorCamera.GlobalTransform.Basis.Z * 3.0f
+            : GetStreamingFocusPosition() + new Vector3(0.0f, 0.05f, 0.0f);
 
         // Spawn a microscopic batch inside the camera frustum once per session so Vulkan Forward+
         // compiles all combat VFX, GPUParticles3D, armor, hit-flash, loot-pillar, terrain, water,

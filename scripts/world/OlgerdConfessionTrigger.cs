@@ -26,7 +26,7 @@ public partial class OlgerdConfessionTrigger : Area3D
 
     private void OnBodyEntered(Node3D body)
     {
-        if (body is HeroController && !HasTriggered)
+        if (GameManager.Instance?.IsSpectatorMode != true && body is HeroController && !HasTriggered)
         {
             TriggerConfession();
         }

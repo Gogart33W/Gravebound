@@ -81,7 +81,8 @@ public partial class RegionTrigger : Area3D
         if (!IsInsideTree() || IsQueuedForDeletion() ||
             body is not HeroController hero || hero.IsDead ||
             hero.IsQueuedForDeletion() || !hero.IsInsideTree() ||
-            GameManager.Instance?.IsSceneChangePending == true)
+            GameManager.Instance?.IsSceneChangePending == true ||
+            GameManager.Instance?.IsSpectatorMode == true)
         {
             return;
         }
@@ -94,7 +95,8 @@ public partial class RegionTrigger : Area3D
         if (!IsInsideTree() || IsQueuedForDeletion() ||
             body is not HeroController hero ||
             hero.IsQueuedForDeletion() || !hero.IsInsideTree() ||
-            GameManager.Instance?.IsSceneChangePending == true)
+            GameManager.Instance?.IsSceneChangePending == true ||
+            GameManager.Instance?.IsSpectatorMode == true)
         {
             return;
         }
