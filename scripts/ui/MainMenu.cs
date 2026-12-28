@@ -9,6 +9,7 @@ public partial class MainMenu : Control
 {
     private const string FirstZonePath = "res://scenes/world/ValgardOverworld.tscn";
 
+    private Button _spectatorModeBtn = null!;
     private Button _continueBtn = null!;
     private Button _newGameBtn = null!;
     private Button _manageSavesBtn = null!;
@@ -41,6 +42,7 @@ public partial class MainMenu : Control
     {
         GetTree().Paused = false;
 
+        _spectatorModeBtn = GetNode<Button>("%SpectatorModeButton");
         _continueBtn = GetNode<Button>("%ContinueButton");
         _newGameBtn = GetNode<Button>("%NewGameButton");
         _manageSavesBtn = GetNode<Button>("%ManageSavesButton");
@@ -68,6 +70,7 @@ public partial class MainMenu : Control
 
         ApplyLineEditStyle(_newSlotNameEdit);
 
+        _spectatorModeBtn.Pressed += OnSpectatorModePressed;
         _continueBtn.Pressed += ContinueGame;
         _newGameBtn.Pressed += OnNewGamePressed;
         _manageSavesBtn.Pressed += OnManageSavesPressed;
@@ -93,6 +96,7 @@ public partial class MainMenu : Control
 
     public override void _ExitTree()
     {
+        if (_spectatorModeBtn != null) _spectatorModeBtn.Pressed -= OnSpectatorModePressed;
         if (_continueBtn != null) _continueBtn.Pressed -= ContinueGame;
         if (_newGameBtn != null) _newGameBtn.Pressed -= OnNewGamePressed;
         if (_manageSavesBtn != null) _manageSavesBtn.Pressed -= OnManageSavesPressed;
@@ -228,6 +232,16 @@ public partial class MainMenu : Control
         AudioManager.Instance?.PlaySfx("sfx_ui_click");
         GameManager.Instance?.ResetNewGame();
         SaveSystem.Instance?.CreateNewSlot(newSlotName, resetGameState: false, targetSlotId: slotId);
+        TransitionToFirstZone();
+    }
+
+    public void StartSpectatorMode() => OnSpectatorModePressed();
+
+    private void OnSpectatorModePressed()
+    {
+        AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        SaveSystem.Instance?.ResetActiveSlot();
+        GameManager.Instance?.EnterSpectatorSession();
         TransitionToFirstZone();
     }
 

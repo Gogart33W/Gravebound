@@ -121,6 +121,18 @@ public partial class IsoCamera : Node3D
         ApplyOrientation();
     }
 
+    public Camera3D? GetCamera3D() => _camera;
+
+    public void SetCameraActive(bool active)
+    {
+        SetProcess(active);
+        SetProcessUnhandledInput(active);
+        if (_camera != null && IsInstanceValid(_camera))
+        {
+            _camera.Current = active;
+        }
+    }
+
     private Vector3 GetTargetPosition(bool useDirectPosition = false)
     {
         if (Target == null || !IsInstanceValid(Target))
