@@ -831,55 +831,68 @@ public partial class TerrainBuilder : Node3D
     public static Color SampleSplat(float x, float z, float y)
     {
         Vector2 p = new(x, z);
+        Vector2 w = DomainWarp(x, z, 0.007f, 42.0f);
+        float fbmMacro = Fbm01(w.X * 0.015f, w.Y * 0.015f, 4);
+        float fbmDetail = Fbm01(x * 0.042f, z * 0.042f, 3);
+        float fbmEdge = FbmSigned(x * 0.045f, z * 0.045f, 3);
+        float roadPerturb = FbmSigned(x * 0.18f, z * 0.18f, 2) * 0.85f;
 
-        // R = road/cobble (roads max 0.88 with 4m feather skirt for organic shader edge breakup)
+        // Estimate local slope normal Y for highland rock/forest shade blending
+        float hDx = (SampleHeight(x + 1.5f, z) - y) / 1.5f;
+        float hDz = (SampleHeight(x, z + 1.5f) - y) / 1.5f;
+        float ny = 1.0f / Mathf.Sqrt(1.0f + hDx * hDx + hDz * hDz);
+
+        // R = road/cobble (roads max 0.88 with perturbed 1.6..6.2m organic skirt)
         float roadDist = NearestRoadDistanceAndHeight(p, out _);
-        float roadW = (1.0f - SmoothStep(1.8f, 5.8f, roadDist)) * 0.88f;
+        float roadW = (1.0f - SmoothStep(1.6f, 6.2f, roadDist + roadPerturb)) * 0.88f;
 
-        // Oakhaven courtyard, Awakening Cairn circle (r=7m), Ashgraves Crossroads, Ruined Abbey, Obelisk Plazas & terminal forecourts
+        // Oakhaven courtyard, Awakening Cairn, Ashgraves Crossroads, Ruined Abbey, Obelisk Plazas & terminal forecourts
+        float plazaJitter = fbmEdge * 1.4f;
         float hubDist = p.DistanceTo(new Vector2(185.0f, -6.0f));
         float hubCobble = 1.0f - SmoothStep(27.0f, 34.0f, hubDist);
-        float awakeCobble = (1.0f - SmoothStep(5.0f, 8.0f, p.DistanceTo(new Vector2(-340.0f, 170.0f)))) * 0.92f;
-        float crossCobble = (1.0f - SmoothStep(7.0f, 12.0f, p.DistanceTo(new Vector2(-260.0f, 130.0f)))) * 0.92f;
-        float abbeyCobble = (1.0f - SmoothStep(7.0f, 12.0f, p.DistanceTo(new Vector2(-156.0f, 96.0f)))) * 0.90f;
-        float deadwoodObeliskCobble = (1.0f - SmoothStep(3.5f, 7.0f, p.DistanceTo(new Vector2(16.0f, 36.0f)))) * 0.85f;
-        float cryptForecourt = (1.0f - SmoothStep(4.5f, 9.5f, p.DistanceTo(new Vector2(-248.0f, 55.5f)))) * 0.82f;
-        float cragForecourt = (1.0f - SmoothStep(5.5f, 12.0f, p.DistanceTo(new Vector2(14.0f, -88.0f)))) * 0.72f;
-        float catForecourt = (1.0f - SmoothStep(6.5f, 13.0f, p.DistanceTo(new Vector2(72.0f, 174.0f)))) * 0.78f;
-        float necForecourt = (1.0f - SmoothStep(6.5f, 13.5f, p.DistanceTo(new Vector2(344.0f, -158.0f)))) * 0.76f;
-        float gladeFlare = (1.0f - SmoothStep(5.0f, 13.0f, p.DistanceTo(new Vector2(-60.0f, -6.0f)))) * 0.48f;
+        float awakeCobble = (1.0f - SmoothStep(5.0f, 8.5f, p.DistanceTo(new Vector2(-340.0f, 170.0f)) + plazaJitter * 0.4f)) * 0.92f;
+        float crossCobble = (1.0f - SmoothStep(7.0f, 12.5f, p.DistanceTo(new Vector2(-260.0f, 130.0f)) + plazaJitter)) * 0.92f;
+        float abbeyCobble = (1.0f - SmoothStep(7.0f, 12.5f, p.DistanceTo(new Vector2(-156.0f, 96.0f)) + plazaJitter)) * 0.90f;
+        float deadwoodObeliskCobble = (1.0f - SmoothStep(3.5f, 7.5f, p.DistanceTo(new Vector2(16.0f, 36.0f)) + plazaJitter * 0.6f)) * 0.85f;
+        float cryptForecourt = (1.0f - SmoothStep(4.5f, 10.0f, p.DistanceTo(new Vector2(-248.0f, 55.5f)) + plazaJitter * 0.7f)) * 0.82f;
+        float cragForecourt = (1.0f - SmoothStep(5.5f, 12.5f, p.DistanceTo(new Vector2(14.0f, -88.0f)) + plazaJitter)) * 0.72f;
+        float catForecourt = (1.0f - SmoothStep(6.5f, 13.5f, p.DistanceTo(new Vector2(72.0f, 174.0f)) + plazaJitter)) * 0.78f;
+        float necForecourt = (1.0f - SmoothStep(6.5f, 14.0f, p.DistanceTo(new Vector2(344.0f, -158.0f)) + plazaJitter)) * 0.76f;
+        float gladeFlare = (1.0f - SmoothStep(5.0f, 13.5f, p.DistanceTo(new Vector2(-60.0f, -6.0f)) + plazaJitter)) * 0.48f;
         roadW = Mathf.Max(roadW, Mathf.Max(hubCobble, Mathf.Max(awakeCobble, Mathf.Max(crossCobble,
             Mathf.Max(abbeyCobble, Mathf.Max(deadwoodObeliskCobble,
             Mathf.Max(cryptForecourt, Mathf.Max(cragForecourt,
             Mathf.Max(catForecourt, Mathf.Max(necForecourt, gladeFlare))))))))));
 
-        // Moss/forest floor: Deadwood Forest, NW Cragpass woods, SE Bridge approach, Ashgraves Cemetery shade
-        float deadwoodW = 1.0f - SmoothStep(65.0f, 110.0f, p.DistanceTo(new Vector2(-20.0f, 20.0f)));
-        float nwForestW = SmoothStep(-10.0f, -75.0f, x) * SmoothStep(-45.0f, -95.0f, z);
-        float seStubW = SmoothStep(210.0f, 245.0f, x) * SmoothStep(35.0f, 75.0f, z);
-        float groveW = (1.0f - SmoothStep(20.0f, 42.0f, p.DistanceTo(new Vector2(-190.0f, 160.0f)))) * 0.45f;
-        float mossW = Mathf.Clamp(Mathf.Max(Mathf.Max(deadwoodW, nwForestW), Mathf.Max(seStubW, groveW)), 0.0f, 1.0f);
+        // G = Organic Forest Loam / Moss across the entire valley (zero rectangular or circular masks)
+        float meadowBase = SmoothStep(0.22f, 0.74f, fbmMacro * 0.72f + fbmDetail * 0.28f);
+        float forestAffinity = 0.42f + 0.38f * SmoothStep(-300.0f, -20.0f, w.X) * (1.0f - SmoothStep(130.0f, 220.0f, w.X));
+        float rotmireAffinity = 0.35f * SmoothStep(180.0f, 260.0f, w.X) * SmoothStep(20.0f, 95.0f, w.Y);
+        float slopeShade = SmoothStep(0.96f, 0.84f, ny) * 0.28f;
+        float alpineThin = 1.0f - SmoothStep(9.5f, 21.0f, y);
+        float mossW = Mathf.Clamp((meadowBase * (0.65f + forestAffinity + rotmireAffinity) + slopeShade) * alpineThin, 0.0f, 1.0f);
 
-        // Volcanic ash/obsidian on Obsidian Ridge NE (full 0..1) + localized Ashbloom burned alcoves (capped <= 0.42 so ember veins stay off)
-        float volcMask = SmoothStep(200.0f, 255.0f, x) * SmoothStep(-18.0f, -85.0f, z);
+        // B = Domain-warped oblique Obsidian Ridge (NE) + localized Ashbloom burned alcoves (<= 0.42)
+        float neDiag = (w.X - 210.0f) * 0.72f + (-w.Y - 25.0f) * 0.69f + fbmEdge * 22.0f;
+        float volcRidge = SmoothStep(-25.0f, 52.0f, neDiag) * SmoothStep(1.4f, 5.2f, y);
         float ashbloomMask = 0.0f;
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-254.0f, 150.0f))));
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-182.0f, 168.0f))));
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-144.0f, 84.0f))));
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-258.0f, 61.0f))));
-        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.5f, p.DistanceTo(new Vector2(-168.0f, 108.0f))));
-        float volcW = Mathf.Clamp(Mathf.Max(volcMask, ashbloomMask * 0.42f), 0.0f, 1.0f);
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.8f, p.DistanceTo(new Vector2(-254.0f, 150.0f)) + fbmEdge * 0.8f));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.8f, p.DistanceTo(new Vector2(-182.0f, 168.0f)) + fbmEdge * 0.8f));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.8f, p.DistanceTo(new Vector2(-144.0f, 84.0f)) + fbmEdge * 0.8f));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.8f, p.DistanceTo(new Vector2(-258.0f, 61.0f)) + fbmEdge * 0.8f));
+        ashbloomMask = Mathf.Max(ashbloomMask, 1.0f - SmoothStep(3.0f, 6.8f, p.DistanceTo(new Vector2(-168.0f, 108.0f)) + fbmEdge * 0.8f));
+        float volcW = Mathf.Clamp(Mathf.Max(volcRidge, ashbloomMask * 0.42f), 0.0f, 1.0f);
         mossW *= (1.0f - volcW);
 
-        // Riverbank gravel/sand near meandering Catmull-Rom water channels
+        // A = Riverbank gravel/damp mud along meandering Catmull-Rom channels
         float dMain = DistanceToRiverSpline(p, SampledMainRiver, out float hwMain) - hwMain;
         float dCreek = DistanceToRiverSpline(p, SampledCreek, out float hwCreek) - hwCreek;
         float dEast = DistanceToRiverSpline(p, SampledEastRiver, out float hwEast) - hwEast;
         float waterEdgeDist = Mathf.Min(dMain, Mathf.Min(dCreek, dEast));
-        float bankW = 1.0f - SmoothStep(-0.5f, 4.5f, waterEdgeDist);
-        if (y < 0.05f)
+        float bankW = 1.0f - SmoothStep(-0.8f, 4.8f, waterEdgeDist + fbmEdge * 2.0f);
+        if (y < 0.25f && waterEdgeDist < 8.5f)
         {
-            bankW = Mathf.Max(bankW, 0.78f);
+            bankW = Mathf.Max(bankW, 1.0f - SmoothStep(-0.35f, 0.28f, y));
         }
 
         // Suppress moss/ash directly on roads
