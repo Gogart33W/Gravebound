@@ -93,17 +93,8 @@ public partial class SpectatorCamera : Camera3D
 
     public void SetSpeed(float speed)
     {
-        float clamped = Mathf.Clamp(speed, MinSpeed, MaxSpeed);
-        if (!Mathf.IsEqualApprox(_currentSpeed, clamped))
-        {
-            _currentSpeed = clamped;
-            SpeedChanged?.Invoke(_currentSpeed);
-        }
-        else
-        {
-            _currentSpeed = clamped;
-            SpeedChanged?.Invoke(_currentSpeed);
-        }
+        _currentSpeed = Mathf.Clamp(speed, MinSpeed, MaxSpeed);
+        SpeedChanged?.Invoke(_currentSpeed);
     }
 
     public override void _Input(InputEvent @event)

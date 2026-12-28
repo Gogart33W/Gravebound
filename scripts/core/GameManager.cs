@@ -45,6 +45,9 @@ public partial class GameManager : Node
     public bool PendingAutoSaveOnZoneEntered { get; set; }
     public bool IsSpectatorSession { get; set; }
     public bool IsSpectatorMode { get; set; }
+    private int _deathRespawnGeneration;
+
+    public void CancelPendingDeathRespawn() => _deathRespawnGeneration++;
 
     public void EnterSpectatorSession()
     {
@@ -56,6 +59,7 @@ public partial class GameManager : Node
 
     public void ExitSpectatorSession()
     {
+        CancelPendingDeathRespawn();
         IsSpectatorSession = false;
         IsSpectatorMode = false;
     }
@@ -826,6 +830,7 @@ public partial class GameManager : Node
         PendingAutoSaveOnZoneEntered = false;
         IsSpectatorSession = false;
         IsSpectatorMode = false;
+        CancelPendingDeathRespawn();
 
         DefeatedBosses.Clear();
         OwnedChaliceShards = 0;
@@ -840,10 +845,11 @@ public partial class GameManager : Node
 
     public void RespawnHeroAtLastAnchor(HeroController hero)
     {
-        if (!IsInstanceValid(hero))
+        if (IsSpectatorMode || !IsInstanceValid(hero))
         {
             return;
         }
+        _deathRespawnGeneration++;
 
         hero.ResetForRespawn();
         CurrentHealth = hero.HealthComp?.MaxHealth ?? 100.0f;
@@ -1224,15 +1230,16 @@ public partial class GameManager : Node
 
     private void OnPlayerDied()
     {
-        if (!IsInsideTree())
+        if (!IsInsideTree() || IsSpectatorMode)
         {
             return;
         }
 
+        int respawnGeneration = ++_deathRespawnGeneration;
         var timer = GetTree().CreateTimer(1.6f);
         timer.Timeout += () =>
         {
-            if (!IsInstanceValid(this) || !IsInsideTree())
+            if (!IsInstanceValid(this) || !IsInsideTree() || IsSpectatorMode || respawnGeneration != _deathRespawnGeneration)
             {
                 return;
             }

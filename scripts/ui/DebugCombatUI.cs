@@ -1814,9 +1814,22 @@ public partial class DebugCombatUI : CanvasLayer
         _bannerTimer = Mathf.Max(0.5f, duration);
     }
 
+    public void HideDeathOverlay()
+    {
+        if (_deathOverlay != null && IsInstanceValid(_deathOverlay))
+        {
+            _deathOverlay.Visible = false;
+        }
+    }
+
     private void OnEventPlayerDied()
     {
-        if (_deathOverlay != null)
+        if (Core.GameManager.Instance?.IsSpectatorMode == true)
+        {
+            return;
+        }
+
+        if (_deathOverlay != null && IsInstanceValid(_deathOverlay))
         {
             _deathOverlay.Visible = true;
         }

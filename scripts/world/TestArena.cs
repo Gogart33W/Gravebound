@@ -132,6 +132,18 @@ public partial class TestArena : Node3D
 
         if (spectatorMode)
         {
+            gm?.CancelPendingDeathRespawn();
+            if (hero != null && IsInstanceValid(hero) && hero.IsDead)
+            {
+                hero.ResetForRespawn();
+                if (gm != null)
+                {
+                    gm.CurrentHealth = hero.HealthComp?.MaxHealth ?? 100.0f;
+                    gm.CurrentMana = hero.ResourceComp?.MaxResource ?? 100.0f;
+                }
+            }
+            UI.DebugCombatUI.Instance?.HideDeathOverlay();
+
             foreach (Node node in GetTree().GetNodesInGroup("Bosses"))
             {
                 if (node is Actors.BossController boss && IsInstanceValid(boss) && boss.IsEngaged)
@@ -205,30 +217,47 @@ public partial class TestArena : Node3D
         }
 
         Rid navMap = GetWorld3D()?.NavigationMap ?? default;
-        bool hasNav = navMap.IsValid && NavigationServer3D.MapGetIterationId(navMap) > 0;
-        if (hasNav)
+        bool navSynced = navMap.IsValid && NavigationServer3D.MapGetIterationId(navMap) > 0;
+        if (navSynced)
         {
             Vector3 probe = hitPos ?? camPos;
             Vector3 navPos = NavigationServer3D.MapGetClosestPoint(navMap, probe);
-            if (navPos.IsFinite())
+            // Godot 4 returns MapGetIterationId == 1 before NavigationRegion3D polygons sync;
+            // during that window MapGetClosestPoint returns Vector3.Zero for every query.
+            if (!navPos.IsFinite() ||
+                (navPos.IsZeroApprox() &&
+                 NavigationServer3D.MapGetClosestPoint(navMap, new Vector3(9999.0f, 0.0f, 9999.0f)).IsZeroApprox() &&
+                 NavigationServer3D.MapGetClosestPoint(navMap, new Vector3(-9999.0f, 0.0f, -9999.0f)).IsZeroApprox()))
             {
+                navSynced = false;
+            }
+
+            if (navSynced)
+            {
+                bool navPosTooFar = false;
                 if (hitPos.HasValue)
                 {
                     float flatDist = new Vector2(hitPos.Value.X - navPos.X, hitPos.Value.Z - navPos.Z).Length();
                     float dy = Mathf.Abs(hitPos.Value.Y - navPos.Y);
-                    if (flatDist <= 1.0f && dy <= 0.95f && IsHeroCapsuleClearOfWalls(spaceState, hitPos.Value))
+                    bool hitWallClear = IsHeroCapsuleClearOfWalls(spaceState, hitPos.Value);
+                    if (hitWallClear && (flatDist > 50.0f || (flatDist <= 1.0f && dy <= 0.95f)))
                     {
                         return hitPos.Value;
                     }
+                    navPosTooFar = flatDist > 50.0f;
                 }
 
-                Vector3? navGroundHit = RaycastLayer1Ground(
-                    spaceState,
-                    new Vector3(navPos.X, navPos.Y + 2.5f, navPos.Z),
-                    new Vector3(navPos.X, navPos.Y - 4.0f, navPos.Z));
-                if (navGroundHit.HasValue && IsHeroCapsuleClearOfWalls(spaceState, navGroundHit.Value))
+                Vector3? navGroundHit = null;
+                if (!navPosTooFar)
                 {
-                    return navGroundHit.Value;
+                    navGroundHit = RaycastLayer1Ground(
+                        spaceState,
+                        new Vector3(navPos.X, navPos.Y + 2.5f, navPos.Z),
+                        new Vector3(navPos.X, navPos.Y - 4.0f, navPos.Z));
+                    if (navGroundHit.HasValue && IsHeroCapsuleClearOfWalls(spaceState, navGroundHit.Value))
+                    {
+                        return navGroundHit.Value;
+                    }
                 }
 
                 // Radial search for nearest clear NavMesh ground (handles wide river water colliders, cliffs, or buildings)
@@ -243,7 +272,10 @@ public partial class TestArena : Node3D
                     return navGroundHit.Value;
                 }
 
-                return navPos;
+                if (!navPosTooFar)
+                {
+                    return navPos;
+                }
             }
         }
 
@@ -289,7 +321,8 @@ public partial class TestArena : Node3D
                     origin.Y,
                     origin.Z + Mathf.Sin(angle) * r);
                 Vector3 navPos = NavigationServer3D.MapGetClosestPoint(navMap, sample);
-                if (!navPos.IsFinite())
+                if (!navPos.IsFinite() ||
+                    new Vector2(navPos.X - origin.X, navPos.Z - origin.Z).Length() > 50.0f)
                 {
                     continue;
                 }
