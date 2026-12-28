@@ -818,6 +818,17 @@ public partial class SaveSystem : Node
 
     public bool SaveGame(string? slotId = null)
     {
+        if (GameManager.Instance?.IsSpectatorMode == true)
+        {
+            return false;
+        }
+        if (GameManager.Instance?.IsSpectatorSession == true &&
+            string.IsNullOrWhiteSpace(slotId) &&
+            string.IsNullOrWhiteSpace(ActiveSlotId))
+        {
+            return false;
+        }
+
         try
         {
             EnsureSavesDirectory();

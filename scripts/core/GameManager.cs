@@ -43,6 +43,22 @@ public partial class GameManager : Node
     public string CurrentZoneId { get; set; } = "";
     public bool SuppressNextAutoSave { get; set; }
     public bool PendingAutoSaveOnZoneEntered { get; set; }
+    public bool IsSpectatorSession { get; set; }
+    public bool IsSpectatorMode { get; set; }
+
+    public void EnterSpectatorSession()
+    {
+        ResetNewGame();
+        IsSpectatorSession = true;
+        IsSpectatorMode = true;
+        SuppressNextAutoSave = true;
+    }
+
+    public void ExitSpectatorSession()
+    {
+        IsSpectatorSession = false;
+        IsSpectatorMode = false;
+    }
 
     public HashSet<string> DefeatedBosses { get; } = new();
     public int OwnedChaliceShards { get; set; } = 0;
@@ -808,6 +824,8 @@ public partial class GameManager : Node
         CurrentZoneId = "";
         SuppressNextAutoSave = false;
         PendingAutoSaveOnZoneEntered = false;
+        IsSpectatorSession = false;
+        IsSpectatorMode = false;
 
         DefeatedBosses.Clear();
         OwnedChaliceShards = 0;
@@ -1022,6 +1040,12 @@ public partial class GameManager : Node
         {
             CurrentZonePath = scenePath;
         }
+        if (IsSpectatorMode)
+        {
+            PendingAutoSaveOnZoneEntered = false;
+            SuppressNextAutoSave = false;
+            return;
+        }
         if (!string.IsNullOrEmpty(zoneId))
         {
             VisitedZones.Add(zoneId);
@@ -1047,7 +1071,7 @@ public partial class GameManager : Node
         {
             SuppressNextAutoSave = false;
         }
-        else if (shouldAutoSave)
+        else if (shouldAutoSave && !IsSpectatorMode)
         {
             SaveSystem.Instance?.SaveGame();
         }
