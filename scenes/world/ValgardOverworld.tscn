@@ -1487,15 +1487,15 @@ Range = 0.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_reg_ash0"]
 size = Vector3(288.0, 120.0, 216.0)
 [sub_resource type="BoxShape3D" id="BoxShape3D_reg_dw0"]
-size = Vector3(204.0, 120.0, 235.0)
+size = Vector3(310.0, 120.0, 501.0)
 [sub_resource type="BoxShape3D" id="BoxShape3D_reg_dw1"]
 size = Vector3(288.0, 120.0, 289.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_reg_oak0"]
 size = Vector3(124.0, 120.0, 102.0)
 [sub_resource type="BoxShape3D" id="BoxShape3D_reg_cat0"]
-size = Vector3(142.0, 120.0, 56.0)
+size = Vector3(272.0, 120.0, 128.0)
 [sub_resource type="BoxShape3D" id="BoxShape3D_reg_cat1"]
-size = Vector3(130.0, 120.0, 165.5)
+size = Vector3(370.0, 120.0, 165.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_reg_rid0"]
 size = Vector3(186.0, 120.0, 230.5)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_0"]
@@ -23888,7 +23888,7 @@ BannerSubtitle = "Charred timberland road to Oakhaven Bastion"
 RegionPriority = 2
 
 [node name="Box_0" type="CollisionShape3D" parent="RegionTriggers/Region_DeadwoodRoad" unique_id=479738433]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 30.0, 17.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 30.0, 0)
 shape = SubResource("BoxShape3D_reg_dw0")
 
 [node name="Box_1" type="CollisionShape3D" parent="RegionTriggers/Region_DeadwoodRoad" unique_id=1627563377]
@@ -23925,11 +23925,11 @@ BannerSubtitle = "Ancient stones guarding the sunken crypts"
 RegionPriority = 3
 
 [node name="Box_0" type="CollisionShape3D" parent="RegionTriggers/Region_CatacombsFoothills" unique_id=1515580623]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189, 30.0, 80)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 254, 30.0, 44)
 shape = SubResource("BoxShape3D_reg_cat0")
 
 [node name="Box_1" type="CollisionShape3D" parent="RegionTriggers/Region_CatacombsFoothills" unique_id=1515580624]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 30.0, 167.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205, 30.0, 167.75)
 shape = SubResource("BoxShape3D_reg_cat1")
 
 [node name="Region_ObsidianRidge" type="Area3D" parent="RegionTriggers" unique_id=548169757]

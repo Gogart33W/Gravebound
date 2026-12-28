@@ -97,6 +97,25 @@ float sample_pbr_rough(sampler2D tex, vec2 wp, float scale) {
 	return mix(a, b, 0.40);
 }
 
+vec3 sample_rock_albedo(sampler2D tex, vec2 p2, float phase_w) {
+	vec3 a = texture(tex, p2 * 0.17).rgb;
+	vec3 b = texture(tex, rot_uv(p2, 0.097) + vec2(0.37, 0.71)).rgb;
+	return mix(a, b, phase_w);
+}
+
+vec2 sample_rock_normal(sampler2D tex, vec2 p2, float phase_w) {
+	vec2 a = texture(tex, p2 * 0.17).xy * 2.0 - 1.0;
+	vec2 b_rot = texture(tex, rot_uv(p2, 0.097) + vec2(0.37, 0.71)).xy * 2.0 - 1.0;
+	vec2 b = vec2(b_rot.x * 0.7986 + b_rot.y * 0.6018, -b_rot.x * 0.6018 + b_rot.y * 0.7986);
+	return mix(a, b, phase_w);
+}
+
+float sample_rock_rough(sampler2D tex, vec2 p2, float phase_w) {
+	float a = texture(tex, p2 * 0.17).r;
+	float b = texture(tex, rot_uv(p2, 0.097) + vec2(0.37, 0.71)).r;
+	return mix(a, b, phase_w);
+}
+
 float height_proxy(vec3 col) {
 	return dot(col, vec3(0.30, 0.50, 0.20));
 }
@@ -182,6 +201,7 @@ void fragment() {
 	vec3 tri_rock_n_offset = vec3(0.0);
 	float rock_r = 0.85;
 
+	float rock_phase = 0.36 + 0.30 * n_phase;
 	if (need_tri_rock) {
 		vec3 tri_w = pow(abs(v_world_normal), vec3(4.0));
 		tri_w /= max(tri_w.x + tri_w.y + tri_w.z, 0.0001);
@@ -190,31 +210,35 @@ void fragment() {
 		float rock_r_accum = 0.0;
 
 		if (tri_w.x > 0.01) {
-			rock_accum += texture(rock_albedo, v_world_pos.zy * 0.20).rgb * tri_w.x;
-			vec2 rn_zy = texture(rock_normal, v_world_pos.zy * 0.20).xy * 2.0 - 1.0;
+			vec2 p_zy = v_world_pos.zy + warp_vec * 0.45;
+			rock_accum += sample_rock_albedo(rock_albedo, p_zy, rock_phase) * tri_w.x;
+			vec2 rn_zy = sample_rock_normal(rock_normal, p_zy, rock_phase);
 			tri_rock_n_offset += vec3(0.0, rn_zy.y, rn_zy.x) * tri_w.x;
-			rock_r_accum += texture(rock_rough, v_world_pos.zy * 0.20).r * tri_w.x;
+			rock_r_accum += sample_rock_rough(rock_rough, p_zy, rock_phase) * tri_w.x;
 		}
 		if (tri_w.y > 0.01 || v_splat.a > 0.005) {
-			rock_accum += texture(rock_albedo, v_world_pos.xz * 0.20).rgb * tri_w.y;
-			rn_xz = texture(rock_normal, v_world_pos.xz * 0.20).xy * 2.0 - 1.0;
+			vec2 p_xz = v_world_pos.xz + warp_vec * 0.45;
+			rock_accum += sample_rock_albedo(rock_albedo, p_xz, rock_phase) * tri_w.y;
+			rn_xz = sample_rock_normal(rock_normal, p_xz, rock_phase);
 			tri_rock_n_offset += vec3(rn_xz.x, 0.0, rn_xz.y) * tri_w.y;
-			rock_r_accum += texture(rock_rough, v_world_pos.xz * 0.20).r * tri_w.y;
+			rock_r_accum += sample_rock_rough(rock_rough, p_xz, rock_phase) * tri_w.y;
 		}
 		if (tri_w.z > 0.01) {
-			rock_accum += texture(rock_albedo, v_world_pos.xy * 0.20).rgb * tri_w.z;
-			vec2 rn_xy = texture(rock_normal, v_world_pos.xy * 0.20).xy * 2.0 - 1.0;
+			vec2 p_xy = v_world_pos.xy + warp_vec * 0.45;
+			rock_accum += sample_rock_albedo(rock_albedo, p_xy, rock_phase) * tri_w.z;
+			vec2 rn_xy = sample_rock_normal(rock_normal, p_xy, rock_phase);
 			tri_rock_n_offset += vec3(rn_xy.x, rn_xy.y, 0.0) * tri_w.z;
-			rock_r_accum += texture(rock_rough, v_world_pos.xy * 0.20).r * tri_w.z;
+			rock_r_accum += sample_rock_rough(rock_rough, p_xy, rock_phase) * tri_w.z;
 		}
-		rock_raw = rock_accum * mix(0.84, 1.16, n_macro);
+		rock_raw = rock_accum * mix(0.80, 1.18, n_macro * 0.70 + n_edge * 0.30);
 		rock_col = rock_raw * vec3(0.54, 0.53, 0.51);
 		rock_r = rock_r_accum;
 	} else if (need_planar_rock) {
-		rock_raw = texture(rock_albedo, v_world_pos.xz * 0.20).rgb * mix(0.84, 1.16, n_macro);
+		vec2 p_xz = v_world_pos.xz + warp_vec * 0.45;
+		rock_raw = sample_rock_albedo(rock_albedo, p_xz, rock_phase) * mix(0.80, 1.18, n_macro * 0.70 + n_edge * 0.30);
 		rock_col = rock_raw * vec3(0.54, 0.53, 0.51);
-		rn_xz = texture(rock_normal, v_world_pos.xz * 0.20).xy * 2.0 - 1.0;
-		rock_r = texture(rock_rough, v_world_pos.xz * 0.20).r;
+		rn_xz = sample_rock_normal(rock_normal, p_xz, rock_phase);
+		rock_r = sample_rock_rough(rock_rough, p_xz, rock_phase);
 	}
 
 	// 4. Volcanic Obsidian Ridge & Burned Ash Alcoves (B channel -> multi-phase breakup kills NE checkerboard)
