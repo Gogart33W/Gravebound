@@ -386,12 +386,13 @@ public partial class TerrainBuilder : Node3D
         new(14.0f, -90.0f, 5.5f, 9.0f, 1.20f),     // Beat 8: ZoneEntrance_Cragpass
         new(16.0f, 36.0f, 4.5f, 8.5f, 0.70f),      // Beat 8b: obelisk_deadwood Plaza
         // Oakhaven Bastion (symmetric octagon centered (185, -6) + elevated Keep Citadel)
-        new(185.0f, -6.0f, 36.0f, 41.0f, 1.10f),   // Beat 10: Oakhaven Bastion Courtyard & Wall Ring
+        new(185.0f, -6.0f, 40.5f, 45.0f, 1.10f),   // Beat 10: Oakhaven Bastion Courtyard, Wall Ring & BastionSpur seating
         new(185.0f, -26.5f, 7.0f, 10.8f, 2.40f),  // Beat 10: Oakhaven Keep Citadel Terrace
         // Catacombs Foothills (Stage 2)
         new(96.0f, 108.0f, 11.0f, 21.0f, 1.20f),   // Standing Stones Wayshrine
         new(54.0f, 134.0f, 10.0f, 20.0f, 1.70f),   // Foothill Switchback
-        new(72.0f, 171.0f, 6.5f, 11.0f, 2.30f),    // CatacombsEntrance + SpawnFromCatacombs
+        new(44.0f, 126.0f, 4.8f, 9.5f, 1.70f),     // Foo3_Crypt flat pad
+        new(72.0f, 173.0f, 7.2f, 11.5f, 2.30f),    // CatacombsEntrance + Wings + SpawnFromCatacombs
         // Obsidian Ridge (Stage 5)
         new(226.0f, -42.0f, 4.5f, 7.5f, 1.40f),    // ObsidianPassGate (tightened so PassGateFlank_W/E sit on ridge flanks)
         new(254.0f, -64.0f, 10.0f, 20.0f, 2.30f),  // Ridge Vanguard Camp
@@ -665,7 +666,7 @@ public partial class TerrainBuilder : Node3D
             }
         }
 
-        float hubSuppress = 1.0f - SmoothStep(36.0f, 44.0f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
+        float hubSuppress = 1.0f - SmoothStep(40.0f, 46.0f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
         float cemSuppress = 1.0f - SmoothStep(0.0f, 8.0f, Mathf.Max(Mathf.Abs(x + 190.0f) - 18.5f, Mathf.Abs(z - 160.0f) - 16.5f));
         float poiSuppress = Mathf.Max(Mathf.Max(plateauMask, bridgeSuppress), Mathf.Max(hubSuppress, cemSuppress));
 
@@ -726,9 +727,9 @@ public partial class TerrainBuilder : Node3D
         }
 
         // 5. Sculpted Interior Gate-Flanking Mountain Massifs (broad ridged ridges tied into rivers, preserving road & hub perimeters)
-        float hubWallClear = SmoothStep(41.8f, 46.5f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
-        float roadCorridorClear = SmoothStep(4.6f, 7.2f, roadDist);
-        float catForecourtClear = SmoothStep(7.8f, 11.4f, p.DistanceTo(new Vector2(72.0f, 171.0f)));
+        float hubWallClear = SmoothStep(42.2f, 46.8f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
+        float roadCorridorClear = SmoothStep(5.2f, 8.2f, roadDist);
+        float catForecourtClear = SmoothStep(7.8f, 11.6f, p.DistanceTo(new Vector2(72.0f, 173.0f)));
         float massifNoise = 0.80f + 0.45f * ridgedMid;
 
         float massifAdd = 0.0f;
