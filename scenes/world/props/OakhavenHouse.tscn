@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_castle_brick.tres" id="1_bricks"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_beam_wall.tres" id="2_beam_wall"]
@@ -13,6 +13,7 @@
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="11_moss"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/nature/grass_large.glb" id="12_weed"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="13_mossy_rock"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_undergrowth_olive.tres" id="14_undergrowth_olive"]
 
 [sub_resource type="BoxShape3D" id="Shape_house"]
 size = Vector3(6.6, 4.6, 5.0)
@@ -240,6 +241,9 @@ mesh = ExtResource("11_moss")
 [node name="CornerWeed" parent="." instance=ExtResource("12_weed")]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -3.15, 0.02, 2.45)
 
+[node name="grass_large" parent="CornerWeed" index="0"]
+material_override = ExtResource("14_undergrowth_olive")
+
 [node name="PorchLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 3.4)
 light_color = Color(1, 0.62, 0.24, 1)
@@ -252,3 +256,4 @@ distance_fade_begin = 26.0
 distance_fade_length = 8.0
 
 [editable path="Roof"]
+[editable path="CornerWeed"]

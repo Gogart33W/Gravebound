@@ -5,14 +5,11 @@
 [ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="3_moss"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/nature/plant_bushDetailed.glb" id="4_fern"]
 [ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="5_mossy_rock"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_undergrowth_olive.tres" id="6_undergrowth_olive"]
 
 [sub_resource type="CylinderShape3D" id="Shape_rock"]
 height = 1.6
 radius = 1.4
-
-[sub_resource type="StandardMaterial3D" id="Mat_bush_dark"]
-albedo_color = Color(0.24, 0.34, 0.22, 1)
-roughness = 0.9
 
 [node name="MossyBoulderCluster" type="Node3D"]
 
@@ -55,7 +52,7 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -1.1, 0.0, 0.9)
 
 [node name="plant_bushDetailed" parent="Fern" index="0"]
 cast_shadow = 0
-material_override = SubResource("Mat_bush_dark")
+material_override = ExtResource("6_undergrowth_olive")
 visibility_range_end = 125.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1

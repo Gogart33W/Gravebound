@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.90, 0.84, 0.78, 1)
+roughness = 0.90
+metallic_specular = 0.12
+backlight_enabled = true
+backlight = Color(0.24, 0.25, 0.18, 1)
