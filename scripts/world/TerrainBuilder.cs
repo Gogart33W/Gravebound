@@ -129,9 +129,12 @@ public partial class TerrainBuilder : Node3D
             new Vector2(-226.0f, 148.0f),
             new Vector2(-214.0f, 154.0f),
             new Vector2(-208.0f, 154.0f),
-            new Vector2(-184.0f, 154.0f),
+            new Vector2(-192.0f, 154.0f),
+            new Vector2(-186.0f, 152.0f),
+            new Vector2(-184.0f, 147.5f),
             new Vector2(-184.0f, 144.0f),
             new Vector2(-184.0f, 126.0f),
+            new Vector2(-179.0f, 108.0f),
             new Vector2(-172.0f, 96.0f),
             new Vector2(-166.0f, 96.0f),
             new Vector2(-156.0f, 96.0f),
@@ -148,16 +151,20 @@ public partial class TerrainBuilder : Node3D
             new Vector2(82.0f, 34.0f),
             new Vector2(102.0f, 34.0f),
             new Vector2(122.0f, 34.0f),
-            new Vector2(133.0f, 24.0f),
-            new Vector2(141.0f, 10.0f),
-            new Vector2(144.0f, -6.0f),
+            new Vector2(130.0f, 26.0f),
+            new Vector2(134.0f, 14.0f),
+            new Vector2(137.0f, 2.0f),
+            new Vector2(141.0f, -4.0f),
+            new Vector2(146.0f, -6.0f),
             new Vector2(153.0f, -6.0f)
         },
         // 2. Beat 4 NW Forgotten Crypts Loop (passes south of Crypt Forecourt Gate at (-248, 62), merges outside Abbey West Gate)
         new[]
         {
             new Vector2(-260.0f, 130.0f),
-            new Vector2(-276.0f, 94.0f),
+            new Vector2(-270.0f, 112.0f),
+            new Vector2(-274.0f, 94.0f),
+            new Vector2(-265.0f, 78.0f),
             new Vector2(-248.0f, 68.0f),
             new Vector2(-202.0f, 68.0f),
             new Vector2(-174.0f, 96.0f),
@@ -189,7 +196,12 @@ public partial class TerrainBuilder : Node3D
             new Vector2(138.0f, 78.0f),
             new Vector2(123.6f, 88.0f),
             new Vector2(96.0f, 108.0f),
-            new Vector2(54.0f, 134.0f),
+            new Vector2(84.0f, 115.4f),
+            new Vector2(72.0f, 122.5f),
+            new Vector2(60.0f, 130.0f),
+            new Vector2(55.0f, 140.0f),
+            new Vector2(59.0f, 152.0f),
+            new Vector2(67.0f, 165.0f),
             new Vector2(72.0f, 174.0f)
         },
         // 6. Stage 4 SE Gatehouse (209, 18) -> SE Bridge -> RotmireSwampGate -> ZoneEntrance_Rotmire
@@ -212,19 +224,25 @@ public partial class TerrainBuilder : Node3D
             new Vector2(314.0f, -122.0f),
             new Vector2(344.0f, -158.0f)
         },
-        // 8. NW Forgotten Crypts Gate Spur (enters CryptNW_Gate (-248, 62) into forecourt without crowding CryptNW_Lantern/CacheDrop)
+        // 8. NW Forgotten Crypts Gate Spur (enters CryptNW_Gate (-248, 62) into forecourt)
         new[]
         {
             new Vector2(-248.0f, 68.0f),
             new Vector2(-248.0f, 62.0f),
-            new Vector2(-248.0f, 59.5f)
+            new Vector2(-248.0f, 53.5f)
+        },
+        // 9. Deadwood Obelisk Spur (connects spine road to obelisk_deadwood plaza at (16, 36))
+        new[]
+        {
+            new Vector2(19.6f, 40.9f),
+            new Vector2(18.5f, 38.8f)
         }
     };
 
     private static readonly PlateauSpec[] Plateaus =
     {
         // Ashgraves landmarks
-        new(-340.0f, 170.0f, 11.0f, 20.0f, 0.15f), // Beat 1: Sunken Awakening Cairn (HeroSpawn)
+        new(-340.0f, 170.0f, 13.5f, 23.0f, 0.15f), // Beat 1: Sunken Awakening Cairn (HeroSpawn + Barrow perimeter)
         new(-260.0f, 130.0f, 12.0f, 22.0f, 0.40f), // Beat 2: Ashgraves Crossroads + obelisk_ashgraves + LorePedestal_1 shrine
         new(-190.0f, 160.0f, 22.0f, 31.0f, 0.40f), // Beat 3: Flat 36x32m Fenced Cemetery Compound
         new(-248.0f, 56.0f, 14.0f, 24.0f, 0.80f),  // Beat 4: NW Forgotten Crypts Forecourt
@@ -234,9 +252,8 @@ public partial class TerrainBuilder : Node3D
         new(-60.0f, -6.0f, 14.0f, 24.0f, 0.50f),   // Beat 7: Deadwood Stalker Glade (flared clearing)
         new(43.0f, 18.0f, 4.5f, 8.0f, 1.60f),      // Beat 8: Elevated Watchtower Overlook (east of road, exposes Watchtower_Stairs)
         new(32.0f, 32.0f, 5.5f, 10.5f, 0.70f),     // Beat 8: Watchtower Road Junction (flat 0.70m)
-        new(14.0f, -74.0f, 5.5f, 9.0f, 1.20f),   // Beat 8: CragpassWardGate & CacheDrop_WhisperingTower
-        new(14.0f, -90.0f, 5.5f, 9.0f, 1.20f),   // Beat 8: ZoneEntrance_Cragpass
-        new(82.0f, 30.0f, 10.0f, 18.0f, 0.65f),    // Beat 9: West-Bank Bridgehead Plaza
+        new(14.0f, -74.0f, 4.5f, 7.5f, 1.20f),     // Beat 8: CragpassWardGate & CacheDrop_WhisperingTower
+        new(14.0f, -90.0f, 5.5f, 9.0f, 1.20f),     // Beat 8: ZoneEntrance_Cragpass
         new(16.0f, 36.0f, 4.5f, 8.5f, 0.70f),      // Beat 8b: obelisk_deadwood Plaza
         // Oakhaven Bastion (symmetric octagon centered (185, -6) + elevated Keep Citadel)
         new(185.0f, -6.0f, 36.0f, 41.0f, 1.10f),   // Beat 10: Oakhaven Bastion Courtyard & Wall Ring
@@ -246,12 +263,95 @@ public partial class TerrainBuilder : Node3D
         new(54.0f, 134.0f, 10.0f, 20.0f, 1.70f),   // Foothill Switchback
         new(72.0f, 171.0f, 6.5f, 11.0f, 2.30f),    // CatacombsEntrance + SpawnFromCatacombs
         // Obsidian Ridge (Stage 5)
-        new(226.0f, -42.0f, 10.0f, 19.0f, 1.40f),  // ObsidianPassGate
+        new(226.0f, -42.0f, 4.5f, 7.5f, 1.40f),    // ObsidianPassGate (tightened so PassGateFlank_W/E sit on ridge flanks)
         new(254.0f, -64.0f, 10.0f, 20.0f, 2.30f),  // Ridge Vanguard Camp
         new(284.0f, -92.0f, 10.0f, 20.0f, 3.80f),  // Ruined Watch-Post
         new(314.0f, -122.0f, 10.0f, 20.0f, 5.20f), // Volcanic Switchback
         new(344.0f, -158.0f, 14.0f, 26.0f, 6.80f)  // NecropolisEntrance + SpawnFromNecropolis
     };
+
+    private static float Hash01(int ix, int iz)
+    {
+        unchecked
+        {
+            uint h = (uint)(ix * 374761393 + iz * 668265263);
+            h = (h ^ (h >> 13)) * 1274126177u;
+            h ^= h >> 16;
+            return (h & 0x00FFFFFFu) / 16777215.0f;
+        }
+    }
+
+    private static float Fade(float t) => t * t * t * (t * (t * 6.0f - 15.0f) + 10.0f);
+
+    private static float ValueNoise(float x, float z)
+    {
+        int ix = (int)MathF.Floor(x);
+        int iz = (int)MathF.Floor(z);
+        float fx = x - ix;
+        float fz = z - iz;
+        float ux = Fade(fx);
+        float uz = Fade(fz);
+        float a = Hash01(ix, iz);
+        float b = Hash01(ix + 1, iz);
+        float c = Hash01(ix, iz + 1);
+        float d = Hash01(ix + 1, iz + 1);
+        return Mathf.Lerp(Mathf.Lerp(a, b, ux), Mathf.Lerp(c, d, ux), uz);
+    }
+
+    public static float Fbm01(float x, float z, int octaves = 4)
+    {
+        float sum = 0.0f;
+        float amp = 0.5f;
+        float norm = 0.0f;
+        float px = x;
+        float pz = z;
+        for (int i = 0; i < octaves; i++)
+        {
+            sum += ValueNoise(px, pz) * amp;
+            norm += amp;
+            float nx = (px * 1.6f - pz * 1.2f) + 17.3f;
+            float nz = (px * 1.2f + pz * 1.6f) + 31.7f;
+            px = nx;
+            pz = nz;
+            amp *= 0.5f;
+        }
+        return sum / Mathf.Max(norm, 0.0001f);
+    }
+
+    public static float FbmSigned(float x, float z, int octaves = 4)
+        => Fbm01(x, z, octaves) * 2.0f - 1.0f;
+
+    public static float RidgedFbm(float x, float z, int octaves = 4)
+    {
+        float sum = 0.0f;
+        float amp = 0.5f;
+        float norm = 0.0f;
+        float weight = 1.0f;
+        float px = x;
+        float pz = z;
+        for (int i = 0; i < octaves; i++)
+        {
+            float n = ValueNoise(px, pz) * 2.0f - 1.0f;
+            float signal = 1.0f - Mathf.Abs(n);
+            signal *= signal * weight;
+            weight = Mathf.Clamp(signal * 1.6f, 0.25f, 1.0f);
+            sum += signal * amp;
+            norm += amp;
+            float nx = (px * 1.65f - pz * 1.15f) + 23.1f;
+            float nz = (px * 1.15f + pz * 1.65f) + 11.9f;
+            px = nx;
+            pz = nz;
+            amp *= 0.5f;
+        }
+        return sum / Mathf.Max(norm, 0.0001f);
+    }
+
+    public static Vector2 DomainWarp(float x, float z, float freq = 0.008f, float amp = 34.0f)
+    {
+        float wx = FbmSigned(x * freq + 5.2f, z * freq + 1.3f, 3) * amp;
+        float wz = FbmSigned(x * freq + 19.7f, z * freq + 28.4f, 3) * amp;
+        return new Vector2(x + wx, z + wz);
+    }
 
     private static float SmoothStep(float edge0, float edge1, float x)
     {
@@ -322,25 +422,31 @@ public partial class TerrainBuilder : Node3D
         if (pt.X > 215.0f && pt.Y > 45.0f) return 0.75f;
 
         // Oakhaven Bastion plateau & courtyard approaches
-        if (pt.X >= 150.0f && pt.X <= 215.0f && pt.Y >= -34.0f && pt.Y <= 30.0f) return 1.10f;
+        if (pt.X >= 145.0f && pt.X <= 215.0f && pt.Y >= -34.0f && pt.Y <= 30.0f) return 1.10f;
         if (pt.X > 165.0f && pt.Y > 40.0f && pt.Y < 58.0f) return 0.90f; // South Postern descent
 
         // Stage 2 Foothills & SW Crossing
         if (pt.X >= 118.0f && pt.X <= 156.0f && pt.Y >= 64.0f && pt.Y <= 92.0f) return 0.65f;
         if (pt.X > 85.0f && pt.X < 108.0f && pt.Y > 98.0f && pt.Y < 118.0f) return 1.20f;
-        if (pt.X > 44.0f && pt.X < 64.0f && pt.Y > 124.0f && pt.Y < 144.0f) return 1.70f;
-        if (pt.X > 62.0f && pt.X < 84.0f && pt.Y > 160.0f) return 2.30f;
+        if (pt.X > 76.0f && pt.X <= 85.0f && pt.Y >= 114.0f && pt.Y <= 122.0f) return 1.38f;
+        if (pt.X > 62.0f && pt.X <= 76.0f && pt.Y >= 122.0f && pt.Y <= 130.0f) return 1.56f;
+        if (pt.X > 55.0f && pt.X <= 62.0f && pt.Y > 128.0f && pt.Y <= 136.0f) return 1.65f;
+        if (pt.X > 44.0f && pt.X < 64.0f && pt.Y > 136.0f && pt.Y <= 146.0f) return 1.70f;
+        if (pt.X > 55.0f && pt.X < 65.0f && pt.Y > 146.0f && pt.Y < 160.0f) return 1.92f;
+        if (pt.X > 64.0f && pt.X < 74.0f && pt.Y >= 160.0f && pt.Y <= 169.0f) return 2.16f;
+        if (pt.X > 62.0f && pt.X < 84.0f && pt.Y > 169.0f) return 2.30f;
 
-        // Main River Bridge, Oakhaven Approach ramp, & West-Bank Plaza
-        if (pt.X > 142.0f && pt.X < 150.0f && pt.Y >= -6.5f && pt.Y < 4.0f) return 1.06f;
-        if (pt.X > 137.0f && pt.X <= 143.0f && pt.Y >= 4.0f && pt.Y < 16.0f) return 0.94f;
-        if (pt.X > 128.0f && pt.X <= 137.0f && pt.Y >= 16.0f && pt.Y < 28.0f) return 0.78f;
-        if (pt.X >= 50.0f && pt.X <= 128.0f && pt.Y >= 26.0f && pt.Y <= 48.0f) return 0.65f;
+        // Main River Bridge, smoothed Oakhaven West approach ramp, & West-Bank Plaza
+        if (pt.X > 139.0f && pt.X < 145.0f && pt.Y >= -6.5f && pt.Y <= 0.0f) return 1.06f;
+        if (pt.X > 135.0f && pt.X <= 139.0f && pt.Y > 0.0f && pt.Y <= 8.0f) return 0.98f;
+        if (pt.X > 132.0f && pt.X <= 136.0f && pt.Y > 8.0f && pt.Y <= 20.0f) return 0.88f;
+        if (pt.X > 126.0f && pt.X <= 132.0f && pt.Y > 20.0f && pt.Y <= 30.0f) return 0.75f;
+        if (pt.X >= 50.0f && pt.X <= 126.0f && pt.Y >= 26.0f && pt.Y <= 48.0f) return 0.65f;
 
-        // Cragpass Spur & Watchtower
+        // Cragpass Spur, Deadwood Obelisk Spur & Watchtower
         if (pt.Y < -65.0f && pt.X > 0.0f && pt.X < 30.0f) return 1.20f;
         if (pt.Y < -10.0f && pt.X > 10.0f && pt.X < 35.0f) return 0.95f;
-        if (pt.X > 16.0f && pt.X < 40.0f && pt.Y > 12.0f && pt.Y < 40.0f) return 0.70f;
+        if (pt.X >= 14.0f && pt.X < 40.0f && pt.Y > 12.0f && pt.Y <= 43.0f) return 0.70f;
 
         // Deadwood Road & Stalker Glade
         if (pt.X > -4.0f && pt.X < 12.0f && pt.Y > 44.0f && pt.Y < 60.0f) return 0.60f;
@@ -352,7 +458,9 @@ public partial class TerrainBuilder : Node3D
 
         // NW Forgotten Crypts Loop & Ruined Abbey
         if (pt.X < -230.0f && pt.Y < 75.0f) return 0.80f;
+        if (pt.X <= -258.0f && pt.Y >= 75.0f && pt.Y <= 85.0f) return 0.72f;
         if (pt.X < -265.0f && pt.Y < 105.0f) return 0.60f;
+        if (pt.X < -265.0f && pt.Y >= 105.0f && pt.Y < 120.0f) return 0.48f;
         if (pt.X < -190.0f && pt.Y < 80.0f) return 0.65f;
         if (pt.X < -140.0f && pt.Y < 106.0f) return 0.50f;
         if (pt.X < -120.0f && pt.Y < 142.0f) return 0.45f;
@@ -366,34 +474,21 @@ public partial class TerrainBuilder : Node3D
     public static float SampleHeight(float x, float z)
     {
         Vector2 p = new(x, z);
+        Vector2 w = DomainWarp(x, z, 0.0065f, 34.0f);
 
-        // 1. Subtle rolling macro landscape
-        float hill = Mathf.Sin(x * 0.022f) * Mathf.Cos(z * 0.026f) * 0.95f
-                   + Mathf.Sin((x + z) * 0.045f) * 0.38f;
-        float h = 0.45f + hill;
+        // 1. Domain-warped FBM rolling valleys & foothills (replaces flat ±1.33m Sin/Cos pancake)
+        float macroFbm = Fbm01(w.X * 0.0095f, w.Y * 0.0095f, 5);
+        float detailFbm = FbmSigned(x * 0.024f, z * 0.024f, 3);
+        float ridgedMid = RidgedFbm(w.X * 0.014f + 7.1f, w.Y * 0.014f - 3.4f, 4);
+        float h = 0.35f + macroFbm * 4.8f + detailFbm * 0.90f;
 
-        // 2. Broad biome elevation trends matching Game_map.jpg
-        float nwMask = 0.0f;
-        if (x < -10.0f && z < -60.0f)
-        {
-            nwMask = SmoothStep(-10.0f, -120.0f, x) * SmoothStep(-60.0f, -150.0f, z);
-            float crags = (Mathf.Sin(x * 0.06f) * Mathf.Cos(z * 0.06f) + 1.0f) * 2.4f;
-            h += nwMask * (3.2f + crags);
-        }
-
-        float neMask = 0.0f;
-        if (x > 200.0f && z < -20.0f)
-        {
-            neMask = SmoothStep(200.0f, 350.0f, x) * SmoothStep(-20.0f, -170.0f, z);
-            h += neMask * 6.4f;
-        }
-
-        float shMask = 0.0f;
-        if (x > 20.0f && x < 160.0f && z > 90.0f)
-        {
-            shMask = SmoothStep(90.0f, 180.0f, z) * (1.0f - SmoothStep(40.0f, 70.0f, Mathf.Abs(x - 90.0f)));
-            h += shMask * 2.1f;
-        }
+        // 2. Organic domain-warped biome elevation trends matching Game_map.jpg
+        float nwHillW = SmoothStep(20.0f, -95.0f, w.X) * SmoothStep(-30.0f, -135.0f, w.Y);
+        float neRidgeW = SmoothStep(-10.0f, 120.0f, (w.X - 205.0f) * 0.70f + (-w.Y - 25.0f) * 0.71f);
+        float southHillW = SmoothStep(85.0f, 185.0f, w.Y) * (1.0f - SmoothStep(55.0f, 145.0f, Mathf.Abs(w.X - 85.0f)));
+        float centralDivideW = (1.0f - SmoothStep(25.0f, 85.0f, p.DistanceTo(new Vector2(-95.0f, 15.0f))))
+                             + (1.0f - SmoothStep(35.0f, 95.0f, p.DistanceTo(new Vector2(-95.0f, 195.0f))));
+        centralDivideW = Mathf.Clamp(centralDivideW, 0.0f, 1.0f);
 
         float roadDist = NearestRoadDistanceAndHeight(p, out float roadH);
         float riverDist = DistanceToPolyline(p, MainRiverPoints);
@@ -406,10 +501,10 @@ public partial class TerrainBuilder : Node3D
         {
             ref readonly PlateauSpec pl = ref Plateaus[i];
             float d = p.DistanceTo(new Vector2(pl.X, pl.Z));
-            if (d < pl.OuterRadius + 2.0f)
+            if (d < pl.OuterRadius + 3.0f)
             {
-                plateauMask = Mathf.Max(plateauMask, 1.0f - SmoothStep(pl.InnerRadius, pl.OuterRadius + 2.0f, d));
-                plateauCoreMask = Mathf.Max(plateauCoreMask, 1.0f - SmoothStep(pl.InnerRadius * 0.55f, pl.InnerRadius, d));
+                plateauMask = Mathf.Max(plateauMask, 1.0f - SmoothStep(pl.InnerRadius, pl.OuterRadius + 3.0f, d));
+                plateauCoreMask = Mathf.Max(plateauCoreMask, 1.0f - SmoothStep(pl.InnerRadius * 0.65f, pl.InnerRadius, d));
             }
         }
 
@@ -418,34 +513,34 @@ public partial class TerrainBuilder : Node3D
         {
             ref readonly BridgeheadSpec bh = ref Bridgeheads[i];
             float d = p.DistanceTo(new Vector2(bh.X, bh.Z));
-            if (d < bh.OuterRadius + 4.0f)
+            if (d < bh.OuterRadius + 4.5f)
             {
-                bridgeSuppress = Mathf.Max(bridgeSuppress, 1.0f - SmoothStep(bh.InnerRadius, bh.OuterRadius + 4.0f, d));
+                bridgeSuppress = Mathf.Max(bridgeSuppress, 1.0f - SmoothStep(bh.InnerRadius, bh.OuterRadius + 4.5f, d));
             }
         }
 
-        float hubSuppress = 1.0f - SmoothStep(36.0f, 43.0f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
+        float hubSuppress = 1.0f - SmoothStep(36.0f, 44.0f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
+        float cemSuppress = 1.0f - SmoothStep(0.0f, 8.0f, Mathf.Max(Mathf.Abs(x + 190.0f) - 18.5f, Mathf.Abs(z - 160.0f) - 16.5f));
+        float poiSuppress = Mathf.Max(Mathf.Max(plateauMask, bridgeSuppress), Mathf.Max(hubSuppress, cemSuppress));
 
-        // 2b. Smooth rolling rocky escarpments outside roads, plateaus, bridgeheads, and waterways (no quantized terrace steps)
-        float offRoadMask = SmoothStep(6.0f, 13.0f, roadDist);
-        float offRiverMask = SmoothStep(8.5f, 13.5f, riverDist)
-                           * SmoothStep(5.0f, 8.5f, creekDist)
-                           * SmoothStep(6.0f, 9.5f, eastRiverDist);
-        float escMask = offRoadMask * (1.0f - plateauMask) * (1.0f - bridgeSuppress) * (1.0f - hubSuppress) * offRiverMask;
-        if (escMask > 0.001f)
+        // 2b. Off-road rolling hills & wooded mountain shoulders (no axial sine ripples)
+        float offRoadMask = SmoothStep(7.5f, 18.0f, roadDist);
+        float offRiverMask = SmoothStep(8.5f, 14.5f, riverDist)
+                           * SmoothStep(5.0f, 9.5f, creekDist)
+                           * SmoothStep(6.0f, 10.5f, eastRiverDist);
+        float valleyMask = offRoadMask * (1.0f - poiSuppress) * offRiverMask;
+        if (valleyMask > 0.001f)
         {
-            float rollA = 0.5f + 0.5f * Mathf.Sin(x * 0.026f + Mathf.Cos(z * 0.024f) * 1.1f);
-            float rollB = 0.5f + 0.5f * Mathf.Cos((x - z) * 0.018f);
-            float smoothRidge = rollA * 0.65f + rollB * 0.35f;
-            float escAmp = 1.35f + nwMask * 2.2f + neMask * 2.6f + shMask * 1.3f;
-            h += smoothRidge * escAmp * escMask;
+            float ridgeLift = ridgedMid * (4.2f + nwHillW * 12.5f + neRidgeW * 20.0f + southHillW * 9.0f + centralDivideW * 10.0f);
+            float biomeLift = nwHillW * 4.5f + neRidgeW * 7.0f + southHillW * 3.0f + centralDivideW * 4.0f;
+            h += (ridgeLift + biomeLift) * valleyMask;
         }
 
         // 3. Smooth road corridors with 0.12m road rut & 0.10m grassy verge shoulders
-        if (roadDist < 12.0f)
+        if (roadDist < 15.0f)
         {
-            float roadBlend = 1.0f - SmoothStep(3.2f, 12.0f, roadDist);
-            h = Mathf.Lerp(h, roadH, roadBlend * 0.92f);
+            float roadBlend = 1.0f - SmoothStep(3.4f, 15.0f, roadDist);
+            h = Mathf.Lerp(h, roadH, roadBlend * 0.96f);
 
             float rutMask = 1.0f - SmoothStep(1.4f, 3.2f, roadDist);
             float vergeShoulder = 0.0f;
@@ -454,7 +549,7 @@ public partial class TerrainBuilder : Node3D
                 float vergeT = Mathf.Clamp((roadDist - 3.0f) / 2.8f, 0.0f, 1.0f);
                 vergeShoulder = Mathf.Sin(vergeT * Mathf.Pi) * 0.10f;
             }
-            float roadDetailSuppress = (1.0f - hubSuppress) * (1.0f - bridgeSuppress) * (1.0f - plateauCoreMask * 0.85f);
+            float roadDetailSuppress = (1.0f - hubSuppress) * (1.0f - bridgeSuppress) * (1.0f - plateauCoreMask * 0.90f);
             h += (vergeShoulder - 0.12f * rutMask) * roadDetailSuppress;
         }
 
@@ -465,8 +560,8 @@ public partial class TerrainBuilder : Node3D
             float d = p.DistanceTo(new Vector2(pl.X, pl.Z));
             if (d < pl.OuterRadius)
             {
-                float w = 1.0f - SmoothStep(pl.InnerRadius, pl.OuterRadius, d);
-                h = Mathf.Lerp(h, pl.Height, w);
+                float wPl = 1.0f - SmoothStep(pl.InnerRadius, pl.OuterRadius, d);
+                h = Mathf.Lerp(h, pl.Height, wPl);
             }
         }
 
@@ -478,60 +573,71 @@ public partial class TerrainBuilder : Node3D
             h = Mathf.Lerp(h, 0.40f, cemW);
         }
 
-        // Keep inland non-riverbed terrain safely above the -0.20m water plane (prevents inland puddles like Deadwood SW)
+        // Keep inland non-riverbed terrain safely above the -0.20m water plane
         if (offRiverMask > 0.001f)
         {
             h = Mathf.Lerp(h, Mathf.Max(h, 0.12f), offRiverMask);
         }
 
-        // 4c. Terrain-first corridor canyon walls, Bastion river tie-ins & Catacombs rear cliff massif (>55 deg slopes)
-        float hubWallClear = SmoothStep(40.5f, 44.5f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
-        float roadCorridorClear = SmoothStep(4.6f, 7.0f, roadDist);
-        float catForecourtClear = SmoothStep(8.2f, 11.2f, p.DistanceTo(new Vector2(72.0f, 172.0f)));
+        // 5. Sculpted Interior Gate-Flanking Mountain Massifs (broad ridged ridges tied into rivers, preserving road & hub perimeters)
+        float hubWallClear = SmoothStep(41.8f, 46.5f, p.DistanceTo(new Vector2(185.0f, -6.0f)));
+        float roadCorridorClear = SmoothStep(4.6f, 7.2f, roadDist);
+        float catForecourtClear = SmoothStep(7.8f, 11.4f, p.DistanceTo(new Vector2(72.0f, 171.0f)));
+        float massifNoise = 0.80f + 0.45f * ridgedMid;
 
-        float cliffAdd = 0.0f;
-        // Oakhaven Bastion NW/SW/SE perimeter tie-ins directly into MainRiver & EastRiver
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(149.0f, -23.0f), new(75.0f, -26.0f), 2.2f, 4.2f, 9.5f) * hubWallClear * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(166.0f, 28.0f), new(122.0f, 54.0f), 2.2f, 4.2f, 9.5f) * hubWallClear * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(198.0f, 29.0f), new(202.0f, 54.0f), 2.2f, 4.2f, 9.5f) * hubWallClear * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(202.0f, 54.0f), new(218.0f, 82.0f), 2.2f, 4.2f, 9.5f) * hubWallClear * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(219.0f, 8.0f), new(260.0f, 40.0f), 2.2f, 4.2f, 9.5f) * hubWallClear * roadCorridorClear);
+        float massifAdd = 0.0f;
+        // Oakhaven Bastion NW/SW/SE perimeter bluffs tying cleanly into MainRiver & EastRiver
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(149.0f, -23.0f), new(75.0f, -26.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(166.0f, 28.0f), new(122.0f, 54.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(198.0f, 29.0f), new(202.0f, 54.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(202.0f, 54.0f), new(218.0f, 82.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(219.0f, 8.0f), new(260.0f, 40.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
 
-        // CragpassWardGate (14, -74) canyon walls + NW back-closure into MainRiver
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(20.0f, -74.0f), new(50.0f, -73.0f), 4.5f, 4.5f, 10.5f) * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(8.0f, -74.0f), new(-38.0f, -74.0f), 4.5f, 4.5f, 11.0f) * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(-38.0f, -74.0f), new(-30.0f, -108.0f), 4.5f, 4.5f, 11.0f) * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(-30.0f, -108.0f), new(28.0f, -116.0f), 4.5f, 4.5f, 11.0f) * roadCorridorClear);
+        // CragpassWardGate (14, -74) saddle massif & NW mountain divide
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(20.0f, -74.0f), new(56.0f, -72.0f), 5.0f, 14.0f, 15.5f * massifNoise) * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(8.0f, -74.0f), new(-42.0f, -74.0f), 5.0f, 16.0f, 18.0f * massifNoise) * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(-42.0f, -74.0f), new(-34.0f, -114.0f), 6.0f, 18.0f, 20.0f * massifNoise) * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(-34.0f, -114.0f), new(32.0f, -120.0f), 6.0f, 18.0f, 20.0f * massifNoise) * roadCorridorClear);
 
         // RotmireSwampGate (236, 71) rocky gorge into EastRiver + back-closure
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(232.0f, 74.0f), new(220.0f, 84.0f), 2.2f, 3.8f, 8.5f) * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(240.0f, 67.0f), new(256.0f, 46.0f), 2.2f, 3.8f, 8.5f) * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(256.0f, 46.0f), new(258.0f, 78.0f), 2.5f, 4.5f, 8.5f) * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(258.0f, 78.0f), new(238.0f, 92.0f), 2.5f, 4.5f, 8.5f) * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(238.0f, 92.0f), new(220.0f, 84.0f), 2.5f, 4.5f, 8.5f) * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(231.0f, 74.0f), new(218.0f, 85.0f), 3.0f, 9.0f, 10.0f * massifNoise) * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(241.0f, 67.0f), new(258.0f, 45.0f), 3.0f, 9.0f, 10.0f * massifNoise) * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(258.0f, 45.0f), new(260.0f, 82.0f), 4.0f, 12.0f, 12.0f * massifNoise) * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(260.0f, 82.0f), new(238.0f, 94.0f), 4.0f, 12.0f, 12.0f * massifNoise) * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(238.0f, 94.0f), new(218.0f, 85.0f), 4.0f, 12.0f, 12.0f * massifNoise) * roadCorridorClear);
 
-        // ObsidianPassGate (226, -42) volcanic ridge (X~219 up to Z=-250, E to EastRiver (385, -18), and Bastion NE/ENE spurs)
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(221.0f, -48.0f), new(219.0f, -250.0f), 2.8f, 4.5f, 11.5f) * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(221.0f, -48.0f), new(201.0f, -38.0f), 2.2f, 4.0f, 10.0f) * hubWallClear * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(231.0f, -37.0f), new(217.0f, -22.0f), 2.2f, 4.0f, 10.0f) * hubWallClear * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(232.0f, -36.0f), new(385.0f, -18.0f), 3.0f, 4.5f, 11.5f) * roadCorridorClear);
+        // ObsidianPassGate (226, -42) volcanic mountain ridge
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(220.0f, -49.0f), new(218.0f, -250.0f), 4.5f, 16.0f, 20.0f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(220.0f, -49.0f), new(201.0f, -38.0f), 2.8f, 9.0f, 11.5f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(232.0f, -36.0f), new(217.0f, -22.0f), 2.8f, 9.0f, 11.5f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(232.0f, -36.0f), new(385.0f, -18.0f), 4.5f, 16.0f, 19.0f * massifNoise) * hubWallClear * roadCorridorClear);
 
-        // CatacombsEntrance (72, 174) rear cliff massif behind Z >= 178
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(56.0f, 180.0f), new(64.0f, 189.0f), 3.5f, 5.0f, 8.5f) * catForecourtClear * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(64.0f, 189.0f), new(80.0f, 189.0f), 3.5f, 5.0f, 8.5f) * catForecourtClear * roadCorridorClear);
-        cliffAdd = Mathf.Max(cliffAdd, RidgeDelta(p, new(80.0f, 189.0f), new(88.0f, 180.0f), 3.5f, 5.0f, 8.5f) * catForecourtClear * roadCorridorClear);
+        // CatacombsEntrance (72, 174) rear mountain massif behind Z >= 178
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(52.0f, 182.0f), new(62.0f, 194.0f), 6.0f, 16.0f, 18.0f * massifNoise) * catForecourtClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(62.0f, 194.0f), new(82.0f, 194.0f), 6.0f, 16.0f, 20.0f * massifNoise) * catForecourtClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(82.0f, 194.0f), new(92.0f, 182.0f), 6.0f, 16.0f, 18.0f * massifNoise) * catForecourtClear * roadCorridorClear);
 
-        if (cliffAdd > 0.001f)
+        h += massifAdd * (1.0f - bridgeSuppress);
+
+        // 6. Organic Enclosing Basin Rim (+20m..+45m ridged mountain peaks, domain-warped inward — replaces straight edgeX/edgeZ box)
+        float rimWarp = FbmSigned(x * 0.012f + 41.0f, z * 0.012f - 17.0f, 3) * 18.0f;
+        float rimDistX = (HalfWidth - Mathf.Abs(x)) + rimWarp * 0.65f;
+        float rimDistZ = (HalfDepth - Mathf.Abs(z)) + rimWarp * 0.55f;
+        float rimEdge = Mathf.Min(rimDistX, rimDistZ);
+        float basinRim = 1.0f - SmoothStep(10.0f, 44.0f, rimEdge);
+        if (basinRim > 0.001f)
         {
-            float cragDetail = Mathf.Sin(x * 0.24f) * Mathf.Cos(z * 0.24f) * 0.55f * Mathf.Clamp(cliffAdd / 6.0f, 0.0f, 1.0f);
-            h += cliffAdd + cragDetail;
+            float minWaterDist = Mathf.Min(Mathf.Min(riverDist, creekDist), eastRiverDist);
+            float waterNotch = SmoothStep(6.0f, 15.0f, minWaterDist);
+            float rimPeak = 13.5f + RidgedFbm(w.X * 0.013f, w.Y * 0.013f, 4) * 32.0f;
+            h += basinRim * rimPeak * waterNotch * roadCorridorClear * (1.0f - plateauCoreMask);
         }
 
-        // 5. Carve Main River, Ashgraves Creek, and Eastern River Branch channels with 25-35 deg rocky embankments
+        // 7. Carve Main River, Ashgraves Creek, and Eastern River Branch channels
         if (riverDist < 10.2f)
         {
             float carve = 1.0f - SmoothStep(5.8f, 9.6f, riverDist);
-            float bedY = -1.42f + Mathf.Sin(x * 0.18f + z * 0.14f) * 0.08f;
+            float bedY = -1.42f + FbmSigned(x * 0.09f, z * 0.09f, 2) * 0.08f;
             h = Mathf.Lerp(h, bedY, carve);
         }
 
@@ -545,33 +651,20 @@ public partial class TerrainBuilder : Node3D
         if (eastRiverDist < 7.5f)
         {
             float carve = 1.0f - SmoothStep(3.8f, 6.8f, eastRiverDist);
-            float bedY = -1.25f + Mathf.Sin(x * 0.16f + z * 0.16f) * 0.06f;
+            float bedY = -1.25f + FbmSigned(x * 0.08f, z * 0.08f, 2) * 0.06f;
             h = Mathf.Lerp(h, bedY, carve);
         }
 
-        // 5b. Stabilize bridgehead banks so full bridge width meets level approach terrain
+        // 8. Stabilize bridgehead banks so full bridge width meets level approach terrain
         for (int i = 0; i < Bridgeheads.Length; i++)
         {
             ref readonly BridgeheadSpec bh = ref Bridgeheads[i];
             float d = p.DistanceTo(new Vector2(bh.X, bh.Z));
             if (d < bh.OuterRadius)
             {
-                float w = 1.0f - SmoothStep(bh.InnerRadius, bh.OuterRadius, d);
-                h = Mathf.Lerp(h, bh.Height, w);
+                float wBh = 1.0f - SmoothStep(bh.InnerRadius, bh.OuterRadius, d);
+                h = Mathf.Lerp(h, bh.Height, wBh);
             }
-        }
-
-        // 6. Outer world cliff rim (X near +-390, Z near +-250.5)
-        float edgeX = Mathf.Max(0.0f, Mathf.Abs(x) - (HalfWidth - 18.0f)) / 18.0f;
-        float edgeZ = Mathf.Max(0.0f, Mathf.Abs(z) - (HalfDepth - 16.0f)) / 16.0f;
-        float rimT = Mathf.Clamp(Mathf.Max(edgeX, edgeZ), 0.0f, 1.0f);
-        if (rimT > 0.0f)
-        {
-            float rimSmooth = rimT * rimT * (3.0f - 2.0f * rimT);
-            float rimNoise = 1.2f * Mathf.Sin(x * 0.11f) * Mathf.Cos(z * 0.11f);
-            // Keep river/creek/east-gorge inlets/outlets notched lower so waterways flow cleanly under the rim
-            float waterMask = Mathf.Min(Mathf.Min(riverDist, creekDist), eastRiverDist) < 10.0f ? 0.25f : 1.0f;
-            h += rimSmooth * (15.5f + rimNoise) * waterMask;
         }
 
         return h;
@@ -592,13 +685,12 @@ public partial class TerrainBuilder : Node3D
         float roadDist = NearestRoadDistanceAndHeight(p, out _);
         float roadW = (1.0f - SmoothStep(1.8f, 5.8f, roadDist)) * 0.88f;
 
-        // Oakhaven courtyard, Awakening Cairn circle (r=7m), Ashgraves Crossroads, Ruined Abbey, Bridgehead/Obelisk Plazas & terminal forecourts
+        // Oakhaven courtyard, Awakening Cairn circle (r=7m), Ashgraves Crossroads, Ruined Abbey, Obelisk Plazas & terminal forecourts
         float hubDist = p.DistanceTo(new Vector2(185.0f, -6.0f));
         float hubCobble = 1.0f - SmoothStep(27.0f, 34.0f, hubDist);
         float awakeCobble = (1.0f - SmoothStep(5.0f, 8.0f, p.DistanceTo(new Vector2(-340.0f, 170.0f)))) * 0.92f;
         float crossCobble = (1.0f - SmoothStep(7.0f, 12.0f, p.DistanceTo(new Vector2(-260.0f, 130.0f)))) * 0.92f;
         float abbeyCobble = (1.0f - SmoothStep(7.0f, 12.0f, p.DistanceTo(new Vector2(-156.0f, 96.0f)))) * 0.90f;
-        float westObeliskCobble = (1.0f - SmoothStep(5.5f, 10.5f, p.DistanceTo(new Vector2(82.0f, 28.0f)))) * 0.92f;
         float deadwoodObeliskCobble = (1.0f - SmoothStep(3.5f, 7.0f, p.DistanceTo(new Vector2(16.0f, 36.0f)))) * 0.85f;
         float cryptForecourt = (1.0f - SmoothStep(4.5f, 9.5f, p.DistanceTo(new Vector2(-248.0f, 55.5f)))) * 0.82f;
         float cragForecourt = (1.0f - SmoothStep(5.5f, 12.0f, p.DistanceTo(new Vector2(14.0f, -88.0f)))) * 0.72f;
@@ -606,9 +698,9 @@ public partial class TerrainBuilder : Node3D
         float necForecourt = (1.0f - SmoothStep(6.5f, 13.5f, p.DistanceTo(new Vector2(344.0f, -158.0f)))) * 0.76f;
         float gladeFlare = (1.0f - SmoothStep(5.0f, 13.0f, p.DistanceTo(new Vector2(-60.0f, -6.0f)))) * 0.48f;
         roadW = Mathf.Max(roadW, Mathf.Max(hubCobble, Mathf.Max(awakeCobble, Mathf.Max(crossCobble,
-            Mathf.Max(abbeyCobble, Mathf.Max(westObeliskCobble, Mathf.Max(deadwoodObeliskCobble,
+            Mathf.Max(abbeyCobble, Mathf.Max(deadwoodObeliskCobble,
             Mathf.Max(cryptForecourt, Mathf.Max(cragForecourt,
-            Mathf.Max(catForecourt, Mathf.Max(necForecourt, gladeFlare)))))))))));
+            Mathf.Max(catForecourt, Mathf.Max(necForecourt, gladeFlare))))))))));
 
         // Moss/forest floor: Deadwood Forest, NW Cragpass woods, SE Bridge approach, Ashgraves Cemetery shade
         float deadwoodW = 1.0f - SmoothStep(65.0f, 110.0f, p.DistanceTo(new Vector2(-20.0f, 20.0f)));
