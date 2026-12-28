@@ -23,14 +23,18 @@ transform = Transform3D(1.65, 0, 0, 0, 3.4, 0, 0, 0, 1.85, 0, -0.05, 0)
 
 [node name="rock_tallA" parent="SpireMain" index="0"]
 material_override = ExtResource("3_obsidian")
-visibility_range_end = 70.0
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 
 [node name="SpireSide" parent="." instance=ExtResource("2_rock5")]
 transform = Transform3D(1.0, 0, 0.55, 0, 3.3, 0, -0.55, 0, 1.0, 0.9, -0.05, 0.65)
 
 [node name="rocks-tall" parent="SpireSide" index="0"]
 material_override = ExtResource("3_obsidian")
-visibility_range_end = 70.0
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 
 [editable path="SpireMain"]
 [editable path="SpireSide"]
