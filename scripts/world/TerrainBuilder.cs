@@ -91,32 +91,162 @@ public partial class TerrainBuilder : Node3D
 
     private static readonly Vector2[] MainRiverPoints =
     {
-        new(-18.0f, -250.0f),
-        new(6.0f, -160.0f),
-        new(38.0f, -96.0f),
-        new(72.0f, -32.0f),
-        new(102.0f, 34.0f),
-        new(138.0f, 78.0f),
-        new(212.0f, 108.0f),
+        new(-28.0f, -250.0f),
+        new(-8.0f, -205.0f),
+        new(-22.0f, -162.0f),
+        new(18.0f, -124.0f),
+        new(54.0f, -96.0f),
+        new(44.0f, -56.0f),
+        new(76.0f, -24.0f),
+        new(100.0f, 12.0f),
+        new(102.0f, 34.0f),   // MainRiverBridge_West (E-W bridge -> N-S river tangent)
+        new(108.0f, 48.0f),
+        new(124.0f, 58.0f),
+        new(138.0f, 78.0f),   // SWFoothillsCrossing_South (river tangent ~(0.57, 0.82))
+        new(154.0f, 98.0f),
+        new(184.0f, 106.0f),
+        new(212.0f, 108.0f),  // Confluence with EastRiver
+        new(236.0f, 138.0f),
+        new(224.0f, 178.0f),
+        new(268.0f, 214.0f),
         new(310.0f, 250.0f)
     };
 
     private static readonly Vector2[] CreekPoints =
     {
-        new(-116.0f, 42.0f),
-        new(-100.0f, 106.0f),
-        new(-84.0f, 178.0f),
-        new(-72.0f, 250.0f)
+        new(-118.0f, 36.0f),
+        new(-126.0f, 62.0f),
+        new(-108.0f, 86.0f),
+        new(-100.0f, 106.0f), // CreekBridge_AshgravesFord
+        new(-94.0f, 132.0f),
+        new(-106.0f, 162.0f),
+        new(-84.0f, 194.0f),
+        new(-72.0f, 224.0f),
+        new(-76.0f, 250.0f)
     };
 
     private static readonly Vector2[] EastRiverPoints =
     {
-        new(385.0f, -18.0f),
-        new(310.0f, 18.0f),
-        new(262.0f, 42.0f),
-        new(228.0f, 62.0f),
+        new(388.0f, -12.0f),
+        new(344.0f, -2.0f),
+        new(308.0f, 22.0f),
+        new(274.0f, 24.0f),
+        new(248.0f, 46.0f),
+        new(228.0f, 62.0f),   // OakhavenSEBridge_East
+        new(214.0f, 82.0f),
         new(212.0f, 108.0f)
     };
+
+    private readonly struct RiverSample
+    {
+        public readonly Vector2 Pos;
+        public readonly Vector2 Tangent;
+        public readonly float HalfWidth;
+        public readonly float AccumLen;
+
+        public RiverSample(Vector2 pos, Vector2 tangent, float halfWidth, float accumLen)
+        {
+            Pos = pos;
+            Tangent = tangent;
+            HalfWidth = halfWidth;
+            AccumLen = accumLen;
+        }
+    }
+
+    private static readonly Vector2[] BridgeCenters =
+    {
+        new(-100.0f, 106.0f),
+        new(102.0f, 34.0f),
+        new(138.0f, 78.0f),
+        new(228.0f, 62.0f),
+    };
+
+    private static readonly RiverSample[] SampledMainRiver = BuildCatmullRomRiver(MainRiverPoints, 9.2f, 3.5f, false);
+    private static readonly RiverSample[] SampledCreek = BuildCatmullRomRiver(CreekPoints, 4.8f, 3.5f, true);
+    private static readonly RiverSample[] SampledEastRiver = BuildCatmullRomRiver(EastRiverPoints, 6.4f, 3.5f, false);
+
+    public Godot.Collections.Array GetWaterwaySamples(string channelName)
+    {
+        RiverSample[] src = channelName switch
+        {
+            "main" => SampledMainRiver,
+            "creek" => SampledCreek,
+            "east" => SampledEastRiver,
+            _ => Array.Empty<RiverSample>()
+        };
+        var arr = new Godot.Collections.Array();
+        for (int i = 0; i < src.Length; i++)
+        {
+            var d = new Godot.Collections.Dictionary
+            {
+                ["pos"] = src[i].Pos,
+                ["tangent"] = src[i].Tangent,
+                ["half_width"] = src[i].HalfWidth,
+                ["accum_len"] = src[i].AccumLen
+            };
+            arr.Add(d);
+        }
+        return arr;
+    }
+
+    private static Vector2 EvalCatmullRom(Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, float t)
+    {
+        float t2 = t * t;
+        float t3 = t2 * t;
+        return 0.5f * (
+            (2.0f * p1) +
+            (-p0 + p2) * t +
+            (2.0f * p0 - 5.0f * p1 + 4.0f * p2 - p3) * t2 +
+            (-p0 + 3.0f * p1 - 3.0f * p2 + p3) * t3
+        );
+    }
+
+    private static RiverSample[] BuildCatmullRomRiver(Vector2[] ctrl, float baseHalfWidth, float stepMeters, bool taperStart)
+    {
+        var raw = new List<Vector2>();
+        for (int i = 0; i < ctrl.Length - 1; i++)
+        {
+            Vector2 p0 = ctrl[Mathf.Max(0, i - 1)];
+            Vector2 p1 = ctrl[i];
+            Vector2 p2 = ctrl[i + 1];
+            Vector2 p3 = ctrl[Mathf.Min(ctrl.Length - 1, i + 2)];
+            float chord = p1.DistanceTo(p2);
+            int sub = Mathf.Max(3, Mathf.CeilToInt(chord / stepMeters));
+            for (int s = 0; s < sub; s++)
+            {
+                raw.Add(EvalCatmullRom(p0, p1, p2, p3, s / (float)sub));
+            }
+        }
+        raw.Add(ctrl[^1]);
+
+        var result = new RiverSample[raw.Count];
+        float accum = 0.0f;
+        for (int i = 0; i < raw.Count; i++)
+        {
+            if (i > 0) accum += raw[i].DistanceTo(raw[i - 1]);
+            Vector2 prev = raw[Mathf.Max(0, i - 1)];
+            Vector2 next = raw[Mathf.Min(raw.Count - 1, i + 1)];
+            Vector2 tangent = (next - prev).Normalized();
+
+            float bridgeSuppress = 0.0f;
+            for (int b = 0; b < BridgeCenters.Length; b++)
+            {
+                float bd = raw[i].DistanceTo(BridgeCenters[b]);
+                bridgeSuppress = Mathf.Max(bridgeSuppress, 1.0f - SmoothStep(8.0f, 22.0f, bd));
+            }
+
+            float widthVar = 1.0f
+                + 0.24f * Mathf.Sin(accum * 0.037f)
+                + 0.14f * FbmSigned(raw[i].X * 0.025f, raw[i].Y * 0.025f, 2);
+            float hw = baseHalfWidth * Mathf.Lerp(Mathf.Clamp(widthVar, 0.72f, 1.38f), 1.0f, bridgeSuppress);
+            if (taperStart && accum < 14.0f)
+            {
+                hw *= Mathf.Lerp(0.18f, 1.0f, SmoothStep(0.0f, 14.0f, accum));
+            }
+            result[i] = new RiverSample(raw[i], tangent, hw, accum);
+        }
+        return result;
+    }
 
     private static readonly Vector2[][] RoadPolylines =
     {
@@ -471,6 +601,22 @@ public partial class TerrainBuilder : Node3D
         return 0.40f;
     }
 
+    private static float DistanceToRiverSpline(Vector2 p, RiverSample[] samples, out float localHalfWidth)
+    {
+        float minD = float.MaxValue;
+        localHalfWidth = samples.Length > 0 ? samples[0].HalfWidth : 6.0f;
+        for (int i = 0; i < samples.Length - 1; i++)
+        {
+            float d = DistanceToSegment(p, samples[i].Pos, samples[i + 1].Pos, out float t);
+            if (d < minD)
+            {
+                minD = d;
+                localHalfWidth = Mathf.Lerp(samples[i].HalfWidth, samples[i + 1].HalfWidth, t);
+            }
+        }
+        return minD;
+    }
+
     public static float SampleHeight(float x, float z)
     {
         Vector2 p = new(x, z);
@@ -491,9 +637,9 @@ public partial class TerrainBuilder : Node3D
         centralDivideW = Mathf.Clamp(centralDivideW, 0.0f, 1.0f);
 
         float roadDist = NearestRoadDistanceAndHeight(p, out float roadH);
-        float riverDist = DistanceToPolyline(p, MainRiverPoints);
-        float creekDist = DistanceToPolyline(p, CreekPoints);
-        float eastRiverDist = DistanceToPolyline(p, EastRiverPoints);
+        float riverDist = DistanceToRiverSpline(p, SampledMainRiver, out float mainHw);
+        float creekDist = DistanceToRiverSpline(p, SampledCreek, out float creekHw);
+        float eastRiverDist = DistanceToRiverSpline(p, SampledEastRiver, out float eastHw);
 
         float plateauMask = 0.0f;
         float plateauCoreMask = 0.0f;
@@ -523,11 +669,11 @@ public partial class TerrainBuilder : Node3D
         float cemSuppress = 1.0f - SmoothStep(0.0f, 8.0f, Mathf.Max(Mathf.Abs(x + 190.0f) - 18.5f, Mathf.Abs(z - 160.0f) - 16.5f));
         float poiSuppress = Mathf.Max(Mathf.Max(plateauMask, bridgeSuppress), Mathf.Max(hubSuppress, cemSuppress));
 
-        // 2b. Off-road rolling hills & wooded mountain shoulders (no axial sine ripples)
+        // 2b. Off-road rolling hills & wooded mountain shoulders (outside Catmull-Rom variable-width riverbanks)
         float offRoadMask = SmoothStep(7.5f, 18.0f, roadDist);
-        float offRiverMask = SmoothStep(8.5f, 14.5f, riverDist)
-                           * SmoothStep(5.0f, 9.5f, creekDist)
-                           * SmoothStep(6.0f, 10.5f, eastRiverDist);
+        float offRiverMask = SmoothStep(mainHw * 0.95f, mainHw + 6.5f, riverDist)
+                           * SmoothStep(creekHw * 0.95f, creekHw + 5.0f, creekDist)
+                           * SmoothStep(eastHw * 0.95f, eastHw + 5.5f, eastRiverDist);
         float valleyMask = offRoadMask * (1.0f - poiSuppress) * offRiverMask;
         if (valleyMask > 0.001f)
         {
@@ -619,7 +765,7 @@ public partial class TerrainBuilder : Node3D
 
         h += massifAdd * (1.0f - bridgeSuppress);
 
-        // 6. Organic Enclosing Basin Rim (+20m..+45m ridged mountain peaks, domain-warped inward — replaces straight edgeX/edgeZ box)
+        // 6. Organic Enclosing Basin Rim (+20m..+45m ridged mountain peaks, domain-warped inward)
         float rimWarp = FbmSigned(x * 0.012f + 41.0f, z * 0.012f - 17.0f, 3) * 18.0f;
         float rimDistX = (HalfWidth - Mathf.Abs(x)) + rimWarp * 0.65f;
         float rimDistZ = (HalfDepth - Mathf.Abs(z)) + rimWarp * 0.55f;
@@ -627,33 +773,17 @@ public partial class TerrainBuilder : Node3D
         float basinRim = 1.0f - SmoothStep(10.0f, 44.0f, rimEdge);
         if (basinRim > 0.001f)
         {
-            float minWaterDist = Mathf.Min(Mathf.Min(riverDist, creekDist), eastRiverDist);
-            float waterNotch = SmoothStep(6.0f, 15.0f, minWaterDist);
+            float minWaterClear = Mathf.Min(riverDist - mainHw, Mathf.Min(creekDist - creekHw, eastRiverDist - eastHw));
+            float waterNotch = SmoothStep(-2.0f, 9.0f, minWaterClear);
             float rimPeak = 13.5f + RidgedFbm(w.X * 0.013f, w.Y * 0.013f, 4) * 32.0f;
             h += basinRim * rimPeak * waterNotch * roadCorridorClear * (1.0f - plateauCoreMask);
         }
 
-        // 7. Carve Main River, Ashgraves Creek, and Eastern River Branch channels
-        if (riverDist < 10.2f)
-        {
-            float carve = 1.0f - SmoothStep(5.8f, 9.6f, riverDist);
-            float bedY = -1.42f + FbmSigned(x * 0.09f, z * 0.09f, 2) * 0.08f;
-            h = Mathf.Lerp(h, bedY, carve);
-        }
-
-        if (creekDist < 6.0f)
-        {
-            float carve = 1.0f - SmoothStep(2.6f, 5.4f, creekDist);
-            float bedY = -0.85f;
-            h = Mathf.Lerp(h, bedY, carve);
-        }
-
-        if (eastRiverDist < 7.5f)
-        {
-            float carve = 1.0f - SmoothStep(3.8f, 6.8f, eastRiverDist);
-            float bedY = -1.25f + FbmSigned(x * 0.08f, z * 0.08f, 2) * 0.06f;
-            h = Mathf.Lerp(h, bedY, carve);
-        }
+        // 7. Carve Catmull-Rom meandering riverways with variable width & 2-stage sloped muddy/rocky banks
+        float bankNoise = FbmSigned(x * 0.045f, z * 0.045f, 2);
+        h = ApplyRiverChannel(h, riverDist, mainHw, -1.55f + FbmSigned(x * 0.09f, z * 0.09f, 2) * 0.10f, 0.10f, 5.8f + bankNoise * 1.8f);
+        h = ApplyRiverChannel(h, creekDist, creekHw, -0.95f + FbmSigned(x * 0.10f, z * 0.10f, 2) * 0.05f, 0.08f, 4.4f + bankNoise * 1.2f);
+        h = ApplyRiverChannel(h, eastRiverDist, eastHw, -1.38f + FbmSigned(x * 0.08f, z * 0.08f, 2) * 0.08f, 0.10f, 5.0f + bankNoise * 1.5f);
 
         // 8. Stabilize bridgehead banks so full bridge width meets level approach terrain
         for (int i = 0; i < Bridgeheads.Length; i++)
@@ -668,6 +798,27 @@ public partial class TerrainBuilder : Node3D
         }
 
         return h;
+    }
+
+    private static float ApplyRiverChannel(float terrainY, float dist, float halfWidth, float bedY, float bankRimY, float outerSlopedWidth)
+    {
+        float outerLimit = halfWidth * 1.06f + outerSlopedWidth;
+        if (dist >= outerLimit) return terrainY;
+
+        float innerChannel = halfWidth * 0.58f;
+        float shorelineEdge = halfWidth * 1.06f;
+
+        if (dist <= shorelineEdge)
+        {
+            // Stage 1: deep center bed rising smoothly through shallow water shelf to shore rim
+            float tShore = SmoothStep(innerChannel, shorelineEdge, dist);
+            return Mathf.Lerp(bedY, bankRimY, tShore);
+        }
+
+        // Stage 2: gentle 14-22 deg muddy/rocky bank blending into valley floor
+        float tBank = SmoothStep(shorelineEdge, outerLimit, dist);
+        float bankTarget = Mathf.Max(terrainY, bankRimY + 0.12f);
+        return Mathf.Lerp(bankRimY, bankTarget, tBank);
     }
 
     private static float RidgeDelta(Vector2 p, Vector2 a, Vector2 b, float flatHalfWidth, float falloffWidth, float amp)
@@ -720,14 +871,15 @@ public partial class TerrainBuilder : Node3D
         float volcW = Mathf.Clamp(Mathf.Max(volcMask, ashbloomMask * 0.42f), 0.0f, 1.0f);
         mossW *= (1.0f - volcW);
 
-        // Riverbank gravel/sand near water
-        float waterDist = Mathf.Min(
-            Mathf.Min(DistanceToPolyline(p, MainRiverPoints), DistanceToPolyline(p, CreekPoints)),
-            DistanceToPolyline(p, EastRiverPoints));
-        float bankW = 1.0f - SmoothStep(6.0f, 12.5f, waterDist);
+        // Riverbank gravel/sand near meandering Catmull-Rom water channels
+        float dMain = DistanceToRiverSpline(p, SampledMainRiver, out float hwMain) - hwMain;
+        float dCreek = DistanceToRiverSpline(p, SampledCreek, out float hwCreek) - hwCreek;
+        float dEast = DistanceToRiverSpline(p, SampledEastRiver, out float hwEast) - hwEast;
+        float waterEdgeDist = Mathf.Min(dMain, Mathf.Min(dCreek, dEast));
+        float bankW = 1.0f - SmoothStep(-0.5f, 4.5f, waterEdgeDist);
         if (y < 0.05f)
         {
-            bankW = Mathf.Max(bankW, 0.75f);
+            bankW = Mathf.Max(bankW, 0.78f);
         }
 
         // Suppress moss/ash directly on roads
@@ -832,9 +984,9 @@ public partial class TerrainBuilder : Node3D
         var uvs = new List<Vector2>();
         var indices = new List<int>();
 
-        AppendRibbon(MainRiverPoints, halfWidth: 9.2f, waterY: -0.45f, subdivideStep: 4.0f, taperStart: false, verts, normals, uvs, indices);
-        AppendRibbon(CreekPoints, halfWidth: 5.2f, waterY: -0.35f, subdivideStep: 4.0f, taperStart: true, verts, normals, uvs, indices);
-        AppendRibbon(EastRiverPoints, halfWidth: 6.5f, waterY: -0.45f, subdivideStep: 4.0f, taperStart: false, verts, normals, uvs, indices);
+        AppendRibbon(SampledMainRiver, waterY: -0.45f, taperStart: false, verts, normals, uvs, indices);
+        AppendRibbon(SampledCreek, waterY: -0.35f, taperStart: true, verts, normals, uvs, indices);
+        AppendRibbon(SampledEastRiver, waterY: -0.45f, taperStart: false, verts, normals, uvs, indices);
 
         var arrays = new Godot.Collections.Array();
         arrays.Resize((int)Mesh.ArrayType.Max);
@@ -849,66 +1001,38 @@ public partial class TerrainBuilder : Node3D
     }
 
     private static void AppendRibbon(
-        Vector2[] polyline,
-        float halfWidth,
+        RiverSample[] samples,
         float waterY,
-        float subdivideStep,
         bool taperStart,
         List<Vector3> verts,
         List<Vector3> normals,
         List<Vector2> uvs,
         List<int> indices)
     {
-        var samples = new List<Vector2>();
-        for (int i = 0; i < polyline.Length - 1; i++)
-        {
-            Vector2 a = polyline[i];
-            Vector2 b = polyline[i + 1];
-            float segLen = a.DistanceTo(b);
-            int steps = Mathf.Max(1, Mathf.CeilToInt(segLen / subdivideStep));
-            for (int s = 0; s < steps; s++)
-            {
-                samples.Add(a.Lerp(b, s / (float)steps));
-            }
-        }
-        samples.Add(polyline[^1]);
-
         int startIndex = verts.Count;
-        float accumLen = 0.0f;
-        for (int i = 0; i < samples.Count; i++)
+        for (int i = 0; i < samples.Length; i++)
         {
-            if (i > 0)
-            {
-                accumLen += samples[i].DistanceTo(samples[i - 1]);
-            }
-
-            Vector2 prev = samples[Mathf.Max(0, i - 1)];
-            Vector2 next = samples[Mathf.Min(samples.Count - 1, i + 1)];
-            Vector2 tangent = (next - prev).Normalized();
-            Vector2 right = new(-tangent.Y, tangent.X);
-
-            float effectiveHalfWidth = halfWidth;
+            Vector2 right = new(-samples[i].Tangent.Y, samples[i].Tangent.X);
+            float effectiveHalfWidth = samples[i].HalfWidth * 1.06f;
             float sampleY = waterY;
-            if (taperStart && accumLen < 12.0f)
+            if (taperStart && samples[i].AccumLen < 12.0f)
             {
-                float wT = SmoothStep(0.0f, 12.0f, accumLen);
-                effectiveHalfWidth = halfWidth * Mathf.Lerp(0.14f, 1.0f, wT);
-                float yT = SmoothStep(0.0f, 7.5f, accumLen);
+                float yT = SmoothStep(0.0f, 7.5f, samples[i].AccumLen);
                 sampleY = Mathf.Lerp(waterY - 0.65f, waterY, yT);
             }
 
-            Vector2 pL = samples[i] - right * effectiveHalfWidth;
-            Vector2 pR = samples[i] + right * effectiveHalfWidth;
+            Vector2 pL = samples[i].Pos - right * effectiveHalfWidth;
+            Vector2 pR = samples[i].Pos + right * effectiveHalfWidth;
 
             verts.Add(new Vector3(pL.X, sampleY, pL.Y));
             verts.Add(new Vector3(pR.X, sampleY, pR.Y));
             normals.Add(Vector3.Up);
             normals.Add(Vector3.Up);
-            uvs.Add(new Vector2(0.0f, accumLen * 0.05f));
-            uvs.Add(new Vector2(1.0f, accumLen * 0.05f));
+            uvs.Add(new Vector2(0.0f, samples[i].AccumLen * 0.05f));
+            uvs.Add(new Vector2(1.0f, samples[i].AccumLen * 0.05f));
         }
 
-        for (int i = 0; i < samples.Count - 1; i++)
+        for (int i = 0; i < samples.Length - 1; i++)
         {
             int l0 = startIndex + i * 2;
             int r0 = l0 + 1;
