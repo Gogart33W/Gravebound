@@ -216,11 +216,11 @@ public partial class TestArena : Node3D
             hitPos = RaycastLayer1Ground(spaceState, camPos + new Vector3(0.0f, 150.0f, 0.0f), camPos - new Vector3(0.0f, 150.0f, 0.0f));
         }
 
+        Vector3 probe = hitPos ?? camPos;
         Rid navMap = GetWorld3D()?.NavigationMap ?? default;
         bool navSynced = navMap.IsValid && NavigationServer3D.MapGetIterationId(navMap) > 0;
         if (navSynced)
         {
-            Vector3 probe = hitPos ?? camPos;
             Vector3 navPos = NavigationServer3D.MapGetClosestPoint(navMap, probe);
             // Godot 4 returns MapGetIterationId == 1 before NavigationRegion3D polygons sync;
             // during that window MapGetClosestPoint returns Vector3.Zero for every query.
@@ -284,6 +284,12 @@ public partial class TestArena : Node3D
             return hitPos.Value;
         }
 
+        Vector3? clearPhysics = FindNearestClearPhysicsGround(spaceState, hitPos ?? probe);
+        if (clearPhysics.HasValue)
+        {
+            return clearPhysics.Value;
+        }
+
         if (hitPos.HasValue)
         {
             return hitPos.Value;
@@ -296,6 +302,60 @@ public partial class TestArena : Node3D
 
         Node3D? fallbackSpawn = GetNodeOrNull<Node3D>("HeroSpawn");
         return fallbackSpawn != null ? fallbackSpawn.GlobalPosition : new Vector3(0.0f, 0.1f, 0.0f);
+    }
+
+    private static Vector3? FindNearestClearPhysicsGround(
+        PhysicsDirectSpaceState3D? spaceState,
+        Vector3 origin)
+    {
+        if (spaceState == null)
+        {
+            return null;
+        }
+
+        float[] radii = { 3.0f, 6.0f, 10.0f, 14.0f, 19.0f, 25.0f };
+        const int angleSteps = 12;
+
+        Vector3? best = null;
+        float bestDistSq = float.MaxValue;
+        float castTopY = Mathf.Max(origin.Y + 20.0f, 40.0f);
+        float castBottomY = Mathf.Min(origin.Y - 20.0f, -30.0f);
+
+        for (int ri = 0; ri < radii.Length; ri++)
+        {
+            float r = radii[ri];
+            for (int ai = 0; ai < angleSteps; ai++)
+            {
+                float angle = (Mathf.Tau / angleSteps) * ai;
+                float sx = origin.X + Mathf.Cos(angle) * r;
+                float sz = origin.Z + Mathf.Sin(angle) * r;
+
+                Vector3? groundHit = RaycastLayer1Ground(
+                    spaceState,
+                    new Vector3(sx, castTopY, sz),
+                    new Vector3(sx, castBottomY, sz));
+                if (!groundHit.HasValue || !IsHeroCapsuleClearOfWalls(spaceState, groundHit.Value))
+                {
+                    continue;
+                }
+
+                float dx = groundHit.Value.X - origin.X;
+                float dz = groundHit.Value.Z - origin.Z;
+                float dSq = dx * dx + dz * dz;
+                if (dSq < bestDistSq)
+                {
+                    bestDistSq = dSq;
+                    best = groundHit.Value;
+                }
+            }
+
+            if (best.HasValue)
+            {
+                return best;
+            }
+        }
+
+        return null;
     }
 
     private static Vector3? FindNearestClearNavGround(
