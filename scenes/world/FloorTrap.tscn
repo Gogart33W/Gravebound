@@ -37,6 +37,10 @@ mesh = SubResource("Mesh_warning")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 light_color = Color(1, 0.32, 0.12, 1)
 light_energy = 0.25
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
 omni_range = 4.2
 
 [editable path="TrapModel"]

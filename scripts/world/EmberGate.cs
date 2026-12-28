@@ -19,6 +19,7 @@ public partial class EmberGate : Area3D, IInteractable
     [Export] public string RequiredAcceptedQuestId { get; set; } = "";
     [Export] public bool RequireAllConditions { get; set; } = false;
     [Export] public bool AutoOpenWhenUnlocked { get; set; } = false;
+    [Export] public bool SilentAutoOpen { get; set; } = false;
     [Export] public string GateId { get; set; } = "ember_gate_necropolis";
     [Export] public float InteractRange { get; set; } = 3.2f;
     [Export] public string ClosedInteractPrompt { get; set; } = "Ember Gate";
@@ -38,12 +39,15 @@ public partial class EmberGate : Area3D, IInteractable
     private CollisionShape3D? _barrierCollider;
     private NavigationObstacle3D? _navObstacle;
     private MeshInstance3D? _sealBarrier;
+    private Node3D? _portcullisBar;
+    private MeshInstance3D? _lockKeystone;
     private Node3D? _metalGate;
     private OmniLight3D? _sealLight;
     private Label3D? _label;
     private bool _playerInRange;
     private bool _questsSignalConnected;
     private float _initialMetalGateY;
+    private float _initialPortcullisBarY;
     private double _lastLockedFeedbackSec = -10.0;
 
     public static bool EvaluateUnlockConditions(
@@ -135,12 +139,18 @@ public partial class EmberGate : Area3D, IInteractable
                     ?? GetNodeOrNull<NavigationObstacle3D>("NavigationObstacle3D")
                     ?? GetNodeOrNull<NavigationObstacle3D>("GateBarrier/NavigationObstacle3D");
         _sealBarrier = GetNodeOrNull<MeshInstance3D>("SealBarrier");
+        _portcullisBar = GetNodeOrNull<Node3D>("PortcullisTimberBar");
+        _lockKeystone = GetNodeOrNull<MeshInstance3D>("PortcullisTimberBar/LockKeystone");
         _metalGate = GetNodeOrNull<Node3D>("MetalGate");
         _sealLight = GetNodeOrNull<OmniLight3D>("SealLight");
         _label = GetNodeOrNull<Label3D>("Label3D");
         if (_metalGate != null)
         {
             _initialMetalGateY = _metalGate.Position.Y;
+        }
+        if (_portcullisBar != null)
+        {
+            _initialPortcullisBarY = _portcullisBar.Position.Y;
         }
 
         BodyEntered += OnBodyEntered;
@@ -218,10 +228,16 @@ public partial class EmberGate : Area3D, IInteractable
                 return;
             }
 
-            GameManager.Instance?.MarkGateOpened(GateId, autoSave: true);
-            AudioManager.Instance?.PlaySfx("sfx_obelisk");
+            GameManager.Instance?.MarkGateOpened(GateId, autoSave: !SilentAutoOpen);
+            if (!SilentAutoOpen)
+            {
+                AudioManager.Instance?.PlaySfx("sfx_obelisk");
+            }
             SetOpenedState(immediate: false);
-            DebugCombatUI.ShowGlobalBanner(UnlockedBannerTitle, UnlockedBannerSubtitle, 3.5f);
+            if (!SilentAutoOpen)
+            {
+                DebugCombatUI.ShowGlobalBanner(UnlockedBannerTitle, UnlockedBannerSubtitle, 3.5f);
+            }
             return;
         }
 
@@ -245,6 +261,16 @@ public partial class EmberGate : Area3D, IInteractable
             _sealBarrier.Visible = true;
             _sealBarrier.Scale = Vector3.One;
         }
+        if (_portcullisBar != null)
+        {
+            Vector3 bp = _portcullisBar.Position;
+            bp.Y = _initialPortcullisBarY;
+            _portcullisBar.Position = bp;
+        }
+        if (_lockKeystone != null)
+        {
+            _lockKeystone.Visible = true;
+        }
         if (_metalGate != null)
         {
             Vector3 p = _metalGate.Position;
@@ -253,8 +279,8 @@ public partial class EmberGate : Area3D, IInteractable
         }
         if (_sealLight != null)
         {
-            _sealLight.LightColor = new Color(1.0f, 0.38f, 0.12f);
-            _sealLight.LightEnergy = 3.2f;
+            _sealLight.LightColor = new Color(1.0f, 0.44f, 0.14f);
+            _sealLight.LightEnergy = 1.8f;
         }
         UpdateLockedLabel();
     }
@@ -404,13 +430,20 @@ public partial class EmberGate : Area3D, IInteractable
 
         if (_sealLight != null)
         {
-            _sealLight.LightColor = new Color(0.45f, 0.85f, 1.0f);
-            _sealLight.LightEnergy = 1.2f;
+            _sealLight.LightColor = new Color(1.0f, 0.60f, 0.24f);
+            _sealLight.LightEnergy = 1.0f;
         }
 
         if (immediate)
         {
             if (_sealBarrier != null) _sealBarrier.Visible = false;
+            if (_lockKeystone != null) _lockKeystone.Visible = false;
+            if (_portcullisBar != null)
+            {
+                Vector3 bp = _portcullisBar.Position;
+                bp.Y = _initialPortcullisBarY + 3.2f;
+                _portcullisBar.Position = bp;
+            }
             if (_metalGate != null)
             {
                 Vector3 p = _metalGate.Position;
@@ -420,11 +453,19 @@ public partial class EmberGate : Area3D, IInteractable
             return;
         }
 
+        if (_lockKeystone != null) _lockKeystone.Visible = false;
+
         var tween = CreateTween();
         tween.SetParallel(true);
         if (_metalGate != null)
         {
             tween.TweenProperty(_metalGate, "position:y", _initialMetalGateY + 3.2f, 0.9f)
+                 .SetTrans(Tween.TransitionType.Quad)
+                 .SetEase(Tween.EaseType.Out);
+        }
+        if (_portcullisBar != null)
+        {
+            tween.TweenProperty(_portcullisBar, "position:y", _initialPortcullisBarY + 3.2f, 0.9f)
                  .SetTrans(Tween.TransitionType.Quad)
                  .SetEase(Tween.EaseType.Out);
         }

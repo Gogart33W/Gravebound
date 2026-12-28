@@ -17,6 +17,8 @@ public partial class ZoneEntrance : Area3D
     [Export] public bool RequireAllConditions { get; set; } = false;
     [Export] public string LockedBannerTitle { get; set; } = "Entrance Sealed";
     [Export] public string LockedBannerSubtitle { get; set; } = "Defeat Horn in The Lost Catacombs to claim the First Chalice Shard.";
+    [Export] public string UnavailableBannerTitle { get; set; } = "Pass Impassable";
+    [Export] public string UnavailableBannerSubtitle { get; set; } = "Rockslides choke the pass beyond — this frontier awaits a future expedition.";
 
     private Label3D? _label;
     private float _graceTimer;
@@ -114,6 +116,18 @@ public partial class ZoneEntrance : Area3D
         DebugCombatUI.ShowGlobalBanner(LockedBannerTitle, LockedBannerSubtitle, 3.2f);
     }
 
+    private void ShowUnavailableFeedback()
+    {
+        double nowSec = Time.GetTicksMsec() / 1000.0;
+        if (nowSec - _lastLockedFeedbackSec < 2.5)
+        {
+            return;
+        }
+        _lastLockedFeedbackSec = nowSec;
+        AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        DebugCombatUI.ShowGlobalBanner(UnavailableBannerTitle, UnavailableBannerSubtitle, 3.2f);
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         _elapsedSinceReady += (float)delta;
@@ -209,6 +223,12 @@ public partial class ZoneEntrance : Area3D
         if (!IsUnlocked())
         {
             ShowLockedFeedback();
+            return;
+        }
+
+        if (!ResourceLoader.Exists(TargetScenePath))
+        {
+            ShowUnavailableFeedback();
             return;
         }
 

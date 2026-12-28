@@ -19,7 +19,7 @@ public partial class ObeliskUI : CanvasLayer
     {
         new("obelisk_oakhaven", "hub_oakhaven", "Oakhaven Bastion (Hub)", "res://scenes/world/ValgardOverworld.tscn"),
         new("obelisk_ashgraves", "ashgraves", "The Ashgraves", "res://scenes/world/ValgardOverworld.tscn"),
-        new("obelisk_deadwood", "deadwood_forest", "Deadwood Bridge", "res://scenes/world/ValgardOverworld.tscn"),
+        new("obelisk_deadwood", "deadwood_forest", "Deadwood Crossroads", "res://scenes/world/ValgardOverworld.tscn"),
         new("obelisk_catacombs", "lost_catacombs", "The Lost Catacombs", "res://scenes/world/LostCatacombs.tscn"),
         new("obelisk_necropolis", "obsidian_necropolis", "The Obsidian Necropolis", "res://scenes/world/ObsidianNecropolis.tscn"),
     };

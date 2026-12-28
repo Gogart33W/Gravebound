@@ -583,6 +583,15 @@ public partial class QuestManager : Node
             changed = true;
         }
 
+        if (gm != null &&
+            gm.IsBossDefeated("horn") &&
+            _quests.TryGetValue("quest_rotmire_relics", out var qRotmire) && !qRotmire.IsUnlocked &&
+            ResourceLoader.Exists("res://scenes/world/Act3_Rotmire.tscn"))
+        {
+            qRotmire.IsUnlocked = true;
+            changed = true;
+        }
+
         if (changed && emitSignal)
         {
             EmitSignal(SignalName.QuestsUpdated);
@@ -880,9 +889,20 @@ public partial class QuestManager : Node
         if (string.Equals(bossId, "horn", StringComparison.OrdinalIgnoreCase))
         {
             SetObjectiveProgress("quest_shard1", "defeat_horn", 1);
+            bool unlockedAny = false;
             if (_quests.TryGetValue("quest_ridge_vanguard", out var vanguard) && !vanguard.IsUnlocked)
             {
                 vanguard.IsUnlocked = true;
+                unlockedAny = true;
+            }
+            if (_quests.TryGetValue("quest_rotmire_relics", out var rotmire) && !rotmire.IsUnlocked &&
+                ResourceLoader.Exists("res://scenes/world/Act3_Rotmire.tscn"))
+            {
+                rotmire.IsUnlocked = true;
+                unlockedAny = true;
+            }
+            if (unlockedAny)
+            {
                 EmitSignal(SignalName.QuestsUpdated);
             }
         }

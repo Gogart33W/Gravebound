@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/EmberGate.cs" id="1_gate"]
 [ext_resource type="Mesh" path="res://assets/models/environment/halloween/arch_mesh.res" id="2_gate_arch"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="5_noise"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/BrazierFlame.tscn" id="6_brazier"]
 [ext_resource type="Material" path="res://assets/materials/mat_dark_iron.tres" id="7_iron"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="8_planks"]
 
 [sub_resource type="BoxShape3D" id="Shape_interact"]
 size = Vector3(5.8, 3.4, 3.2)
@@ -17,15 +18,29 @@ size = Vector3(5.6, 3.6, 0.9)
 [sub_resource type="BoxShape3D" id="Shape_arch_pier"]
 size = Vector3(1.3, 4.8, 1.5)
 
-[sub_resource type="StandardMaterial3D" id="Mat_seal"]
-transparency = 1
-cull_mode = 2
-shading_mode = 0
-albedo_color = Color(0.96, 0.30, 0.08, 0.14)
+[sub_resource type="BoxMesh" id="Mesh_crossbeam"]
+material = ExtResource("8_planks")
+size = Vector3(3.85, 0.24, 0.22)
 
-[sub_resource type="BoxMesh" id="Mesh_seal"]
-material = SubResource("Mat_seal")
-size = Vector3(3.6, 3.25, 0.03)
+[sub_resource type="BoxMesh" id="Mesh_iron_strap"]
+material = ExtResource("7_iron")
+size = Vector3(0.22, 1.70, 0.25)
+
+[sub_resource type="BoxMesh" id="Mesh_lock_plate"]
+material = ExtResource("7_iron")
+size = Vector3(0.42, 0.48, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lock_ember"]
+albedo_color = Color(0.48, 0.30, 0.14, 1)
+metallic = 0.4
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.88, 0.40, 0.14, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="BoxMesh" id="Mesh_lock_rune"]
+material = SubResource("Mat_lock_ember")
+size = Vector3(0.12, 0.16, 0.04)
 
 [node name="EmberGate" type="Area3D"]
 collision_layer = 8
@@ -73,10 +88,32 @@ transform = Transform3D(0, 0, -5.6, 0, 4.6, 0, 2.6, 0, 0, 0, 0, 0.05)
 [node name="metal-gate" parent="MetalGate" index="0"]
 material_override = ExtResource("7_iron")
 
-[node name="SealBarrier" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -0.24)
+[node name="PortcullisTimberBar" type="Node3D" parent="."]
+
+[node name="CrossbeamUpper" type="MeshInstance3D" parent="PortcullisTimberBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0.14)
+mesh = SubResource("Mesh_crossbeam")
+
+[node name="CrossbeamLower" type="MeshInstance3D" parent="PortcullisTimberBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.14)
+mesh = SubResource("Mesh_crossbeam")
+
+[node name="IronStrapL" type="MeshInstance3D" parent="PortcullisTimberBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.7, 0.14)
+mesh = SubResource("Mesh_iron_strap")
+
+[node name="IronStrapR" type="MeshInstance3D" parent="PortcullisTimberBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.7, 0.14)
+mesh = SubResource("Mesh_iron_strap")
+
+[node name="LockEscutcheon" type="MeshInstance3D" parent="PortcullisTimberBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0.15)
+mesh = SubResource("Mesh_lock_plate")
+
+[node name="LockKeystone" type="MeshInstance3D" parent="PortcullisTimberBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0.3)
 cast_shadow = 0
-mesh = SubResource("Mesh_seal")
+mesh = SubResource("Mesh_lock_rune")
 
 [node name="BrazierL" parent="." instance=ExtResource("6_brazier")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.40, 0, 1.05)
@@ -86,13 +123,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.40, 0, 1.05)
 
 [node name="SealLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0.3)
-light_color = Color(1, 0.38, 0.12, 1)
-light_energy = 2.0
+light_color = Color(1, 0.44, 0.14, 1)
+light_energy = 1.6
 shadow_enabled = false
 distance_fade_enabled = true
 distance_fade_begin = 26.0
 distance_fade_length = 8.0
-omni_range = 8.5
+omni_range = 6.5
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.75, 0)
