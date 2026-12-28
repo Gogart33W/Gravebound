@@ -1499,235 +1499,235 @@ size = Vector3(130.0, 120.0, 165.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_reg_rid0"]
 size = Vector3(186.0, 120.0, 230.5)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_0"]
-size = Vector3(13.378, 5.0, 8.364)
+size = Vector3(13.378, 44.0, 8.364)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_1"]
-size = Vector3(14.497, 5.0, 11.402)
+size = Vector3(14.497, 44.0, 11.402)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_2"]
-size = Vector3(15.623, 5.0, 12.829)
+size = Vector3(15.623, 44.0, 12.829)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_3"]
-size = Vector3(16.040, 5.0, 12.702)
+size = Vector3(16.040, 44.0, 12.702)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_4"]
-size = Vector3(15.870, 5.0, 11.229)
+size = Vector3(15.870, 44.0, 11.229)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_5"]
-size = Vector3(15.564, 5.0, 11.760)
+size = Vector3(15.564, 44.0, 11.760)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_6"]
-size = Vector3(15.054, 5.0, 12.796)
+size = Vector3(15.054, 44.0, 12.796)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_7"]
-size = Vector3(14.188, 5.0, 12.651)
+size = Vector3(14.188, 44.0, 12.651)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_8"]
-size = Vector3(13.003, 5.0, 11.271)
+size = Vector3(13.003, 44.0, 11.271)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_9"]
-size = Vector3(11.890, 5.0, 10.143)
+size = Vector3(11.890, 44.0, 10.143)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_10"]
-size = Vector3(10.972, 5.0, 11.150)
+size = Vector3(10.972, 44.0, 11.150)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_11"]
-size = Vector3(10.235, 5.0, 12.438)
+size = Vector3(10.235, 44.0, 12.438)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_12"]
-size = Vector3(9.896, 5.0, 12.944)
+size = Vector3(9.896, 44.0, 12.944)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_13"]
-size = Vector3(10.245, 5.0, 12.511)
+size = Vector3(10.245, 44.0, 12.511)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_14"]
-size = Vector3(10.880, 5.0, 11.704)
+size = Vector3(10.880, 44.0, 11.704)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_15"]
-size = Vector3(11.530, 5.0, 12.367)
+size = Vector3(11.530, 44.0, 12.367)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_16"]
-size = Vector3(12.454, 5.0, 12.122)
+size = Vector3(12.454, 44.0, 12.122)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_17"]
-size = Vector3(13.463, 5.0, 11.180)
+size = Vector3(13.463, 44.0, 11.180)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_18"]
-size = Vector3(14.321, 5.0, 9.830)
+size = Vector3(14.321, 44.0, 9.830)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_19"]
-size = Vector3(15.060, 5.0, 9.972)
+size = Vector3(15.060, 44.0, 9.972)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_20"]
-size = Vector3(15.532, 5.0, 12.156)
+size = Vector3(15.532, 44.0, 12.156)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_21"]
-size = Vector3(15.168, 5.0, 13.132)
+size = Vector3(15.168, 44.0, 13.132)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_22"]
-size = Vector3(14.404, 5.0, 11.779)
+size = Vector3(14.404, 44.0, 11.779)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_23"]
-size = Vector3(13.600, 5.0, 10.396)
+size = Vector3(13.600, 44.0, 10.396)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_24"]
-size = Vector3(12.425, 5.0, 11.522)
+size = Vector3(12.425, 44.0, 11.522)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_25"]
-size = Vector3(11.211, 5.0, 12.641)
+size = Vector3(11.211, 44.0, 12.641)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_26"]
-size = Vector3(10.461, 5.0, 12.701)
+size = Vector3(10.461, 44.0, 12.701)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_27"]
-size = Vector3(9.991, 5.0, 11.884)
+size = Vector3(9.991, 44.0, 11.884)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_28"]
-size = Vector3(9.553, 5.0, 12.168)
+size = Vector3(9.553, 44.0, 12.168)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_29"]
-size = Vector3(9.498, 5.0, 12.183)
+size = Vector3(9.498, 44.0, 12.183)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_30"]
-size = Vector3(9.859, 5.0, 11.381)
+size = Vector3(9.859, 44.0, 11.381)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_31"]
-size = Vector3(10.597, 5.0, 9.782)
+size = Vector3(10.597, 44.0, 9.782)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_32"]
-size = Vector3(11.915, 5.0, 12.447)
+size = Vector3(11.915, 44.0, 12.447)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_33"]
-size = Vector3(13.478, 5.0, 10.194)
+size = Vector3(13.478, 44.0, 10.194)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_34"]
-size = Vector3(15.172, 5.0, 10.211)
+size = Vector3(15.172, 44.0, 10.211)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_35"]
-size = Vector3(15.957, 5.0, 11.457)
+size = Vector3(15.957, 44.0, 11.457)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_36"]
-size = Vector3(14.757, 5.0, 11.319)
+size = Vector3(14.757, 44.0, 11.319)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_37"]
-size = Vector3(12.240, 5.0, 11.108)
+size = Vector3(12.240, 44.0, 11.108)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_38"]
-size = Vector3(10.951, 5.0, 11.118)
+size = Vector3(10.951, 44.0, 11.118)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_39"]
-size = Vector3(9.769, 5.0, 11.195)
+size = Vector3(9.769, 44.0, 11.195)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_40"]
-size = Vector3(9.281, 5.0, 12.271)
+size = Vector3(9.281, 44.0, 12.271)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_41"]
-size = Vector3(9.141, 5.0, 11.922)
+size = Vector3(9.141, 44.0, 11.922)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_42"]
-size = Vector3(9.141, 5.0, 11.030)
+size = Vector3(9.141, 44.0, 11.030)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_43"]
-size = Vector3(9.321, 5.0, 10.826)
+size = Vector3(9.321, 44.0, 10.826)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_44"]
-size = Vector3(9.837, 5.0, 10.710)
+size = Vector3(9.837, 44.0, 10.710)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_45"]
-size = Vector3(10.734, 5.0, 11.181)
+size = Vector3(10.734, 44.0, 11.181)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_46"]
-size = Vector3(11.893, 5.0, 12.829)
+size = Vector3(11.893, 44.0, 12.829)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_47"]
-size = Vector3(13.140, 5.0, 12.663)
+size = Vector3(13.140, 44.0, 12.663)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_48"]
-size = Vector3(14.412, 5.0, 11.091)
+size = Vector3(14.412, 44.0, 11.091)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_49"]
-size = Vector3(15.527, 5.0, 11.751)
+size = Vector3(15.527, 44.0, 11.751)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_50"]
-size = Vector3(15.881, 5.0, 13.252)
+size = Vector3(15.881, 44.0, 13.252)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_51"]
-size = Vector3(15.306, 5.0, 12.373)
+size = Vector3(15.306, 44.0, 12.373)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_52"]
-size = Vector3(14.578, 5.0, 10.388)
+size = Vector3(14.578, 44.0, 10.388)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_53"]
-size = Vector3(13.780, 5.0, 9.875)
+size = Vector3(13.780, 44.0, 9.875)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_54"]
-size = Vector3(12.653, 5.0, 11.377)
+size = Vector3(12.653, 44.0, 11.377)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_55"]
-size = Vector3(11.435, 5.0, 12.371)
+size = Vector3(11.435, 44.0, 12.371)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_56"]
-size = Vector3(10.003, 5.0, 12.654)
+size = Vector3(10.003, 44.0, 12.654)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_57"]
-size = Vector3(9.155, 5.0, 12.186)
+size = Vector3(9.155, 44.0, 12.186)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_58"]
-size = Vector3(9.369, 5.0, 12.136)
+size = Vector3(9.369, 44.0, 12.136)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_59"]
-size = Vector3(10.208, 5.0, 13.290)
+size = Vector3(10.208, 44.0, 13.290)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_60"]
-size = Vector3(11.170, 5.0, 13.355)
+size = Vector3(11.170, 44.0, 13.355)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_61"]
-size = Vector3(11.919, 5.0, 12.356)
+size = Vector3(11.919, 44.0, 12.356)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_62"]
-size = Vector3(12.827, 5.0, 10.293)
+size = Vector3(12.827, 44.0, 10.293)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Main_63"]
-size = Vector3(13.498, 5.0, 5.657)
+size = Vector3(13.498, 44.0, 5.657)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_0"]
-size = Vector3(3.441, 5.0, 10.094)
+size = Vector3(3.441, 44.0, 10.094)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_1"]
-size = Vector3(6.832, 5.0, 13.225)
+size = Vector3(6.832, 44.0, 13.225)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_2"]
-size = Vector3(8.052, 5.0, 11.161)
+size = Vector3(8.052, 44.0, 11.161)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_3"]
-size = Vector3(7.980, 5.0, 11.512)
+size = Vector3(7.980, 44.0, 11.512)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_4"]
-size = Vector3(8.027, 5.0, 12.267)
+size = Vector3(8.027, 44.0, 12.267)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_5"]
-size = Vector3(7.979, 5.0, 11.149)
+size = Vector3(7.979, 44.0, 11.149)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_6"]
-size = Vector3(7.236, 5.0, 10.340)
+size = Vector3(7.236, 44.0, 10.340)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_7"]
-size = Vector3(6.341, 5.0, 11.684)
+size = Vector3(6.341, 44.0, 11.684)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_8"]
-size = Vector3(5.772, 5.0, 11.161)
+size = Vector3(5.772, 44.0, 11.161)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_9"]
-size = Vector3(5.245, 5.0, 11.278)
+size = Vector3(5.245, 44.0, 11.278)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_10"]
-size = Vector3(4.967, 5.0, 11.889)
+size = Vector3(4.967, 44.0, 11.889)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_11"]
-size = Vector3(5.023, 5.0, 10.822)
+size = Vector3(5.023, 44.0, 10.822)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_12"]
-size = Vector3(5.246, 5.0, 9.984)
+size = Vector3(5.246, 44.0, 9.984)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_13"]
-size = Vector3(5.562, 5.0, 11.569)
+size = Vector3(5.562, 44.0, 11.569)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_14"]
-size = Vector3(5.898, 5.0, 12.040)
+size = Vector3(5.898, 44.0, 12.040)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_15"]
-size = Vector3(6.217, 5.0, 11.085)
+size = Vector3(6.217, 44.0, 11.085)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_16"]
-size = Vector3(6.677, 5.0, 11.860)
+size = Vector3(6.677, 44.0, 11.860)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_17"]
-size = Vector3(7.224, 5.0, 11.348)
+size = Vector3(7.224, 44.0, 11.348)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_18"]
-size = Vector3(7.656, 5.0, 10.581)
+size = Vector3(7.656, 44.0, 10.581)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_19"]
-size = Vector3(7.918, 5.0, 11.634)
+size = Vector3(7.918, 44.0, 11.634)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_20"]
-size = Vector3(7.897, 5.0, 12.543)
+size = Vector3(7.897, 44.0, 12.543)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_21"]
-size = Vector3(7.575, 5.0, 9.304)
+size = Vector3(7.575, 44.0, 9.304)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_0"]
-size = Vector3(9.348, 5.0, 8.835)
+size = Vector3(9.348, 44.0, 8.835)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_1"]
-size = Vector3(10.048, 5.0, 12.063)
+size = Vector3(10.048, 44.0, 12.063)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_2"]
-size = Vector3(10.633, 5.0, 13.433)
+size = Vector3(10.633, 44.0, 13.433)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_3"]
-size = Vector3(10.909, 5.0, 12.993)
+size = Vector3(10.909, 44.0, 12.993)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_4"]
-size = Vector3(10.860, 5.0, 11.634)
+size = Vector3(10.860, 44.0, 11.634)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_5"]
-size = Vector3(10.771, 5.0, 11.862)
+size = Vector3(10.771, 44.0, 11.862)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_6"]
-size = Vector3(10.516, 5.0, 11.833)
+size = Vector3(10.516, 44.0, 11.833)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_7"]
-size = Vector3(9.941, 5.0, 11.181)
+size = Vector3(9.941, 44.0, 11.181)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_8"]
-size = Vector3(9.276, 5.0, 10.977)
+size = Vector3(9.276, 44.0, 10.977)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_9"]
-size = Vector3(8.495, 5.0, 12.019)
+size = Vector3(8.495, 44.0, 12.019)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_10"]
-size = Vector3(7.762, 5.0, 11.754)
+size = Vector3(7.762, 44.0, 11.754)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_11"]
-size = Vector3(7.278, 5.0, 11.048)
+size = Vector3(7.278, 44.0, 11.048)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_12"]
-size = Vector3(6.952, 5.0, 11.492)
+size = Vector3(6.952, 44.0, 11.492)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_13"]
-size = Vector3(6.921, 5.0, 12.148)
+size = Vector3(6.921, 44.0, 12.148)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_14"]
-size = Vector3(7.297, 5.0, 11.684)
+size = Vector3(7.297, 44.0, 11.684)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_15"]
-size = Vector3(8.013, 5.0, 11.539)
+size = Vector3(8.013, 44.0, 11.539)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_16"]
-size = Vector3(8.651, 5.0, 10.898)
+size = Vector3(8.651, 44.0, 10.898)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_17"]
-size = Vector3(10.197, 5.0, 11.862)
+size = Vector3(10.197, 44.0, 11.862)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_18"]
-size = Vector3(11.243, 5.0, 11.658)
+size = Vector3(11.243, 44.0, 11.658)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_19"]
-size = Vector3(10.679, 5.0, 12.616)
+size = Vector3(10.679, 44.0, 12.616)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_20"]
-size = Vector3(9.915, 5.0, 9.510)
+size = Vector3(9.915, 44.0, 9.510)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_Flank_N"]
-size = Vector3(6.816, 5.0, 5.800)
+size = Vector3(6.816, 44.0, 5.800)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_Creek_Flank_S"]
-size = Vector3(6.816, 5.0, 5.800)
+size = Vector3(6.816, 44.0, 5.800)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_MainW_Flank_N"]
-size = Vector3(13.064, 5.0, 5.800)
+size = Vector3(13.064, 44.0, 5.800)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_MainW_Flank_S"]
-size = Vector3(13.064, 5.0, 5.800)
+size = Vector3(13.064, 44.0, 5.800)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_MainS_Flank_N"]
-size = Vector3(13.064, 5.0, 5.800)
+size = Vector3(13.064, 44.0, 5.800)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_MainS_Flank_S"]
-size = Vector3(13.064, 5.0, 5.800)
+size = Vector3(13.064, 44.0, 5.800)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_Flank_N"]
-size = Vector3(9.088, 5.0, 5.800)
+size = Vector3(9.088, 44.0, 5.800)
 [sub_resource type="BoxShape3D" id="Shape_Water_W_East_Flank_S"]
-size = Vector3(9.088, 5.0, 5.800)
+size = Vector3(9.088, 44.0, 5.800)
 [sub_resource type="BoxShape3D" id="Shape_In_Foo2_Altar"]
 size = Vector3(1.6, 0.9, 1.0)
 [sub_resource type="CylinderShape3D" id="Shape_In_CampVanguardFireBasket"]
@@ -6194,463 +6194,463 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="W_Main_0" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.883368, 0.000000, 0.468680, 0.000000, 1.000000, 0.000000, 0.468680, 0.000000, 0.883368, -26.3680, 0.5000, -246.9240)
+transform = Transform3D(-0.883368, 0.000000, 0.468680, 0.000000, 1.000000, 0.000000, 0.468680, 0.000000, 0.883368, -26.3680, 20.0000, -246.9240)
 shape = SubResource("Shape_Water_W_Main_0")
 
 [node name="W_Main_1" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.870205, 0.000000, 0.492689, 0.000000, 1.000000, 0.000000, 0.492689, 0.000000, 0.870205, -22.2720, 0.5000, -239.4960)
+transform = Transform3D(-0.870205, 0.000000, 0.492689, 0.000000, 1.000000, 0.000000, 0.492689, 0.000000, 0.870205, -22.2720, 20.0000, -239.4960)
 shape = SubResource("Shape_Water_W_Main_1")
 
 [node name="W_Main_2" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.886160, 0.000000, 0.463380, 0.000000, 1.000000, 0.000000, 0.463380, 0.000000, 0.886160, -17.1600, 0.5000, -230.0800)
+transform = Transform3D(-0.886160, 0.000000, 0.463380, 0.000000, 1.000000, 0.000000, 0.463380, 0.000000, 0.886160, -17.1600, 20.0000, -230.0800)
 shape = SubResource("Shape_Water_W_Main_2")
 
 [node name="W_Main_3" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.922300, 0.000000, 0.386474, 0.000000, 1.000000, 0.000000, 0.386474, 0.000000, 0.922300, -12.3280, 0.5000, -219.8040)
+transform = Transform3D(-0.922300, 0.000000, 0.386474, 0.000000, 1.000000, 0.000000, 0.386474, 0.000000, 0.922300, -12.3280, 20.0000, -219.8040)
 shape = SubResource("Shape_Water_W_Main_3")
 
 [node name="W_Main_4" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.975918, 0.000000, 0.218137, 0.000000, 1.000000, 0.000000, 0.218137, 0.000000, 0.975918, -9.0720, 0.5000, -209.7960)
+transform = Transform3D(-0.975918, 0.000000, 0.218137, 0.000000, 1.000000, 0.000000, 0.218137, 0.000000, 0.975918, -9.0720, 20.0000, -209.7960)
 shape = SubResource("Shape_Water_W_Main_4")
 
 [node name="W_Main_5" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.980894, 0.000000, -0.194545, 0.000000, 1.000000, 0.000000, -0.194545, 0.000000, 0.980894, -9.0077, 0.5000, -199.9190)
+transform = Transform3D(-0.980894, 0.000000, -0.194545, 0.000000, 1.000000, 0.000000, -0.194545, 0.000000, 0.980894, -9.0077, 20.0000, -199.9190)
 shape = SubResource("Shape_Water_W_Main_5")
 
 [node name="W_Main_6" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.886726, 0.000000, -0.462296, 0.000000, 1.000000, 0.000000, -0.462296, 0.000000, 0.886726, -12.6495, 0.5000, -189.7856)
+transform = Transform3D(-0.886726, 0.000000, -0.462296, 0.000000, 1.000000, 0.000000, -0.462296, 0.000000, 0.886726, -12.6495, 20.0000, -189.7856)
 shape = SubResource("Shape_Water_W_Main_6")
 
 [node name="W_Main_7" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.883212, 0.000000, -0.468975, 0.000000, 1.000000, 0.000000, -0.468975, 0.000000, 0.883212, -17.9217, 0.5000, -179.7649)
+transform = Transform3D(-0.883212, 0.000000, -0.468975, 0.000000, 1.000000, 0.000000, -0.468975, 0.000000, 0.883212, -17.9217, 20.0000, -179.7649)
 shape = SubResource("Shape_Water_W_Main_7")
 
 [node name="W_Main_8" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.978412, 0.000000, -0.206665, 0.000000, 1.000000, 0.000000, -0.206665, 0.000000, 0.978412, -21.5799, 0.5000, -169.9675)
+transform = Transform3D(-0.978412, 0.000000, -0.206665, 0.000000, 1.000000, 0.000000, -0.206665, 0.000000, 0.978412, -21.5799, 20.0000, -169.9675)
 shape = SubResource("Shape_Water_W_Main_8")
 
 [node name="W_Main_9" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.937461, 0.000000, 0.348090, 0.000000, 1.000000, 0.000000, 0.348090, 0.000000, 0.937461, -21.0783, 0.5000, -161.0404)
+transform = Transform3D(-0.937461, 0.000000, 0.348090, 0.000000, 1.000000, 0.000000, 0.348090, 0.000000, 0.937461, -21.0783, 20.0000, -161.0404)
 shape = SubResource("Shape_Water_W_Main_9")
 
 [node name="W_Main_10" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.771527, 0.000000, 0.636197, 0.000000, 1.000000, 0.000000, 0.636197, 0.000000, 0.771527, -16.4552, 0.5000, -153.1812)
+transform = Transform3D(-0.771527, 0.000000, 0.636197, 0.000000, 1.000000, 0.000000, 0.636197, 0.000000, 0.771527, -16.4552, 20.0000, -153.1812)
 shape = SubResource("Shape_Water_W_Main_10")
 
 [node name="W_Main_11" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.666542, 0.000000, 0.745468, 0.000000, 1.000000, 0.000000, 0.745468, 0.000000, 0.666542, -9.2394, 0.5000, -145.7413)
+transform = Transform3D(-0.666542, 0.000000, 0.745468, 0.000000, 1.000000, 0.000000, 0.745468, 0.000000, 0.666542, -9.2394, 20.0000, -145.7413)
 shape = SubResource("Shape_Water_W_Main_11")
 
 [node name="W_Main_12" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.614487, 0.000000, 0.788927, 0.000000, 1.000000, 0.000000, 0.788927, 0.000000, 0.614487, -0.5712, 0.5000, -138.5156)
+transform = Transform3D(-0.614487, 0.000000, 0.788927, 0.000000, 1.000000, 0.000000, 0.788927, 0.000000, 0.614487, -0.5712, 20.0000, -138.5156)
 shape = SubResource("Shape_Water_W_Main_12")
 
 [node name="W_Main_13" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.605838, 0.000000, 0.795588, 0.000000, 1.000000, 0.000000, 0.795588, 0.000000, 0.605838, 8.4025, 0.5000, -131.6030)
+transform = Transform3D(-0.605838, 0.000000, 0.795588, 0.000000, 1.000000, 0.000000, 0.795588, 0.000000, 0.605838, 8.4025, 20.0000, -131.6030)
 shape = SubResource("Shape_Water_W_Main_13")
 
 [node name="W_Main_14" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.632462, 0.000000, 0.774592, 0.000000, 1.000000, 0.000000, 0.774592, 0.000000, 0.632462, 16.8129, 0.5000, -124.9789)
+transform = Transform3D(-0.632462, 0.000000, 0.774592, 0.000000, 1.000000, 0.000000, 0.774592, 0.000000, 0.632462, 16.8129, 20.0000, -124.9789)
 shape = SubResource("Shape_Water_W_Main_14")
 
 [node name="W_Main_15" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.556150, 0.000000, 0.831082, 0.000000, 1.000000, 0.000000, 0.831082, 0.000000, 0.556150, 25.3610, 0.5000, -118.6707)
+transform = Transform3D(-0.556150, 0.000000, 0.831082, 0.000000, 1.000000, 0.000000, 0.831082, 0.000000, 0.556150, 25.3610, 20.0000, -118.6707)
 shape = SubResource("Shape_Water_W_Main_15")
 
 [node name="W_Main_16" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.512575, 0.000000, 0.858643, 0.000000, 1.000000, 0.000000, 0.858643, 0.000000, 0.512575, 34.5217, 0.5000, -112.8730)
+transform = Transform3D(-0.512575, 0.000000, 0.858643, 0.000000, 1.000000, 0.000000, 0.858643, 0.000000, 0.512575, 34.5217, 20.0000, -112.8730)
 shape = SubResource("Shape_Water_W_Main_16")
 
 [node name="W_Main_17" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.566637, 0.000000, 0.823968, 0.000000, 1.000000, 0.000000, 0.823968, 0.000000, 0.566637, 43.1543, 0.5000, -107.3540)
+transform = Transform3D(-0.566637, 0.000000, 0.823968, 0.000000, 1.000000, 0.000000, 0.823968, 0.000000, 0.566637, 43.1543, 20.0000, -107.3540)
 shape = SubResource("Shape_Water_W_Main_17")
 
 [node name="W_Main_18" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.739900, 0.000000, 0.672717, 0.000000, 1.000000, 0.000000, 0.672717, 0.000000, 0.739900, 50.0191, 0.5000, -101.4645)
+transform = Transform3D(-0.739900, 0.000000, 0.672717, 0.000000, 1.000000, 0.000000, 0.672717, 0.000000, 0.739900, 50.0191, 20.0000, -101.4645)
 shape = SubResource("Shape_Water_W_Main_18")
 
 [node name="W_Main_19" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.981192, 0.000000, 0.193035, 0.000000, 1.000000, 0.000000, 0.193035, 0.000000, 0.981192, 53.6819, 0.5000, -94.1405)
+transform = Transform3D(-0.981192, 0.000000, 0.193035, 0.000000, 1.000000, 0.000000, 0.193035, 0.000000, 0.981192, 53.6819, 20.0000, -94.1405)
 shape = SubResource("Shape_Water_W_Main_19")
 
 [node name="W_Main_20" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.944235, 0.000000, -0.329272, 0.000000, 1.000000, 0.000000, -0.329272, 0.000000, 0.944235, 52.7384, 0.5000, -84.8571)
+transform = Transform3D(-0.944235, 0.000000, -0.329272, 0.000000, 1.000000, 0.000000, -0.329272, 0.000000, 0.944235, 52.7384, 20.0000, -84.8571)
 shape = SubResource("Shape_Water_W_Main_20")
 
 [node name="W_Main_21" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.902959, 0.000000, -0.429727, 0.000000, 1.000000, 0.000000, -0.429727, 0.000000, 0.902959, 48.4468, 0.5000, -74.4821)
+transform = Transform3D(-0.902959, 0.000000, -0.429727, 0.000000, 1.000000, 0.000000, -0.429727, 0.000000, 0.902959, 48.4468, 20.0000, -74.4821)
 shape = SubResource("Shape_Water_W_Main_21")
 
 [node name="W_Main_22" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.972515, 0.000000, -0.232842, 0.000000, 1.000000, 0.000000, -0.232842, 0.000000, 0.972515, 44.7176, 0.5000, -64.1383)
+transform = Transform3D(-0.972515, 0.000000, -0.232842, 0.000000, 1.000000, 0.000000, -0.232842, 0.000000, 0.972515, 44.7176, 20.0000, -64.1383)
 shape = SubResource("Shape_Water_W_Main_22")
 
 [node name="W_Main_23" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.935408, 0.000000, 0.353571, 0.000000, 1.000000, 0.000000, 0.353571, 0.000000, 0.935408, 45.0996, 0.5000, -54.8839)
+transform = Transform3D(-0.935408, 0.000000, 0.353571, 0.000000, 1.000000, 0.000000, 0.353571, 0.000000, 0.935408, 45.0996, 20.0000, -54.8839)
 shape = SubResource("Shape_Water_W_Main_23")
 
 [node name="W_Main_24" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.729537, 0.000000, 0.683941, 0.000000, 1.000000, 0.000000, 0.683941, 0.000000, 0.729537, 50.1516, 0.5000, -46.9841)
+transform = Transform3D(-0.729537, 0.000000, 0.683941, 0.000000, 1.000000, 0.000000, 0.683941, 0.000000, 0.729537, 50.1516, 20.0000, -46.9841)
 shape = SubResource("Shape_Water_W_Main_24")
 
 [node name="W_Main_25" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.627772, 0.000000, 0.778398, 0.000000, 1.000000, 0.000000, 0.778398, 0.000000, 0.627772, 57.9882, 0.5000, -39.7633)
+transform = Transform3D(-0.627772, 0.000000, 0.778398, 0.000000, 1.000000, 0.000000, 0.778398, 0.000000, 0.627772, 57.9882, 20.0000, -39.7633)
 shape = SubResource("Shape_Water_W_Main_25")
 
 [node name="W_Main_26" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.634605, 0.000000, 0.772837, 0.000000, 1.000000, 0.000000, 0.772837, 0.000000, 0.634605, 66.7301, 0.5000, -32.6491)
+transform = Transform3D(-0.634605, 0.000000, 0.772837, 0.000000, 1.000000, 0.000000, 0.772837, 0.000000, 0.634605, 66.7301, 20.0000, -32.6491)
 shape = SubResource("Shape_Water_W_Main_26")
 
 [node name="W_Main_27" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.738256, 0.000000, 0.674520, 0.000000, 1.000000, 0.000000, 0.674520, 0.000000, 0.738256, 74.6327, 0.5000, -25.1934)
+transform = Transform3D(-0.738256, 0.000000, 0.674520, 0.000000, 1.000000, 0.000000, 0.674520, 0.000000, 0.738256, 74.6327, 20.0000, -25.1934)
 shape = SubResource("Shape_Water_W_Main_27")
 
 [node name="W_Main_28" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.795350, 0.000000, 0.606151, 0.000000, 1.000000, 0.000000, 0.606151, 0.000000, 0.795350, 81.4320, 0.5000, -17.0414)
+transform = Transform3D(-0.795350, 0.000000, 0.606151, 0.000000, 1.000000, 0.000000, 0.606151, 0.000000, 0.795350, 81.4320, 20.0000, -17.0414)
 shape = SubResource("Shape_Water_W_Main_28")
 
 [node name="W_Main_29" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.820860, 0.000000, 0.571130, 0.000000, 1.000000, 0.000000, 0.571130, 0.000000, 0.820860, 87.7747, 0.5000, -8.3336)
+transform = Transform3D(-0.820860, 0.000000, 0.571130, 0.000000, 1.000000, 0.000000, 0.571130, 0.000000, 0.820860, 87.7747, 20.0000, -8.3336)
 shape = SubResource("Shape_Water_W_Main_29")
 
 [node name="W_Main_30" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.849026, 0.000000, 0.528350, 0.000000, 1.000000, 0.000000, 0.528350, 0.000000, 0.849026, 93.4907, 0.5000, 0.3291)
+transform = Transform3D(-0.849026, 0.000000, 0.528350, 0.000000, 1.000000, 0.000000, 0.528350, 0.000000, 0.849026, 93.4907, 20.0000, 0.3291)
 shape = SubResource("Shape_Water_W_Main_30")
 
 [node name="W_Main_31" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.886875, 0.000000, 0.462010, 0.000000, 1.000000, 0.000000, 0.462010, 0.000000, 0.886875, 98.0637, 0.5000, 8.2831)
+transform = Transform3D(-0.886875, 0.000000, 0.462010, 0.000000, 1.000000, 0.000000, 0.462010, 0.000000, 0.886875, 98.0637, 20.0000, 8.2831)
 shape = SubResource("Shape_Water_W_Main_31")
 
 [node name="W_Main_32" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.980214, 0.000000, 0.197943, 0.000000, 1.000000, 0.000000, 0.197943, 0.000000, 0.980214, 101.0933, 0.5000, 17.4140)
+transform = Transform3D(-0.980214, 0.000000, 0.197943, 0.000000, 1.000000, 0.000000, 0.197943, 0.000000, 0.980214, 101.0933, 20.0000, 17.4140)
 shape = SubResource("Shape_Water_W_Main_32")
 
 [node name="W_Main_33" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.867907, 0.000000, 0.496727, 0.000000, 1.000000, 0.000000, 0.496727, 0.000000, 0.867907, 105.8160, 0.5000, 44.1840)
+transform = Transform3D(-0.867907, 0.000000, 0.496727, 0.000000, 1.000000, 0.000000, 0.496727, 0.000000, 0.867907, 105.8160, 20.0000, 44.1840)
 shape = SubResource("Shape_Water_W_Main_33")
 
 [node name="W_Main_34" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.524889, 0.000000, 0.851171, 0.000000, 1.000000, 0.000000, 0.851171, 0.000000, 0.524889, 111.7500, 0.5000, 50.3125)
+transform = Transform3D(-0.524889, 0.000000, 0.851171, 0.000000, 1.000000, 0.000000, 0.851171, 0.000000, 0.524889, 111.7500, 20.0000, 50.3125)
 shape = SubResource("Shape_Water_W_Main_34")
 
 [node name="W_Main_35" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.534461, 0.000000, 0.845193, 0.000000, 1.000000, 0.000000, 0.845193, 0.000000, 0.534461, 119.7500, 0.5000, 55.3125)
+transform = Transform3D(-0.534461, 0.000000, 0.845193, 0.000000, 1.000000, 0.000000, 0.845193, 0.000000, 0.534461, 119.7500, 20.0000, 55.3125)
 shape = SubResource("Shape_Water_W_Main_35")
 
 [node name="W_Main_36" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.793606, 0.000000, 0.608432, 0.000000, 1.000000, 0.000000, 0.608432, 0.000000, 0.793606, 127.0175, 0.5000, 61.9359)
+transform = Transform3D(-0.793606, 0.000000, 0.608432, 0.000000, 1.000000, 0.000000, 0.608432, 0.000000, 0.793606, 127.0175, 20.0000, 61.9359)
 shape = SubResource("Shape_Water_W_Main_36")
 
 [node name="W_Main_37" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.834087, 0.000000, 0.551632, 0.000000, 1.000000, 0.000000, 0.551632, 0.000000, 0.834087, 144.2090, 0.5000, 87.3301)
+transform = Transform3D(-0.834087, 0.000000, 0.551632, 0.000000, 1.000000, 0.000000, 0.551632, 0.000000, 0.834087, 144.2090, 20.0000, 87.3301)
 shape = SubResource("Shape_Water_W_Main_37")
 
 [node name="W_Main_38" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.681329, 0.000000, 0.731977, 0.000000, 1.000000, 0.000000, 0.731977, 0.000000, 0.681329, 150.4434, 0.5000, 94.6895)
+transform = Transform3D(-0.681329, 0.000000, 0.731977, 0.000000, 1.000000, 0.000000, 0.731977, 0.000000, 0.681329, 150.4434, 20.0000, 94.6895)
 shape = SubResource("Shape_Water_W_Main_38")
 
 [node name="W_Main_39" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.385689, 0.000000, 0.922629, 0.000000, 1.000000, 0.000000, 0.922629, 0.000000, 0.385689, 158.5185, 0.5000, 99.8889)
+transform = Transform3D(-0.385689, 0.000000, 0.922629, 0.000000, 1.000000, 0.000000, 0.922629, 0.000000, 0.385689, 158.5185, 20.0000, 99.8889)
 shape = SubResource("Shape_Water_W_Main_39")
 
 [node name="W_Main_40" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.224860, 0.000000, 0.974391, 0.000000, 1.000000, 0.000000, 0.974391, 0.000000, 0.224860, 168.3333, 0.5000, 103.0000)
+transform = Transform3D(-0.224860, 0.000000, 0.974391, 0.000000, 1.000000, 0.000000, 0.974391, 0.000000, 0.224860, 168.3333, 20.0000, 103.0000)
 shape = SubResource("Shape_Water_W_Main_40")
 
 [node name="W_Main_41" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.168964, 0.000000, 0.985622, 0.000000, 1.000000, 0.000000, 0.985622, 0.000000, 0.168964, 178.8148, 0.5000, 105.1111)
+transform = Transform3D(-0.168964, 0.000000, 0.985622, 0.000000, 1.000000, 0.000000, 0.985622, 0.000000, 0.168964, 178.8148, 20.0000, 105.1111)
 shape = SubResource("Shape_Water_W_Main_41")
 
 [node name="W_Main_42" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.007692, 0.000000, 0.999970, 0.000000, 1.000000, 0.000000, 0.999970, 0.000000, 0.007692, 188.8148, 0.5000, 106.0370)
+transform = Transform3D(-0.007692, 0.000000, 0.999970, 0.000000, 1.000000, 0.000000, 0.999970, 0.000000, 0.007692, 188.8148, 20.0000, 106.0370)
 shape = SubResource("Shape_Water_W_Main_42")
 
 [node name="W_Main_43" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(0.062867, 0.000000, 0.998022, 0.000000, 1.000000, 0.000000, 0.998022, 0.000000, -0.062867, 198.3333, 0.5000, 105.7778)
+transform = Transform3D(0.062867, 0.000000, 0.998022, 0.000000, 1.000000, 0.000000, 0.998022, 0.000000, -0.062867, 198.3333, 20.0000, 105.7778)
 shape = SubResource("Shape_Water_W_Main_43")
 
 [node name="W_Main_44" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.270515, 0.000000, 0.962716, 0.000000, 1.000000, 0.000000, 0.962716, 0.000000, 0.270515, 207.5185, 0.5000, 106.7407)
+transform = Transform3D(-0.270515, 0.000000, 0.962716, 0.000000, 1.000000, 0.000000, 0.962716, 0.000000, 0.270515, 207.5185, 20.0000, 106.7407)
 shape = SubResource("Shape_Water_W_Main_44")
 
 [node name="W_Main_45" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.602357, 0.000000, 0.798227, 0.000000, 1.000000, 0.000000, 0.798227, 0.000000, 0.602357, 215.9038, 0.5000, 110.9459)
+transform = Transform3D(-0.602357, 0.000000, 0.798227, 0.000000, 1.000000, 0.000000, 0.798227, 0.000000, 0.602357, 215.9038, 20.0000, 110.9459)
 shape = SubResource("Shape_Water_W_Main_45")
 
 [node name="W_Main_46" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.719034, 0.000000, 0.694975, 0.000000, 1.000000, 0.000000, 0.694975, 0.000000, 0.719034, 223.7791, 0.5000, 118.0007)
+transform = Transform3D(-0.719034, 0.000000, 0.694975, 0.000000, 1.000000, 0.000000, 0.694975, 0.000000, 0.719034, 223.7791, 20.0000, 118.0007)
 shape = SubResource("Shape_Water_W_Main_46")
 
 [node name="W_Main_47" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.838882, 0.000000, 0.544313, 0.000000, 1.000000, 0.000000, 0.544313, 0.000000, 0.838882, 230.8159, 0.5000, 126.8340)
+transform = Transform3D(-0.838882, 0.000000, 0.544313, 0.000000, 1.000000, 0.000000, 0.544313, 0.000000, 0.838882, 230.8159, 20.0000, 126.8340)
 shape = SubResource("Shape_Water_W_Main_47")
 
 [node name="W_Main_48" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.973870, 0.000000, 0.227107, 0.000000, 1.000000, 0.000000, 0.227107, 0.000000, 0.973870, 234.9818, 0.5000, 136.2771)
+transform = Transform3D(-0.973870, 0.000000, 0.227107, 0.000000, 1.000000, 0.000000, 0.227107, 0.000000, 0.973870, 234.9818, 20.0000, 136.2771)
 shape = SubResource("Shape_Water_W_Main_48")
 
 [node name="W_Main_49" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.941457, 0.000000, -0.337134, 0.000000, 1.000000, 0.000000, -0.337134, 0.000000, 0.941457, 234.3374, 0.5000, 145.8683)
+transform = Transform3D(-0.941457, 0.000000, -0.337134, 0.000000, 1.000000, 0.000000, -0.337134, 0.000000, 0.941457, 234.3374, 20.0000, 145.8683)
 shape = SubResource("Shape_Water_W_Main_49")
 
 [node name="W_Main_50" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.874923, 0.000000, -0.484261, 0.000000, 1.000000, 0.000000, -0.484261, 0.000000, 0.874923, 229.7228, 0.5000, 155.9256)
+transform = Transform3D(-0.874923, 0.000000, -0.484261, 0.000000, 1.000000, 0.000000, -0.484261, 0.000000, 0.874923, 229.7228, 20.0000, 155.9256)
 shape = SubResource("Shape_Water_W_Main_50")
 
 [node name="W_Main_51" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.942181, 0.000000, -0.335104, 0.000000, 1.000000, 0.000000, -0.335104, 0.000000, 0.942181, 225.0145, 0.5000, 166.2798)
+transform = Transform3D(-0.942181, 0.000000, -0.335104, 0.000000, 1.000000, 0.000000, -0.335104, 0.000000, 0.942181, 225.0145, 20.0000, 166.2798)
 shape = SubResource("Shape_Water_W_Main_51")
 
 [node name="W_Main_52" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.976020, 0.000000, 0.217681, 0.000000, 1.000000, 0.000000, 0.217681, 0.000000, 0.976020, 224.1542, 0.5000, 175.8355)
+transform = Transform3D(-0.976020, 0.000000, 0.217681, 0.000000, 1.000000, 0.000000, 0.217681, 0.000000, 0.976020, 224.1542, 20.0000, 175.8355)
 shape = SubResource("Shape_Water_W_Main_52")
 
 [node name="W_Main_53" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.769754, 0.000000, 0.638341, 0.000000, 1.000000, 0.000000, 0.638341, 0.000000, 0.769754, 227.8376, 0.5000, 183.4838)
+transform = Transform3D(-0.769754, 0.000000, 0.638341, 0.000000, 1.000000, 0.000000, 0.638341, 0.000000, 0.769754, 227.8376, 20.0000, 183.4838)
 shape = SubResource("Shape_Water_W_Main_53")
 
 [node name="W_Main_54" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.637714, 0.000000, 0.770274, 0.000000, 1.000000, 0.000000, 0.770274, 0.000000, 0.637714, 234.3853, 0.5000, 189.9271)
+transform = Transform3D(-0.637714, 0.000000, 0.770274, 0.000000, 1.000000, 0.000000, 0.770274, 0.000000, 0.637714, 234.3853, 20.0000, 189.9271)
 shape = SubResource("Shape_Water_W_Main_54")
 
 [node name="W_Main_55" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.571286, 0.000000, 0.820751, 0.000000, 1.000000, 0.000000, 0.820751, 0.000000, 0.571286, 242.7301, 0.5000, 196.2422)
+transform = Transform3D(-0.571286, 0.000000, 0.820751, 0.000000, 1.000000, 0.000000, 0.820751, 0.000000, 0.571286, 242.7301, 20.0000, 196.2422)
 shape = SubResource("Shape_Water_W_Main_55")
 
 [node name="W_Main_56" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.554300, 0.000000, 0.832317, 0.000000, 1.000000, 0.000000, 0.832317, 0.000000, 0.554300, 251.9157, 0.5000, 202.4950)
+transform = Transform3D(-0.554300, 0.000000, 0.832317, 0.000000, 1.000000, 0.000000, 0.832317, 0.000000, 0.554300, 251.9157, 20.0000, 202.4950)
 shape = SubResource("Shape_Water_W_Main_56")
 
 [node name="W_Main_57" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.581730, 0.000000, 0.813382, 0.000000, 1.000000, 0.000000, 0.813382, 0.000000, 0.581730, 260.9860, 0.5000, 208.7515)
+transform = Transform3D(-0.581730, 0.000000, 0.813382, 0.000000, 1.000000, 0.000000, 0.813382, 0.000000, 0.581730, 260.9860, 20.0000, 208.7515)
 shape = SubResource("Shape_Water_W_Main_57")
 
 [node name="W_Main_58" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.638742, 0.000000, 0.769421, 0.000000, 1.000000, 0.000000, 0.769421, 0.000000, 0.638742, 269.5027, 0.5000, 215.3175)
+transform = Transform3D(-0.638742, 0.000000, 0.769421, 0.000000, 1.000000, 0.000000, 0.769421, 0.000000, 0.638742, 269.5027, 20.0000, 215.3175)
 shape = SubResource("Shape_Water_W_Main_58")
 
 [node name="W_Main_59" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.648628, 0.000000, 0.761106, 0.000000, 1.000000, 0.000000, 0.761106, 0.000000, 0.648628, 278.1577, 0.5000, 222.6023)
+transform = Transform3D(-0.648628, 0.000000, 0.761106, 0.000000, 1.000000, 0.000000, 0.761106, 0.000000, 0.648628, 278.1577, 20.0000, 222.6023)
 shape = SubResource("Shape_Water_W_Main_59")
 
 [node name="W_Main_60" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.651729, 0.000000, 0.758452, 0.000000, 1.000000, 0.000000, 0.758452, 0.000000, 0.651729, 287.2163, 0.5000, 230.3542)
+transform = Transform3D(-0.651729, 0.000000, 0.758452, 0.000000, 1.000000, 0.000000, 0.758452, 0.000000, 0.651729, 287.2163, 20.0000, 230.3542)
 shape = SubResource("Shape_Water_W_Main_60")
 
 [node name="W_Main_61" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.653397, 0.000000, 0.757015, 0.000000, 1.000000, 0.000000, 0.757015, 0.000000, 0.653397, 295.8970, 0.5000, 237.8293)
+transform = Transform3D(-0.653397, 0.000000, 0.757015, 0.000000, 1.000000, 0.000000, 0.757015, 0.000000, 0.653397, 295.8970, 20.0000, 237.8293)
 shape = SubResource("Shape_Water_W_Main_61")
 
 [node name="W_Main_62" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.653757, 0.000000, 0.756704, 0.000000, 1.000000, 0.000000, 0.756704, 0.000000, 0.653757, 303.4087, 0.5000, 244.3157)
+transform = Transform3D(-0.653757, 0.000000, 0.756704, 0.000000, 1.000000, 0.000000, 0.756704, 0.000000, 0.653757, 303.4087, 20.0000, 244.3157)
 shape = SubResource("Shape_Water_W_Main_62")
 
 [node name="W_Main_63" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.652377, 0.000000, 0.757895, 0.000000, 1.000000, 0.000000, 0.757895, 0.000000, 0.652377, 308.3867, 0.5000, 248.6113)
+transform = Transform3D(-0.652377, 0.000000, 0.757895, 0.000000, 1.000000, 0.000000, 0.757895, 0.000000, 0.652377, 308.3867, 20.0000, 248.6113)
 shape = SubResource("Shape_Water_W_Main_63")
 
 [node name="W_Creek_0" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.912501, 0.000000, -0.409075, 0.000000, 1.000000, 0.000000, -0.409075, 0.000000, 0.912501, -119.7783, 0.5000, 39.9668)
+transform = Transform3D(-0.912501, 0.000000, -0.409075, 0.000000, 1.000000, 0.000000, -0.409075, 0.000000, 0.912501, -119.7783, 20.0000, 39.9668)
 shape = SubResource("Shape_Water_W_Creek_0")
 
 [node name="W_Creek_1" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.938470, 0.000000, -0.345361, 0.000000, 1.000000, 0.000000, -0.345361, 0.000000, 0.938470, -123.5986, 0.5000, 49.4824)
+transform = Transform3D(-0.938470, 0.000000, -0.345361, 0.000000, 1.000000, 0.000000, -0.345361, 0.000000, 0.938470, -123.5986, 20.0000, 49.4824)
 shape = SubResource("Shape_Water_W_Creek_1")
 
 [node name="W_Creek_2" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.998387, 0.000000, 0.056778, 0.000000, 1.000000, 0.000000, 0.056778, 0.000000, 0.998387, -125.3635, 0.5000, 59.9038)
+transform = Transform3D(-0.998387, 0.000000, 0.056778, 0.000000, 1.000000, 0.000000, 0.056778, 0.000000, 0.998387, -125.3635, 20.0000, 59.9038)
 shape = SubResource("Shape_Water_W_Creek_2")
 
 [node name="W_Creek_3" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.815544, 0.000000, 0.578694, 0.000000, 1.000000, 0.000000, 0.578694, 0.000000, 0.815544, -122.1605, 0.5000, 68.8999)
+transform = Transform3D(-0.815544, 0.000000, 0.578694, 0.000000, 1.000000, 0.000000, 0.578694, 0.000000, 0.815544, -122.1605, 20.0000, 68.8999)
 shape = SubResource("Shape_Water_W_Creek_3")
 
 [node name="W_Creek_4" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.731660, 0.000000, 0.681670, 0.000000, 1.000000, 0.000000, 0.681670, 0.000000, 0.731660, -115.5309, 0.5000, 76.9986)
+transform = Transform3D(-0.731660, 0.000000, 0.681670, 0.000000, 1.000000, 0.000000, 0.681670, 0.000000, 0.731660, -115.5309, 20.0000, 76.9986)
 shape = SubResource("Shape_Water_W_Creek_4")
 
 [node name="W_Creek_5" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.824790, 0.000000, 0.565439, 0.000000, 1.000000, 0.000000, 0.565439, 0.000000, 0.824790, -109.0710, 0.5000, 84.9943)
+transform = Transform3D(-0.824790, 0.000000, 0.565439, 0.000000, 1.000000, 0.000000, 0.565439, 0.000000, 0.824790, -109.0710, 20.0000, 84.9943)
 shape = SubResource("Shape_Water_W_Creek_5")
 
 [node name="W_Creek_6" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.917722, 0.000000, 0.397223, 0.000000, 1.000000, 0.000000, 0.397223, 0.000000, 0.917722, -104.5394, 0.5000, 93.1166)
+transform = Transform3D(-0.917722, 0.000000, 0.397223, 0.000000, 1.000000, 0.000000, 0.397223, 0.000000, 0.917722, -104.5394, 20.0000, 93.1166)
 shape = SubResource("Shape_Water_W_Creek_6")
 
 [node name="W_Creek_7" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.966875, 0.000000, 0.255250, 0.000000, 1.000000, 0.000000, 0.255250, 0.000000, 0.966875, -95.5000, 0.5000, 120.1064)
+transform = Transform3D(-0.966875, 0.000000, 0.255250, 0.000000, 1.000000, 0.000000, 0.255250, 0.000000, 0.966875, -95.5000, 20.0000, 120.1064)
 shape = SubResource("Shape_Water_W_Creek_7")
 
 [node name="W_Creek_8" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.998999, 0.000000, -0.044721, 0.000000, 1.000000, 0.000000, -0.044721, 0.000000, 0.998999, -94.4057, 0.5000, 129.9536)
+transform = Transform3D(-0.998999, 0.000000, -0.044721, 0.000000, 1.000000, 0.000000, -0.044721, 0.000000, 0.998999, -94.4057, 20.0000, 129.9536)
 shape = SubResource("Shape_Water_W_Creek_8")
 
 [node name="W_Creek_9" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.889577, 0.000000, -0.456785, 0.000000, 1.000000, 0.000000, -0.456785, 0.000000, 0.889577, -96.8800, 0.5000, 139.2225)
+transform = Transform3D(-0.889577, 0.000000, -0.456785, 0.000000, 1.000000, 0.000000, -0.456785, 0.000000, 0.889577, -96.8800, 20.0000, 139.2225)
 shape = SubResource("Shape_Water_W_Creek_9")
 
 [node name="W_Creek_10" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.868665, 0.000000, -0.495400, 0.000000, 1.000000, 0.000000, -0.495400, 0.000000, 0.868665, -101.7340, 0.5000, 148.1715)
+transform = Transform3D(-0.868665, 0.000000, -0.495400, 0.000000, 1.000000, 0.000000, -0.495400, 0.000000, 0.868665, -101.7340, 20.0000, 148.1715)
 shape = SubResource("Shape_Water_W_Creek_10")
 
 [node name="W_Creek_11" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.984204, 0.000000, -0.177036, 0.000000, 1.000000, 0.000000, -0.177036, 0.000000, 0.984204, -105.1660, 0.5000, 157.3635)
+transform = Transform3D(-0.984204, 0.000000, -0.177036, 0.000000, 1.000000, 0.000000, -0.177036, 0.000000, 0.984204, -105.1660, 20.0000, 157.3635)
 shape = SubResource("Shape_Water_W_Creek_11")
 
 [node name="W_Creek_12" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.921017, 0.000000, 0.389521, 0.000000, 1.000000, 0.000000, 0.389521, 0.000000, 0.921017, -104.3281, 0.5000, 165.9531)
+transform = Transform3D(-0.921017, 0.000000, 0.389521, 0.000000, 1.000000, 0.000000, 0.389521, 0.000000, 0.921017, -104.3281, 20.0000, 165.9531)
 shape = SubResource("Shape_Water_W_Creek_12")
 
 [node name="W_Creek_13" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.795925, 0.000000, 0.605395, 0.000000, 1.000000, 0.000000, 0.605395, 0.000000, 0.795925, -99.5781, 0.5000, 173.9531)
+transform = Transform3D(-0.795925, 0.000000, 0.605395, 0.000000, 1.000000, 0.000000, 0.605395, 0.000000, 0.795925, -99.5781, 20.0000, 173.9531)
 shape = SubResource("Shape_Water_W_Creek_13")
 
 [node name="W_Creek_14" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.760706, 0.000000, 0.649097, 0.000000, 1.000000, 0.000000, 0.649097, 0.000000, 0.760706, -93.0469, 0.5000, 182.0469)
+transform = Transform3D(-0.760706, 0.000000, 0.649097, 0.000000, 1.000000, 0.000000, 0.649097, 0.000000, 0.760706, -93.0469, 20.0000, 182.0469)
 shape = SubResource("Shape_Water_W_Creek_14")
 
 [node name="W_Creek_15" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.816341, 0.000000, 0.577570, 0.000000, 1.000000, 0.000000, 0.577570, 0.000000, 0.816341, -86.7969, 0.5000, 190.0469)
+transform = Transform3D(-0.816341, 0.000000, 0.577570, 0.000000, 1.000000, 0.000000, 0.577570, 0.000000, 0.816341, -86.7969, 20.0000, 190.0469)
 shape = SubResource("Shape_Water_W_Creek_15")
 
 [node name="W_Creek_16" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.886549, 0.000000, 0.462634, 0.000000, 1.000000, 0.000000, 0.462634, 0.000000, 0.886549, -81.5805, 0.5000, 198.6365)
+transform = Transform3D(-0.886549, 0.000000, 0.462634, 0.000000, 1.000000, 0.000000, 0.462634, 0.000000, 0.886549, -81.5805, 20.0000, 198.6365)
 shape = SubResource("Shape_Water_W_Creek_16")
 
 [node name="W_Creek_17" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.915901, 0.000000, 0.401404, 0.000000, 1.000000, 0.000000, 0.401404, 0.000000, 0.915901, -77.1645, 0.5000, 207.8285)
+transform = Transform3D(-0.915901, 0.000000, 0.401404, 0.000000, 1.000000, 0.000000, 0.401404, 0.000000, 0.915901, -77.1645, 20.0000, 207.8285)
 shape = SubResource("Shape_Water_W_Creek_17")
 
 [node name="W_Creek_18" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.957076, 0.000000, 0.289837, 0.000000, 1.000000, 0.000000, 0.289837, 0.000000, 0.957076, -73.8375, 0.5000, 216.7775)
+transform = Transform3D(-0.957076, 0.000000, 0.289837, 0.000000, 1.000000, 0.000000, 0.289837, 0.000000, 0.957076, -73.8375, 20.0000, 216.7775)
 shape = SubResource("Shape_Water_W_Creek_18")
 
 [node name="W_Creek_19" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.998616, 0.000000, 0.052595, 0.000000, 1.000000, 0.000000, 0.052595, 0.000000, 0.998616, -72.2379, 0.5000, 226.2808)
+transform = Transform3D(-0.998616, 0.000000, 0.052595, 0.000000, 1.000000, 0.000000, 0.052595, 0.000000, 0.998616, -72.2379, 20.0000, 226.2808)
 shape = SubResource("Shape_Water_W_Creek_19")
 
 [node name="W_Creek_20" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.981717, 0.000000, -0.190349, 0.000000, 1.000000, 0.000000, -0.190349, 0.000000, 0.981717, -73.0293, 0.5000, 236.8604)
+transform = Transform3D(-0.981717, 0.000000, -0.190349, 0.000000, 1.000000, 0.000000, -0.190349, 0.000000, 0.981717, -73.0293, 20.0000, 236.8604)
 shape = SubResource("Shape_Water_W_Creek_20")
 
 [node name="W_Creek_21" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.970360, 0.000000, -0.241663, 0.000000, 1.000000, 0.000000, -0.241663, 0.000000, 0.970360, -75.0449, 0.5000, 246.1650)
+transform = Transform3D(-0.970360, 0.000000, -0.241663, 0.000000, 1.000000, 0.000000, -0.241663, 0.000000, 0.970360, -75.0449, 20.0000, 246.1650)
 shape = SubResource("Shape_Water_W_Creek_21")
 
 [node name="W_East_0" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.179984, 0.000000, -0.983670, 0.000000, 1.000000, 0.000000, -0.983670, 0.000000, 0.179984, 384.3432, 0.5000, -11.3309)
+transform = Transform3D(-0.179984, 0.000000, -0.983670, 0.000000, 1.000000, 0.000000, -0.983670, 0.000000, 0.179984, 384.3432, 20.0000, -11.3309)
 shape = SubResource("Shape_Water_W_East_0")
 
 [node name="W_East_1" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.169298, 0.000000, -0.985565, 0.000000, 1.000000, 0.000000, -0.985565, 0.000000, 0.169298, 375.4319, 0.5000, -9.7592)
+transform = Transform3D(-0.169298, 0.000000, -0.985565, 0.000000, 1.000000, 0.000000, -0.985565, 0.000000, 0.169298, 375.4319, 20.0000, -9.7592)
 shape = SubResource("Shape_Water_W_East_1")
 
 [node name="W_East_2" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.201089, 0.000000, -0.979573, 0.000000, 1.000000, 0.000000, -0.979573, 0.000000, 0.201089, 364.2840, 0.5000, -7.6468)
+transform = Transform3D(-0.201089, 0.000000, -0.979573, 0.000000, 1.000000, 0.000000, -0.979573, 0.000000, 0.201089, 364.2840, 20.0000, -7.6468)
 shape = SubResource("Shape_Water_W_East_2")
 
 [node name="W_East_3" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.274441, 0.000000, -0.961604, 0.000000, 1.000000, 0.000000, -0.961604, 0.000000, 0.274441, 352.8166, 0.5000, -4.8462)
+transform = Transform3D(-0.274441, 0.000000, -0.961604, 0.000000, 1.000000, 0.000000, -0.961604, 0.000000, 0.274441, 352.8166, 20.0000, -4.8462)
 shape = SubResource("Shape_Water_W_East_3")
 
 [node name="W_East_4" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.429623, 0.000000, -0.903009, 0.000000, 1.000000, 0.000000, -0.903009, 0.000000, 0.429623, 342.6218, 0.5000, -1.0569)
+transform = Transform3D(-0.429623, 0.000000, -0.903009, 0.000000, 1.000000, 0.000000, -0.903009, 0.000000, 0.429623, 342.6218, 20.0000, -1.0569)
 shape = SubResource("Shape_Water_W_East_4")
 
 [node name="W_East_5" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.580274, 0.000000, -0.814421, 0.000000, 1.000000, 0.000000, -0.814421, 0.000000, 0.580274, 333.7405, 0.5000, 4.1771)
+transform = Transform3D(-0.580274, 0.000000, -0.814421, 0.000000, 1.000000, 0.000000, -0.814421, 0.000000, 0.580274, 333.7405, 20.0000, 4.1771)
 shape = SubResource("Shape_Water_W_East_5")
 
 [node name="W_East_6" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.625078, 0.000000, -0.780562, 0.000000, 1.000000, 0.000000, -0.780562, 0.000000, 0.625078, 325.4083, 0.5000, 10.4734)
+transform = Transform3D(-0.625078, 0.000000, -0.780562, 0.000000, 1.000000, 0.000000, -0.780562, 0.000000, 0.625078, 325.4083, 20.0000, 10.4734)
 shape = SubResource("Shape_Water_W_East_6")
 
 [node name="W_East_7" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.577111, 0.000000, -0.816666, 0.000000, 1.000000, 0.000000, -0.816666, 0.000000, 0.577111, 317.3423, 0.5000, 16.5567)
+transform = Transform3D(-0.577111, 0.000000, -0.816666, 0.000000, 1.000000, 0.000000, -0.816666, 0.000000, 0.577111, 317.3423, 20.0000, 16.5567)
 shape = SubResource("Shape_Water_W_East_7")
 
 [node name="W_East_8" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.378201, 0.000000, -0.925723, 0.000000, 1.000000, 0.000000, -0.925723, 0.000000, 0.378201, 308.9156, 0.5000, 21.1901)
+transform = Transform3D(-0.378201, 0.000000, -0.925723, 0.000000, 1.000000, 0.000000, -0.925723, 0.000000, 0.378201, 308.9156, 20.0000, 21.1901)
 shape = SubResource("Shape_Water_W_East_8")
 
 [node name="W_East_9" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.039833, 0.000000, -0.999206, 0.000000, 1.000000, 0.000000, -0.999206, 0.000000, 0.039833, 299.1775, 0.5000, 23.2125)
+transform = Transform3D(-0.039833, 0.000000, -0.999206, 0.000000, 1.000000, 0.000000, -0.999206, 0.000000, 0.039833, 299.1775, 20.0000, 23.2125)
 shape = SubResource("Shape_Water_W_East_9")
 
 [node name="W_East_10" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(0.077361, 0.000000, -0.997003, 0.000000, 1.000000, 0.000000, -0.997003, 0.000000, -0.077361, 288.7105, 0.5000, 23.0235)
+transform = Transform3D(0.077361, 0.000000, -0.997003, 0.000000, 1.000000, 0.000000, -0.997003, 0.000000, -0.077361, 288.7105, 20.0000, 23.0235)
 shape = SubResource("Shape_Water_W_East_10")
 
 [node name="W_East_11" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.142728, 0.000000, -0.989762, 0.000000, 1.000000, 0.000000, -0.989762, 0.000000, 0.142728, 278.7745, 0.5000, 23.3115)
+transform = Transform3D(-0.142728, 0.000000, -0.989762, 0.000000, 1.000000, 0.000000, -0.989762, 0.000000, 0.142728, 278.7745, 20.0000, 23.3115)
 shape = SubResource("Shape_Water_W_East_11")
 
 [node name="W_East_12" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.527030, 0.000000, -0.849847, 0.000000, 1.000000, 0.000000, -0.849847, 0.000000, 0.527030, 269.7115, 0.5000, 26.6595)
+transform = Transform3D(-0.527030, 0.000000, -0.849847, 0.000000, 1.000000, 0.000000, -0.849847, 0.000000, 0.527030, 269.7115, 20.0000, 26.6595)
 shape = SubResource("Shape_Water_W_East_12")
 
 [node name="W_East_13" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.684135, 0.000000, -0.729355, 0.000000, 1.000000, 0.000000, -0.729355, 0.000000, 0.684135, 261.5035, 0.5000, 32.9955)
+transform = Transform3D(-0.684135, 0.000000, -0.729355, 0.000000, 1.000000, 0.000000, -0.729355, 0.000000, 0.684135, 261.5035, 20.0000, 32.9955)
 shape = SubResource("Shape_Water_W_East_13")
 
 [node name="W_East_14" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.707982, 0.000000, -0.706231, 0.000000, 1.000000, 0.000000, -0.706231, 0.000000, 0.707982, 253.9525, 0.5000, 40.3125)
+transform = Transform3D(-0.707982, 0.000000, -0.706231, 0.000000, 1.000000, 0.000000, -0.706231, 0.000000, 0.707982, 253.9525, 20.0000, 40.3125)
 shape = SubResource("Shape_Water_W_East_14")
 
 [node name="W_East_15" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.628795, 0.000000, -0.777571, 0.000000, 1.000000, 0.000000, -0.777571, 0.000000, 0.628795, 246.3792, 0.5000, 47.1406)
+transform = Transform3D(-0.628795, 0.000000, -0.777571, 0.000000, 1.000000, 0.000000, -0.777571, 0.000000, 0.628795, 246.3792, 20.0000, 47.1406)
 shape = SubResource("Shape_Water_W_East_15")
 
 [node name="W_East_16" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.594061, 0.000000, -0.804420, 0.000000, 1.000000, 0.000000, -0.804420, 0.000000, 0.594061, 238.6172, 0.5000, 53.1494)
+transform = Transform3D(-0.594061, 0.000000, -0.804420, 0.000000, 1.000000, 0.000000, -0.804420, 0.000000, 0.594061, 238.6172, 20.0000, 53.1494)
 shape = SubResource("Shape_Water_W_East_16")
 
 [node name="W_East_17" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.842697, 0.000000, -0.538389, 0.000000, 1.000000, 0.000000, -0.538389, 0.000000, 0.842697, 218.1341, 0.5000, 74.3848)
+transform = Transform3D(-0.842697, 0.000000, -0.538389, 0.000000, 1.000000, 0.000000, -0.538389, 0.000000, 0.842697, 218.1341, 20.0000, 74.3848)
 shape = SubResource("Shape_Water_W_East_17")
 
 [node name="W_East_18" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.964518, 0.000000, -0.264016, 0.000000, 1.000000, 0.000000, -0.264016, 0.000000, 0.964518, 213.9636, 0.5000, 83.7402)
+transform = Transform3D(-0.964518, 0.000000, -0.264016, 0.000000, 1.000000, 0.000000, -0.264016, 0.000000, 0.964518, 213.9636, 20.0000, 83.7402)
 shape = SubResource("Shape_Water_W_East_18")
 
 [node name="W_East_19" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.998869, 0.000000, -0.047540, 0.000000, 1.000000, 0.000000, -0.047540, 0.000000, 0.998869, 212.3428, 0.5000, 94.2891)
+transform = Transform3D(-0.998869, 0.000000, -0.047540, 0.000000, 1.000000, 0.000000, -0.047540, 0.000000, 0.998869, 212.3428, 20.0000, 94.2891)
 shape = SubResource("Shape_Water_W_East_19")
 
 [node name="W_East_20" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.999956, 0.000000, -0.009393, 0.000000, 1.000000, 0.000000, -0.009393, 0.000000, 0.999956, 212.0381, 0.5000, 103.9453)
+transform = Transform3D(-0.999956, 0.000000, -0.009393, 0.000000, 1.000000, 0.000000, -0.009393, 0.000000, 0.999956, 212.0381, 20.0000, 103.9453)
 shape = SubResource("Shape_Water_W_East_20")
 
 [node name="W_Creek_Flank_N" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.973417, 0.000000, 0.229039, 0.000000, 1.000000, 0.000000, 0.229039, 0.000000, 0.973417, -101.3857, 0.5000, 100.1108)
+transform = Transform3D(-0.973417, 0.000000, 0.229039, 0.000000, 1.000000, 0.000000, 0.229039, 0.000000, 0.973417, -101.3857, 20.0000, 100.1108)
 shape = SubResource("Shape_Water_W_Creek_Flank_N")
 
 [node name="W_Creek_Flank_S" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.973417, 0.000000, 0.229039, 0.000000, 1.000000, 0.000000, 0.229039, 0.000000, 0.973417, -98.6143, 0.5000, 111.8892)
+transform = Transform3D(-0.973417, 0.000000, 0.229039, 0.000000, 1.000000, 0.000000, 0.229039, 0.000000, 0.973417, -98.6143, 20.0000, 111.8892)
 shape = SubResource("Shape_Water_W_Creek_Flank_S")
 
 [node name="W_MainW_Flank_N" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 102.0000, 0.5000, 27.6500)
+transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 102.0000, 20.0000, 27.6500)
 shape = SubResource("Shape_Water_W_MainW_Flank_N")
 
 [node name="W_MainW_Flank_S" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 102.0000, 0.5000, 40.3500)
+transform = Transform3D(-1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 102.0000, 20.0000, 40.3500)
 shape = SubResource("Shape_Water_W_MainW_Flank_S")
 
 [node name="W_MainS_Flank_N" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.821370, 0.000000, 0.570396, 0.000000, 1.000000, 0.000000, 0.570396, 0.000000, 0.821370, 134.3780, 0.5000, 72.7843)
+transform = Transform3D(-0.821370, 0.000000, 0.570396, 0.000000, 1.000000, 0.000000, 0.570396, 0.000000, 0.821370, 134.3780, 20.0000, 72.7843)
 shape = SubResource("Shape_Water_W_MainS_Flank_N")
 
 [node name="W_MainS_Flank_S" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.821370, 0.000000, 0.570396, 0.000000, 1.000000, 0.000000, 0.570396, 0.000000, 0.821370, 141.6220, 0.5000, 83.2157)
+transform = Transform3D(-0.821370, 0.000000, 0.570396, 0.000000, 1.000000, 0.000000, 0.570396, 0.000000, 0.821370, 141.6220, 20.0000, 83.2157)
 shape = SubResource("Shape_Water_W_MainS_Flank_S")
 
 [node name="W_East_Flank_N" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.647648, 0.000000, -0.761939, 0.000000, 1.000000, 0.000000, -0.761939, 0.000000, 0.647648, 232.6097, 0.5000, 58.0817)
+transform = Transform3D(-0.647648, 0.000000, -0.761939, 0.000000, 1.000000, 0.000000, -0.761939, 0.000000, 0.647648, 232.6097, 20.0000, 58.0817)
 shape = SubResource("Shape_Water_W_East_Flank_N")
 
 [node name="W_East_Flank_S" type="CollisionShape3D" parent="NavigationRegion3D/RiverWaterColliders"]
-transform = Transform3D(-0.647648, 0.000000, -0.761939, 0.000000, 1.000000, 0.000000, -0.761939, 0.000000, 0.647648, 223.3903, 0.5000, 65.9183)
+transform = Transform3D(-0.647648, 0.000000, -0.761939, 0.000000, 1.000000, 0.000000, -0.761939, 0.000000, 0.647648, 223.3903, 20.0000, 65.9183)
 shape = SubResource("Shape_Water_W_East_Flank_S")
 
 [node name="SouthRimObstacle" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=1930000109]
