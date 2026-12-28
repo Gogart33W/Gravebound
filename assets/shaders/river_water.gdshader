@@ -10,9 +10,11 @@ uniform vec4 foam_color : source_color = vec4(0.32, 0.40, 0.28, 1.0);
 uniform float flow_speed = 0.055;
 
 varying vec3 v_world_pos;
+varying vec2 v_river_uv;
 
 void vertex() {
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_river_uv = UV;
 }
 
 void fragment() {
@@ -23,11 +25,15 @@ void fragment() {
 	view_pos.xyz /= view_pos.w;
 	float water_depth = max(0.0, (-view_pos.z) - (-VERTEX.z));
 
-	// Tight dual-wave ripples + macro swamp scum noise
+	// Downstream UV-aligned dual currents + macro turbulence (uses noise_arena_detail.tres)
 	vec2 wp = v_world_pos.xz;
-	vec2 uv_a = wp * 0.45 + vec2(TIME * flow_speed * 0.38, TIME * flow_speed * 0.95);
-	vec2 uv_b = wp * 0.95 + vec2(-TIME * flow_speed * 0.30, TIME * flow_speed * 0.68);
-	vec2 uv_c = wp * 0.22 + vec2(TIME * flow_speed * 0.14, -TIME * flow_speed * 0.22);
+	float t_flow = TIME * flow_speed;
+	vec2 uv_a = vec2(
+		v_river_uv.x * 2.8 + sin(v_river_uv.y * 6.0 - t_flow * 2.0) * 0.05,
+		v_river_uv.y * 4.2 - t_flow * 2.8
+	);
+	vec2 uv_b = vec2(v_river_uv.x * 5.0 - 0.31, v_river_uv.y * 7.0 - t_flow * 4.1);
+	vec2 uv_c = vec2(v_river_uv.x * 1.6 + 0.17, v_river_uv.y * 2.2 - t_flow * 1.5);
 	float n1 = texture(noise_tex, uv_a).r;
 	float n2 = texture(noise_tex, uv_b).r;
 	float n3 = texture(noise_tex, uv_c).r;
@@ -43,14 +49,21 @@ void fragment() {
 
 	// Shallow caustics glow in teal-green (04_swamp_rotmire_bridges.jpg)
 	float caustic = (1.0 - smoothstep(0.0, 0.18, abs(n1 - n2))) * (1.0 - smoothstep(0.05, 1.20, water_depth));
-	water_col += vec3(0.22, 0.42, 0.28) * caustic * 0.42;
+	water_col += vec3(0.22, 0.42, 0.28) * caustic * 0.38;
 
-	// Bank/piling foam from water_depth
-	float bank_foam = (1.0 - smoothstep(0.02, 0.28, water_depth)) * smoothstep(0.48, 0.74, ripple);
-	water_col = mix(water_col, foam_col, clamp(bank_foam * 0.55, 0.0, 0.65));
+	// Animated shoreline ripples & StonePier_0..3 wake rings (water_depth < 0.48)
+	float shore_band = (1.0 - smoothstep(0.02, 0.48, water_depth)) * smoothstep(0.0, 0.02, water_depth);
+	float shore_wave = 0.5 + 0.5 * sin(water_depth * 28.0 - TIME * 2.8 + ripple * 5.0);
+	float wake_crest = smoothstep(0.54, 0.86, shore_wave * (0.65 + 0.35 * n2));
+	float bank_foam = clamp(
+		(1.0 - smoothstep(0.01, 0.26, water_depth)) * smoothstep(0.42, 0.72, ripple) * 0.85
+		+ shore_band * wake_crest * 0.72,
+		0.0, 1.0
+	);
+	water_col = mix(water_col, foam_col, clamp(bank_foam * 0.68, 0.0, 0.72));
 
-	// Floating algae / duckweed scum patches biased to shallow edges
-	float scum_noise = texture(noise_tex, wp * 0.085 + vec2(TIME * flow_speed * 0.04, 0.0)).r;
+	// Floating algae / duckweed scum patches biased to shallow edges, drifting slowly downstream
+	float scum_noise = texture(noise_tex, vec2(v_river_uv.x * 0.85, v_river_uv.y * 1.15 - t_flow * 0.25) + wp * 0.035).r;
 	float duckweed = smoothstep(0.62, 0.78, scum_noise) * (1.0 - smoothstep(0.15, 0.90, water_depth));
 	water_col = mix(water_col, vec3(0.16, 0.25, 0.09), duckweed * 0.85);
 
@@ -61,7 +74,8 @@ void fragment() {
 	water_col = mix(water_col, vec3(0.10, 0.15, 0.13), fresnel * 0.28 * (1.0 - duckweed));
 
 	ALBEDO = water_col;
-	ALPHA = mix(mix(0.18, 0.94, smoothstep(0.0, 0.35, water_depth)), 0.96, duckweed);
+	float base_alpha = mix(0.24, 0.94, smoothstep(0.0, 0.34, water_depth));
+	ALPHA = mix(max(base_alpha, bank_foam * 0.82), 0.96, duckweed);
 	ROUGHNESS = mix(mix(0.09, 0.32, bank_foam), 0.65, duckweed);
 	METALLIC = 0.04;
 	SPECULAR = mix(0.85, 0.15, duckweed);
