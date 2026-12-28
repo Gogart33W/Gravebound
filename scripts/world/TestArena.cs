@@ -22,6 +22,7 @@ public partial class TestArena : Node3D
     private const string RangerOrmPath = "res://assets/models/equipment/modular_outfits/T_Ranger_ORM.png";
 
     private static bool _resourcesPrewarmed;
+    private static bool _worldShadersPrewarmed;
 
     private Node3D? _prewarmRoot;
     private int _prewarmFramesRemaining;
@@ -29,6 +30,7 @@ public partial class TestArena : Node3D
     public static void ClearStaticCaches()
     {
         _resourcesPrewarmed = false;
+        _worldShadersPrewarmed = false;
     }
 
     public string GetEffectiveZoneId()
@@ -99,9 +101,9 @@ public partial class TestArena : Node3D
     private const float MaxWorldLabelDistance = 16.5f;
     private const float MaxLandmarkLabelDistance = 24.0f;
     private const float ReferenceHalfFovTan = 0.4877326f; // tan(26 deg)
-    private const float EnemyHibernateDistanceSq = 45.0f * 45.0f;
-    private const float EnemyWakeDistanceSq = 42.0f * 42.0f;
-    private const float EnemyHideDistanceSq = 55.0f * 55.0f;
+    private const float EnemyHibernateDistanceSq = 50.0f * 50.0f;
+    private const float EnemyWakeDistanceSq = 46.0f * 46.0f;
+    private const float EnemyHideDistanceSq = 85.0f * 85.0f;
     private readonly System.Collections.Generic.List<Label3D> _worldLabels = new();
     private readonly System.Collections.Generic.Dictionary<ulong, (float BasePixelSize, bool IsLandmark)> _labelMeta = new();
     private double _enemyHibernateTimer;
@@ -416,11 +418,21 @@ public partial class TestArena : Node3D
 
     private void PrewarmResources()
     {
-        if (_resourcesPrewarmed)
+        bool needCombatPrewarm = !_resourcesPrewarmed;
+        bool needWorldPrewarm = !_worldShadersPrewarmed && DisplayServer.GetName() != "headless";
+        if (!needCombatPrewarm && !needWorldPrewarm)
         {
             return;
         }
-        _resourcesPrewarmed = true;
+
+        var terrainMesh = GetNodeOrNull<MeshInstance3D>("NavigationRegion3D/TerrainBody/TerrainMesh");
+        var waterMesh = GetNodeOrNull<MeshInstance3D>("RiverWater");
+        var foliageRoot = GetNodeOrNull<Node3D>("FoliageMultiMeshes");
+        bool hasWorldVisuals = terrainMesh != null || waterMesh != null || foliageRoot != null;
+        if (!needCombatPrewarm && !hasWorldVisuals)
+        {
+            return;
+        }
 
         var hero = GetTree().GetFirstNodeInGroup("Hero") as Node3D;
         Vector3 prewarmPos = (hero != null && IsInstanceValid(hero))
@@ -428,7 +440,8 @@ public partial class TestArena : Node3D
             : new Vector3(0.0f, 0.05f, 0.0f);
 
         // Spawn a microscopic batch inside the camera frustum once per session so Vulkan Forward+
-        // compiles all combat VFX, GPUParticles3D, armor, hit-flash, and loot-pillar pipelines on load.
+        // compiles all combat VFX, GPUParticles3D, armor, hit-flash, loot-pillar, terrain, water,
+        // and foliage MultiMesh pipelines on load without runtime frame hitches.
         _prewarmRoot = new Node3D
         {
             Name = "PrewarmBatch",
@@ -439,62 +452,147 @@ public partial class TestArena : Node3D
         _prewarmFramesRemaining = 3;
         SetProcess(true);
 
-        SpawnPrewarmVfx(CleaveVfxPath, "Sparks");
-        SpawnPrewarmVfx(DashVfxPath, "WakeParticles");
-        SpawnPrewarmVfx(HitImpactVfxPath, "Sparks");
-        SpawnPrewarmVfx(EnemyDeathVfxPath, "AshEmbers");
-        SpawnPrewarmVfx(FlameProjectilePath, "EmberParticles");
-        SpawnPrewarmVfx(OrderCryVfxPath, "AuraSparks");
-
-        // Prewarm WorldItem.tscn (Label3D + VisualPouch + LootPillar) inside the frustum without SubViewport churn.
-        var worldItemScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(WorldItemPath);
-        if (worldItemScene != null)
+        if (needCombatPrewarm)
         {
-            var prewarmItem = worldItemScene.Instantiate<Node3D>();
-            if (prewarmItem != null)
+            _resourcesPrewarmed = true;
+            SpawnPrewarmVfx(CleaveVfxPath, "Sparks");
+            SpawnPrewarmVfx(DashVfxPath, "WakeParticles");
+            SpawnPrewarmVfx(HitImpactVfxPath, "Sparks");
+            SpawnPrewarmVfx(EnemyDeathVfxPath, "AshEmbers");
+            SpawnPrewarmVfx(FlameProjectilePath, "EmberParticles");
+            SpawnPrewarmVfx(OrderCryVfxPath, "AuraSparks");
+
+            // Prewarm WorldItem.tscn (Label3D + VisualPouch + LootPillar) inside the frustum without SubViewport churn.
+            var worldItemScene = Core.GameManager.GetOrLoadPinnedResource<PackedScene>(WorldItemPath);
+            if (worldItemScene != null)
             {
-                var col = prewarmItem.GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
-                if (col != null) col.Disabled = true;
-                var pillar = prewarmItem.GetNodeOrNull<MeshInstance3D>("LootPillar");
-                if (pillar != null) pillar.Visible = true;
-                var lbl = prewarmItem.GetNodeOrNull<Label3D>("Label3D");
-                if (lbl != null)
+                var prewarmItem = worldItemScene.Instantiate<Node3D>();
+                if (prewarmItem != null)
                 {
-                    lbl.Text = "WARMUP";
-                    lbl.Visible = true;
+                    var col = prewarmItem.GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+                    if (col != null) col.Disabled = true;
+                    var pillar = prewarmItem.GetNodeOrNull<MeshInstance3D>("LootPillar");
+                    if (pillar != null) pillar.Visible = true;
+                    var lbl = prewarmItem.GetNodeOrNull<Label3D>("Label3D");
+                    if (lbl != null)
+                    {
+                        lbl.Text = "WARMUP";
+                        lbl.Visible = true;
+                    }
+                    _prewarmRoot.AddChild(prewarmItem);
                 }
-                _prewarmRoot.AddChild(prewarmItem);
+            }
+
+            var shaderBox = new MeshInstance3D
+            {
+                Mesh = new BoxMesh { Size = new Vector3(0.05f, 0.05f, 0.05f) },
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+            };
+
+            var armorShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(ArmorShaderPath);
+            if (armorShader != null)
+            {
+                var armorMat = new ShaderMaterial { Shader = armorShader };
+                var albedoTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerAlbedoPath);
+                if (albedoTex != null) armorMat.SetShaderParameter("albedo_tex", albedoTex);
+                var normalTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerNormalPath);
+                if (normalTex != null) armorMat.SetShaderParameter("normal_tex", normalTex);
+                var ormTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerOrmPath);
+                if (ormTex != null) armorMat.SetShaderParameter("orm_tex", ormTex);
+                shaderBox.MaterialOverride = armorMat;
+            }
+
+            var flashShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(HitFlashShaderPath);
+            if (flashShader != null)
+            {
+                var flashMat = new ShaderMaterial { Shader = flashShader };
+                flashMat.SetShaderParameter("flash_amount", 0.5f);
+                shaderBox.MaterialOverlay = flashMat;
+            }
+
+            _prewarmRoot.AddChild(shaderBox);
+        }
+
+        if (needWorldPrewarm && hasWorldVisuals)
+        {
+            _worldShadersPrewarmed = true;
+            var unitBox = new BoxMesh { Size = new Vector3(0.05f, 0.05f, 0.05f) };
+
+            void AddMeshMaterialPrewarm(MeshInstance3D? source)
+            {
+                if (source == null) return;
+                Material? mat = source.MaterialOverride;
+                if (mat == null && source.Mesh != null && source.Mesh.GetSurfaceCount() > 0)
+                {
+                    mat = source.Mesh.SurfaceGetMaterial(0);
+                }
+                if (mat == null) return;
+                _prewarmRoot.AddChild(new MeshInstance3D
+                {
+                    Mesh = unitBox,
+                    MaterialOverride = mat,
+                    CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+                });
+            }
+
+            AddMeshMaterialPrewarm(terrainMesh);
+            AddMeshMaterialPrewarm(waterMesh);
+
+            if (foliageRoot != null)
+            {
+                var seen = new System.Collections.Generic.HashSet<(ulong MatId, int ShadowMode)>();
+                foreach (Node child in foliageRoot.GetChildren())
+                {
+                    if (child is not MultiMeshInstance3D mmi || mmi.Multimesh == null)
+                    {
+                        continue;
+                    }
+                    int shadowMode = (int)mmi.CastShadow;
+                    if (mmi.MaterialOverride != null)
+                    {
+                        var key = (mmi.MaterialOverride.GetInstanceId(), shadowMode);
+                        if (seen.Add(key))
+                        {
+                            SpawnPrewarmMultiMesh(unitBox, mmi.MaterialOverride, mmi.CastShadow);
+                        }
+                    }
+                    else if (mmi.Multimesh.Mesh != null)
+                    {
+                        int surfaces = mmi.Multimesh.Mesh.GetSurfaceCount();
+                        for (int s = 0; s < surfaces; s++)
+                        {
+                            var mat = mmi.Multimesh.Mesh.SurfaceGetMaterial(s);
+                            if (mat == null) continue;
+                            var key = (mat.GetInstanceId(), shadowMode);
+                            if (seen.Add(key))
+                            {
+                                SpawnPrewarmMultiMesh(unitBox, mat, mmi.CastShadow);
+                            }
+                        }
+                    }
+                }
             }
         }
+    }
 
-        var shaderBox = new MeshInstance3D
+    private void SpawnPrewarmMultiMesh(Mesh mesh, Material mat, GeometryInstance3D.ShadowCastingSetting shadowMode)
+    {
+        if (_prewarmRoot == null) return;
+        var mm = new MultiMesh
         {
-            Mesh = new BoxMesh { Size = new Vector3(0.05f, 0.05f, 0.05f) },
-            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+            TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
+            InstanceCount = 1,
+            Mesh = mesh,
+            CustomAabb = new Aabb(new Vector3(-0.1f, -0.1f, -0.1f), new Vector3(0.2f, 0.2f, 0.2f))
         };
-
-        var armorShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(ArmorShaderPath);
-        if (armorShader != null)
+        mm.SetInstanceTransform(0, Transform3D.Identity);
+        _prewarmRoot.AddChild(new MultiMeshInstance3D
         {
-            var armorMat = new ShaderMaterial { Shader = armorShader };
-            var albedoTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerAlbedoPath);
-            if (albedoTex != null) armorMat.SetShaderParameter("albedo_tex", albedoTex);
-            var normalTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerNormalPath);
-            if (normalTex != null) armorMat.SetShaderParameter("normal_tex", normalTex);
-            var ormTex = Core.GameManager.GetOrLoadPinnedResource<Texture2D>(RangerOrmPath);
-            if (ormTex != null) armorMat.SetShaderParameter("orm_tex", ormTex);
-            shaderBox.MaterialOverride = armorMat;
-        }
-
-        var flashShader = Core.GameManager.GetOrLoadPinnedResource<Shader>(HitFlashShaderPath);
-        if (flashShader != null)
-        {
-            var flashMat = new ShaderMaterial { Shader = flashShader };
-            flashMat.SetShaderParameter("flash_amount", 0.5f);
-            shaderBox.MaterialOverlay = flashMat;
-        }
-
-        _prewarmRoot.AddChild(shaderBox);
+            Multimesh = mm,
+            MaterialOverride = mat,
+            CastShadow = shadowMode,
+            CustomAabb = mm.CustomAabb
+        });
     }
 
     private void SpawnPrewarmVfx(string scenePath, string particlesNodeName)
