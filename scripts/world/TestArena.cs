@@ -216,7 +216,7 @@ public partial class TestArena : Node3D
                 {
                     float flatDist = new Vector2(hitPos.Value.X - navPos.X, hitPos.Value.Z - navPos.Z).Length();
                     float dy = Mathf.Abs(hitPos.Value.Y - navPos.Y);
-                    if (flatDist <= 1.0f && dy <= 0.95f)
+                    if (flatDist <= 1.0f && dy <= 0.95f && IsHeroCapsuleClearOfWalls(spaceState, hitPos.Value))
                     {
                         return hitPos.Value;
                     }
@@ -226,6 +226,18 @@ public partial class TestArena : Node3D
                     spaceState,
                     new Vector3(navPos.X, navPos.Y + 2.5f, navPos.Z),
                     new Vector3(navPos.X, navPos.Y - 4.0f, navPos.Z));
+                if (navGroundHit.HasValue && IsHeroCapsuleClearOfWalls(spaceState, navGroundHit.Value))
+                {
+                    return navGroundHit.Value;
+                }
+
+                // Radial search for nearest clear NavMesh ground (handles wide river water colliders, cliffs, or buildings)
+                Vector3? clearRadial = FindNearestClearNavGround(spaceState, navMap, probe, camPos);
+                if (clearRadial.HasValue)
+                {
+                    return clearRadial.Value;
+                }
+
                 if (navGroundHit.HasValue)
                 {
                     return navGroundHit.Value;
@@ -233,6 +245,11 @@ public partial class TestArena : Node3D
 
                 return navPos;
             }
+        }
+
+        if (hitPos.HasValue && IsHeroCapsuleClearOfWalls(spaceState, hitPos.Value))
+        {
+            return hitPos.Value;
         }
 
         if (hitPos.HasValue)
@@ -247,6 +264,86 @@ public partial class TestArena : Node3D
 
         Node3D? fallbackSpawn = GetNodeOrNull<Node3D>("HeroSpawn");
         return fallbackSpawn != null ? fallbackSpawn.GlobalPosition : new Vector3(0.0f, 0.1f, 0.0f);
+    }
+
+    private static Vector3? FindNearestClearNavGround(
+        PhysicsDirectSpaceState3D? spaceState,
+        Rid navMap,
+        Vector3 origin,
+        Vector3 cameraPos)
+    {
+        float[] radii = { 3.0f, 6.0f, 10.0f, 14.0f, 19.0f, 25.0f };
+        const int angleSteps = 12;
+
+        Vector3? best = null;
+        float bestDistSq = float.MaxValue;
+
+        for (int ri = 0; ri < radii.Length; ri++)
+        {
+            float r = radii[ri];
+            for (int ai = 0; ai < angleSteps; ai++)
+            {
+                float angle = (Mathf.Tau / angleSteps) * ai;
+                Vector3 sample = new(
+                    origin.X + Mathf.Cos(angle) * r,
+                    origin.Y,
+                    origin.Z + Mathf.Sin(angle) * r);
+                Vector3 navPos = NavigationServer3D.MapGetClosestPoint(navMap, sample);
+                if (!navPos.IsFinite())
+                {
+                    continue;
+                }
+
+                Vector3? groundHit = RaycastLayer1Ground(
+                    spaceState,
+                    new Vector3(navPos.X, navPos.Y + 2.5f, navPos.Z),
+                    new Vector3(navPos.X, navPos.Y - 4.0f, navPos.Z));
+                if (!groundHit.HasValue || !IsHeroCapsuleClearOfWalls(spaceState, groundHit.Value))
+                {
+                    continue;
+                }
+
+                float dx = groundHit.Value.X - cameraPos.X;
+                float dz = groundHit.Value.Z - cameraPos.Z;
+                float dSq = dx * dx + dz * dz;
+                if (dSq < bestDistSq)
+                {
+                    bestDistSq = dSq;
+                    best = groundHit.Value;
+                }
+            }
+
+            if (best.HasValue)
+            {
+                return best;
+            }
+        }
+
+        return null;
+    }
+
+    private static bool IsHeroCapsuleClearOfWalls(PhysicsDirectSpaceState3D? spaceState, Vector3 groundPos)
+    {
+        if (spaceState == null)
+        {
+            return true;
+        }
+
+        var capsule = new CapsuleShape3D
+        {
+            Radius = 0.40f,
+            Height = 1.65f
+        };
+        var query = new PhysicsShapeQueryParameters3D
+        {
+            Shape = capsule,
+            Transform = new Transform3D(Basis.Identity, groundPos + new Vector3(0.0f, 1.05f, 0.0f)),
+            CollisionMask = 16u,
+            CollideWithBodies = true,
+            CollideWithAreas = false
+        };
+        var hits = spaceState.IntersectShape(query, 1);
+        return hits == null || hits.Count == 0;
     }
 
     private static Vector3? RaycastLayer1Ground(PhysicsDirectSpaceState3D? spaceState, Vector3 from, Vector3 to)
