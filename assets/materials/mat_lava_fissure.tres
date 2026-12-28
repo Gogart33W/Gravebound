@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lava_fissure.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/materials/noise_arena_detail.tres" id="2_noise"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/Rock064/Rock064_1K-JPG_Color.jpg" id="3_col"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/Rock064/Rock064_1K-JPG_NormalGL.jpg" id="4_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/Rock064/Rock064_1K-JPG_Roughness.jpg" id="5_rgh"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/noise_tex = ExtResource("2_noise")
+shader_parameter/rock_albedo = ExtResource("3_col")
+shader_parameter/rock_normal = ExtResource("4_nrm")
+shader_parameter/rock_rough = ExtResource("5_rgh")
+shader_parameter/pbr_scale = 0.14
+shader_parameter/fissure_scale = 0.042
+shader_parameter/flow_speed = 0.035
+shader_parameter/emission_strength = 2.6
+shader_parameter/basalt_dark = Color(0.024, 0.024, 0.028, 1)
+shader_parameter/basalt_light = Color(0.068, 0.066, 0.072, 1)
+shader_parameter/lava_cool = Color(0.75, 0.12, 0.02, 1)
+shader_parameter/lava_hot = Color(1.0, 0.56, 0.10, 1)

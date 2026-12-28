@@ -40,9 +40,9 @@
 ## Milestones
 | # | Name | Scope | Dependencies | Status |
 |---|------|-------|--------------|--------|
-| 1 | `M1_RefZone1` | Features 1-7: Reference Zone #1 (`The Ashgraves -> Deadwood Road -> Oakhaven Approach`), terrain/shader/lighting/camera/prop fixes, architectural rebuild, live player walkthrough, `1920x1080` before/after screenshots, `>= 60 FPS` RTX 2060 gate | none | IN_PROGRESS |
-| 2 | `E2E_Track` | Feature 16: Lean, requirement-driven opaque-box E2E verification suite (Tiers 1-4) + `TEST_READY.md` | none | IN_PROGRESS |
-| 3 | `M2_Stages2to5` | Features 8-12: Scale reference quality to Foothills/Ridge, `LostCatacombs.tscn`, `Act2_Cragpass.tscn`, `Act3_Rotmire.tscn`, `ObsidianNecropolis.tscn` | `M1_RefZone1` | PLANNED |
+| 1 | `M1_RefZone1` | Features 1-7 + Systemic Audit (`user_audit_7`): Reference Zone #1 structural cleanup, automated Scene Validator, top-down sector grid audit, laggy SkeletonWarrior fix, `1920x1080` screenshots, `>= 60 FPS` RTX 2060 gate | none | IN_PROGRESS (Systemic Audit Remediation) |
+| 2 | `E2E_Track` | Feature 16: Lean, requirement-driven opaque-box E2E verification suite (Tiers 1-4) + `TEST_READY.md` | none | DONE (published `TEST_READY.md`; Tiers 1-4 active) |
+| 3 | `M2_Stages2to5` | Features 8-12: Scale reference quality + Automated Scene Validator to Foothills/Ridge, `LostCatacombs.tscn`, `Act2_Cragpass.tscn`, `Act3_Rotmire.tscn`, `ObsidianNecropolis.tscn` | `M1_RefZone1` | PLANNED |
 | 4 | `M3_Actors_UI` | Features 13-15: Enemy/boss visual rigs & readability, complete dark-fantasy UI/HUD unification at `1920x1080`, `docs/ASSET_CREDITS.md` sync | `M1_RefZone1` | PLANNED |
 | 5 | `M4_Final_Merge` | Feature 17: Final E2E pass + Tier 5 adversarial hardening, `AGENT_HANDOFF.md`, clean merge to `main`, delete merged branch, final clean-`main` verification | `M2_Stages2to5`, `M3_Actors_UI`, `E2E_Track` | PLANNED |
 

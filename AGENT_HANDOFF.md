@@ -35,6 +35,22 @@
 
 ## 3. Handoff Log (Newest First)
 
+### [2026-12-28] Antigravity (Quota 429 Checkpoint — Stage 1 Core Story, Corridors, Gates & Water Implemented on `feat/m5-seamless-world`)
+- **Branch**: `feat/m5-seamless-world` (checkpoint committed & pushed cleanly to `origin/feat/m5-seamless-world`; **DO NOT MERGE YET** — remaining playtest overhaul stages + independent verification still pending).
+- **Pause Reason**: Individual API quota exhausted (`429 RESOURCE_EXHAUSTED`, resets in ~2h45m) just as Stage 1 entered Gate Review/Challenge (`m1_reviewer_1/2`, `m1_challenger_1/2` halted before completing).
+- **Completed & Verified in Stage 1 (`m1_worker_gen2`)**:
+  - **Bastion / South Gate Story Unblocked & Gate/Portal Neon-Blue Cleanup**: Updated `EmberGate.tscn`, `EmberGate.cs`, `QuestManager.cs`, `ZoneEntrance.cs`, `ValgardOverworld.tscn` (`OakhavenSEGate`/`OakhavenNEGate` converted to `EmberGate.tscn`; replaced cyan/teal barrier slabs and torus portal rings with oak-and-iron portcullises, warm ember locks, stone steps, and shadow curtains).
+  - **Zero Invisible Walls & Terrain Corridors**: Removed all 10 `*Cliff_*` invisible Layer-5 colliders and 7 orphaned `TB_*` boxes; shaped steep canyon/cliff corridors and flanking walls around `Cragpass`, `Oakhaven` gates, `Rotmire`, and `Catacombs` entrance (`TerrainBuilder.cs`, `ValgardOverworld.tscn`, `terrain_valgard_overworld.res`, `terrain_shape_valgard.res`), smoothed `RoadPolylines[0]` curve into Oakhaven West Gate (`TerrainBuilder.cs:335` ramp fix), relocated `obelisk_deadwood` to `(16, 0.7, 36)` (`ObeliskUI.cs`), and added shoreline wake/current flow in `assets/shaders/river_water.gdshader`.
+  - **NavMesh & Chunk Resnap**: Re-baked `nav_valgard_overworld.res` (`13,963` polys) and resnapped/pruned 49 `mm_c_*.res` MultiMesh chunks.
+  - **Preserved Dungeon Work-in-Progress**: Preserved and included pre-existing uncommitted dungeon materials (`FloorTrap.tscn`, `mat_cobweb.tres`, `mat_lava_fissure.tres`, `mat_pbr_basalt_dark.tres`, `lava_fissure.gdshader`, `cobweb_alpha.png`, `PROJECT.md`, `docs/ASSET_CREDITS.md`) in this checkpoint.
+  - **Checks Passed by `m1_worker_gen2` (before gate)**: `dotnet build Gravebound.sln --no-restore` (`0W/0E`), `dotnet test` (`144/144`), `validate_scenes.gd --scene=overworld` (`VIOLATIONS=0`), E2E Tier 2 (`GATE`, `BRIDGE`, `GROUND`), Tier 3 (`6/6`), Tier 4 (`CAMPAIGN`), physical `CharacterBody3D` sweep & bypass probes (`15/15` gate flanks + `8/8` river probes blocked), and offscreen visual captures.
+- **Remaining Work on Resume** (see `.agents/teamwork/teamwork_orchestrator_14_gen2/PROJECT_OVERHAUL.md` & `.agents/teamwork/USER_PLAYTEST_2026-12-27.md`):
+  1. Complete independent review/audit of Stage 1 (`m1_reviewer`/`m1_challenger`/auditor).
+  2. Overworld foliage palette harmonization (tone down ALL bright green grass tufts/bushes and black tree silhouettes into muted dark-olive / cool charcoal-brown / grey-green matching reference shots 1, 6, 10), eliminate visible pop-in while walking (extend chunk visibility ranges well beyond isometric camera frustum + pre-loaded surrounding chunks + smooth fade at `>=60 FPS`), and fix remaining 14-point geometry items (cemetery fences & path, abbey arch & hex tile seam, watchtower low curbs & left-side labels).
+  3. Overhaul `LostCatacombs` & `ObsidianNecropolis` interiors (enclose wall voids with rock/fog, remove floating grey slabs, tone down traps, add columns/sarcophagi/cobwebs/torches/debris using preserved materials).
+  4. Extend `validate_scenes.gd` & E2E (Layer-5 collider = visible mesh check, closed-vs-open navmesh reachability check, gate perimeter & off-road sweep, `Awakening -> Bastion -> Elder Olgerd -> quest`).
+  5. Confirm `>=60 FPS` at `1920x1080` (RTX 2060), inspect fresh screenshots (always `--audio-driver Dummy` + offscreen/virtual display), pass Victory Audit, update `AGENT_HANDOFF.md`, and merge to `main`.
+
 ### [2026-12-27] Antigravity (`teamwork_worker_o11_polish` — Reference Zone #1 Polish (4 Priorities) on `feat/m5-seamless-world`)
 - **Branch**: `feat/m5-seamless-world` (committed & pushed cleanly to `origin/feat/m5-seamless-world`, NOT merged to `main`).
 - **Completed**:
