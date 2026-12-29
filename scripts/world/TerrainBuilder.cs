@@ -394,7 +394,7 @@ public partial class TerrainBuilder : Node3D
         new(44.0f, 126.0f, 4.8f, 9.5f, 1.70f),     // Foo3_Crypt flat pad
         new(72.0f, 173.0f, 7.2f, 11.5f, 2.30f),    // CatacombsEntrance + Wings + SpawnFromCatacombs
         // Obsidian Ridge (Stage 5)
-        new(226.0f, -42.0f, 4.5f, 7.5f, 1.40f),    // ObsidianPassGate (tightened so PassGateFlank_W/E sit on ridge flanks)
+        new(226.0f, -42.0f, 4.5f, 7.5f, 1.40f),    // ObsidianPassGate (tightened so ObsidianFlankWall_W/E sit on ridge shoulders)
         new(254.0f, -64.0f, 10.0f, 20.0f, 2.30f),  // Ridge Vanguard Camp
         new(284.0f, -92.0f, 10.0f, 20.0f, 3.80f),  // Ruined Watch-Post
         new(314.0f, -122.0f, 10.0f, 20.0f, 5.20f), // Volcanic Switchback
