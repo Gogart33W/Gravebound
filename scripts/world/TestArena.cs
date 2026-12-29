@@ -27,6 +27,7 @@ public partial class TestArena : Node3D
     private Node3D? _prewarmRoot;
     private int _prewarmFramesRemaining;
     private Core.SpectatorCamera? _spectatorCamera;
+    private bool _shownSpectatorExitSaveNotice;
 
     public static void ClearStaticCaches()
     {
@@ -132,6 +133,7 @@ public partial class TestArena : Node3D
 
         if (spectatorMode)
         {
+            _shownSpectatorExitSaveNotice = false;
             gm?.CancelPendingDeathRespawn();
             if (hero != null && IsInstanceValid(hero) && hero.IsDead)
             {
@@ -199,6 +201,19 @@ public partial class TestArena : Node3D
             {
                 RegionTrigger.ResolveAndApplyAtHero(this, hero, suppressBanner: false, forceRefreshMusic: true);
                 TryTriggerAwakeningQuest(gm?.CurrentZoneId ?? GetEffectiveZoneId());
+            }
+
+            if (!fromInitialSpawn &&
+                gm?.IsSpectatorSession == true &&
+                string.IsNullOrWhiteSpace(Core.SaveSystem.Instance?.ActiveSlotId) &&
+                !_shownSpectatorExitSaveNotice)
+            {
+                _shownSpectatorExitSaveNotice = true;
+                GD.PushWarning("[TestArena] Switched from Spectator to Player Mode with no active save slot; auto-save is disabled until a slot is created.");
+                UI.DebugCombatUI.ShowGlobalBanner(
+                    "PLAYER MODE (UNSAVED SESSION)",
+                    "Auto-save is off in Spectator sessions — open Pause -> Save / Load Slots to save progress.",
+                    4.5f);
             }
         }
 

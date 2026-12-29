@@ -702,6 +702,24 @@ public partial class GameManager : Node
         TryAddStashItem(shard);
     }
 
+    public static string? ResolveFallbackSpawnMarker(Func<string, bool> markerExists, string? requestedMarker = null)
+    {
+        if (!string.IsNullOrEmpty(requestedMarker) && markerExists(requestedMarker))
+        {
+            return requestedMarker;
+        }
+
+        string[] fallbacks = { "obelisk_oakhaven", "SpawnFromAshgraves", "HeroSpawn" };
+        for (int i = 0; i < fallbacks.Length; i++)
+        {
+            if (markerExists(fallbacks[i]))
+            {
+                return fallbacks[i];
+            }
+        }
+        return null;
+    }
+
     public void ApplyPendingSpawn(HeroController hero)
     {
         if (!IsInstanceValid(hero))
@@ -722,6 +740,17 @@ public partial class GameManager : Node
         {
             Node? currentScene = GetTree().CurrentScene;
             Node3D? marker = currentScene?.FindChild(PendingSpawnMarker, true, false) as Node3D;
+            if (marker == null || !IsInstanceValid(marker))
+            {
+                GD.PushWarning($"[GameManager] ApplyPendingSpawn: marker '{PendingSpawnMarker}' not found in '{currentScene?.Name ?? "null"}'; trying fallback spawn markers.");
+                string? fallbackName = ResolveFallbackSpawnMarker(
+                    name => currentScene?.FindChild(name, true, false) is Node3D node && IsInstanceValid(node),
+                    PendingSpawnMarker);
+                marker = !string.IsNullOrEmpty(fallbackName)
+                    ? currentScene?.FindChild(fallbackName, true, false) as Node3D
+                    : null;
+            }
+
             if (marker != null && IsInstanceValid(marker))
             {
                 if (marker is Marker3D)
@@ -748,10 +777,26 @@ public partial class GameManager : Node
             return;
         }
 
+        if (IsSpectatorMode)
+        {
+            GD.PushWarning($"[GameManager] TransitionToZone('{scenePath}', '{spawnMarker}') blocked while IsSpectatorMode is active.");
+            return;
+        }
+
+        if (_sceneChangePending)
+        {
+            GD.PushWarning($"[GameManager] TransitionToZone('{scenePath}', '{spawnMarker}') ignored while a scene change is already pending.");
+            return;
+        }
+
         hero ??= GetTree().GetFirstNodeInGroup("Hero") as HeroController;
-        if (hero != null)
+        if (hero != null && IsInstanceValid(hero))
         {
             CaptureHeroState(hero);
+        }
+        else if (!HasActiveHeroState && string.IsNullOrEmpty(spawnMarker) && string.IsNullOrEmpty(PendingSpawnMarker))
+        {
+            GD.PushWarning($"[GameManager] TransitionToZone('{scenePath}') invoked with null Hero and no HasActiveHeroState or spawnMarker.");
         }
 
         _finaleTransitionPending = false;
@@ -766,6 +811,17 @@ public partial class GameManager : Node
             if (!string.IsNullOrEmpty(spawnMarker))
             {
                 Node3D? marker = currentScene.FindChild(spawnMarker, true, false) as Node3D;
+                if (marker == null || !IsInstanceValid(marker))
+                {
+                    GD.PushWarning($"[GameManager] TransitionToZone: marker '{spawnMarker}' not found in '{currentScene.Name}'; trying fallback spawn markers.");
+                    string? fallbackName = ResolveFallbackSpawnMarker(
+                        name => currentScene.FindChild(name, true, false) is Node3D node && IsInstanceValid(node),
+                        spawnMarker);
+                    marker = !string.IsNullOrEmpty(fallbackName)
+                        ? currentScene.FindChild(fallbackName, true, false) as Node3D
+                        : null;
+                }
+
                 if (marker != null && IsInstanceValid(marker))
                 {
                     if (marker is Marker3D)

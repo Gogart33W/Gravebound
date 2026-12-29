@@ -1,5 +1,8 @@
+using System.Collections.Generic;
 using Godot;
 using Gravebound.Combat;
+using Gravebound.Core;
+using Gravebound.UI;
 using Xunit;
 
 namespace Gravebound.Tests;
@@ -90,5 +93,49 @@ public class CombatMathTests
         Assert.Equal(25.0f, CombatMath.CalculateMitigatedDamage(100.0f, DamageType.Cold, armor: 0.0f, coldResist: 90.0f), 3);
         Assert.Equal(100.0f, CombatMath.CalculateMitigatedDamage(100.0f, DamageType.Poison, armor: 0.0f, poisonResist: -20.0f), 3);
         Assert.Equal(0.0f, CombatMath.CalculateResistanceMitigatedDamage(float.NaN, 50.0f), 3);
+    }
+
+    [Fact]
+    public void IsoCamera_StepBoomDistance_ClampsImmediateAndRespectsHysteresis()
+    {
+        // Immediate or currentlyIntersecting snaps straight to safeDist
+        Assert.Equal(7.5f, IsoCamera.StepBoomDistance(13.0f, 7.5f, 0.016f, 20.0f, 6.5f, immediate: true, currentlyIntersecting: false), 3);
+        Assert.Equal(7.5f, IsoCamera.StepBoomDistance(13.0f, 7.5f, 0.016f, 20.0f, 6.5f, immediate: false, currentlyIntersecting: true), 3);
+
+        // Pull-out inside +0.12m hysteresis deadband holds steady
+        Assert.Equal(8.0f, IsoCamera.StepBoomDistance(8.0f, 8.10f, 0.016f, 20.0f, 6.5f, immediate: false, currentlyIntersecting: false), 3);
+
+        // Pull-in is faster than pull-out over the same delta-t
+        float pulledIn = IsoCamera.StepBoomDistance(13.0f, 8.0f, 0.05f, 20.0f, 6.5f, immediate: false, currentlyIntersecting: false);
+        float pulledOut = IsoCamera.StepBoomDistance(8.0f, 13.0f, 0.05f, 20.0f, 6.5f, immediate: false, currentlyIntersecting: false);
+        float inProgress = (13.0f - pulledIn) / 5.0f;
+        float outProgress = (pulledOut - 8.0f) / 5.0f;
+        Assert.True(inProgress > outProgress);
+    }
+
+    [Fact]
+    public void GroundItemLabelsOverlay_ResolvePillRect_DeOverlapsColocatedPillsAndAvoidsHud()
+    {
+        Vector2 vp = new(1920.0f, 1080.0f);
+        Rect2 hotbar = new(610.0f, 940.0f, 700.0f, 130.0f);
+        var topRects = new List<Rect2> { new(690.0f, 12.0f, 540.0f, 82.0f) };
+        var placed = new List<Rect2>();
+        Vector2 pillSize = new(120.0f, 24.0f);
+
+        // 3 co-located items at screen center
+        for (int i = 0; i < 3; i++)
+        {
+            Rect2 rect = GroundItemLabelsOverlay.ResolvePillRect(new Vector2(960.0f, 540.0f), pillSize, vp, hotbar, topRects, placed);
+            for (int j = 0; j < placed.Count; j++)
+            {
+                Assert.False(rect.Intersects(placed[j]), $"Pill {i} must not intersect pill {j}");
+            }
+            Assert.False(rect.Intersects(hotbar));
+            placed.Add(rect);
+        }
+
+        // Item near bottom hotbar pushes safely above hotbar
+        Rect2 nearHotbar = GroundItemLabelsOverlay.ResolvePillRect(new Vector2(960.0f, 1000.0f), pillSize, vp, hotbar, topRects, placed);
+        Assert.True(nearHotbar.End.Y <= hotbar.Position.Y);
     }
 }

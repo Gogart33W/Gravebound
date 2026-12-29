@@ -369,11 +369,13 @@ public partial class SaveSystem : Node
     public string ActiveSlotId { get; private set; } = "";
     public string ActiveSlotName { get; private set; } = "";
     public string SavesDirectoryOverride { get; set; } = "";
+    private bool _loggedSpectatorAutoSaveSkip;
 
     public void ResetActiveSlot()
     {
         ActiveSlotId = "";
         ActiveSlotName = "";
+        _loggedSpectatorAutoSaveSkip = false;
     }
 
     public string GetActiveSavesDirectory()
@@ -594,6 +596,7 @@ public partial class SaveSystem : Node
 
         ActiveSlotId = newSlotId;
         ActiveSlotName = resolvedName;
+        _loggedSpectatorAutoSaveSkip = false;
 
         var initialData = new SaveData
         {
@@ -826,6 +829,11 @@ public partial class SaveSystem : Node
             string.IsNullOrWhiteSpace(slotId) &&
             string.IsNullOrWhiteSpace(ActiveSlotId))
         {
+            if (!_loggedSpectatorAutoSaveSkip)
+            {
+                _loggedSpectatorAutoSaveSkip = true;
+                GD.PushWarning("[SaveSystem] Auto-save skipped: Spectator session has no active save slot. Open Pause -> Save / Load Slots to save progress.");
+            }
             return false;
         }
 
@@ -842,6 +850,7 @@ public partial class SaveSystem : Node
             string targetName = ResolveSlotNameForSave(targetSlotId);
             ActiveSlotId = targetSlotId;
             ActiveSlotName = targetName;
+            _loggedSpectatorAutoSaveSkip = false;
 
             var data = BuildSaveData(targetSlotId, targetName);
             string json = SaveSerializationHelper.SerializeSaveData(data);

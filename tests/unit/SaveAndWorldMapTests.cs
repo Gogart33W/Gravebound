@@ -395,4 +395,125 @@ public class SaveAndWorldMapTests
         Assert.Equal(expectedNormalized, SaveSerializationHelper.NormalizeZoneId(rawZoneId));
         Assert.Equal(expectedDisplayName, SaveSerializationHelper.GetZoneDisplayName(rawZoneId, null));
     }
+
+    [Fact]
+    public void SaveData_LargeInventoryAndFullEquipment_PreservesAllSlotsAndWorldState()
+    {
+        var inventory = new List<string?>(GameManager.InventoryCapacity);
+        for (int i = 0; i < GameManager.InventoryCapacity; i++)
+        {
+            inventory.Add(i < 28 ? $"item_id_{i:00}" : null);
+        }
+
+        var original = new SaveData
+        {
+            SlotId = "slot_45",
+            SlotName = "Graveborn 48",
+            SavedAtUtc = "2026-12-28T21:19:17.5588880Z",
+            Level = 15,
+            Xp = 410,
+            AttributePoints = 2,
+            Strength = 34,
+            Dexterity = 22,
+            Intelligence = 16,
+            Vitality = 28,
+            CurrentHealth = 420.0f,
+            CurrentMana = 140.0f,
+            Gold = 1467,
+            InventoryItemIds = inventory,
+            EquippedItemIds = new Dictionary<int, string>
+            {
+                [0] = "sword_obsidian",
+                [1] = "shield_aegis_oakhaven",
+                [2] = "helm_plate",
+                [3] = "armor_riveted_plate",
+                [4] = "gloves_plate",
+                [5] = "boots_plate",
+                [8] = "ring_of_flame"
+            },
+            ActivatedObelisks = new List<string>
+            {
+                "obelisk_ashgraves", "obelisk_deadwood", "obelisk_oakhaven", "obelisk_catacombs"
+            },
+            DefeatedBosses = new List<string> { "horn", "mor_gul", "morgul" },
+            OwnedChaliceShards = 1,
+            OpenedGates = new List<string>
+            {
+                "oakhaven_ne_gate", "oakhaven_south_postern", "obsidian_ridge_ward", "ember_gate_necropolis"
+            },
+            CurrentZonePath = "res://scenes/world/ValgardOverworld.tscn",
+            CurrentZoneId = "hub_oakhaven",
+            HasHeroPosition = true,
+            HeroPosX = 174.0f,
+            HeroPosY = 1.1f,
+            HeroPosZ = -7.6f,
+            Quests = new List<QuestSaveEntry>
+            {
+                new()
+                {
+                    Id = "quest_wake",
+                    IsUnlocked = true,
+                    IsAccepted = true,
+                    IsCompleted = true,
+                    ObjectiveProgress = new Dictionary<string, int> { ["kill_skeleton_warrior"] = 5, ["enter_hub_oakhaven"] = 1 }
+                },
+                new()
+                {
+                    Id = "quest_final",
+                    IsUnlocked = true,
+                    IsAccepted = true,
+                    IsCompleted = false,
+                    ObjectiveProgress = new Dictionary<string, int> { ["defeat_morgul"] = 0 }
+                }
+            }
+        };
+
+        string json = SaveSerializationHelper.SerializeSaveData(original);
+        Assert.True(SaveSerializationHelper.TryParseSaveData(json, out SaveData? restored));
+        Assert.NotNull(restored);
+
+        Assert.Equal(15, restored!.Level);
+        Assert.Equal(410, restored.Xp);
+        Assert.Equal(1467, restored.Gold);
+        Assert.Equal(GameManager.InventoryCapacity, restored.InventoryItemIds.Count);
+        int nonNullCount = 0;
+        for (int i = 0; i < GameManager.InventoryCapacity; i++)
+        {
+            if (i < 28)
+            {
+                Assert.Equal($"item_id_{i:00}", restored.InventoryItemIds[i]);
+                nonNullCount++;
+            }
+            else
+            {
+                Assert.Null(restored.InventoryItemIds[i]);
+            }
+        }
+        Assert.Equal(28, nonNullCount);
+        Assert.Equal(7, restored.EquippedItemIds.Count);
+        Assert.Equal("ring_of_flame", restored.EquippedItemIds[8]);
+        Assert.Equal(4, restored.ActivatedObelisks.Count);
+        Assert.Equal(4, restored.OpenedGates.Count);
+        Assert.Equal(2, restored.Quests.Count);
+        Assert.True(restored.Quests[0].IsCompleted);
+        Assert.False(restored.Quests[1].IsCompleted);
+    }
+
+    [Fact]
+    public void GameManager_ResolveFallbackSpawnMarker_PrioritizesRequestedThenFallbacks()
+    {
+        var allMarkers = new HashSet<string> { "obelisk_oakhaven", "SpawnFromAshgraves", "HeroSpawn" };
+        Assert.Equal("obelisk_oakhaven", GameManager.ResolveFallbackSpawnMarker(allMarkers.Contains, "missing_marker"));
+
+        var noObelisk = new HashSet<string> { "SpawnFromAshgraves", "HeroSpawn" };
+        Assert.Equal("SpawnFromAshgraves", GameManager.ResolveFallbackSpawnMarker(noObelisk.Contains, "missing_marker"));
+
+        var onlyHeroSpawn = new HashSet<string> { "HeroSpawn" };
+        Assert.Equal("HeroSpawn", GameManager.ResolveFallbackSpawnMarker(onlyHeroSpawn.Contains, "missing_marker"));
+
+        var withRequested = new HashSet<string> { "SpawnFromCatacombs", "obelisk_oakhaven", "HeroSpawn" };
+        Assert.Equal("SpawnFromCatacombs", GameManager.ResolveFallbackSpawnMarker(withRequested.Contains, "SpawnFromCatacombs"));
+
+        Assert.Null(GameManager.ResolveFallbackSpawnMarker(_ => false, "missing_marker"));
+    }
 }
