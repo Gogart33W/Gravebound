@@ -138,4 +138,22 @@ public class CombatMathTests
         Rect2 nearHotbar = GroundItemLabelsOverlay.ResolvePillRect(new Vector2(960.0f, 1000.0f), pillSize, vp, hotbar, topRects, placed);
         Assert.True(nearHotbar.End.Y <= hotbar.Position.Y);
     }
+
+    [Fact]
+    public void GroundItemLabelsOverlay_IsWithinFocusDistance_FiltersFarBiomeItems()
+    {
+        Vector3 heroPos = new(43.0f, 1.6f, 18.0f);
+        Vector3 camPos = new(52.0f, 16.0f, 28.0f);
+
+        // In-viewport item 35m from Hero remains visible
+        Assert.True(GroundItemLabelsOverlay.IsWithinFocusDistance(heroPos + new Vector3(35.0f, 0.0f, 0.0f), heroPos, camPos));
+        // Exact boundary 48m from Hero remains visible
+        Assert.True(GroundItemLabelsOverlay.IsWithinFocusDistance(heroPos + new Vector3(48.0f, 0.0f, 0.0f), heroPos, camPos));
+        // Far-biome item 160m away is filtered out
+        Assert.False(GroundItemLabelsOverlay.IsWithinFocusDistance(heroPos + new Vector3(160.0f, 0.0f, 0.0f), heroPos, camPos));
+
+        // Without active Hero, falls back to 60m from Camera3D
+        Assert.True(GroundItemLabelsOverlay.IsWithinFocusDistance(camPos + new Vector3(55.0f, 0.0f, 0.0f), null, camPos));
+        Assert.False(GroundItemLabelsOverlay.IsWithinFocusDistance(camPos + new Vector3(75.0f, 0.0f, 0.0f), null, camPos));
+    }
 }

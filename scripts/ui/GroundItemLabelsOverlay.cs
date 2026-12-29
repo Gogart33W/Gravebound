@@ -13,6 +13,10 @@ public partial class GroundItemLabelsOverlay : Control
     private const float EdgePaddingPx = 10.0f;
     private const float StackGapPx = 4.0f;
     private const float MaxStackShiftPx = 180.0f;
+    public const float MaxFocusDistance = 48.0f;
+    public const float MaxCameraFocusDistance = 60.0f;
+    private const float MaxFocusDistanceSq = MaxFocusDistance * MaxFocusDistance;
+    private const float MaxCameraFocusDistanceSq = MaxCameraFocusDistance * MaxCameraFocusDistance;
 
     private static readonly Color DefaultBgColor = new(0.04f, 0.042f, 0.055f, 0.86f);
     private static readonly Color HoverBgColor = new(0.11f, 0.105f, 0.135f, 0.96f);
@@ -133,10 +137,21 @@ public partial class GroundItemLabelsOverlay : Control
             return;
         }
 
+        Vector3 camWorldPos = cam.GlobalPosition;
+        Node3D? hero = tree.GetFirstNodeInGroup("Hero") as Node3D;
+        Vector3? heroWorldPos = (hero != null && IsInstanceValid(hero) && hero.IsInsideTree())
+            ? hero.GlobalPosition
+            : null;
+
         _visibleScratch.Clear();
         foreach (Node node in tree.GetNodesInGroup("WorldItems"))
         {
             if (node is not WorldItem item || !IsInstanceValid(item) || !item.IsInsideTree() || !item.Visible || item.Item == null)
+            {
+                continue;
+            }
+
+            if (!IsWithinFocusDistance(item.GlobalPosition, heroWorldPos, camWorldPos))
             {
                 continue;
             }
@@ -231,6 +246,16 @@ public partial class GroundItemLabelsOverlay : Control
             unused.IsHovered = false;
             unused.Panel.Visible = false;
         }
+    }
+
+    public static bool IsWithinFocusDistance(Vector3 itemWorldPos, Vector3? heroWorldPos, Vector3 cameraWorldPos)
+    {
+        if (heroWorldPos.HasValue)
+        {
+            return itemWorldPos.DistanceSquaredTo(heroWorldPos.Value) <= MaxFocusDistanceSq;
+        }
+
+        return itemWorldPos.DistanceSquaredTo(cameraWorldPos) <= MaxCameraFocusDistanceSq;
     }
 
     public static Rect2 ResolvePillRect(
