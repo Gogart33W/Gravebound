@@ -8,11 +8,13 @@ public partial class WorldItem : Area3D
     [Signal]
     public delegate void ItemPickedUpEventHandler(ItemData item);
 
-    public static bool LabelsVisible { get; private set; } = false;
+    public static bool LabelsVisible { get; private set; } = true;
     private const float MaxLabelDistanceSq = 22.0f * 22.0f;
 
     [Export] public ItemData? Item { get; set; }
     [Export] public string PersistentPickupId { get; set; } = "";
+
+    public Vector3 LabelAnchorWorldPos => GlobalPosition + new Vector3(0.0f, 0.35f, 0.0f);
 
     private Node3D _visualContainer = null!;
     private Node3D _defaultMesh = null!;
@@ -73,6 +75,15 @@ public partial class WorldItem : Area3D
 
     public override void _Process(double delta)
     {
+        if (UI.GroundItemLabelsOverlay.IsOverlayActive)
+        {
+            if (_compatLabel3D != null && IsInstanceValid(_compatLabel3D) && _compatLabel3D.Visible)
+            {
+                _compatLabel3D.Visible = false;
+            }
+            return;
+        }
+
         if (!LabelsVisible || Item == null)
         {
             return;
@@ -137,7 +148,7 @@ public partial class WorldItem : Area3D
 
     public void SetLabelVisible(bool visible)
     {
-        bool show = visible && IsWithinLabelDistance();
+        bool show = visible && !UI.GroundItemLabelsOverlay.IsOverlayActive && IsWithinLabelDistance();
         if (_compatLabel3D != null && IsInstanceValid(_compatLabel3D))
         {
             _compatLabel3D.Visible = show;
@@ -173,7 +184,7 @@ public partial class WorldItem : Area3D
 
             SetLabelVisible(LabelsVisible);
 
-            if (LabelsVisible)
+            if (LabelsVisible && !UI.GroundItemLabelsOverlay.IsOverlayActive)
             {
                 if (_labelTween != null && IsInstanceValid(_labelTween))
                 {

@@ -436,6 +436,17 @@ public partial class DebugCombatUI : CanvasLayer
         BuildBossHudPanel();
         BuildBannerAndDeathOverlay();
         BuildSpectatorHudBar();
+
+        var rootCtrl = GetNodeOrNull<Control>("Control");
+        if (rootCtrl != null)
+        {
+            var groundLabelsOverlay = new GroundItemLabelsOverlay
+            {
+                Name = "GroundItemLabelsOverlay"
+            };
+            rootCtrl.AddChild(groundLabelsOverlay);
+            rootCtrl.MoveChild(groundLabelsOverlay, 0);
+        }
     }
 
     private void BuildSpectatorHudBar()
