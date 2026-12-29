@@ -1,0 +1,130 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/log.glb" id="1_log"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bark.tres" id="2_bark"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_planks_dark.tres" id="3_planks_dark"]
+
+[sub_resource type="BoxShape3D" id="Shape_palisade"]
+size = Vector3(4.0, 2.35, 0.65)
+
+[sub_resource type="BoxMesh" id="Mesh_crossbeam"]
+material = ExtResource("3_planks_dark")
+size = Vector3(3.85, 0.18, 0.14)
+
+[sub_resource type="CylinderMesh" id="Mesh_tip"]
+material = ExtResource("3_planks_dark")
+top_radius = 0.02
+bottom_radius = 0.17
+height = 0.45
+radial_segments = 6
+rings = 0
+
+[node name="TimberPalisade" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
+shape = SubResource("Shape_palisade")
+
+[node name="Log0" parent="." instance=ExtResource("1_log")]
+transform = Transform3D(1.85, 0, 0, 0, 0, -3.0, 0, 1.85, 0, -1.6, 1.05, 0)
+
+[node name="log" parent="Log0" index="0"]
+material_override = ExtResource("2_bark")
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+
+[node name="Log1" parent="." instance=ExtResource("1_log")]
+transform = Transform3D(1.85, 0, 0, 0, 0, -3.2, 0, 1.85, 0, -0.8, 1.12, 0)
+
+[node name="log" parent="Log1" index="0"]
+material_override = ExtResource("2_bark")
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+
+[node name="Log2" parent="." instance=ExtResource("1_log")]
+transform = Transform3D(1.85, 0, 0, 0, 0, -3.1, 0, 1.85, 0, 0.0, 1.08, 0)
+
+[node name="log" parent="Log2" index="0"]
+material_override = ExtResource("2_bark")
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+
+[node name="Log3" parent="." instance=ExtResource("1_log")]
+transform = Transform3D(1.85, 0, 0, 0, 0, -3.25, 0, 1.85, 0, 0.8, 1.14, 0)
+
+[node name="log" parent="Log3" index="0"]
+material_override = ExtResource("2_bark")
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+
+[node name="Log4" parent="." instance=ExtResource("1_log")]
+transform = Transform3D(1.85, 0, 0, 0, 0, -3.0, 0, 1.85, 0, 1.6, 1.05, 0)
+
+[node name="log" parent="Log4" index="0"]
+material_override = ExtResource("2_bark")
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+
+[node name="Tip0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2.24, 0.14)
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = SubResource("Mesh_tip")
+
+[node name="Tip1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.38, 0.14)
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = SubResource("Mesh_tip")
+
+[node name="Tip2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 2.31, 0.14)
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = SubResource("Mesh_tip")
+
+[node name="Tip3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.41, 0.14)
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = SubResource("Mesh_tip")
+
+[node name="Tip4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.24, 0.14)
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = SubResource("Mesh_tip")
+
+[node name="CrossbeamLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.18)
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = SubResource("Mesh_crossbeam")
+
+[node name="CrossbeamHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0.18)
+visibility_range_end = 140.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = SubResource("Mesh_crossbeam")
+
+[editable path="Log0"]
+[editable path="Log1"]
+[editable path="Log2"]
+[editable path="Log3"]
+[editable path="Log4"]
