@@ -101,6 +101,8 @@ public class CombatMathTests
         // Immediate or currentlyIntersecting snaps straight to safeDist
         Assert.Equal(7.5f, IsoCamera.StepBoomDistance(13.0f, 7.5f, 0.016f, 20.0f, 6.5f, immediate: true, currentlyIntersecting: false), 3);
         Assert.Equal(7.5f, IsoCamera.StepBoomDistance(13.0f, 7.5f, 0.016f, 20.0f, 6.5f, immediate: false, currentlyIntersecting: true), 3);
+        Assert.Equal(0.50f, IsoCamera.StepBoomDistance(16.88f, 0.50f, 0.016f, 20.0f, 6.5f, immediate: false, currentlyIntersecting: true), 3);
+        Assert.Equal(0.0f, IsoCamera.StepBoomDistance(6.0f, 0.0f, 0.016f, 20.0f, 6.5f, immediate: false, currentlyIntersecting: true), 3);
 
         // Pull-out inside +0.12m hysteresis deadband holds steady
         Assert.Equal(8.0f, IsoCamera.StepBoomDistance(8.0f, 8.10f, 0.016f, 20.0f, 6.5f, immediate: false, currentlyIntersecting: false), 3);

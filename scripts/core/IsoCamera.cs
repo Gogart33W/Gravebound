@@ -11,6 +11,11 @@ public partial class IsoCamera : Node3D
     private const uint GroundCollisionMask = 1u;
     private const uint WallsCollisionMask = 16u;
     private const int MaxOcclusionRayHits = 6;
+    private const float MinEmergencyPullInDistance = 0.50f;
+    private const float MinWallClearanceDistance = 0.50f;
+    private const float MinHardTerrainClearance = 0.55f;
+    private const float TerrainPullInStep = 0.35f;
+    private const float WallPullInStep = 0.25f;
 
     [Export] public Node3D? Target { get; set; }
     [Export] public float FollowSpeed { get; set; } = 10.0f;
@@ -172,7 +177,7 @@ public partial class IsoCamera : Node3D
         if (_camera != null && IsInstanceValid(_camera) && _camera.Current)
         {
             Vector3 boomDir = (Transform.Basis * Vector3.Back).Normalized();
-            Vector3 camWorldPos = GlobalPosition + boomDir * _effectiveDistance;
+            Vector3 camWorldPos = _camera.GlobalPosition;
             UpdateObstacleOcclusion(targetOrigin, camWorldPos, boomDir, dt);
         }
     }
@@ -311,62 +316,64 @@ public partial class IsoCamera : Node3D
         }
 
         float safeDist = Mathf.Clamp(safeFrac * desiredDist, minPull, desiredDist);
+        float minEmergencyPull = Mathf.Min(MinEmergencyPullInDistance, desiredDist);
+        float minWallPull = Mathf.Min(MinWallClearanceDistance, desiredDist);
+        float hardClearance = Mathf.Min(MinHardTerrainClearance, MinTerrainClearance);
 
-        // Ground clearance downward ray check
-        for (int step = 0; step < 8; step++)
+        // Ground clearance check (all terrain slopes including steep cliffs, plus Layer-1 sphere overlap)
+        int maxTerrainSteps = Mathf.CeilToInt(Mathf.Max(0.0f, safeDist - minEmergencyPull) / TerrainPullInStep) + 2;
+        for (int step = 0; step < maxTerrainSteps; step++)
         {
             Vector3 candPos = anchor + boomDir * safeDist;
-            var downRay = PhysicsRayQueryParameters3D.Create(
-                candPos + new Vector3(0.0f, 2.5f, 0.0f),
-                candPos - new Vector3(0.0f, 2.5f, 0.0f),
-                GroundCollisionMask);
-            downRay.CollideWithBodies = true;
-            downRay.CollideWithAreas = false;
-            downRay.HitBackFaces = false;
-            downRay.HitFromInside = false;
+            bool terrainViolation =
+                HasLayer1TerrainOverlap(spaceState, candPos) ||
+                IsBelowTerrainClearance(spaceState, candPos, MinTerrainClearance);
 
-            var hit = spaceState.IntersectRay(downRay);
-            if (hit != null && hit.Count > 0 &&
-                hit.TryGetValue("position", out Variant posVar) &&
-                hit.TryGetValue("normal", out Variant normVar) &&
-                normVar.AsVector3().Y >= 0.45f &&
-                candPos.Y < posVar.AsVector3().Y + MinTerrainClearance)
-            {
-                if (safeDist <= minPull + 0.01f)
-                {
-                    break;
-                }
-                safeDist = Mathf.Max(minPull, safeDist - 0.45f);
-            }
-            else
+            if (!terrainViolation || safeDist <= minEmergencyPull + 0.001f)
             {
                 break;
             }
+            safeDist = Mathf.Max(minEmergencyPull, safeDist - TerrainPullInStep);
         }
 
         // Stage B — Camera-Head Anti-Rock/Wall Check (CollisionMask = 16u, ignoring GateBarrier)
         if (HasNonGateBarrierLayer5Overlap(spaceState, anchor + boomDir * safeDist))
         {
-            for (int step = 0; step < 16; step++)
+            int maxWallSteps = Mathf.CeilToInt(safeDist / WallPullInStep) + 2;
+            float fallbackWallDist = Mathf.Min(minWallPull, safeDist);
+            for (int step = 0; step < maxWallSteps; step++)
             {
-                float testDist = Mathf.Max(minPull, safeDist - 0.45f * (step + 1));
-                if (!HasNonGateBarrierLayer5Overlap(spaceState, anchor + boomDir * testDist))
+                float testDist = Mathf.Max(0.0f, safeDist - WallPullInStep * (step + 1));
+                Vector3 testPos = anchor + boomDir * testDist;
+                bool clear =
+                    !HasNonGateBarrierLayer5Overlap(spaceState, testPos) &&
+                    !HasLayer1TerrainOverlap(spaceState, testPos) &&
+                    !IsBelowTerrainClearance(spaceState, testPos, MinTerrainClearance);
+
+                if (clear)
                 {
                     safeDist = testDist;
                     break;
                 }
-                if (testDist <= minPull + 0.001f)
+                if (testDist <= 0.001f)
                 {
-                    safeDist = minPull;
+                    safeDist = 0.0f;
                     break;
                 }
+                fallbackWallDist = testDist;
+            }
+            if (safeDist > fallbackWallDist && HasNonGateBarrierLayer5Overlap(spaceState, anchor + boomDir * safeDist))
+            {
+                safeDist = fallbackWallDist;
             }
         }
 
-        // Stage C — Asymmetric Anti-Jitter Smoothing
+        // Stage C — Asymmetric Anti-Jitter Smoothing (immediate snap if current or stepped pos violates clearance)
         Vector3 prevCamPos = anchor + boomDir * _effectiveDistance;
-        bool currentlyIntersecting = HasLayer1OrNonGateBarrierLayer5Overlap(spaceState, prevCamPos);
-        _effectiveDistance = StepBoomDistance(
+        bool currentlyIntersecting =
+            HasLayer1OrNonGateBarrierLayer5Overlap(spaceState, prevCamPos) ||
+            IsBelowTerrainClearance(spaceState, prevCamPos, hardClearance);
+        float nextDist = StepBoomDistance(
             _effectiveDistance,
             safeDist,
             dt,
@@ -375,7 +382,149 @@ public partial class IsoCamera : Node3D
             immediate,
             currentlyIntersecting);
 
-        _camera.Position = new Vector3(0.0f, 0.0f, _effectiveDistance);
+        if (!immediate && nextDist > safeDist + 0.001f)
+        {
+            Vector3 nextCamPos = anchor + boomDir * nextDist;
+            if (HasLayer1OrNonGateBarrierLayer5Overlap(spaceState, nextCamPos) ||
+                IsBelowTerrainClearance(spaceState, nextCamPos, hardClearance))
+            {
+                nextDist = safeDist;
+            }
+        }
+
+        _effectiveDistance = nextDist;
+        Vector3 finalCamWorldPos = anchor + boomDir * _effectiveDistance;
+        if (HasNonGateBarrierLayer5Overlap(spaceState, finalCamWorldPos))
+        {
+            finalCamWorldPos = DepenetrateFromLayer5(spaceState, finalCamWorldPos);
+            _camera.Position = rigBasis.Inverse() * (finalCamWorldPos - anchor);
+        }
+        else
+        {
+            _camera.Position = new Vector3(0.0f, 0.0f, _effectiveDistance);
+        }
+    }
+
+    private Vector3 DepenetrateFromLayer5(PhysicsDirectSpaceState3D spaceState, Vector3 worldPos)
+    {
+        if (_probeSphere == null)
+        {
+            return worldPos;
+        }
+
+        float probeRadius = _probeSphere.Radius;
+        Vector3 pos = worldPos;
+        for (int iter = 0; iter < 6; iter++)
+        {
+            if (!HasNonGateBarrierLayer5Overlap(spaceState, pos))
+            {
+                break;
+            }
+
+            var query = new PhysicsShapeQueryParameters3D
+            {
+                Shape = _probeSphere,
+                Transform = new Transform3D(Basis.Identity, pos),
+                CollisionMask = WallsCollisionMask,
+                CollideWithBodies = true,
+                CollideWithAreas = false,
+                Exclude = _gateBarrierExclude
+            };
+
+            var rest = spaceState.GetRestInfo(query);
+            if (rest == null || rest.Count == 0 ||
+                !rest.TryGetValue("point", out Variant pointVar) ||
+                !rest.TryGetValue("normal", out Variant normalVar))
+            {
+                break;
+            }
+
+            if (rest.TryGetValue("collider_id", out Variant cidVar))
+            {
+                GodotObject? colObj = GodotObject.InstanceFromId(cidVar.AsUInt64());
+                if (colObj is Node colNode && colNode.Name == "GateBarrier")
+                {
+                    if (rest.TryGetValue("rid", out Variant ridVar) && _gateBarrierExclude.Count < 32)
+                    {
+                        Rid rid = ridVar.AsRid();
+                        if (rid.IsValid && !_gateBarrierExclude.Contains(rid))
+                        {
+                            _gateBarrierExclude.Add(rid);
+                        }
+                    }
+                    continue;
+                }
+            }
+
+            Vector3 normal = normalVar.AsVector3();
+            if (normal.LengthSquared() < 0.0001f)
+            {
+                break;
+            }
+            normal = normal.Normalized();
+            Vector3 point = pointVar.AsVector3();
+            float signedDist = (pos - point).Dot(normal);
+            float push = (probeRadius + 0.03f) - signedDist;
+            if (push <= 0.001f)
+            {
+                break;
+            }
+            pos += normal * push;
+
+            if (TrySampleGroundHeight(spaceState, pos, out float gy) && pos.Y < gy + MinTerrainClearance)
+            {
+                pos.Y = gy + MinTerrainClearance;
+            }
+        }
+
+        return pos;
+    }
+
+    private static bool TrySampleGroundHeight(PhysicsDirectSpaceState3D spaceState, Vector3 worldPos, out float groundY)
+    {
+        var downRay = PhysicsRayQueryParameters3D.Create(
+            worldPos + new Vector3(0.0f, 12.0f, 0.0f),
+            worldPos - new Vector3(0.0f, 4.0f, 0.0f),
+            GroundCollisionMask);
+        downRay.CollideWithBodies = true;
+        downRay.CollideWithAreas = false;
+        downRay.HitBackFaces = false;
+        downRay.HitFromInside = false;
+
+        var hit = spaceState.IntersectRay(downRay);
+        if (hit != null && hit.Count > 0 && hit.TryGetValue("position", out Variant posVar))
+        {
+            groundY = posVar.AsVector3().Y;
+            return true;
+        }
+
+        groundY = 0.0f;
+        return false;
+    }
+
+    private static bool IsBelowTerrainClearance(PhysicsDirectSpaceState3D spaceState, Vector3 worldPos, float minClearance)
+    {
+        return TrySampleGroundHeight(spaceState, worldPos, out float groundY) &&
+               worldPos.Y < groundY + minClearance;
+    }
+
+    private bool HasLayer1TerrainOverlap(PhysicsDirectSpaceState3D spaceState, Vector3 worldPos)
+    {
+        if (_probeSphere == null)
+        {
+            return false;
+        }
+
+        var groundQuery = new PhysicsShapeQueryParameters3D
+        {
+            Shape = _probeSphere,
+            Transform = new Transform3D(Basis.Identity, worldPos),
+            CollisionMask = GroundCollisionMask,
+            CollideWithBodies = true,
+            CollideWithAreas = false
+        };
+        var groundHits = spaceState.IntersectShape(groundQuery, 2);
+        return groundHits != null && groundHits.Count > 0;
     }
 
     private bool HasNonGateBarrierLayer5Overlap(PhysicsDirectSpaceState3D spaceState, Vector3 worldPos)
@@ -426,26 +575,8 @@ public partial class IsoCamera : Node3D
 
     private bool HasLayer1OrNonGateBarrierLayer5Overlap(PhysicsDirectSpaceState3D spaceState, Vector3 worldPos)
     {
-        if (_probeSphere == null)
-        {
-            return false;
-        }
-
-        var groundQuery = new PhysicsShapeQueryParameters3D
-        {
-            Shape = _probeSphere,
-            Transform = new Transform3D(Basis.Identity, worldPos),
-            CollisionMask = GroundCollisionMask,
-            CollideWithBodies = true,
-            CollideWithAreas = false
-        };
-        var groundHits = spaceState.IntersectShape(groundQuery, 2);
-        if (groundHits != null && groundHits.Count > 0)
-        {
-            return true;
-        }
-
-        return HasNonGateBarrierLayer5Overlap(spaceState, worldPos);
+        return HasLayer1TerrainOverlap(spaceState, worldPos) ||
+               HasNonGateBarrierLayer5Overlap(spaceState, worldPos);
     }
 
     private void UpdateObstacleOcclusion(Vector3 targetOrigin, Vector3 camPos, Vector3 boomDir, float dt)
