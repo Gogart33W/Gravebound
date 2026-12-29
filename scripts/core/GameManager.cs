@@ -71,6 +71,31 @@ public partial class GameManager : Node
     public HashSet<string> CollectedWorldPickups { get; } = new();
     public HashSet<string> OpenedGates { get; } = new();
 
+    // Session-only spawn & dead-memory (persists across zone transitions/fast-travel; resets only on New/Load/MainMenu; never serialized into SaveData)
+    private readonly SessionSpawnMemory _sessionSpawnMemory = new();
+    public int SessionSpawnSeed => _sessionSpawnMemory.Seed;
+    public HashSet<string> SessionKilledEnemyIds => _sessionSpawnMemory.KilledEnemyIds;
+    public Dictionary<string, int> SessionKilledEnemyTypeCounts => _sessionSpawnMemory.KilledEnemyTypeCounts;
+
+    public void ResetSessionSpawnMemory(int seedOverride = 0) =>
+        _sessionSpawnMemory.Reset(seedOverride == 0 ? null : seedOverride);
+
+    public int GetSessionKilledEnemyCount() => _sessionSpawnMemory.KilledEnemyIds.Count;
+
+    public bool IsEnemyKilledInSession(string? spawnKey) => _sessionSpawnMemory.IsEnemyKilled(spawnKey);
+
+    public void MarkEnemyKilledInSession(string? spawnKey, string? enemyTypeId) =>
+        _sessionSpawnMemory.MarkEnemyKilled(spawnKey, enemyTypeId);
+
+    public int GetSessionKillCountByType(string? enemyTypeId) =>
+        _sessionSpawnMemory.GetKillCountByType(enemyTypeId);
+
+    public bool ShouldSpawnInSession(string spawnKey, bool isGuaranteed, float spawnChance) =>
+        _sessionSpawnMemory.ShouldSpawn(spawnKey, isGuaranteed, spawnChance);
+
+    public int RollSpawnVariantInSession(string spawnKey, int optionCount) =>
+        _sessionSpawnMemory.RollSpawnVariant(spawnKey, optionCount);
+
     public static string? ResolveShardKeyForItem(string? itemId)
     {
         if (string.IsNullOrWhiteSpace(itemId))
@@ -138,6 +163,10 @@ public partial class GameManager : Node
 
     public override void _Ready()
     {
+        if (SessionSpawnSeed == 0)
+        {
+            ResetSessionSpawnMemory();
+        }
         ConnectEventBus();
         if (!_itemsScanned)
         {
@@ -894,6 +923,7 @@ public partial class GameManager : Node
         CollectedLore.Clear();
         CollectedWorldPickups.Clear();
         OpenedGates.Clear();
+        ResetSessionSpawnMemory();
 
         QuestManager.Instance?.ResetAllQuests();
         EmitSignal(SignalName.StashUpdated);
@@ -1305,5 +1335,138 @@ public partial class GameManager : Node
                 RespawnHeroAtLastAnchor(hero);
             }
         };
+    }
+}
+
+public sealed class SessionSpawnMemory
+{
+    public int Seed { get; private set; }
+    public HashSet<string> KilledEnemyIds { get; } = new(StringComparer.Ordinal);
+    public Dictionary<string, int> KilledEnemyTypeCounts { get; } = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, bool> _spawnRolls = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> _spawnVariants = new(StringComparer.Ordinal);
+
+    public void Reset(int? seedOverride = null)
+    {
+        KilledEnemyIds.Clear();
+        KilledEnemyTypeCounts.Clear();
+        _spawnRolls.Clear();
+        _spawnVariants.Clear();
+
+        if (seedOverride.HasValue && seedOverride.Value != 0)
+        {
+            Seed = seedOverride.Value;
+            return;
+        }
+
+        string? envSeed = System.Environment.GetEnvironmentVariable("E2E_SPAWN_SEED");
+        if (!string.IsNullOrWhiteSpace(envSeed) && int.TryParse(envSeed, out int parsed) && parsed != 0)
+        {
+            Seed = parsed;
+            return;
+        }
+
+        Seed = Random.Shared.Next(1, int.MaxValue);
+    }
+
+    public bool IsEnemyKilled(string? spawnKey)
+        => !string.IsNullOrEmpty(spawnKey) && KilledEnemyIds.Contains(spawnKey);
+
+    public void MarkEnemyKilled(string? spawnKey, string? enemyTypeId)
+    {
+        if (!string.IsNullOrEmpty(spawnKey))
+        {
+            KilledEnemyIds.Add(spawnKey);
+        }
+
+        if (!string.IsNullOrWhiteSpace(enemyTypeId))
+        {
+            string key = enemyTypeId.Trim();
+            KilledEnemyTypeCounts.TryGetValue(key, out int prev);
+            KilledEnemyTypeCounts[key] = prev + 1;
+        }
+    }
+
+    public int GetKillCountByType(string? enemyTypeId)
+        => !string.IsNullOrWhiteSpace(enemyTypeId) &&
+           KilledEnemyTypeCounts.TryGetValue(enemyTypeId.Trim(), out int count)
+            ? count
+            : 0;
+
+    public bool ShouldSpawn(string spawnKey, bool isGuaranteed, float spawnChance)
+    {
+        if (IsEnemyKilled(spawnKey))
+        {
+            return false;
+        }
+        if (isGuaranteed || spawnChance >= 0.999f)
+        {
+            return true;
+        }
+        if (spawnChance <= 0.001f)
+        {
+            return false;
+        }
+        if (string.IsNullOrEmpty(spawnKey))
+        {
+            return true;
+        }
+        if (_spawnRolls.TryGetValue(spawnKey, out bool cached))
+        {
+            return cached;
+        }
+        if (Seed == 0)
+        {
+            Reset();
+        }
+
+        float roll01 = ComputeDeterministicUnitFloat(Seed, spawnKey);
+        bool shouldSpawn = roll01 < Math.Clamp(spawnChance, 0.0f, 1.0f);
+        _spawnRolls[spawnKey] = shouldSpawn;
+        return shouldSpawn;
+    }
+
+    public int RollSpawnVariant(string spawnKey, int optionCount)
+    {
+        if (optionCount <= 1 || string.IsNullOrEmpty(spawnKey))
+        {
+            return 0;
+        }
+        if (_spawnVariants.TryGetValue(spawnKey, out int cached))
+        {
+            return Math.Clamp(cached, 0, optionCount - 1);
+        }
+        if (Seed == 0)
+        {
+            Reset();
+        }
+
+        uint hash = ComputeDeterministicHash(Seed ^ 0x517cc1b7, spawnKey);
+        int idx = (int)(hash % (uint)optionCount);
+        _spawnVariants[spawnKey] = idx;
+        return idx;
+    }
+
+    private static uint ComputeDeterministicHash(int seed, string key)
+    {
+        unchecked
+        {
+            uint h = 2166136261u ^ (uint)seed;
+            for (int i = 0; i < key.Length; i++)
+            {
+                h ^= key[i];
+                h *= 16777619u;
+            }
+            h ^= h >> 16;
+            h *= 0x85ebca6bu;
+            h ^= h >> 13;
+            return h;
+        }
+    }
+
+    private static float ComputeDeterministicUnitFloat(int seed, string key)
+    {
+        uint h = ComputeDeterministicHash(seed, key);
+        return (h & 0x00FFFFFFu) / 16777216.0f;
     }
 }

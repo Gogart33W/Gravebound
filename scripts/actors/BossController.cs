@@ -259,6 +259,7 @@ public partial class BossController : Node
             if (addNode is DummyEnemy addEnemy)
             {
                 addEnemy.ResetsOnDeath = false;
+                addEnemy.PersistSessionDeath = false;
                 addEnemy.DropTable = null;
                 addEnemy.XpReward = 15;
                 addEnemy.GoldDropMin = 0;

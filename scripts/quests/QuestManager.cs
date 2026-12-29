@@ -560,6 +560,22 @@ public partial class QuestManager : Node
                 {
                     targetVal = 1;
                 }
+                else if (obj.Key == "kill_miniboss_deadwood_stalker" && gm != null && gm.GetSessionKillCountByType("miniboss_deadwood_stalker") >= 1)
+                {
+                    targetVal = 1;
+                }
+                else if (obj.Key == "kill_miniboss_ridge_captain" && gm != null && gm.GetSessionKillCountByType("miniboss_ridge_captain") >= 1)
+                {
+                    targetVal = 1;
+                }
+                else if (obj.Key == "kill_miniboss_ashforged_warden" && gm != null && gm.GetSessionKillCountByType("miniboss_ashforged_warden") >= 1)
+                {
+                    targetVal = 1;
+                }
+                else if (obj.Key == "kill_miniboss_rotmire_matriarch" && gm != null && gm.GetSessionKillCountByType("miniboss_rotmire_matriarch") >= 1)
+                {
+                    targetVal = 1;
+                }
                 else if (!string.IsNullOrEmpty(obj.RequiredItemId))
                 {
                     int owned = CountItemForHeroOrState(obj.RequiredItemId, hero, gm);

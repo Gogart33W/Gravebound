@@ -41,6 +41,7 @@ public partial class MainMenu : Control
     public override void _Ready()
     {
         GetTree().Paused = false;
+        GameManager.Instance?.ResetSessionSpawnMemory();
 
         _spectatorModeBtn = GetNode<Button>("%SpectatorModeButton");
         _continueBtn = GetNode<Button>("%ContinueButton");

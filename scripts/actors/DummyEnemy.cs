@@ -77,6 +77,36 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
     [Export] public Color EyeGlowColor { get; set; } = new Color(1.0f, 0.22f, 0.06f);
     [Export] public Color KayKitTint { get; set; } = Colors.White;
 
+    [ExportGroup("Session Spawning")]
+    [Export] public string SpawnId { get; set; } = "";
+    [Export] public bool IsGuaranteedSpawn { get; set; } = true;
+    [Export(PropertyHint.Range, "0.0,1.0,0.05")] public float SpawnChance { get; set; } = 1.0f;
+    [Export] public bool PersistSessionDeath { get; set; } = true;
+
+    public string ResolveSessionSpawnKey()
+    {
+        if (!PersistSessionDeath || ResetsOnDeath)
+        {
+            return string.Empty;
+        }
+
+        SceneTree? tree = IsInsideTree() ? GetTree() : null;
+        Node? sceneRoot = tree?.CurrentScene;
+        string scenePath = sceneRoot?.SceneFilePath ?? "";
+        if (!string.IsNullOrWhiteSpace(SpawnId))
+        {
+            return string.IsNullOrEmpty(scenePath) ? SpawnId : $"{scenePath}::{SpawnId}";
+        }
+
+        if (sceneRoot != null && IsInsideTree())
+        {
+            string relPath = sceneRoot.GetPathTo(this).ToString();
+            return string.IsNullOrEmpty(scenePath) ? relPath : $"{scenePath}::{relPath}";
+        }
+
+        return Name.ToString();
+    }
+
     public bool IsDead => _health?.IsDead ?? false;
     public bool IsStunned => _stunTimer > 0.0f;
     public bool IsBurning => _burnTimer > 0.0f;
@@ -152,6 +182,27 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
 
     public override void _Ready()
     {
+        var gm = Core.GameManager.Instance;
+        if (gm != null && PersistSessionDeath && !ResetsOnDeath)
+        {
+            string spawnKey = ResolveSessionSpawnKey();
+            if (!string.IsNullOrEmpty(spawnKey) && !gm.ShouldSpawnInSession(spawnKey, IsGuaranteedSpawn, SpawnChance))
+            {
+                Visible = false;
+                CollisionLayer = 0;
+                CollisionMask = 0;
+                var col = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+                if (col != null)
+                {
+                    col.Disabled = true;
+                }
+                SetProcess(false);
+                SetPhysicsProcess(false);
+                QueueFree();
+                return;
+            }
+        }
+
         AddToGroup("Enemies");
         _health = GetNode<HealthComponent>("HealthComponent");
         if (MaxHealthOverride > 0.0f)
@@ -1132,6 +1183,11 @@ public partial class DummyEnemy : CharacterBody3D, IDamageable
                         }
                     }
                 }
+            }
+            if (PersistSessionDeath)
+            {
+                string spawnKey = ResolveSessionSpawnKey();
+                Core.GameManager.Instance?.MarkEnemyKilledInSession(spawnKey, EnemyTypeId);
             }
             Core.EventBus.Instance?.EmitEnemyKilled(EnemyTypeId, IsBoss);
         }
