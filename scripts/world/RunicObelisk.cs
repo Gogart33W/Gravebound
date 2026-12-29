@@ -48,10 +48,10 @@ public partial class RunicObelisk : Area3D, IInteractable
         {
             _crystalMat = new StandardMaterial3D
             {
-                AlbedoColor = new Color(0.25f, 0.35f, 0.42f),
+                AlbedoColor = new Color(0.30f, 0.31f, 0.33f),
                 EmissionEnabled = true,
-                Emission = new Color(0.20f, 0.55f, 0.72f),
-                EmissionEnergyMultiplier = 0.6f,
+                Emission = new Color(0.32f, 0.30f, 0.26f),
+                EmissionEnergyMultiplier = 0.25f,
                 Roughness = 0.25f,
                 Metallic = 0.2f
             };
@@ -139,14 +139,14 @@ public partial class RunicObelisk : Area3D, IInteractable
         bool active = IsActivated;
         if (_runeLight != null)
         {
-            _runeLight.LightColor = active ? new Color(0.32f, 0.85f, 1.0f) : new Color(0.28f, 0.42f, 0.55f);
-            _runeLight.LightEnergy = active ? 3.2f : 0.7f;
+            _runeLight.LightColor = active ? new Color(0.92f, 0.68f, 0.38f) : new Color(0.55f, 0.52f, 0.46f);
+            _runeLight.LightEnergy = active ? 1.35f : 0.40f;
         }
         if (_crystalMat != null)
         {
-            _crystalMat.AlbedoColor = active ? new Color(0.55f, 0.94f, 1.0f) : new Color(0.28f, 0.36f, 0.42f);
-            _crystalMat.Emission = active ? new Color(0.35f, 0.88f, 1.0f) : new Color(0.20f, 0.45f, 0.58f);
-            _crystalMat.EmissionEnergyMultiplier = active ? 3.8f : 0.6f;
+            _crystalMat.AlbedoColor = active ? new Color(0.82f, 0.68f, 0.46f) : new Color(0.30f, 0.31f, 0.33f);
+            _crystalMat.Emission = active ? new Color(0.88f, 0.60f, 0.28f) : new Color(0.32f, 0.30f, 0.26f);
+            _crystalMat.EmissionEnergyMultiplier = active ? 1.15f : 0.25f;
         }
         if (_embers != null)
         {
@@ -165,7 +165,7 @@ public partial class RunicObelisk : Area3D, IInteractable
             }
             _label.Modulate = _playerInRange
                 ? new Color(0.45f, 1.0f, 0.72f)
-                : (active ? new Color(0.45f, 0.88f, 1.0f) : new Color(0.78f, 0.82f, 0.88f));
+                : (active ? new Color(0.94f, 0.84f, 0.62f) : new Color(0.78f, 0.78f, 0.76f));
         }
     }
 }

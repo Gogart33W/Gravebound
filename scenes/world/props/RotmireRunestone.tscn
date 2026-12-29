@@ -83,8 +83,8 @@ mesh = ExtResource("4_moss")
 
 [node name="RuneLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
-light_color = Color(0.18, 0.78, 0.62, 1)
-light_energy = 1.8
+light_color = Color(0.24, 0.62, 0.52, 1)
+light_energy = 0.95
 shadow_enabled = false
 omni_range = 9.5
 omni_attenuation = 1.25

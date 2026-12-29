@@ -1314,7 +1314,7 @@ sky_material = SubResource("ProceduralSkyMaterial_3jh06")
 background_mode = 2
 sky = SubResource("Sky_u70u3")
 ambient_light_source = 3
-ambient_light_color = Color(0.22, 0.30, 0.44, 1)
+ambient_light_color = Color(0.28, 0.31, 0.36, 1)
 ambient_light_sky_contribution = 0.38
 ambient_light_energy = 0.4
 tonemap_mode = 4
@@ -1333,7 +1333,7 @@ glow_bloom = 0.12
 glow_hdr_threshold = 1.05
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.22, 0.30, 0.42, 1)
+fog_light_color = Color(0.24, 0.28, 0.34, 1)
 fog_light_energy = 0.9
 fog_density = 0.012
 fog_sky_affect = 0.55
@@ -6009,8 +6009,8 @@ environment = SubResource("Environment_sf8ye")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1327454134]
 transform = Transform3D(0.88294756, -0.3488854, 0.3141378, 0, 0.66913056, 0.74314487, -0.46947157, -0.656158, 0.5908072, 0, 0, 0)
-light_color = Color(0.78, 0.84, 0.96, 1)
-light_energy = 0.9
+light_color = Color(0.84, 0.86, 0.90, 1)
+light_energy = 0.95
 shadow_enabled = true
 shadow_bias = 0.025
 shadow_normal_bias = 0.65
@@ -6021,8 +6021,8 @@ directional_shadow_max_distance = 72.0
 
 [node name="RimDirectionalLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.70710677, -0.3802483, 0.59616387, 0, 0.8433914, 0.53729963, -0.70710677, 0.3802483, -0.59616387, 0, 0, 0)
-light_color = Color(0.42, 0.64, 0.96, 1)
-light_energy = 0.55
+light_color = Color(0.62, 0.67, 0.74, 1)
+light_energy = 0.28
 shadow_enabled = false
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2031457864 groups=["nav_bake_source"]]
@@ -13946,10 +13946,10 @@ transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000
 
 [node name="SacredFireLight" type="OmniLight3D" parent="WorldArchitecture"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.0, 4.0, -4.0)
-light_color = Color(0.3, 0.72, 1.0, 1)
-light_energy = 2.4
+light_color = Color(0.92, 0.62, 0.32, 1)
+light_energy = 0.85
 shadow_enabled = false
-omni_range = 14.0
+omni_range = 10.5
 omni_attenuation = 1.25
 distance_fade_enabled = true
 distance_fade_begin = 26.0

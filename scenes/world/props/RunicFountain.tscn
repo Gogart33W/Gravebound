@@ -44,9 +44,9 @@ ring_segments = 6
 render_priority = 0
 shader = ExtResource("4_water_shader")
 shader_parameter/noise_tex = ExtResource("5_noise")
-shader_parameter/deep_water_color = Color(0.08, 0.26, 0.38, 1)
-shader_parameter/shallow_water_color = Color(0.14, 0.44, 0.58, 1)
-shader_parameter/foam_color = Color(0.32, 0.56, 0.68, 1)
+shader_parameter/deep_water_color = Color(0.08, 0.14, 0.15, 1)
+shader_parameter/shallow_water_color = Color(0.14, 0.24, 0.22, 1)
+shader_parameter/foam_color = Color(0.36, 0.44, 0.42, 1)
 shader_parameter/flow_speed = 0.065
 
 [sub_resource type="CylinderMesh" id="Mesh_water_pool"]
@@ -184,10 +184,10 @@ mesh = ExtResource("9_moss")
 
 [node name="CyanRuneLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
-light_color = Color(0.24, 0.78, 0.96, 1)
-light_energy = 1.8
+light_color = Color(0.48, 0.58, 0.64, 1)
+light_energy = 0.65
 shadow_enabled = false
-omni_range = 12.0
+omni_range = 7.0
 omni_attenuation = 1.2
 distance_fade_enabled = true
 distance_fade_begin = 26.0

@@ -48,7 +48,7 @@ public partial class QuestPickupNode : Area3D, IInteractable
         if (_light != null)
         {
             _light.LightColor = IsSwordShrine
-                ? new Color(0.38f, 0.85f, 1.0f)
+                ? new Color(0.92f, 0.76f, 0.46f)
                 : new Color(1.0f, 0.45f, 0.32f);
         }
 
@@ -56,7 +56,7 @@ public partial class QuestPickupNode : Area3D, IInteractable
         {
             _label.Text = PromptTitle;
             _label.Modulate = IsSwordShrine
-                ? new Color(0.45f, 0.90f, 1.0f)
+                ? new Color(0.92f, 0.76f, 0.46f)
                 : new Color(1.0f, 0.65f, 0.48f);
         }
 
@@ -103,7 +103,7 @@ public partial class QuestPickupNode : Area3D, IInteractable
             {
                 _label.Text = PromptTitle;
                 _label.Modulate = IsSwordShrine
-                    ? new Color(0.45f, 0.90f, 1.0f)
+                    ? new Color(0.92f, 0.76f, 0.46f)
                     : new Color(1.0f, 0.65f, 0.48f);
             }
         }

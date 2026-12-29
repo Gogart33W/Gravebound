@@ -125,8 +125,8 @@ omni_attenuation = 1.85
 
 [node name="HeroRimLight" type="SpotLight3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 0.707107, 0.707107, 0, 0.707107, -0.707107, 0, 2.45, -0.95)
-light_color = Color(0.65, 0.82, 1, 1)
-light_energy = 2.4
+light_color = Color(0.76, 0.82, 0.90, 1)
+light_energy = 1.6
 shadow_enabled = false
 spot_range = 3.2
 spot_attenuation = 1.4

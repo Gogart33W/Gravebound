@@ -541,8 +541,8 @@ public partial class TestArena : Node3D
         SetProcessUnhandledInput(true);
     }
 
-    private const float MaxWorldLabelDistance = 16.5f;
-    private const float MaxLandmarkLabelDistance = 24.0f;
+    private const float MaxWorldLabelDistance = 24.0f;
+    private const float MaxLandmarkLabelDistance = 32.0f;
     private const float ReferenceHalfFovTan = 0.4877326f; // tan(26 deg)
     private const float EnemyHibernateDistanceSq = 50.0f * 50.0f;
     private const float EnemyWakeDistanceSq = 46.0f * 46.0f;
@@ -554,6 +554,127 @@ public partial class TestArena : Node3D
     private readonly System.Collections.Generic.Dictionary<ulong, (float BasePixelSize, bool IsLandmark)> _labelMeta = new();
     private double _enemyHibernateTimer;
     private Vector3 _lastHibernateFocusPos = new(float.NaN, float.NaN, float.NaN);
+
+    private readonly struct BiomeAtmosphere
+    {
+        public readonly Color AmbientColor;
+        public readonly float AmbientEnergy;
+        public readonly Color FogColor;
+        public readonly float FogBegin;
+        public readonly float FogEnd;
+        public readonly Color DirColor;
+        public readonly float DirEnergy;
+        public readonly Color RimColor;
+        public readonly float RimEnergy;
+
+        public BiomeAtmosphere(
+            Color ambientColor, float ambientEnergy,
+            Color fogColor, float fogBegin, float fogEnd,
+            Color dirColor, float dirEnergy,
+            Color rimColor, float rimEnergy)
+        {
+            AmbientColor = ambientColor;
+            AmbientEnergy = ambientEnergy;
+            FogColor = fogColor;
+            FogBegin = fogBegin;
+            FogEnd = fogEnd;
+            DirColor = dirColor;
+            DirEnergy = dirEnergy;
+            RimColor = rimColor;
+            RimEnergy = rimEnergy;
+        }
+    }
+
+    private Environment? _overworldEnv;
+    private DirectionalLight3D? _overworldDirLight;
+    private DirectionalLight3D? _overworldRimLight;
+    private bool _isValgardOverworld;
+    private bool _atmosphereSnapped;
+
+    private static BiomeAtmosphere GetBiomeAtmosphere(string? zoneId) =>
+        (zoneId ?? "").ToLowerInvariant() switch
+        {
+            "deadwood_forest" or "deadwood_road" => new BiomeAtmosphere(
+                new Color(0.24f, 0.30f, 0.31f), 0.38f,
+                new Color(0.20f, 0.27f, 0.29f), 15.0f, 86.0f,
+                new Color(0.80f, 0.85f, 0.84f), 0.90f,
+                new Color(0.56f, 0.66f, 0.68f), 0.26f),
+            "hub_oakhaven" => new BiomeAtmosphere(
+                new Color(0.31f, 0.33f, 0.38f), 0.44f,
+                new Color(0.26f, 0.30f, 0.37f), 24.0f, 120.0f,
+                new Color(0.88f, 0.88f, 0.90f), 1.00f,
+                new Color(0.66f, 0.69f, 0.74f), 0.28f),
+            "catacombs_foothills" => new BiomeAtmosphere(
+                new Color(0.27f, 0.29f, 0.34f), 0.40f,
+                new Color(0.24f, 0.26f, 0.32f), 18.0f, 96.0f,
+                new Color(0.85f, 0.84f, 0.86f), 0.94f,
+                new Color(0.62f, 0.64f, 0.70f), 0.26f),
+            "rotmire" => new BiomeAtmosphere(
+                new Color(0.21f, 0.29f, 0.28f), 0.38f,
+                new Color(0.17f, 0.27f, 0.26f), 14.0f, 78.0f,
+                new Color(0.76f, 0.84f, 0.81f), 0.86f,
+                new Color(0.48f, 0.64f, 0.60f), 0.26f),
+            "necropolis_ridge" => new BiomeAtmosphere(
+                new Color(0.30f, 0.24f, 0.24f), 0.40f,
+                new Color(0.29f, 0.22f, 0.22f), 15.0f, 84.0f,
+                new Color(0.90f, 0.80f, 0.76f), 0.96f,
+                new Color(0.76f, 0.56f, 0.48f), 0.30f),
+            _ => new BiomeAtmosphere(
+                new Color(0.28f, 0.31f, 0.36f), 0.40f,
+                new Color(0.24f, 0.28f, 0.34f), 16.0f, 92.0f,
+                new Color(0.84f, 0.86f, 0.90f), 0.95f,
+                new Color(0.62f, 0.67f, 0.74f), 0.28f),
+        };
+
+    private void CacheOverworldAtmosphereNodes()
+    {
+        _isValgardOverworld = (SceneFilePath ?? "").EndsWith("ValgardOverworld.tscn", System.StringComparison.OrdinalIgnoreCase);
+        if (!_isValgardOverworld)
+        {
+            return;
+        }
+        _overworldEnv = GetNodeOrNull<WorldEnvironment>("WorldEnvironment")?.Environment;
+        _overworldDirLight = GetNodeOrNull<DirectionalLight3D>("DirectionalLight3D");
+        _overworldRimLight = GetNodeOrNull<DirectionalLight3D>("RimDirectionalLight");
+    }
+
+    private void UpdateOverworldAtmosphere(float delta, bool snap = false)
+    {
+        if (!_isValgardOverworld)
+        {
+            return;
+        }
+        if (_overworldEnv == null && _overworldDirLight == null && _overworldRimLight == null)
+        {
+            CacheOverworldAtmosphereNodes();
+        }
+        string? zoneId = Core.GameManager.Instance?.CurrentZoneId;
+        if (string.IsNullOrEmpty(zoneId))
+        {
+            zoneId = GetEffectiveZoneId();
+        }
+        BiomeAtmosphere target = GetBiomeAtmosphere(zoneId);
+        float weight = snap ? 1.0f : Mathf.Clamp(1.0f - Mathf.Exp(-delta * 1.6f), 0.0f, 1.0f);
+
+        if (_overworldEnv != null && IsInstanceValid(_overworldEnv))
+        {
+            _overworldEnv.AmbientLightColor = _overworldEnv.AmbientLightColor.Lerp(target.AmbientColor, weight);
+            _overworldEnv.AmbientLightEnergy = Mathf.Lerp(_overworldEnv.AmbientLightEnergy, target.AmbientEnergy, weight);
+            _overworldEnv.FogLightColor = _overworldEnv.FogLightColor.Lerp(target.FogColor, weight);
+            _overworldEnv.FogDepthBegin = Mathf.Lerp(_overworldEnv.FogDepthBegin, target.FogBegin, weight);
+            _overworldEnv.FogDepthEnd = Mathf.Lerp(_overworldEnv.FogDepthEnd, target.FogEnd, weight);
+        }
+        if (_overworldDirLight != null && IsInstanceValid(_overworldDirLight))
+        {
+            _overworldDirLight.LightColor = _overworldDirLight.LightColor.Lerp(target.DirColor, weight);
+            _overworldDirLight.LightEnergy = Mathf.Lerp(_overworldDirLight.LightEnergy, target.DirEnergy, weight);
+        }
+        if (_overworldRimLight != null && IsInstanceValid(_overworldRimLight))
+        {
+            _overworldRimLight.LightColor = _overworldRimLight.LightColor.Lerp(target.RimColor, weight);
+            _overworldRimLight.LightEnergy = Mathf.Lerp(_overworldRimLight.LightEnergy, target.RimEnergy, weight);
+        }
+    }
 
     private void UpdateEnemyHibernation()
     {
@@ -616,7 +737,11 @@ public partial class TestArena : Node3D
             {
                 lbl.NoDepthTest = false;
                 lbl.FixedSize = true;
-                bool isLandmark = parent is EmberGate || parent is ZoneEntrance;
+                bool isRoadSign = parent != null &&
+                    (!string.IsNullOrEmpty(parent.SceneFilePath)
+                        ? parent.SceneFilePath.EndsWith("RoadSign.tscn", System.StringComparison.OrdinalIgnoreCase)
+                        : parent.Name.ToString().StartsWith("RoadSign", System.StringComparison.OrdinalIgnoreCase));
+                bool isLandmark = parent is EmberGate || parent is ZoneEntrance || parent is RunicObelisk || isRoadSign;
                 _worldLabels.Add(lbl);
                 _labelMeta[lbl.GetInstanceId()] = (lbl.PixelSize, isLandmark);
             }
@@ -686,9 +811,9 @@ public partial class TestArena : Node3D
                 continue;
             }
 
-            float tDist = Mathf.Clamp((dist - 6.0f) / Mathf.Max(1.0f, maxDist - 6.0f), 0.0f, 1.0f);
-            float distScale = Mathf.Lerp(1.0f, 0.72f, tDist);
-            float alpha = 1.0f - Mathf.SmoothStep(0.48f, 1.0f, tDist);
+            float tDist = Mathf.Clamp((dist - 10.0f) / Mathf.Max(1.0f, maxDist - 10.0f), 0.0f, 1.0f);
+            float distScale = Mathf.Lerp(1.0f, 0.84f, tDist);
+            float alpha = 1.0f - Mathf.SmoothStep(0.60f, 1.0f, tDist);
             float effectivePixelSize = basePixelSize * distScale * fovFactor;
             lbl.PixelSize = effectivePixelSize;
 
@@ -821,6 +946,10 @@ public partial class TestArena : Node3D
             };
         Core.AudioManager.Instance?.PlayMusic(trackName);
 
+        CacheOverworldAtmosphereNodes();
+        UpdateOverworldAtmosphere(0.0f, snap: true);
+        _atmosphereSnapped = true;
+
         if (Core.GameManager.Instance?.IsSpectatorMode != true)
         {
             TryTriggerAwakeningQuest(zoneId);
@@ -862,6 +991,11 @@ public partial class TestArena : Node3D
                 }
                 _prewarmRoot = null;
             }
+        }
+
+        if (_atmosphereSnapped)
+        {
+            UpdateOverworldAtmosphere((float)delta);
         }
 
         UpdateWorldLabelDistances();

@@ -42,14 +42,16 @@ mesh = SubResource("Mesh_trim")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
-pixel_size = 0.00055
+pixel_size = 0.00070
 billboard = 1
 no_depth_test = false
 fixed_size = true
-visibility_range_end = 28.0
-modulate = Color(0.95, 0.88, 0.68, 1)
+visibility_range_end = 45.0
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+modulate = Color(1.0, 0.94, 0.78, 1)
 text = "-> Oakhaven"
-font_size = 24
-outline_size = 6
+font_size = 26
+outline_size = 7
 
 [editable path="PostMesh"]

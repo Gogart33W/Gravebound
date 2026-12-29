@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/environment/monastery_stone_floor/monastery_stone_floor_rough_1k.jpg" id="3_rgh"]
 
 [resource]
-albedo_color = Color(0.68, 0.70, 0.72, 1)
+albedo_color = Color(0.54, 0.55, 0.56, 1)
 albedo_texture = ExtResource("1_col")
 roughness_texture = ExtResource("3_rgh")
 normal_enabled = true
