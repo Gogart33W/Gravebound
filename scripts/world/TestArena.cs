@@ -984,6 +984,18 @@ public partial class TestArena : Node3D
             AddMeshMaterialPrewarm(terrainMesh);
             AddMeshMaterialPrewarm(waterMesh);
 
+            var obsidianMat = Core.GameManager.GetOrLoadPinnedResource<Material>("res://assets/materials/mat_pbr_obsidian.tres");
+            if (obsidianMat != null)
+            {
+                _prewarmRoot.AddChild(new MeshInstance3D
+                {
+                    Mesh = unitBox,
+                    MaterialOverride = obsidianMat,
+                    Transparency = 0.5f,
+                    CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
+                });
+            }
+
             if (foliageRoot != null)
             {
                 var seen = new System.Collections.Generic.HashSet<(ulong MatId, int ShadowMode)>();

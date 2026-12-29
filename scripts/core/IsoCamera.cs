@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Godot;
 using Gravebound.Actors;
 using Gravebound.Combat;
@@ -6,6 +8,10 @@ namespace Gravebound.Core;
 
 public partial class IsoCamera : Node3D
 {
+    private const uint GroundCollisionMask = 1u;
+    private const uint WallsCollisionMask = 16u;
+    private const int MaxOcclusionRayHits = 6;
+
     [Export] public Node3D? Target { get; set; }
     [Export] public float FollowSpeed { get; set; } = 10.0f;
     [Export] public float YawDegrees { get; set; } = 45.0f;
@@ -18,9 +24,56 @@ public partial class IsoCamera : Node3D
     [Export] public float MinTargetHeight { get; set; } = 1.15f;
     [Export] public float MaxTargetHeight { get; set; } = 0.8f;
 
+    [Export] public float CameraCollisionRadius { get; set; } = 0.55f;
+    [Export] public float MinTerrainClearance { get; set; } = 0.70f;
+    [Export] public float MinPullInDistance { get; set; } = 2.0f;
+    [Export] public float PullInSpeed { get; set; } = 20.0f;
+    [Export] public float PullOutSpeed { get; set; } = 6.5f;
+    [Export] public float OcclusionFadeTransparency { get; set; } = 0.72f;
+
     private Camera3D? _camera;
     private float _targetDistance;
+    private float _effectiveDistance;
     private int _snapPhysicsTicksRemaining;
+
+    private SphereShape3D? _probeSphere;
+    private readonly Godot.Collections.Array<Rid> _rayExclude = new();
+    private readonly Godot.Collections.Array<Rid> _gateBarrierExclude = new();
+    private readonly HashSet<MeshInstance3D> _frameOccludingMeshes = new();
+    private readonly Dictionary<MeshInstance3D, float> _fadedMeshes = new();
+    private readonly List<MeshInstance3D> _fadedRemovalScratch = new();
+    private readonly Dictionary<ulong, List<MeshInstance3D>> _propMeshCache = new();
+
+    public float EffectiveDistance => _effectiveDistance;
+
+    public static float StepBoomDistance(
+        float currentEffective,
+        float safeDist,
+        float dt,
+        float pullInSpeed,
+        float pullOutSpeed,
+        bool immediate,
+        bool currentlyIntersecting)
+    {
+        if (immediate || currentlyIntersecting)
+        {
+            return safeDist;
+        }
+
+        if (safeDist < currentEffective - 0.02f)
+        {
+            float alpha = 1.0f - MathF.Exp(-MathF.Max(0.0f, pullInSpeed) * MathF.Max(0.0f, dt));
+            return currentEffective + (safeDist - currentEffective) * alpha;
+        }
+
+        if (safeDist > currentEffective + 0.12f)
+        {
+            float alpha = 1.0f - MathF.Exp(-MathF.Max(0.0f, pullOutSpeed) * MathF.Max(0.0f, dt));
+            return currentEffective + (safeDist - currentEffective) * alpha;
+        }
+
+        return currentEffective;
+    }
 
     public override void _Ready()
     {
@@ -33,6 +86,7 @@ public partial class IsoCamera : Node3D
         float maxZoom = Mathf.Max(MinZoom, MaxZoom);
         Distance = Mathf.Clamp(Distance, minZoom, maxZoom);
         _targetDistance = Distance;
+        _effectiveDistance = Distance;
 
         if (Target == null)
         {
@@ -40,6 +94,17 @@ public partial class IsoCamera : Node3D
         }
 
         SnapToTarget();
+    }
+
+    public override void _ExitTree()
+    {
+        RestoreAllOccludedMeshes();
+        _propMeshCache.Clear();
+        _rayExclude.Clear();
+        _gateBarrierExclude.Clear();
+        _frameOccludingMeshes.Clear();
+        _fadedRemovalScratch.Clear();
+        _probeSphere = null;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -77,7 +142,7 @@ public partial class IsoCamera : Node3D
 
     public override void _Process(double delta)
     {
-        float dt = (float)delta;
+        float dt = MathF.Max(0.0f, (float)delta);
 
         if (!Mathf.IsEqualApprox(Distance, _targetDistance))
         {
@@ -90,14 +155,25 @@ public partial class IsoCamera : Node3D
             ApplyOrientation();
         }
 
+        Vector3 targetOrigin = GlobalPosition;
         if (Target != null && IsInstanceValid(Target))
         {
-            Vector3 desiredPosition = GetTargetPosition();
+            targetOrigin = GetTargetOrigin();
+            Vector3 desiredPosition = GetTargetPosition(targetOrigin);
             if (GlobalPosition.DistanceSquaredTo(desiredPosition) > 0.000001f)
             {
                 float followAlpha = 1.0f - Mathf.Exp(-FollowSpeed * dt);
                 GlobalPosition = GlobalPosition.Lerp(desiredPosition, followAlpha);
             }
+        }
+
+        ResolveBoomDistance(GlobalPosition, Transform.Basis, Distance, immediate: false, dt);
+
+        if (_camera != null && IsInstanceValid(_camera) && _camera.Current)
+        {
+            Vector3 boomDir = (Transform.Basis * Vector3.Back).Normalized();
+            Vector3 camWorldPos = GlobalPosition + boomDir * _effectiveDistance;
+            UpdateObstacleOcclusion(targetOrigin, camWorldPos, boomDir, dt);
         }
     }
 
@@ -118,7 +194,10 @@ public partial class IsoCamera : Node3D
             GlobalPosition = GetTargetPosition(useDirectPosition: true);
         }
 
+        _effectiveDistance = Distance;
         ApplyOrientation();
+        RestoreAllOccludedMeshes();
+        ResolveBoomDistance(GlobalPosition, Transform.Basis, Distance, immediate: true, dt: 0.0f);
     }
 
     public Camera3D? GetCamera3D() => _camera;
@@ -127,10 +206,26 @@ public partial class IsoCamera : Node3D
     {
         SetProcess(active);
         SetProcessUnhandledInput(active);
+        if (!active)
+        {
+            RestoreAllOccludedMeshes();
+        }
         if (_camera != null && IsInstanceValid(_camera))
         {
             _camera.Current = active;
         }
+    }
+
+    private Vector3 GetTargetOrigin(bool useDirectPosition = false)
+    {
+        if (Target == null || !IsInstanceValid(Target))
+        {
+            return GlobalPosition;
+        }
+
+        return (useDirectPosition || _snapPhysicsTicksRemaining > 0)
+            ? Target.GlobalPosition
+            : Target.GetGlobalTransformInterpolated().Origin;
     }
 
     private Vector3 GetTargetPosition(bool useDirectPosition = false)
@@ -140,11 +235,13 @@ public partial class IsoCamera : Node3D
             return GlobalPosition;
         }
 
+        return GetTargetPosition(GetTargetOrigin(useDirectPosition));
+    }
+
+    private Vector3 GetTargetPosition(Vector3 targetOrigin)
+    {
         float zoomFactor = CombatMath.ComputeZoomFactor(Distance, MinZoom, MaxZoom);
         float currentTargetHeight = Mathf.Lerp(MinTargetHeight, MaxTargetHeight, zoomFactor);
-        Vector3 targetOrigin = (useDirectPosition || _snapPhysicsTicksRemaining > 0)
-            ? Target.GlobalPosition
-            : Target.GetGlobalTransformInterpolated().Origin;
         return targetOrigin + new Vector3(0.0f, currentTargetHeight, 0.0f);
     }
 
@@ -155,9 +252,405 @@ public partial class IsoCamera : Node3D
 
         RotationDegrees = new Vector3(-currentPitch, YawDegrees, 0.0f);
 
-        if (_camera != null)
+        if (_camera != null && IsInstanceValid(_camera))
         {
-            _camera.Position = new Vector3(0.0f, 0.0f, Distance);
+            _camera.Position = new Vector3(0.0f, 0.0f, _effectiveDistance);
+        }
+    }
+
+    private void ResolveBoomDistance(Vector3 anchor, Basis rigBasis, float desiredDist, bool immediate, float dt)
+    {
+        if (_camera == null || !IsInstanceValid(_camera))
+        {
+            return;
+        }
+
+        float minPull = Mathf.Min(MinPullInDistance, desiredDist);
+        PhysicsDirectSpaceState3D? spaceState = IsInsideTree() ? GetWorld3D()?.DirectSpaceState : null;
+        if (spaceState == null)
+        {
+            _effectiveDistance = desiredDist;
+            _camera.Position = new Vector3(0.0f, 0.0f, _effectiveDistance);
+            return;
+        }
+
+        _probeSphere ??= new SphereShape3D();
+        _probeSphere.Radius = Mathf.Max(0.15f, CameraCollisionRadius);
+
+        Vector3 boomDir = (rigBasis * Vector3.Back).Normalized();
+        Vector3 desiredMotion = boomDir * desiredDist;
+
+        // Stage A — Terrain Spring-Arm (CollisionMask = 1u)
+        var castParams = new PhysicsShapeQueryParameters3D
+        {
+            Shape = _probeSphere,
+            Transform = new Transform3D(Basis.Identity, anchor),
+            Motion = desiredMotion,
+            CollisionMask = GroundCollisionMask,
+            CollideWithBodies = true,
+            CollideWithAreas = false
+        };
+
+        float safeFrac = 1.0f;
+        float[] frac = spaceState.CastMotion(castParams);
+        if (frac != null && frac.Length > 0)
+        {
+            safeFrac = Mathf.Clamp(frac[0], 0.0f, 1.0f);
+        }
+        else
+        {
+            var fallbackRay = PhysicsRayQueryParameters3D.Create(anchor, anchor + desiredMotion, GroundCollisionMask);
+            fallbackRay.CollideWithBodies = true;
+            fallbackRay.CollideWithAreas = false;
+            var rayHit = spaceState.IntersectRay(fallbackRay);
+            if (rayHit != null && rayHit.Count > 0 && rayHit.TryGetValue("position", out Variant posVar))
+            {
+                float hitDist = Mathf.Max(0.0f, anchor.DistanceTo(posVar.AsVector3()) - CameraCollisionRadius);
+                safeFrac = desiredDist > 0.001f ? Mathf.Clamp(hitDist / desiredDist, 0.0f, 1.0f) : 1.0f;
+            }
+        }
+
+        float safeDist = Mathf.Clamp(safeFrac * desiredDist, minPull, desiredDist);
+
+        // Ground clearance downward ray check
+        for (int step = 0; step < 8; step++)
+        {
+            Vector3 candPos = anchor + boomDir * safeDist;
+            var downRay = PhysicsRayQueryParameters3D.Create(
+                candPos + new Vector3(0.0f, 2.5f, 0.0f),
+                candPos - new Vector3(0.0f, 2.5f, 0.0f),
+                GroundCollisionMask);
+            downRay.CollideWithBodies = true;
+            downRay.CollideWithAreas = false;
+            downRay.HitBackFaces = false;
+            downRay.HitFromInside = false;
+
+            var hit = spaceState.IntersectRay(downRay);
+            if (hit != null && hit.Count > 0 &&
+                hit.TryGetValue("position", out Variant posVar) &&
+                hit.TryGetValue("normal", out Variant normVar) &&
+                normVar.AsVector3().Y >= 0.45f &&
+                candPos.Y < posVar.AsVector3().Y + MinTerrainClearance)
+            {
+                if (safeDist <= minPull + 0.01f)
+                {
+                    break;
+                }
+                safeDist = Mathf.Max(minPull, safeDist - 0.45f);
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        // Stage B — Camera-Head Anti-Rock/Wall Check (CollisionMask = 16u, ignoring GateBarrier)
+        if (HasNonGateBarrierLayer5Overlap(spaceState, anchor + boomDir * safeDist))
+        {
+            for (int step = 0; step < 16; step++)
+            {
+                float testDist = Mathf.Max(minPull, safeDist - 0.45f * (step + 1));
+                if (!HasNonGateBarrierLayer5Overlap(spaceState, anchor + boomDir * testDist))
+                {
+                    safeDist = testDist;
+                    break;
+                }
+                if (testDist <= minPull + 0.001f)
+                {
+                    safeDist = minPull;
+                    break;
+                }
+            }
+        }
+
+        // Stage C — Asymmetric Anti-Jitter Smoothing
+        Vector3 prevCamPos = anchor + boomDir * _effectiveDistance;
+        bool currentlyIntersecting = HasLayer1OrNonGateBarrierLayer5Overlap(spaceState, prevCamPos);
+        _effectiveDistance = StepBoomDistance(
+            _effectiveDistance,
+            safeDist,
+            dt,
+            PullInSpeed,
+            PullOutSpeed,
+            immediate,
+            currentlyIntersecting);
+
+        _camera.Position = new Vector3(0.0f, 0.0f, _effectiveDistance);
+    }
+
+    private bool HasNonGateBarrierLayer5Overlap(PhysicsDirectSpaceState3D spaceState, Vector3 worldPos)
+    {
+        if (_probeSphere == null)
+        {
+            return false;
+        }
+
+        var query = new PhysicsShapeQueryParameters3D
+        {
+            Shape = _probeSphere,
+            Transform = new Transform3D(Basis.Identity, worldPos),
+            CollisionMask = WallsCollisionMask,
+            CollideWithBodies = true,
+            CollideWithAreas = false,
+            Exclude = _gateBarrierExclude
+        };
+
+        var hits = spaceState.IntersectShape(query, 8);
+        if (hits == null || hits.Count == 0)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < hits.Count; i++)
+        {
+            var hit = hits[i];
+            if (hit.TryGetValue("collider", out Variant colVar) &&
+                colVar.AsGodotObject() is Node colNode &&
+                colNode.Name == "GateBarrier")
+            {
+                if (hit.TryGetValue("rid", out Variant ridVar) && _gateBarrierExclude.Count < 32)
+                {
+                    Rid rid = ridVar.AsRid();
+                    if (rid.IsValid && !_gateBarrierExclude.Contains(rid))
+                    {
+                        _gateBarrierExclude.Add(rid);
+                    }
+                }
+                continue;
+            }
+            return true;
+        }
+
+        return false;
+    }
+
+    private bool HasLayer1OrNonGateBarrierLayer5Overlap(PhysicsDirectSpaceState3D spaceState, Vector3 worldPos)
+    {
+        if (_probeSphere == null)
+        {
+            return false;
+        }
+
+        var groundQuery = new PhysicsShapeQueryParameters3D
+        {
+            Shape = _probeSphere,
+            Transform = new Transform3D(Basis.Identity, worldPos),
+            CollisionMask = GroundCollisionMask,
+            CollideWithBodies = true,
+            CollideWithAreas = false
+        };
+        var groundHits = spaceState.IntersectShape(groundQuery, 2);
+        if (groundHits != null && groundHits.Count > 0)
+        {
+            return true;
+        }
+
+        return HasNonGateBarrierLayer5Overlap(spaceState, worldPos);
+    }
+
+    private void UpdateObstacleOcclusion(Vector3 targetOrigin, Vector3 camPos, Vector3 boomDir, float dt)
+    {
+        _frameOccludingMeshes.Clear();
+
+        PhysicsDirectSpaceState3D? spaceState = IsInsideTree() ? GetWorld3D()?.DirectSpaceState : null;
+        if (spaceState != null)
+        {
+            Vector3 heroChestPos = targetOrigin + new Vector3(0.0f, 1.0f, 0.0f);
+            Vector3 rayEnd = camPos - boomDir * 0.65f;
+            if (heroChestPos.DistanceSquaredTo(rayEnd) > 0.04f)
+            {
+                _rayExclude.Clear();
+                Node? currentScene = GetTree()?.CurrentScene;
+
+                for (int i = 0; i < MaxOcclusionRayHits; i++)
+                {
+                    var ray = PhysicsRayQueryParameters3D.Create(heroChestPos, rayEnd, WallsCollisionMask, _rayExclude);
+                    ray.CollideWithBodies = true;
+                    ray.CollideWithAreas = false;
+                    ray.HitBackFaces = false;
+                    ray.HitFromInside = false;
+
+                    var hit = spaceState.IntersectRay(ray);
+                    if (hit == null || hit.Count == 0)
+                    {
+                        break;
+                    }
+
+                    if (hit.TryGetValue("rid", out Variant ridVar))
+                    {
+                        Rid hitRid = ridVar.AsRid();
+                        if (hitRid.IsValid && !_rayExclude.Contains(hitRid))
+                        {
+                            _rayExclude.Add(hitRid);
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        break;
+                    }
+
+                    if (!hit.TryGetValue("collider", out Variant colVar) ||
+                        colVar.AsGodotObject() is not Node colNode)
+                    {
+                        continue;
+                    }
+
+                    string colName = colNode.Name.ToString();
+                    if (colName is "GateBarrier" or "SolidTreeAndBoulderColliders" or "InlineSolidPropColliders" or "TerrainBody" or "RiverWaterColliders")
+                    {
+                        continue;
+                    }
+
+                    Node? propRoot = ResolvePropRoot(colNode, currentScene);
+                    if (propRoot == null)
+                    {
+                        continue;
+                    }
+
+                    List<MeshInstance3D> meshes = GetOrCollectPropMeshes(propRoot);
+                    for (int m = 0; m < meshes.Count; m++)
+                    {
+                        MeshInstance3D mesh = meshes[m];
+                        if (IsInstanceValid(mesh))
+                        {
+                            _frameOccludingMeshes.Add(mesh);
+                        }
+                    }
+                }
+            }
+        }
+
+        float targetTransparency = Mathf.Clamp(OcclusionFadeTransparency, 0.0f, 0.95f);
+        float fadeInAlpha = 1.0f - Mathf.Exp(-10.0f * dt);
+        float fadeOutAlpha = 1.0f - Mathf.Exp(-8.0f * dt);
+
+        foreach (MeshInstance3D mesh in _frameOccludingMeshes)
+        {
+            if (!IsInstanceValid(mesh))
+            {
+                continue;
+            }
+            float cur = _fadedMeshes.TryGetValue(mesh, out float prev) ? prev : mesh.Transparency;
+            float next = Mathf.Lerp(cur, targetTransparency, fadeInAlpha);
+            mesh.Transparency = next;
+            _fadedMeshes[mesh] = next;
+        }
+
+        _fadedRemovalScratch.Clear();
+        foreach (var kvp in _fadedMeshes)
+        {
+            MeshInstance3D mesh = kvp.Key;
+            if (!IsInstanceValid(mesh))
+            {
+                _fadedRemovalScratch.Add(mesh);
+                continue;
+            }
+            if (_frameOccludingMeshes.Contains(mesh))
+            {
+                continue;
+            }
+
+            float next = Mathf.Lerp(kvp.Value, 0.0f, fadeOutAlpha);
+            if (next <= 0.005f)
+            {
+                mesh.Transparency = 0.0f;
+                _fadedRemovalScratch.Add(mesh);
+            }
+            else
+            {
+                mesh.Transparency = next;
+                _fadedMeshes[mesh] = next;
+            }
+        }
+
+        for (int i = 0; i < _fadedRemovalScratch.Count; i++)
+        {
+            _fadedMeshes.Remove(_fadedRemovalScratch[i]);
+        }
+        _fadedRemovalScratch.Clear();
+    }
+
+    private void RestoreAllOccludedMeshes()
+    {
+        foreach (var kvp in _fadedMeshes)
+        {
+            if (IsInstanceValid(kvp.Key))
+            {
+                kvp.Key.Transparency = 0.0f;
+            }
+        }
+        _fadedMeshes.Clear();
+        _frameOccludingMeshes.Clear();
+    }
+
+    private static bool IsOcclusionContainerNode(Node node, Node? currentScene)
+    {
+        if (node == currentScene)
+        {
+            return true;
+        }
+        string name = node.Name.ToString();
+        if (name is "WorldArchitecture" or "DungeonArchitecture" or "NecropolisArchitecture" or "NavigationRegion3D")
+        {
+            return true;
+        }
+        return name.EndsWith("Dressing", StringComparison.Ordinal);
+    }
+
+    private static Node? ResolvePropRoot(Node colliderNode, Node? currentScene)
+    {
+        Node? cur = colliderNode;
+        for (int up = 0; up < 2 && cur != null; up++)
+        {
+            Node? parent = cur.GetParent();
+            if (parent == null || IsOcclusionContainerNode(parent, currentScene))
+            {
+                break;
+            }
+            cur = parent;
+        }
+
+        if (cur == null || IsOcclusionContainerNode(cur, currentScene))
+        {
+            return null;
+        }
+        return cur;
+    }
+
+    private List<MeshInstance3D> GetOrCollectPropMeshes(Node propRoot)
+    {
+        ulong id = propRoot.GetInstanceId();
+        if (_propMeshCache.TryGetValue(id, out List<MeshInstance3D>? cached))
+        {
+            return cached;
+        }
+
+        var list = new List<MeshInstance3D>();
+        CollectPropMeshesRecursive(propRoot, list);
+        _propMeshCache[id] = list;
+        return list;
+    }
+
+    private static void CollectPropMeshesRecursive(Node node, List<MeshInstance3D> results)
+    {
+        string name = node.Name.ToString();
+        if (name is "LootPillar" or "BrazierFlame")
+        {
+            return;
+        }
+
+        if (node is MeshInstance3D mesh)
+        {
+            results.Add(mesh);
+        }
+
+        foreach (Node child in node.GetChildren())
+        {
+            CollectPropMeshesRecursive(child, results);
         }
     }
 }
