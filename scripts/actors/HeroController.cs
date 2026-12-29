@@ -37,6 +37,31 @@ public partial class HeroController : CharacterBody3D, IDamageable
             float factor = Mathf.Lerp(0.18f, 1.0f, t * t * (3.0f - 2.0f * t));
             return baseMoveSpeed * factor;
         }
+
+        public const float MinWalkableGroundNormalY = 0.55f;
+        public const float UnwalkableCliffHeightDelta = 4.0f;
+        public const float UnwalkableCliffNavDistance = 2.5f;
+        public const float SteepCliffRayAdvance = 0.25f;
+        public const int MaxSteepCliffRaycastPasses = 3;
+
+        public static bool ShouldRejectTerrainClick(
+            float hitNormalY,
+            float hitHeightDeltaFromHero,
+            float navClosestDistance)
+        {
+            if (hitNormalY < MinWalkableGroundNormalY)
+            {
+                return true;
+            }
+
+            if (hitHeightDeltaFromHero > UnwalkableCliffHeightDelta &&
+                navClosestDistance > UnwalkableCliffNavDistance)
+            {
+                return true;
+            }
+
+            return false;
+        }
     }
 
     [Export] public float MoveSpeed { get; set; } = 5.0f;
@@ -1326,16 +1351,32 @@ public partial class HeroController : CharacterBody3D, IDamageable
 
         Vector2 mousePos = GetViewport().GetMousePosition();
         Vector3 rayOrigin = camera.ProjectRayOrigin(mousePos);
-        Vector3 rayNormal = camera.ProjectRayNormal(mousePos);
-        Vector3 rayEnd = rayOrigin + (rayNormal * 1000.0f);
+        Vector3 rayDir = camera.ProjectRayNormal(mousePos);
+        Vector3 rayEnd = rayOrigin + (rayDir * 1000.0f);
 
         PhysicsDirectSpaceState3D spaceState = GetWorld3D().DirectSpaceState;
-        PhysicsRayQueryParameters3D query = PhysicsRayQueryParameters3D.Create(rayOrigin, rayEnd, CombatRaycastMask);
-        query.CollideWithAreas = true;
+        Rid navMap = _navAgent != null && IsInstanceValid(_navAgent)
+            ? _navAgent.GetNavigationMap()
+            : GetWorld3D().NavigationMap;
+        bool hasActiveNavMap = navMap.IsValid && NavigationServer3D.MapGetIterationId(navMap) > 0;
 
-        var result = spaceState.IntersectRay(query);
-        if (result.Count > 0 && result.TryGetValue("position", out Variant hitPosVariant))
+        for (int pass = 0; pass < MovementHysteresis.MaxSteepCliffRaycastPasses; pass++)
         {
+            if (rayOrigin.DistanceSquaredTo(rayEnd) <= 0.01f)
+            {
+                return;
+            }
+
+            PhysicsRayQueryParameters3D query = PhysicsRayQueryParameters3D.Create(rayOrigin, rayEnd, CombatRaycastMask);
+            query.CollideWithAreas = true;
+            query.HitBackFaces = false;
+
+            var result = spaceState.IntersectRay(query);
+            if (result.Count == 0 || !result.TryGetValue("position", out Variant hitPosVariant))
+            {
+                return;
+            }
+
             var colliderObj = result["collider"].AsGodotObject();
 
             // 1. Check if clicked an item / WorldItem (walk parent chain)
@@ -1381,8 +1422,28 @@ public partial class HeroController : CharacterBody3D, IDamageable
                 }
             }
 
-            // 4. Clicked on ground or obstacle
-            MoveToWithRepath(hitPosVariant.AsVector3(), isHoldRepath: !isClick);
+            // 4. Clicked on ground or obstacle (guard against steep cliff faces / unwalkable foreground cliff shoulders)
+            Vector3 hitPos = hitPosVariant.AsVector3();
+            bool isLayer1Ground = colliderObj is CollisionObject3D colObj && (colObj.CollisionLayer & 1u) != 0u;
+            if (isLayer1Ground)
+            {
+                Vector3 hitNormal = result.TryGetValue("normal", out Variant normalVariant)
+                    ? normalVariant.AsVector3()
+                    : Vector3.Up;
+                float hitHeightDelta = hitPos.Y - GlobalPosition.Y;
+                float navClosestDist = hasActiveNavMap && hitHeightDelta > MovementHysteresis.UnwalkableCliffHeightDelta
+                    ? NavigationServer3D.MapGetClosestPoint(navMap, hitPos).DistanceTo(hitPos)
+                    : 0.0f;
+
+                if (MovementHysteresis.ShouldRejectTerrainClick(hitNormal.Y, hitHeightDelta, navClosestDist))
+                {
+                    rayOrigin = hitPos + (rayDir * MovementHysteresis.SteepCliffRayAdvance);
+                    continue;
+                }
+            }
+
+            MoveToWithRepath(hitPos, isHoldRepath: !isClick);
+            return;
         }
     }
 

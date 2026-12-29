@@ -202,4 +202,28 @@ public class MovementAndAnimatorHysteresisTests
             $"Expected immediate recovery above EnterRunSpeed, got {smoothed}");
         Assert.True(isRunning);
     }
+
+    [Theory]
+    [InlineData(1.00f, 0.0f, 0.1f, false)]   // Flat ground
+    [InlineData(0.75f, 1.5f, 0.3f, false)]   // Gentle walkable hillside
+    [InlineData(0.55f, 2.0f, 0.4f, false)]   // Boundary walkable slope
+    [InlineData(0.68f, 5.5f, 0.5f, false)]   // Elevated walkable ramp/road on NavMesh
+    [InlineData(0.95f, 0.5f, 3.5f, false)]   // Low ground near edge (below height delta threshold)
+    [InlineData(0.54f, 0.5f, 0.2f, true)]    // Steep cliff face (< 0.55 normal.Y)
+    [InlineData(0.15f, 2.0f, 0.5f, true)]    // Near-vertical rock wall
+    [InlineData(-0.20f, 1.0f, 0.5f, true)]   // Underside/overhang normal
+    [InlineData(0.92f, 4.5f, 2.6f, true)]    // High unwalkable foreground cliff top/shoulder
+    public void MovementHysteresis_ShouldRejectTerrainClick_FiltersSteepAndUnwalkableCliffs(
+        float hitNormalY,
+        float hitHeightDeltaFromHero,
+        float navClosestDistance,
+        bool expectedReject)
+    {
+        bool rejected = HeroController.MovementHysteresis.ShouldRejectTerrainClick(
+            hitNormalY,
+            hitHeightDeltaFromHero,
+            navClosestDistance);
+
+        Assert.Equal(expectedReject, rejected);
+    }
 }
