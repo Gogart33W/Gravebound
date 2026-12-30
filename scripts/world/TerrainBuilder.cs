@@ -397,7 +397,7 @@ public partial class TerrainBuilder : Node3D
         new(-156.0f, 96.0f, 16.0f, 26.0f, 0.50f),  // Beat 5: Ruined Gothic Stone Abbey (20x20m)
         new(-80.0f, 110.0f, 8.0f, 13.5f, 0.45f),   // Beat 6: Creek Bridgehead Outpost
         // Deadwood Road & Stalker Glade
-        new(-26.0f, 70.0f, 18.0f, 27.0f, 0.50f),   // Beat 7: Deadwood Raider Caravan Camp
+        new(-26.0f, 70.0f, 20.5f, 28.0f, 0.50f),   // Beat 7: Deadwood Raider Caravan Camp
         new(-60.0f, -6.0f, 14.0f, 24.0f, 0.50f),   // Beat 7: Deadwood Stalker Glade & Hunter Lodge
         new(43.0f, 18.0f, 5.0f, 8.8f, 1.60f),      // Beat 8: Elevated Watchtower Overlook (flush threshold pad)
         new(32.0f, 32.0f, 5.5f, 10.5f, 0.70f),     // Beat 8: Watchtower Road Junction (flat 0.70m)
@@ -411,16 +411,16 @@ public partial class TerrainBuilder : Node3D
         new(185.0f, -6.0f, 40.5f, 45.0f, 1.10f),   // Beat 10: Oakhaven Bastion Courtyard, Wall Ring & BastionSpur seating
         new(185.0f, -26.5f, 7.0f, 10.8f, 2.40f),  // Beat 10: Oakhaven Keep Citadel Terrace
         // Catacombs Foothills (Stage 2)
-        new(157.0f, 62.0f, 8.0f, 13.5f, 0.68f),    // SW Crossing Outpost
-        new(96.0f, 108.0f, 11.0f, 21.0f, 1.20f),   // Standing Stones Wayshrine
+        new(157.0f, 62.0f, 10.8f, 14.5f, 0.68f),   // SW Crossing Outpost
+        new(96.0f, 108.0f, 14.5f, 23.5f, 1.20f),   // Standing Stones Wayshrine
         new(54.0f, 134.0f, 10.0f, 20.0f, 1.70f),   // Foothill Switchback
         new(44.0f, 126.0f, 4.8f, 9.5f, 1.70f),     // Foo3_Crypt flat pad
         new(58.0f, 150.0f, 13.0f, 20.0f, 1.88f),   // Catacombs Siege Outpost
         new(72.0f, 173.0f, 7.2f, 11.5f, 2.30f),    // CatacombsEntrance + Wings + SpawnFromCatacombs
         // Obsidian Ridge (Stage 5)
         new(226.0f, -42.0f, 4.5f, 7.5f, 1.40f),    // ObsidianPassGate (tightened so ObsidianFlankWall_W/E sit on ridge shoulders)
-        new(254.0f, -64.0f, 10.0f, 20.0f, 2.30f),  // Ridge Vanguard Camp
-        new(284.0f, -92.0f, 10.0f, 15.5f, 3.80f),  // Ruined Watch-Post (tightened to avoid pulling down Ritual spur)
+        new(254.0f, -64.0f, 14.5f, 22.5f, 2.30f),  // Ridge Vanguard Camp
+        new(284.0f, -92.0f, 11.5f, 16.5f, 3.80f),  // Ruined Watch-Post (tightened to avoid pulling down Ritual spur)
         new(314.0f, -122.0f, 10.0f, 20.0f, 5.20f), // Volcanic Switchback
         new(344.0f, -158.0f, 8.5f, 13.0f, 6.80f)   // NecropolisEntrance + SpawnFromNecropolis (tightened forecourt)
     };
@@ -784,8 +784,8 @@ public partial class TerrainBuilder : Node3D
         float dotNW = relProm.LengthSquared() > 0.0001f ? relProm.Normalized().Dot(nwPromDir) : 0.0f;
         float promNorthDist = relProm.Dot(nwPromDir);
         float rProm = relProm.Length();
-        float outsideCombatRing = SmoothStep(6.8f, 9.2f, rProm);
-        if (spurDist < 22.0f && promNorthDist < 4.5f && rProm > 6.8f)
+        float outsideCombatRing = SmoothStep(7.5f, 9.8f, rProm);
+        if (spurDist < 22.0f && promNorthDist < 4.5f && rProm > 7.5f)
         {
             float spurBlend = (1.0f - SmoothStep(4.2f, 20.0f, spurDist))
                             * (1.0f - SmoothStep(-1.0f, 4.5f, promNorthDist))
@@ -803,7 +803,7 @@ public partial class TerrainBuilder : Node3D
             float valleySlopeT = SmoothStep(7.5f, 26.0f, effR);
             float valleyFloorH = Mathf.Max(h, 4.20f);
             float valleyTarget = Mathf.Lerp(11.88f, valleyFloorH, valleySlopeT);
-            if (spurDist < 8.0f && promNorthDist < 3.0f && rProm > 6.8f)
+            if (spurDist < 8.0f && promNorthDist < 3.0f && rProm > 7.5f)
             {
                 float onSpurW = (1.0f - SmoothStep(3.2f, 8.0f, spurDist))
                               * (1.0f - SmoothStep(-1.0f, 3.0f, promNorthDist))
@@ -842,7 +842,8 @@ public partial class TerrainBuilder : Node3D
         float massifAdd = 0.0f;
         // Oakhaven Bastion NW/SW/SE perimeter bluffs tying cleanly into MainRiver & EastRiver
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(149.0f, -23.0f), new(75.0f, -26.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
-        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(166.0f, 28.0f), new(122.0f, 54.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(166.0f, 28.0f), new(118.0f, 52.0f), 3.6f, 10.0f, 12.0f * massifNoise) * hubWallClear * roadCorridorClear);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(138.0f, 44.0f), new(122.0f, 58.0f), 3.2f, 9.0f, 12.0f * massifNoise) * hubWallClear * roadCorridorClear);
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(198.0f, 29.0f), new(202.0f, 54.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(202.0f, 54.0f), new(218.0f, 82.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(219.0f, 8.0f), new(260.0f, 40.0f), 3.2f, 10.0f, 10.5f * massifNoise) * hubWallClear * roadCorridorClear);
@@ -901,7 +902,7 @@ public partial class TerrainBuilder : Node3D
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(-84.0f, 86.0f), new(-46.0f, 44.0f), 4.0f, 6.0f, 13.5f * massifNoise) * roadCorridorClear * offRiverMask);
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(-12.0f, 42.0f), new(8.0f, 22.0f), 3.5f, 5.5f, 13.5f * massifNoise) * roadCorridorClear * offRiverMask);
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(62.0f, 18.0f), new(76.0f, 16.0f), 3.5f, 5.5f, 13.5f * massifNoise) * roadCorridorClear * offRiverMask);
-        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(58.0f, 36.0f), new(68.0f, 60.0f), 4.5f, 4.5f, 13.5f * massifNoise) * roadCorridorClear * offRiverMask);
+        massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(58.0f, 36.0f), new(66.0f, 48.0f), 4.0f, 4.5f, 13.5f * massifNoise) * roadCorridorClear * offRiverMask);
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(-54.0f, 108.0f), new(-22.0f, 92.0f), 4.0f, 5.5f, 13.5f * massifNoise) * roadCorridorClear * offRiverMask);
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(-22.0f, 92.0f), new(8.0f, 74.0f), 4.0f, 5.5f, 13.5f * massifNoise) * roadCorridorClear * offRiverMask);
         massifAdd = Mathf.Max(massifAdd, RidgeDelta(p, new(8.0f, 74.0f), new(30.0f, 50.0f), 4.0f, 5.0f, 13.5f * massifNoise) * roadCorridorClear * offRiverMask);
