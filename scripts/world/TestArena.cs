@@ -39,6 +39,7 @@ public partial class TestArena : Node3D
     {
         if (!string.IsNullOrEmpty(ZoneId)) return ZoneId;
         string path = SceneFilePath ?? "";
+        if (path.EndsWith("PrologueTower.tscn")) return "prologue_tower";
         if (path.EndsWith("ValgardOverworld.tscn")) return "ashgraves";
         if (path.EndsWith("HubOakhaven.tscn")) return "hub_oakhaven";
         if (path.EndsWith("TestArena.tscn")) return "test_arena";
@@ -937,6 +938,7 @@ public partial class TestArena : Node3D
             ? activeRegion.MusicTrack
             : zoneId switch
             {
+                "prologue_tower" => "mus_catacombs",
                 "hub_oakhaven" => "mus_hub",
                 "ashgraves" or "deadwood_forest" or "deadwood_road" or "whispering_woods" or "catacombs_foothills" or "rotmire" or "test_arena" => "mus_ashgraves",
                 "necropolis_ridge" => "mus_necropolis",

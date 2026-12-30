@@ -127,6 +127,7 @@ public partial class DebugCombatUI : CanvasLayer
     private Button _resumeButton = null!;
     private Button _saveButton = null!;
     private Button _slotsButton = null!;
+    private Button? _skipPrologueBtn;
     private Button _mainMenuButton = null!;
     private Button _quitButton = null!;
     private CheckButton _fullscreenCheck = null!;
@@ -410,6 +411,17 @@ public partial class DebugCombatUI : CanvasLayer
             _slotsButton.Pressed += OnSlotsButtonPressed;
             pauseVBox.AddChild(_slotsButton);
             pauseVBox.MoveChild(_slotsButton, resumeIdx + 2);
+
+            _skipPrologueBtn = new Button
+            {
+                Name = "SkipPrologueButton",
+                Text = "Skip Prologue",
+                CustomMinimumSize = new Vector2(0, 36),
+                Visible = false
+            };
+            _skipPrologueBtn.Pressed += OnSkipProloguePressed;
+            pauseVBox.AddChild(_skipPrologueBtn);
+            pauseVBox.MoveChild(_skipPrologueBtn, resumeIdx + 3);
 
             _mainMenuButton = new Button
             {
@@ -1231,6 +1243,7 @@ public partial class DebugCombatUI : CanvasLayer
         if (_resumeButton != null) _resumeButton.Pressed -= OnResumeButtonPressed;
         if (_saveButton != null) _saveButton.Pressed -= OnSaveButtonPressed;
         if (_slotsButton != null) _slotsButton.Pressed -= OnSlotsButtonPressed;
+        if (_skipPrologueBtn != null) _skipPrologueBtn.Pressed -= OnSkipProloguePressed;
         if (_pauseCreateSaveBtn != null) _pauseCreateSaveBtn.Pressed -= OnPauseCreateSavePressed;
         if (_pauseSlotsCloseBtn != null) _pauseSlotsCloseBtn.Pressed -= ClosePauseSlotsOverlay;
         if (_mainMenuButton != null) _mainMenuButton.Pressed -= OnMainMenuButtonPressed;
@@ -1422,7 +1435,38 @@ public partial class DebugCombatUI : CanvasLayer
                 _slotsButton.Disabled = isSpectator;
                 _slotsButton.TooltipText = isSpectator ? "Switch to Player Mode before saving or loading." : "";
             }
+            if (_skipPrologueBtn != null)
+            {
+                bool inPrologue = string.Equals(Core.GameManager.Instance?.CurrentZoneId, "prologue_tower", System.StringComparison.OrdinalIgnoreCase)
+                    || GetTree().CurrentScene is World.PrologueTowerController;
+                _skipPrologueBtn.Visible = inPrologue && !isSpectator;
+            }
         }
+    }
+
+    private void OnSkipProloguePressed()
+    {
+        Core.AudioManager.Instance?.PlaySfx("sfx_ui_click");
+        SetPaused(false);
+        var gm = Core.GameManager.Instance;
+        if (gm == null)
+        {
+            return;
+        }
+
+        var hero = GetTree().GetFirstNodeInGroup("Hero") as Actors.HeroController;
+        if (hero != null && IsInstanceValid(hero))
+        {
+            hero.CancelNavigation();
+            gm.CaptureHeroState(hero);
+        }
+
+        gm.PlayCutsceneAndTransition(
+            "res://assets/video/intro_fade.ogv",
+            "res://scenes/world/ValgardOverworld.tscn",
+            "obelisk_ashgraves",
+            "res://scenes/world/ValgardOverworld.tscn",
+            "obelisk_ashgraves");
     }
 
     private void OnInventoryButtonPressed()

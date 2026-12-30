@@ -321,7 +321,8 @@ public static class SaveSerializationHelper
         string id = NormalizeZoneId(zoneId);
         if (string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(zonePath))
         {
-            if (zonePath.EndsWith("ValgardOverworld.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
+            if (zonePath.EndsWith("PrologueTower.tscn", StringComparison.OrdinalIgnoreCase)) id = "prologue_tower";
+            else if (zonePath.EndsWith("ValgardOverworld.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
             else if (zonePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase)) id = "hub_oakhaven";
             else if (zonePath.EndsWith("Ashgraves.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
             else if (zonePath.EndsWith("LostCatacombs.tscn", StringComparison.OrdinalIgnoreCase)) id = "lost_catacombs";
@@ -333,6 +334,7 @@ public static class SaveSerializationHelper
 
         return id switch
         {
+            "prologue_tower" => "Black Tower Crypts",
             "hub_oakhaven" => "Oakhaven Bastion",
             "ashgraves" => "The Ashgraves",
             "deadwood_forest" => "Deadwood Forest",

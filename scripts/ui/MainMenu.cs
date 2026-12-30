@@ -8,6 +8,8 @@ namespace Gravebound.UI;
 public partial class MainMenu : Control
 {
     private const string FirstZonePath = "res://scenes/world/ValgardOverworld.tscn";
+    private const string PrologueScenePath = "res://scenes/world/PrologueTower.tscn";
+    private const string IntroCurseVideoPath = "res://assets/video/intro_curse.ogv";
 
     private Button _spectatorModeBtn = null!;
     private Button _continueBtn = null!;
@@ -220,12 +222,34 @@ public partial class MainMenu : Control
 
     public void StartNewGame() => StartNewGameWithSlotName(null);
 
+    public static bool ShouldRunPrologue()
+    {
+        return EvaluateShouldRunPrologue(
+            isHeadless: DisplayServer.GetName() == "headless",
+            skipEnv: System.Environment.GetEnvironmentVariable("GRAVEBOUND_SKIP_PROLOGUE"),
+            runEnv: System.Environment.GetEnvironmentVariable("GRAVEBOUND_RUN_PROLOGUE"),
+            prologueExists: ResourceLoader.Exists(PrologueScenePath));
+    }
+
+    public static bool EvaluateShouldRunPrologue(bool isHeadless, string? skipEnv, string? runEnv, bool prologueExists)
+    {
+        if (skipEnv == "1")
+        {
+            return false;
+        }
+        if (isHeadless && runEnv != "1")
+        {
+            return false;
+        }
+        return prologueExists;
+    }
+
     public void StartNewGameWithSlotName(string? slotName)
     {
         AudioManager.Instance?.PlaySfx("sfx_ui_click");
         GameManager.Instance?.ResetNewGame();
         SaveSystem.Instance?.CreateNewSlot(slotName, resetGameState: false);
-        TransitionToFirstZone();
+        TransitionToNewGameStart();
     }
 
     private void OverwriteSlotAndStart(string slotId, string? newSlotName)
@@ -233,7 +257,7 @@ public partial class MainMenu : Control
         AudioManager.Instance?.PlaySfx("sfx_ui_click");
         GameManager.Instance?.ResetNewGame();
         SaveSystem.Instance?.CreateNewSlot(newSlotName, resetGameState: false, targetSlotId: slotId);
-        TransitionToFirstZone();
+        TransitionToNewGameStart();
     }
 
     public void StartSpectatorMode() => OnSpectatorModePressed();
@@ -244,6 +268,47 @@ public partial class MainMenu : Control
         SaveSystem.Instance?.ResetActiveSlot();
         GameManager.Instance?.EnterSpectatorSession();
         TransitionToFirstZone();
+    }
+
+    private void TransitionToNewGameStart()
+    {
+        if (!ShouldRunPrologue())
+        {
+            TransitionToFirstZone();
+            return;
+        }
+
+        if (GameManager.Instance != null && ResourceLoader.Exists(IntroCurseVideoPath))
+        {
+            GameManager.Instance.PlayCutsceneAndTransition(
+                IntroCurseVideoPath,
+                PrologueScenePath,
+                "HeroSpawn",
+                PrologueScenePath,
+                "HeroSpawn");
+            return;
+        }
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.PendingSpawnMarker = "HeroSpawn";
+            GameManager.Instance.PendingSpawnPosition = null;
+            GameManager.Instance.LastRespawnZonePath = PrologueScenePath;
+            GameManager.Instance.LastRespawnObeliskId = "HeroSpawn";
+            GameManager.Instance.ChangeSceneDeferred(PrologueScenePath);
+        }
+        else if (ResourceLoader.Exists(PrologueScenePath))
+        {
+            var packed = GameManager.GetOrLoadPinnedScene(PrologueScenePath);
+            if (packed != null)
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToPacked, packed);
+            }
+            else
+            {
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, PrologueScenePath);
+            }
+        }
     }
 
     private void TransitionToFirstZone()
