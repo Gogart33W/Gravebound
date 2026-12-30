@@ -516,4 +516,23 @@ public class SaveAndWorldMapTests
 
         Assert.Null(GameManager.ResolveFallbackSpawnMarker(_ => false, "missing_marker"));
     }
+
+    [Fact]
+    public void SaveSerializationHelper_GetZoneDisplayName_ResolvesPrologueTower()
+    {
+        Assert.Equal("Black Tower Crypts", SaveSerializationHelper.GetZoneDisplayName("prologue_tower", null));
+        Assert.Equal("Black Tower Crypts", SaveSerializationHelper.GetZoneDisplayName(null, "res://scenes/world/PrologueTower.tscn"));
+    }
+
+    [Fact]
+    public void MainMenu_EvaluateShouldRunPrologue_HonorsHeadlessAndEnvOverrides()
+    {
+        Assert.False(MainMenu.EvaluateShouldRunPrologue(isHeadless: true, skipEnv: null, runEnv: null, prologueExists: true));
+        Assert.True(MainMenu.EvaluateShouldRunPrologue(isHeadless: true, skipEnv: null, runEnv: "1", prologueExists: true));
+        Assert.False(MainMenu.EvaluateShouldRunPrologue(isHeadless: true, skipEnv: "1", runEnv: "1", prologueExists: true));
+        Assert.True(MainMenu.EvaluateShouldRunPrologue(isHeadless: false, skipEnv: null, runEnv: null, prologueExists: true));
+        Assert.False(MainMenu.EvaluateShouldRunPrologue(isHeadless: false, skipEnv: "1", runEnv: null, prologueExists: true));
+        Assert.False(MainMenu.EvaluateShouldRunPrologue(isHeadless: false, skipEnv: null, runEnv: null, prologueExists: false));
+        Assert.Equal("res://scenes/ui/CutscenePlayer.tscn", GameManager.CutscenePlayerPath);
+    }
 }

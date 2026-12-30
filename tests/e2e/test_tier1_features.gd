@@ -41,7 +41,15 @@ func _t1_boot_01() -> void:
 	h.assert_eq(cfg.get_value("physics", "3d/physics_engine", ""), "Jolt Physics", "Physics engine must be Jolt Physics")
 	h.assert_eq(cfg.get_value("layer_names", "3d_physics/layer_5", ""), "Walls", "Physics Layer 5 must be Walls")
 
-	for sp in [E2EHarness.MAIN_MENU_PATH, E2EHarness.OVERWORLD_PATH, E2EHarness.CATACOMBS_PATH, E2EHarness.NECROPOLIS_PATH, E2EHarness.ENDING_PATH]:
+	for sp in [
+		E2EHarness.MAIN_MENU_PATH,
+		"res://scenes/ui/CutscenePlayer.tscn",
+		"res://scenes/world/PrologueTower.tscn",
+		E2EHarness.OVERWORLD_PATH,
+		E2EHarness.CATACOMBS_PATH,
+		E2EHarness.NECROPOLIS_PATH,
+		E2EHarness.ENDING_PATH,
+	]:
 		h.assert_true(ResourceLoader.exists(sp), "Scene must exist: " + sp)
 		var ctx := await h.load_scene(sp, true)
 		h.assert_not_null(ctx.get("scene"), "Scene must instantiate cleanly: " + sp)

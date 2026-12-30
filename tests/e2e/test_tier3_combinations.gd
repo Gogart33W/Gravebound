@@ -131,7 +131,15 @@ func _t3_glyph_01() -> void:
 	var violations: Array[String] = []
 
 	# Inspect all UI scenes + World scenes for forbidden emoji/glyphs in Labels, Buttons, Label3Ds
-	for sp in [E2EHarness.MAIN_MENU_PATH, E2EHarness.ENDING_PATH, E2EHarness.OVERWORLD_PATH, E2EHarness.CATACOMBS_PATH, E2EHarness.NECROPOLIS_PATH]:
+	for sp in [
+		E2EHarness.MAIN_MENU_PATH,
+		"res://scenes/ui/CutscenePlayer.tscn",
+		"res://scenes/world/PrologueTower.tscn",
+		E2EHarness.ENDING_PATH,
+		E2EHarness.OVERWORLD_PATH,
+		E2EHarness.CATACOMBS_PATH,
+		E2EHarness.NECROPOLIS_PATH,
+	]:
 		var ctx := await h.load_scene(sp, true)
 		var scene: Node = ctx["scene"]
 		if sp == E2EHarness.OVERWORLD_PATH:

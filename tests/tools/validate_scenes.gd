@@ -7,6 +7,7 @@ const SCENES := {
 	"overworld": "res://scenes/world/ValgardOverworld.tscn",
 	"catacombs": "res://scenes/world/LostCatacombs.tscn",
 	"necropolis": "res://scenes/world/ObsidianNecropolis.tscn",
+	"prologue": "res://scenes/world/PrologueTower.tscn",
 }
 
 func _init() -> void:
@@ -28,9 +29,9 @@ func _parse_args() -> Dictionary:
 			cfg["invalid"] = true
 			cfg["err"] = "Unknown arg: " + a
 			return cfg
-	if not ["overworld", "catacombs", "necropolis", "all"].has(cfg["scene"]):
+	if not ["overworld", "catacombs", "necropolis", "prologue", "all"].has(cfg["scene"]):
 		cfg["invalid"] = true
-		cfg["err"] = "Invalid --scene '%s'. Expected overworld|catacombs|necropolis|all" % cfg["scene"]
+		cfg["err"] = "Invalid --scene '%s'. Expected overworld|catacombs|necropolis|prologue|all" % cfg["scene"]
 	return cfg
 
 func _run() -> void:
@@ -42,7 +43,7 @@ func _run() -> void:
 
 	var targets: Array[String] = []
 	if cfg["scene"] == "all":
-		targets = ["overworld", "catacombs", "necropolis"]
+		targets = ["overworld", "catacombs", "necropolis", "prologue"]
 	else:
 		targets = [cfg["scene"]]
 
