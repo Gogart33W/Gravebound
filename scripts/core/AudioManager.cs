@@ -203,6 +203,41 @@ public partial class AudioManager : Node
         }
     }
 
+    public void StopMusic(float fadeSeconds = 0.35f)
+    {
+        _currentMusicPath = "";
+        if (_musicTween != null && IsInstanceValid(_musicTween))
+        {
+            _musicTween.Kill();
+            _musicTween = null;
+        }
+
+        if (fadeSeconds > 0.05f && IsInsideTree())
+        {
+            var tween = CreateTween();
+            _musicTween = tween;
+            tween.SetParallel(true);
+            if (_musicA != null && IsInstanceValid(_musicA) && _musicA.Playing)
+            {
+                tween.TweenProperty(_musicA, "volume_db", -80.0f, fadeSeconds);
+            }
+            if (_musicB != null && IsInstanceValid(_musicB) && _musicB.Playing)
+            {
+                tween.TweenProperty(_musicB, "volume_db", -80.0f, fadeSeconds);
+            }
+            tween.Chain().TweenCallback(Callable.From(() =>
+            {
+                if (_musicA != null && IsInstanceValid(_musicA)) _musicA.Stop();
+                if (_musicB != null && IsInstanceValid(_musicB)) _musicB.Stop();
+            }));
+        }
+        else
+        {
+            if (_musicA != null && IsInstanceValid(_musicA)) _musicA.Stop();
+            if (_musicB != null && IsInstanceValid(_musicB)) _musicB.Stop();
+        }
+    }
+
     public void PlayVo(string voIdOrPath)
     {
         string path = ResolveAudioPath(voIdOrPath, "vo");

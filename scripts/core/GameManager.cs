@@ -43,6 +43,14 @@ public partial class GameManager : Node
     public string CurrentZoneId { get; set; } = "";
     public bool SuppressNextAutoSave { get; set; }
     public bool PendingAutoSaveOnZoneEntered { get; set; }
+    public const string CutscenePlayerPath = "res://scenes/ui/CutscenePlayer.tscn";
+
+    public string PendingCutsceneVideoPath { get; set; } = "";
+    public string PendingCutsceneNextScenePath { get; set; } = "";
+    public string PendingCutsceneNextSpawnMarker { get; set; } = "";
+    public string PendingCutsceneRespawnZonePath { get; set; } = "";
+    public string PendingCutsceneRespawnObeliskId { get; set; } = "";
+
     public bool IsSpectatorSession { get; set; }
     public bool IsSpectatorMode { get; set; }
     private int _deathRespawnGeneration;
@@ -320,6 +328,35 @@ public partial class GameManager : Node
     private void ClearPendingSceneChange()
     {
         _sceneChangePending = false;
+    }
+
+    public void ClearPendingCutscene()
+    {
+        PendingCutsceneVideoPath = "";
+        PendingCutsceneNextScenePath = "";
+        PendingCutsceneNextSpawnMarker = "";
+        PendingCutsceneRespawnZonePath = "";
+        PendingCutsceneRespawnObeliskId = "";
+    }
+
+    public void PlayCutsceneAndTransition(
+        string videoPath,
+        string nextScenePath,
+        string nextSpawnMarker = "",
+        string respawnZonePath = "",
+        string respawnObeliskId = "")
+    {
+        if (_sceneChangePending || string.IsNullOrWhiteSpace(nextScenePath) || !IsInsideTree())
+        {
+            return;
+        }
+
+        PendingCutsceneVideoPath = videoPath;
+        PendingCutsceneNextScenePath = nextScenePath;
+        PendingCutsceneNextSpawnMarker = nextSpawnMarker;
+        PendingCutsceneRespawnZonePath = respawnZonePath;
+        PendingCutsceneRespawnObeliskId = respawnObeliskId;
+        ChangeSceneDeferred(CutscenePlayerPath);
     }
 
     private void ConnectEventBus()
@@ -909,6 +946,7 @@ public partial class GameManager : Node
         LastRespawnZonePath = "res://scenes/world/ValgardOverworld.tscn";
         PendingSpawnMarker = "";
         PendingSpawnPosition = null;
+        ClearPendingCutscene();
         CurrentZonePath = "";
         CurrentZoneId = "";
         SuppressNextAutoSave = false;
