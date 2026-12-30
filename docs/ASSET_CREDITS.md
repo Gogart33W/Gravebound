@@ -96,3 +96,5 @@
 | Free Mushroom Asset Kit | Asset Quest (www.assetquest.dev) | https://opengameart.org/sites/default/files/free_mushroom_pack_assetquest.zip | CC0 1.0 | Rotmire bioluminescent mushroom clusters, tree shelf fungi & quest herb accents (`assets/models/environment/mushrooms/`) |
 | Procedural Dark Foliage Bough Cards (`foliage_bough_oak_dark.png`, `foliage_bough_pine_dark.png`) | Gravebound Project (In-House Procedural) | N/A | CC0 1.0 | Alpha-scissor dark oak & pine foliage bough cards for MultiMesh canopy trees and `SwampTreeGnarled` (`assets/textures/environment/`) |
 | Procedural Cobweb Alpha Texture (`cobweb_alpha.png`) | Gravebound Project (In-House Procedural) | N/A | CC0 1.0 | Translucent corner cobwebs in `LostCatacombs.tscn` (`assets/textures/environment/cobweb_alpha.png`) |
+| Prologue Intro & Eclipse Cutscenes (`intro_curse.ogv`, `intro_fade.ogv`) | Gravebound Project (In-House / Project Assets) | N/A | Project Original | Prologue opening & world-eclipse Ogg Theora/Vorbis video cutscenes (`assets/video/`) |
+
