@@ -6150,7 +6150,7 @@ shape = SubResource("BoxShape3D_duqa3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0.75, 0)
 shape = SubResource("BoxShape3D_o35wc")
 
-[node name="RiverWaterColliders" type="StaticBody3D" parent="NavigationRegion3D"]
+[node name="RiverWaterColliders" type="StaticBody3D" parent="NavigationRegion3D" groups=["nav_bake_source"]]
 collision_layer = 16
 collision_mask = 0
 
@@ -7256,7 +7256,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.7020, 7.1780, -38.5318)
 shape = SubResource("CylShape_tb_47")
 
 [node name="TB_48" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.0327, 8.3074, 123.9850)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.0327, 6.5738, 123.9850)
 shape = SubResource("CylShape_tb_48")
 
 [node name="TB_49" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -7488,7 +7488,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1668, 4.5944, -18.6385)
 shape = SubResource("CylShape_tb_106")
 
 [node name="TB_107" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.7741, 4.1555, 115.3120)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.7741, 3.1025, 115.3120)
 shape = SubResource("CylShape_tb_107")
 
 [node name="TB_108" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -7516,7 +7516,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.6277, 5.1680, 67.9425)
 shape = SubResource("CylShape_tb_113")
 
 [node name="TB_114" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.0612, 17.7894, 97.6762)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.0612, 15.9757, 97.6762)
 shape = SubResource("CylShape_tb_114")
 
 [node name="TB_115" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -7656,7 +7656,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.7211, 12.3086, 59.3866)
 shape = SubResource("CylShape_tb_148")
 
 [node name="TB_149" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9764, 3.4609, 68.6860)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9764, 2.9909, 68.6860)
 shape = SubResource("CylShape_tb_149")
 
 [node name="TB_151" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -7960,7 +7960,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -243.2811, 21.8203, 99.7696)
 shape = SubResource("CylShape_tb_229")
 
 [node name="TB_230" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.6452, 2.9659, 27.5758)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.6452, 3.5947, 27.5758)
 shape = SubResource("CylShape_tb_230")
 
 [node name="TB_231" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -7988,7 +7988,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 231.8092, 16.6104, 94.5579)
 shape = SubResource("CylShape_tb_237")
 
 [node name="TB_238" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.7813, 2.3632, 71.6840)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.7813, 2.6073, 71.6840)
 shape = SubResource("CylShape_tb_238")
 
 [node name="TB_239" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -8016,7 +8016,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.5225, 5.9154, 56.5657)
 shape = SubResource("CylShape_tb_244")
 
 [node name="TB_245" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.1777, 14.8050, 90.9943)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.1777, 14.2549, 90.9943)
 shape = SubResource("CylShape_tb_245")
 
 [node name="TB_246" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -8260,7 +8260,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.0851, 35.4634, 174.4483)
 shape = SubResource("CylShape_tb_309")
 
 [node name="TB_310" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.1182, 9.8392, 57.4972)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.1182, 2.6605, 57.4972)
 shape = SubResource("CylShape_tb_310")
 
 [node name="TB_311" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -8288,7 +8288,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -238.9418, 4.7858, 154.2411)
 shape = SubResource("CylShape_tb_317")
 
 [node name="TB_318" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.2789, 4.1826, 109.4098)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.2789, 3.6419, 109.4098)
 shape = SubResource("CylShape_tb_318")
 
 [node name="TB_319" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -8424,7 +8424,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.1038, 5.1062, -52.6560)
 shape = SubResource("CylShape_tb_353")
 
 [node name="TB_354" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.6577, 4.1126, 123.8539)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.6577, 3.1847, 123.8539)
 shape = SubResource("CylShape_tb_354")
 
 [node name="TB_355" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -8580,7 +8580,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.5472, 2.7373, 23.9508)
 shape = SubResource("CylShape_tb_396")
 
 [node name="TB_397" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.2761, 7.4264, 91.2062)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.2761, 6.1893, 91.2062)
 shape = SubResource("CylShape_tb_397")
 
 [node name="TB_398" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -8724,7 +8724,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.0421, 5.8945, 5.3671)
 shape = SubResource("CylShape_tb_439")
 
 [node name="TB_440" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.8404, 21.7412, 57.9057)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.8404, 21.3537, 57.9057)
 shape = SubResource("CylShape_tb_440")
 
 [node name="TB_441" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -8832,7 +8832,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192.3042, 8.0351, 39.3355)
 shape = SubResource("CylShape_tb_469")
 
 [node name="TB_470" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.3555, 17.7723, 95.9647)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.3555, 17.4062, 95.9647)
 shape = SubResource("CylShape_tb_470")
 
 [node name="TB_471" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -8844,7 +8844,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.0542, 9.1719, 135.1830)
 shape = SubResource("CylShape_tb_472")
 
 [node name="TB_473" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8561, 12.7219, 46.1421)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8561, 13.1948, 46.1421)
 shape = SubResource("CylShape_tb_473")
 
 [node name="TB_474" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -9288,7 +9288,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3358, 5.5697, -53.9789)
 shape = SubResource("CylShape_tb_591")
 
 [node name="TB_592" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.9379, 2.7677, 29.2310)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.9379, 3.3712, 29.2310)
 shape = SubResource("CylShape_tb_592")
 
 [node name="TB_593" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -9404,7 +9404,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.6862, 2.3490, 70.5428)
 shape = SubResource("CylShape_tb_623")
 
 [node name="TB_624" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1660, 6.8921, 84.8470)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1660, 6.6043, 84.8470)
 shape = SubResource("CylShape_tb_624")
 
 [node name="TB_626" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -9492,7 +9492,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -152.4678, 14.8575, 63.1164)
 shape = SubResource("CylShape_tb_647")
 
 [node name="TB_648" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5082, 14.8825, 41.8005)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5082, 15.0852, 41.8005)
 shape = SubResource("CylShape_tb_648")
 
 [node name="TB_649" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -9520,7 +9520,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9079, 21.4094, 67.0104)
 shape = SubResource("CylShape_tb_655")
 
 [node name="TB_656" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2055, 13.1600, 83.3421)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2055, 13.4665, 83.3421)
 shape = SubResource("CylShape_tb_656")
 
 [node name="TB_657" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -9536,7 +9536,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.4306, 18.5741, 116.9031)
 shape = SubResource("CylShape_tb_659")
 
 [node name="TB_660" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.7977, 14.5909, 34.5391)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.7977, 14.3943, 34.5391)
 shape = SubResource("CylShape_tb_660")
 
 [node name="TB_661" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -9544,7 +9544,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.9717, 6.9390, 101.9909)
 shape = SubResource("CylShape_tb_661")
 
 [node name="TB_662" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.2301, 17.5580, 32.2555)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.2301, 16.6887, 32.2555)
 shape = SubResource("CylShape_tb_662")
 
 [node name="TB_664" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -9580,7 +9580,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.0361, 9.1159, 116.5238)
 shape = SubResource("CylShape_tb_671")
 
 [node name="TB_672" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.9505, 4.6942, 123.8839)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.9505, 3.2492, 123.8839)
 shape = SubResource("CylShape_tb_672")
 
 [node name="TB_673" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -9688,7 +9688,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.0699, 9.6552, 190.4637)
 shape = SubResource("CylShape_tb_701")
 
 [node name="TB_702" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.3064, 14.3343, 30.3789)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.3064, 17.1521, 30.3789)
 shape = SubResource("CylShape_tb_702")
 
 [node name="TB_703" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10076,7 +10076,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144.3038, 13.4591, -28.4416)
 shape = SubResource("CylShape_tb_807")
 
 [node name="TB_808" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.7442, 8.2319, 127.9582)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.7442, 6.2041, 127.9582)
 shape = SubResource("CylShape_tb_808")
 
 [node name="TB_809" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10124,7 +10124,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -155.7842, 10.4561, 158.3500)
 shape = SubResource("CylShape_tb_820")
 
 [node name="TB_821" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1038, 15.8785, 87.5937)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1038, 15.5339, 87.5937)
 shape = SubResource("CylShape_tb_821")
 
 [node name="TB_822" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10136,7 +10136,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128.4053, 4.4592, 109.2197)
 shape = SubResource("CylShape_tb_823")
 
 [node name="TB_825" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4050, 16.6864, 94.6680)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4050, 16.1521, 94.6680)
 shape = SubResource("CylShape_tb_825")
 
 [node name="TB_826" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10260,7 +10260,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.8180, 7.2587, -70.8997)
 shape = SubResource("CylShape_tb_856")
 
 [node name="TB_857" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.1686, 14.3654, 90.2078)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.1686, 14.0349, 90.2078)
 shape = SubResource("CylShape_tb_857")
 
 [node name="TB_858" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10364,7 +10364,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -335.1757, 9.1433, 216.0220)
 shape = SubResource("CylShape_tb_883")
 
 [node name="TB_884" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 273.5047, 14.9277, -56.7919)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 273.5047, 10.0476, -56.7919)
 shape = SubResource("CylShape_tb_884")
 
 [node name="TB_885" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10612,7 +10612,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.6279, 8.6897, -36.5244)
 shape = SubResource("CylShape_tb_950")
 
 [node name="TB_951" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.0225, 17.1788, 36.7087)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.0225, 18.6352, 36.7087)
 shape = SubResource("CylShape_tb_951")
 
 [node name="TB_952" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10696,7 +10696,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230.0924, 16.9279, 172.2421)
 shape = SubResource("CylShape_tb_971")
 
 [node name="TB_972" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.8688, 2.7393, 33.1141)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.8688, 3.4933, 33.1141)
 shape = SubResource("CylShape_tb_972")
 
 [node name="TB_973" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10760,7 +10760,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -292.0077, 4.5679, 187.4929)
 shape = SubResource("CylShape_tb_987")
 
 [node name="TB_988" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.9362, 10.4864, 92.0812)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.9362, 9.3245, 92.0812)
 shape = SubResource("CylShape_tb_988")
 
 [node name="TB_990" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10800,7 +10800,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -315.9944, 5.8222, 109.1164)
 shape = SubResource("CylShape_tb_998")
 
 [node name="TB_999" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.7449, 6.7758, 128.7679)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.7449, 6.5604, 128.7679)
 shape = SubResource("CylShape_tb_999")
 
 [node name="TB_1000" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10864,7 +10864,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.1973, 3.8008, -19.0359)
 shape = SubResource("CylShape_tb_1014")
 
 [node name="TB_1015" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8066, 9.5666, 77.5013)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8066, 9.7734, 77.5013)
 shape = SubResource("CylShape_tb_1015")
 
 [node name="TB_1016" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10980,7 +10980,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200.6012, 6.0684, 105.5546)
 shape = SubResource("CylShape_tb_1043")
 
 [node name="TB_1044" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.7390, 16.4387, 42.3996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.7390, 17.3290, 42.3996)
 shape = SubResource("CylShape_tb_1044")
 
 [node name="TB_1045" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -10992,7 +10992,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.0071, 2.8184, -25.3069)
 shape = SubResource("CylShape_tb_1046")
 
 [node name="TB_1047" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.7826, 3.2235, 119.8719)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.7826, 3.0228, 119.8719)
 shape = SubResource("CylShape_tb_1047")
 
 [node name="TB_1048" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -11000,7 +11000,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.3203, 31.6523, 178.3403)
 shape = SubResource("CylShape_tb_1048")
 
 [node name="TB_1049" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.8152, 2.9594, 65.3096)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.8152, 2.5496, 65.3096)
 shape = SubResource("CylShape_tb_1049")
 
 [node name="TB_1050" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -11048,7 +11048,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3359, 4.3525, 15.5785)
 shape = SubResource("CylShape_tb_1061")
 
 [node name="TB_1062" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.5954, 7.8338, 121.3552)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.5954, 7.5255, 121.3552)
 shape = SubResource("CylShape_tb_1062")
 
 [node name="TB_1063" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -11084,7 +11084,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0820, 6.5354, 132.5746)
 shape = SubResource("CylShape_tb_1070")
 
 [node name="TB_1071" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.5618, 4.1220, 112.0734)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.5618, 3.1889, 112.0734)
 shape = SubResource("CylShape_tb_1071")
 
 [node name="TB_1072" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -11092,7 +11092,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6908, 8.2392, 182.6139)
 shape = SubResource("CylShape_tb_1072")
 
 [node name="TB_1073" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.3128, 9.3012, 131.3867)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.3128, 8.5416, 131.3867)
 shape = SubResource("CylShape_tb_1073")
 
 [node name="TB_1074" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -11212,7 +11212,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.1413, 3.1379, -6.6734)
 shape = SubResource("CylShape_tb_1105")
 
 [node name="TB_1106" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.7955, 2.5116, 86.9726)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.7955, 2.3000, 86.9726)
 shape = SubResource("CylShape_tb_1106")
 
 [node name="TB_1107" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -11520,7 +11520,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -282.1134, 4.6979, 104.8984)
 shape = SubResource("CylShape_tb_1195")
 
 [node name="TB_1196" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 259.8450, 5.1269, -82.5404)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 259.8450, 4.6351, -82.5404)
 shape = SubResource("CylShape_tb_1196")
 
 [node name="TB_1197" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -11808,7 +11808,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280.4870, 5.9521, 61.7251)
 shape = SubResource("CylShape_tb_1272")
 
 [node name="TB_1273" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.4577, 4.5220, 125.2571)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.4577, 4.2109, 125.2571)
 shape = SubResource("CylShape_tb_1273")
 
 [node name="TB_1274" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -11996,7 +11996,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147.9845, 9.8532, 133.9363)
 shape = SubResource("CylShape_tb_1322")
 
 [node name="TB_1323" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6262, 14.0723, 85.5092)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6262, 13.6700, 85.5092)
 shape = SubResource("CylShape_tb_1323")
 
 [node name="TB_1324" type="CollisionShape3D" parent="NavigationRegion3D/SolidTreeAndBoulderColliders"]
@@ -12433,7 +12433,7 @@ transform = Transform3D(0.866025, 0.000000, -0.500000, 0.000000, 1.000000, 0.000
 transform = Transform3D(-0.500000, 0.000000, 0.866025, 0.000000, 1.000000, 0.000000, -0.866025, 0.000000, -0.500000, -44.2500, 11.7681, 47.2500)
 
 [node name="DW_Corridor_Tree_N3" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("m3b_swamp_tree")]
-transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, -14.7500, 9.1878, 47.2500)
+transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, -14.7500, 8.7300, 47.2500)
 
 [node name="DW_Corridor_Tree_SE1" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("m3b_swamp_tree")]
 transform = Transform3D(-0.866025, 0.000000, -0.500000, 0.000000, 1.000000, 0.000000, 0.500000, 0.000000, -0.866025, -28.0000, 0.5000, 84.0000)
@@ -12454,7 +12454,7 @@ transform = Transform3D(0.422618, 0.000000, -0.906308, 0.000000, 1.000000, 0.000
 transform = Transform3D(-0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, -0.906308, -4.5000, 1.9523, 46.5000)
 
 [node name="DW_Ambush_Lantern_W" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("61_w7o3s")]
-transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, -45.5000, 0.8589, 83.5000)
+transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, -45.5000, 0.7000, 83.5000)
 
 [node name="DW_Corridor_Log_NW" parent="WorldArchitecture/DeadwoodEdgeDressing" instance=ExtResource("160_log")]
 transform = Transform3D(1.732051, 0.000000, 1.000000, 0.000000, 2.000000, 0.000000, -1.000000, 0.000000, 1.732051, -41.5000, 0.5000, 65.5000)
@@ -12992,7 +12992,7 @@ transform = Transform3D(0.850000, 0.000000, 0.000000, 0.000000, 0.850000, 0.0000
 transform = Transform3D(0.850000, 0.000000, 0.000000, 0.000000, 0.850000, 0.000000, -0.000000, 0.000000, 0.850000, 91.2500, 1.2000, 99.8000)
 
 [node name="StandingStone_5" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
-transform = Transform3D(0.850000, 0.000000, 0.000000, 0.000000, 0.850000, 0.000000, -0.000000, 0.000000, 0.850000, 101.0000, 1.2843, 95.5000)
+transform = Transform3D(0.850000, 0.000000, 0.000000, 0.000000, 0.850000, 0.000000, -0.000000, 0.000000, 0.850000, 101.0000, 1.2000, 95.5000)
 
 [node name="Foo2_Altar" parent="WorldArchitecture/M3EnrichmentDressing" instance=ExtResource("26_r064r")]
 transform = Transform3D(1.500000, 0.000000, 0.000000, 0.000000, 1.500000, 0.000000, -0.000000, 0.000000, 1.500000, 96.0000, 1.2000, 101.0000)
@@ -13052,7 +13052,7 @@ transform = Transform3D(0.768221, 0.000000, -0.640184, 0.000000, 1.000000, 0.000
 transform = Transform3D(1.200000, 0.000000, 0.000000, 0.000000, 1.200000, 0.000000, -0.000000, 0.000000, 1.200000, 262.0000, 2.2861, -56.0000)
 
 [node name="ObsidianSpire_1" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
-transform = Transform3D(1.200000, 0.000000, 0.000000, 0.000000, 1.200000, 0.000000, -0.000000, 0.000000, 1.200000, 269.5000, 3.1985, -88.0000)
+transform = Transform3D(1.200000, 0.000000, 0.000000, 0.000000, 1.200000, 0.000000, -0.000000, 0.000000, 1.200000, 269.5000, 3.3100, -88.0000)
 
 [node name="ObsidianSpire_2" parent="WorldArchitecture" instance=ExtResource("m3b_obs_spire")]
 transform = Transform3D(1.200000, 0.000000, 0.000000, 0.000000, 1.200000, 0.000000, -0.000000, 0.000000, 1.200000, 302.0000, 4.3566, -101.0000)
@@ -13661,13 +13661,13 @@ transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 212.0000, 0.9873, 38.0000)
 
 [node name="RoadSign_9" parent="WorldArchitecture" instance=ExtResource("r1_roadsign")]
-transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 242.4700, 1.9750, -49.8600)
+transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 242.4700, 2.1400, -49.8600)
 
 [node name="RidgeBeacon_0" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 235.5300, 1.8910, -54.5400)
 
 [node name="RidgeBeacon_1" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 266.0000, 3.1243, -81.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 266.0000, 3.0300, -81.0000)
 
 [node name="RidgeBeacon_2" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 310.0000, 5.2000, -126.0000)
@@ -14274,30 +14274,26 @@ distance_fade_enabled = true
 distance_fade_begin = 26.0
 distance_fade_length = 8.0
 
-[node name="CampVanguard_FireLight" type="OmniLight3D" parent="WorldArchitecture"]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 248.5000, 3.2000, -65.0000)
-light_color = Color(1.0, 0.45, 0.14, 1)
-light_energy = 2.2
-shadow_enabled = false
-omni_range = 11.0
-omni_attenuation = 1.25
-distance_fade_enabled = true
-distance_fade_begin = 26.0
-distance_fade_length = 8.0
+[node name="PosternBankRock_0" parent="WorldArchitecture" instance=ExtResource("m3b_moss_boulder")]
+transform = Transform3D(1.545481, 0.000000, 0.414110, 0.000000, 2.200000, 0.000000, -0.414110, 0.000000, 1.545481, 124.5000, -1.5100, 49.0000)
 
+[node name="PosternBankRock_1" parent="WorldArchitecture" instance=ExtResource("m3b_moss_boulder")]
+transform = Transform3D(1.385819, 0.000000, -0.800000, 0.000000, 1.900000, 0.000000, 0.800000, 0.000000, 1.385819, 129.0000, -0.1630, 48.0000)
 
+[node name="PosternBankRock_2" parent="WorldArchitecture" instance=ExtResource("m3b_moss_boulder")]
+transform = Transform3D(1.131371, 0.000000, 1.131371, 0.000000, 1.900000, 0.000000, -1.131371, 0.000000, 1.131371, 132.5000, -0.0870, 51.0000)
 
+[node name="PosternBankRock_3" parent="WorldArchitecture" instance=ExtResource("m3b_moss_boulder")]
+transform = Transform3D(-0.800000, 0.000000, 1.385819, 0.000000, 1.900000, 0.000000, -1.385819, 0.000000, -0.800000, 136.0000, 0.1000, 54.0000)
 
+[node name="PosternBankRock_4" parent="WorldArchitecture" instance=ExtResource("m3b_moss_boulder")]
+transform = Transform3D(1.503508, 0.000000, -0.547232, 0.000000, 1.900000, 0.000000, 0.547232, 0.000000, 1.503508, 139.5000, 1.4030, 57.0000)
 
+[node name="PosternBankRock_5" parent="WorldArchitecture" instance=ExtResource("m3b_moss_boulder")]
+transform = Transform3D(0.547232, 0.000000, 1.503508, 0.000000, 1.800000, 0.000000, -1.503508, 0.000000, 0.547232, 143.0000, 2.8700, 60.0000)
 
-
-
-
-
-
-
-
-
+[node name="PosternBankRock_6" parent="WorldArchitecture" instance=ExtResource("m3b_moss_boulder")]
+transform = Transform3D(1.299038, 0.000000, 0.750000, 0.000000, 1.800000, 0.000000, -0.750000, 0.000000, 1.299038, 136.5000, 9.1535, 49.0000)
 
 [node name="M2C_Camp_Marker" type="Node3D" parent="WorldArchitecture"]
 
@@ -14317,10 +14313,10 @@ transform = Transform3D(-0.393323, 0.000000, 1.080647, 0.000000, 1.200000, 0.000
 transform = Transform3D(0.630934, 0.000000, -0.901067, 0.000000, 1.150000, 0.000000, 0.901067, 0.000000, 0.630934, 250.5000, 12.7230, -119.0000)
 
 [node name="Waystation_House" parent="WorldArchitecture" instance=ExtResource("25_2m2vu")]
-transform = Transform3D(0.766044, 0.000000, -0.642788, 0.000000, 1.000000, 0.000000, 0.642788, 0.000000, 0.766044, -275.5000, 0.4000, 123.5000)
+transform = Transform3D(0.766044, 0.000000, -0.642788, 0.000000, 1.000000, 0.000000, 0.642788, 0.000000, 0.766044, -273.2000, 0.4000, 123.5000)
 
 [node name="Waystation_Wall_W" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.422618, 0.000000, 0.906308, 0.000000, 1.000000, 0.000000, -0.906308, 0.000000, 0.422618, -281.5000, 1.7255, 128.5000)
+transform = Transform3D(0.422618, 0.000000, 0.906308, 0.000000, 1.000000, 0.000000, -0.906308, 0.000000, 0.422618, -275.0000, 0.4000, 129.4000)
 
 [node name="Waystation_Banner_N" parent="WorldArchitecture" instance=ExtResource("p_banner_stand")]
 transform = Transform3D(0.866025, 0.000000, -0.500000, 0.000000, 1.000000, 0.000000, 0.500000, 0.000000, 0.866025, -271.5000, 0.4000, 117.5000)
@@ -14392,7 +14388,7 @@ transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000000, 0.173648, 0.000000, 0.984808, -83.6000, 0.4500, 114.4000)
 
 [node name="CreekBH_Wall_N" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.984808, 0.000000, 0.173648, 0.000000, 1.000000, 0.000000, -0.173648, 0.000000, 0.984808, -82.5000, 1.0620, 98.5000)
+transform = Transform3D(0.984808, 0.000000, 0.173648, 0.000000, 1.000000, 0.000000, -0.173648, 0.000000, 0.984808, -83.0000, 0.5090, 100.5000)
 
 [node name="CreekBH_Banner_N" parent="WorldArchitecture" instance=ExtResource("p_banner_stand")]
 transform = Transform3D(-0.984808, 0.000000, 0.173648, 0.000000, 1.000000, 0.000000, -0.173648, 0.000000, -0.984808, -85.8000, 0.5719, 99.0000)
@@ -14401,16 +14397,16 @@ transform = Transform3D(-0.984808, 0.000000, 0.173648, 0.000000, 1.000000, 0.000
 transform = Transform3D(0.939693, 0.000000, 0.342020, 0.000000, 1.000000, 0.000000, -0.342020, 0.000000, 0.939693, -19.5000, 0.5000, 53.5000)
 
 [node name="DWRaider_Tent1" parent="WorldArchitecture" instance=ExtResource("p_field_tent")]
-transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, -12.5000, 0.6328, 54.0000)
+transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, -15.5000, 0.5000, 74.0000)
 
 [node name="DWRaider_Palisade0" parent="WorldArchitecture" instance=ExtResource("p_palisade")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -20.5000, 1.1477, 49.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -21.0000, 0.5000, 51.0000)
 
 [node name="DWRaider_Palisade1" parent="WorldArchitecture" instance=ExtResource("p_palisade")]
-transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, -14.5000, 1.5844, 50.2000)
+transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, -15.5000, 0.5000, 52.5000)
 
 [node name="DWRaider_Palisade2" parent="WorldArchitecture" instance=ExtResource("p_palisade")]
-transform = Transform3D(0.422618, 0.000000, -0.906308, 0.000000, 1.000000, 0.000000, 0.906308, 0.000000, 0.422618, -9.5000, 0.9789, 52.0000)
+transform = Transform3D(0.422618, 0.000000, -0.906308, 0.000000, 1.000000, 0.000000, 0.906308, 0.000000, 0.422618, -10.5000, 0.5500, 54.0000)
 
 [node name="DWRaider_Palisade3" parent="WorldArchitecture" instance=ExtResource("p_palisade")]
 transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, -25.5000, 0.5000, 52.0000)
@@ -14425,7 +14421,7 @@ transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.939693, 0.000000, -0.342020, 0.000000, 1.000000, 0.000000, 0.342020, 0.000000, 0.939693, -13.0000, 0.5058, 56.5000)
 
 [node name="DWRaider_Barrel0" parent="WorldArchitecture" instance=ExtResource("r1_barrel")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -16.2000, 0.7483, 52.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -14.8000, 0.5000, 54.5000)
 
 [node name="DWRaider_Barrel1" parent="WorldArchitecture" instance=ExtResource("r1_barrel")]
 transform = Transform3D(0.766044, 0.000000, 0.642788, 0.000000, 1.000000, 0.000000, -0.642788, 0.000000, 0.766044, -16.2000, 0.5751, 53.2000)
@@ -14437,7 +14433,7 @@ transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, -23.5000, 0.5000, 52.5000)
 
 [node name="DWRaider_Crate1" parent="WorldArchitecture" instance=ExtResource("r1_crate")]
-transform = Transform3D(0.965926, 0.000000, -0.258819, 0.000000, 1.000000, 0.000000, 0.258819, 0.000000, 0.965926, -18.2000, 0.9406, 50.5000)
+transform = Transform3D(0.965926, 0.000000, -0.258819, 0.000000, 1.000000, 0.000000, 0.258819, 0.000000, 0.965926, -18.2000, 0.5200, 50.5000)
 
 [node name="DWRaider_Crate2" parent="WorldArchitecture" instance=ExtResource("r1_crate")]
 transform = Transform3D(0.984808, 0.000000, 0.173648, 0.000000, 1.000000, 0.000000, -0.173648, 0.000000, 0.984808, -24.0000, 0.5000, 55.0000)
@@ -14446,7 +14442,7 @@ transform = Transform3D(0.984808, 0.000000, 0.173648, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, -31.0000, 0.5000, 78.5000)
 
 [node name="DWRaider_Palisade_S1" parent="WorldArchitecture" instance=ExtResource("p_palisade")]
-transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, -20.5000, 0.5000, 79.5000)
+transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, -23.0000, 0.5000, 77.5000)
 
 [node name="DWRaider_Crate3" parent="WorldArchitecture" instance=ExtResource("r1_crate")]
 transform = Transform3D(0.939693, 0.000000, 0.342020, 0.000000, 1.000000, 0.000000, -0.342020, 0.000000, 0.939693, -26.5000, 0.5000, 78.0000)
@@ -14587,19 +14583,19 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, 65.5000, 0.6500, 69.0000)
 
 [node name="DWSouthInn_Tower" parent="WorldArchitecture" instance=ExtResource("m3b_fort_tower")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 73.0000, 3.1376, 65.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 73.0000, 0.6500, 67.5000)
 
 [node name="DWSouthInn_Stall" parent="WorldArchitecture" instance=ExtResource("45_duqa3")]
 transform = Transform3D(0.258819, 0.000000, 0.965926, 0.000000, 1.000000, 0.000000, -0.965926, 0.000000, 0.258819, 72.5000, 0.6500, 73.0000)
 
 [node name="DWSouthInn_Wall0" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 68.0000, 11.9438, 61.5000)
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 68.0000, 0.6500, 65.0000)
 
 [node name="DWSouthInn_Wall1" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000000, 0.173648, 0.000000, 0.984808, 60.5000, 2.4849, 61.5000)
+transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000000, 0.173648, 0.000000, 0.984808, 60.5000, 0.6500, 65.0000)
 
 [node name="DWSouthInn_Wall2" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.422618, 0.000000, 0.906308, 0.000000, 1.000000, 0.000000, -0.906308, 0.000000, 0.422618, 75.5000, 0.8967, 61.0000)
+transform = Transform3D(0.422618, 0.000000, 0.906308, 0.000000, 1.000000, 0.000000, -0.906308, 0.000000, 0.422618, 74.8000, 0.6500, 70.0000)
 
 [node name="DWSouthInn_HalfWall0" parent="WorldArchitecture" instance=ExtResource("p_half_wall")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 64.5000, 0.6500, 76.5000)
@@ -14632,7 +14628,7 @@ transform = Transform3D(0.939693, 0.000000, 0.342020, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.965926, 0.000000, -0.258819, 0.000000, 1.000000, 0.000000, 0.258819, 0.000000, 0.965926, 71.0000, 0.6500, 70.5000)
 
 [node name="DWSouthInn_Crate0" parent="WorldArchitecture" instance=ExtResource("r1_crate")]
-transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 62.2000, 1.8969, 65.2000)
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 62.2000, 0.6500, 66.5000)
 
 [node name="DWSouthInn_Crate1" parent="WorldArchitecture" instance=ExtResource("r1_crate")]
 transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, 69.8000, 0.6500, 72.3000)
@@ -14710,31 +14706,31 @@ transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000000, 0.173648, 0.000000, 0.984808, 150.2000, 0.6680, 60.8000)
 
 [node name="StStones_Tent0" parent="WorldArchitecture" instance=ExtResource("p_field_tent")]
-transform = Transform3D(0.866025, 0.000000, 0.500000, 0.000000, 1.000000, 0.000000, -0.500000, 0.000000, 0.866025, 87.5000, 8.8946, 97.5000)
+transform = Transform3D(0.866025, 0.000000, 0.500000, 0.000000, 1.000000, 0.000000, -0.500000, 0.000000, 0.866025, 97.0000, 1.2000, 96.0000)
 
 [node name="StStones_Wall0" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000000, 0.173648, 0.000000, 0.984808, 93.5000, 1.3638, 95.5000)
+transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000000, 0.173648, 0.000000, 0.984808, 89.0000, 1.2000, 105.0000)
 
 [node name="StStones_Wall1" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.342020, 0.000000, 0.939693, 0.000000, 1.000000, 0.000000, -0.939693, 0.000000, 0.342020, 84.5000, 1.3622, 102.5000)
+transform = Transform3D(0.342020, 0.000000, 0.939693, 0.000000, 1.000000, 0.000000, -0.939693, 0.000000, 0.342020, 84.5000, 1.2000, 102.5000)
 
 [node name="StStones_Brazier0" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 91.5000, 1.2000, 102.5000)
 
 [node name="StStones_Tent1" parent="WorldArchitecture" instance=ExtResource("p_field_tent")]
-transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, 104.0000, 1.4058, 118.0000)
+transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000000, 0.573576, 0.000000, 0.819152, 104.0000, 1.2000, 118.0000)
 
 [node name="StStones_Tomb0" parent="WorldArchitecture" instance=ExtResource("p_crypt_small")]
-transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 96.5000, 1.2127, 119.5000)
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 96.5000, 1.2000, 119.5000)
 
 [node name="StStones_Tomb1" parent="WorldArchitecture" instance=ExtResource("p_crypt_small")]
-transform = Transform3D(0.500000, 0.000000, -0.866025, 0.000000, 1.000000, 0.000000, 0.866025, 0.000000, 0.500000, 108.5000, 1.4496, 112.5000)
+transform = Transform3D(0.500000, 0.000000, -0.866025, 0.000000, 1.000000, 0.000000, 0.866025, 0.000000, 0.500000, 108.5000, 1.2000, 112.5000)
 
 [node name="StStones_Wall2" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.087156, 0.000000, 0.996195, 0.000000, 1.000000, 0.000000, -0.996195, 0.000000, 0.087156, 109.5000, 1.2314, 104.5000)
+transform = Transform3D(0.087156, 0.000000, 0.996195, 0.000000, 1.000000, 0.000000, -0.996195, 0.000000, 0.087156, 109.5000, 1.2000, 104.5000)
 
 [node name="StStones_Wall3" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 91.0000, 1.3732, 120.5000)
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 91.0000, 1.2000, 120.5000)
 
 [node name="StStones_Brazier1" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 99.5000, 1.2000, 113.0000)
@@ -14749,7 +14745,7 @@ transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000
 transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 89.5000, 1.2000, 100.5000)
 
 [node name="StStones_Crate1" parent="WorldArchitecture" instance=ExtResource("r1_crate")]
-transform = Transform3D(0.939693, 0.000000, -0.342020, 0.000000, 1.000000, 0.000000, 0.342020, 0.000000, 0.939693, 101.5000, 1.2101, 118.0000)
+transform = Transform3D(0.939693, 0.000000, -0.342020, 0.000000, 1.000000, 0.000000, 0.342020, 0.000000, 0.939693, 101.5000, 1.2000, 118.0000)
 
 [node name="CatSiege_Watchtower" parent="WorldArchitecture" instance=ExtResource("59_g770x")]
 transform = Transform3D(0.173648, 0.000000, 0.984808, 0.000000, 1.000000, 0.000000, -0.984808, 0.000000, 0.173648, 47.0000, 1.8800, 147.0000)
@@ -14824,10 +14820,10 @@ transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 264.5000, 2.2991, -61.0000)
 
 [node name="Vanguard_Wall_W" parent="WorldArchitecture" instance=ExtResource("m3b_fort_wall")]
-transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 240.5000, 2.5246, -67.5000)
+transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 242.5000, 2.3000, -63.5000)
 
 [node name="Vanguard_Wall_E" parent="WorldArchitecture" instance=ExtResource("m3b_fort_wall")]
-transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 269.0000, 2.4676, -67.0000)
+transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 267.5000, 2.3000, -67.0000)
 
 [node name="Vanguard_HalfWall0" parent="WorldArchitecture" instance=ExtResource("p_half_wall")]
 transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 254.5000, 2.3000, -73.0000)
@@ -14839,13 +14835,13 @@ transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 248.0000, 2.3000, -71.5000)
 
 [node name="Vanguard_Tent0" parent="WorldArchitecture" instance=ExtResource("p_field_tent")]
-transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 245.5000, 2.7152, -74.5000)
+transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 245.5000, 2.3000, -74.5000)
 
 [node name="Vanguard_Tent1" parent="WorldArchitecture" instance=ExtResource("p_field_tent")]
-transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 259.0000, 2.4567, -77.0000)
+transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 259.0000, 2.3000, -77.0000)
 
 [node name="Vanguard_Tent2" parent="WorldArchitecture" instance=ExtResource("p_field_tent")]
-transform = Transform3D(0.939693, 0.000000, 0.342020, 0.000000, 1.000000, 0.000000, -0.342020, 0.000000, 0.939693, 269.5000, 7.0283, -56.0000)
+transform = Transform3D(0.939693, 0.000000, 0.342020, 0.000000, 1.000000, 0.000000, -0.342020, 0.000000, 0.939693, 266.0000, 2.3000, -56.5000)
 
 [node name="Vanguard_Cart" parent="WorldArchitecture" instance=ExtResource("62_5w68e")]
 transform = Transform3D(0.766044, 0.000000, -0.642788, 0.000000, 1.000000, 0.000000, 0.642788, 0.000000, 0.766044, 249.0000, 2.2489, -52.5000)
@@ -14866,7 +14862,7 @@ transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000
 transform = Transform3D(-0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, -0.707107, 256.5000, 2.2908, -53.5000)
 
 [node name="Vanguard_Banner3" parent="WorldArchitecture" instance=ExtResource("p_banner_stand")]
-transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 244.0000, 2.3000, -64.0000)
+transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 245.5000, 2.3000, -64.0000)
 
 [node name="Vanguard_Barrel0" parent="WorldArchitecture" instance=ExtResource("r1_barrel")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 248.0000, 2.3035, -73.0000)
@@ -14881,22 +14877,22 @@ transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.939693, 0.000000, -0.342020, 0.000000, 1.000000, 0.000000, 0.342020, 0.000000, 0.939693, 262.0000, 2.3000, -66.5000)
 
 [node name="WarBastion_Wall0" parent="WorldArchitecture" instance=ExtResource("m3b_fort_wall")]
-transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 269.0000, 3.3378, -95.0000)
+transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 272.0000, 3.8000, -95.5000)
 
 [node name="WarBastion_Wall1" parent="WorldArchitecture" instance=ExtResource("m3b_fort_wall")]
 transform = Transform3D(-0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, -0.707107, 292.0000, 3.9246, -86.5000)
 
 [node name="WarBastion_RuinWall0" parent="WorldArchitecture" instance=ExtResource("60_niago")]
-transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, 284.5000, 5.4940, -101.5000)
+transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, 281.5000, 4.5400, -97.0000)
 
 [node name="WarBastion_RuinWall1" parent="WorldArchitecture" instance=ExtResource("60_niago")]
 transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, 286.5000, 3.8303, -83.5000)
 
 [node name="WarBastion_Tent0" parent="WorldArchitecture" instance=ExtResource("p_field_tent")]
-transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 278.5000, 5.9797, -103.0000)
+transform = Transform3D(0.965926, 0.000000, 0.258819, 0.000000, 1.000000, 0.000000, -0.258819, 0.000000, 0.965926, 293.0000, 4.1700, -93.5000)
 
 [node name="WarBastion_Tent1" parent="WorldArchitecture" instance=ExtResource("p_field_tent")]
-transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 294.5000, 10.0777, -80.5000)
+transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 274.5000, 3.8000, -89.5000)
 
 [node name="WarBastion_Brazier0" parent="WorldArchitecture" instance=ExtResource("17_rholf")]
 transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 286.5000, 3.9196, -87.5000)
@@ -14905,7 +14901,7 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 transform = Transform3D(0.707107, 0.000000, -0.707107, 0.000000, 1.000000, 0.000000, 0.707107, 0.000000, 0.707107, 278.0000, 3.9848, -93.0000)
 
 [node name="WarBastion_Banner1" parent="WorldArchitecture" instance=ExtResource("p_banner_stand")]
-transform = Transform3D(-0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, -0.707107, 281.0000, 5.1077, -99.5000)
+transform = Transform3D(-0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, -0.707107, 279.0000, 4.1800, -96.0000)
 
 [node name="WarBastion_Banner2" parent="WorldArchitecture" instance=ExtResource("p_banner_stand")]
 transform = Transform3D(0.707107, 0.000000, 0.707107, 0.000000, 1.000000, 0.000000, -0.707107, 0.000000, 0.707107, 282.0000, 3.8319, -86.0000)
@@ -15197,7 +15193,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-32.5538, 0.3479, -21.2051, 65.1561, 14.3692, 52.3085)
+custom_aabb = AABB(-32.5038, 0.3979, -21.1551, 65.0561, 7.9141, 52.2085)
 multimesh = ExtResource("mm_c_14")
 
 [node name="MM_dw_broad_c_0_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -15296,7 +15292,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.3250, -0.3397, -31.2076, 60.8767, 24.6531, 58.2291)
+custom_aabb = AABB(-30.2750, -0.2897, -31.1576, 60.7767, 24.5531, 58.1291)
 multimesh = ExtResource("mm_c_25")
 
 [node name="MM_dw_broad_c_m4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -15395,7 +15391,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.4680, 0.1795, -27.0563, 59.7539, 23.3550, 54.8451)
+custom_aabb = AABB(-30.4180, 0.2295, -27.0063, 59.6539, 21.4956, 54.7451)
 multimesh = ExtResource("mm_c_36")
 
 [node name="MM_dw_broad_c_m5_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -15503,7 +15499,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-31.9146, 0.1488, -30.8913, 60.0318, 24.5198, 61.1023)
+custom_aabb = AABB(-31.8646, 0.1988, -30.8413, 59.9318, 24.4198, 61.0023)
 multimesh = ExtResource("mm_c_48")
 
 [node name="MM_dw_broad_c_m6_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -15728,7 +15724,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-24.7145, 1.3701, -32.3714, 44.8049, 36.0266, 63.8972)
+custom_aabb = AABB(-24.6645, 0.9194, -32.3214, 44.7049, 36.4273, 63.7972)
 multimesh = ExtResource("mm_c_73")
 
 [node name="MM_dw_broad_c_m7_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -15917,7 +15913,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-27.6151, 0.2644, -28.2457, 60.8213, 20.7669, 60.4950)
+custom_aabb = AABB(-27.5651, 0.3144, -28.1957, 60.7213, 20.6669, 60.3950)
 multimesh = ExtResource("mm_c_94")
 
 [node name="MM_wpines_c_0_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -15953,7 +15949,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-32.8899, -0.9686, -28.4398, 66.0025, 33.6381, 59.1866)
+custom_aabb = AABB(-32.8399, -0.9186, -28.3898, 65.9025, 33.5381, 59.0866)
 multimesh = ExtResource("mm_c_98")
 
 [node name="MM_wpines_c_m4_m4" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -16196,7 +16192,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-20.3815, 0.1854, -8.6990, 22.9589, 21.7195, 23.6262)
+custom_aabb = AABB(-20.3315, 0.2354, -8.6490, 22.8589, 23.0835, 23.5262)
 multimesh = ExtResource("mm_c_125")
 
 [node name="MM_wpines_c_m2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -16259,7 +16255,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-20.6796, 4.2172, -31.1600, 52.5609, 30.2365, 62.2015)
+custom_aabb = AABB(-20.6296, 4.2672, -31.1100, 52.4609, 30.1365, 62.1015)
 multimesh = ExtResource("mm_c_132")
 
 [node name="MM_wpines_c_0_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -16412,7 +16408,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.0305, 0.0396, -24.4155, 61.3050, 26.8191, 52.1718)
+custom_aabb = AABB(-29.9805, 0.0896, -24.3655, 61.2050, 26.7191, 52.0718)
 multimesh = ExtResource("mm_c_149")
 
 [node name="MM_wpines_c_m7_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -16664,7 +16660,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-31.0250, -0.0273, -30.8761, 60.1808, 25.5487, 61.1628)
+custom_aabb = AABB(-30.9750, 0.0227, -30.8261, 60.0808, 25.4487, 61.0628)
 multimesh = ExtResource("mm_c_177")
 
 [node name="MM_dw_tall_c_m4_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -16754,7 +16750,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.9976, -0.1005, -24.7727, 55.3609, 20.5930, 49.5368)
+custom_aabb = AABB(-30.9476, -0.0505, -24.7227, 55.2609, 20.4930, 49.4368)
 multimesh = ExtResource("mm_c_187")
 
 [node name="MM_dw_tall_c_m6_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -16862,7 +16858,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-29.6219, 0.3711, -29.1070, 50.8169, 12.6299, 55.8949)
+custom_aabb = AABB(-29.5719, 0.4211, -29.0570, 50.7169, 11.4967, 55.7949)
 multimesh = ExtResource("mm_c_199")
 
 [node name="MM_dw_tall_c_m2_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -17015,7 +17011,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-17.6636, 1.2607, -22.9122, 42.2332, 14.2873, 49.0134)
+custom_aabb = AABB(-17.6136, 1.3107, -22.8622, 42.1332, 14.1873, 48.9134)
 multimesh = ExtResource("mm_c_216")
 
 [node name="MM_dw_tall_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -17204,7 +17200,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-20.5366, 0.2555, -24.0163, 29.8404, 22.4550, 27.6716)
+custom_aabb = AABB(-20.4866, 0.3055, -23.9663, 29.7404, 20.2261, 27.5716)
 multimesh = ExtResource("mm_c_237")
 
 [node name="MM_dw_tall_c_2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -17924,7 +17920,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-11.8136, 2.7222, -22.6353, 31.2484, 18.7819, 50.3528)
+custom_aabb = AABB(-11.7636, 2.4167, -22.5853, 31.1484, 19.0374, 50.2528)
 multimesh = ExtResource("mm_c_317")
 
 [node name="MM_crooked_c_m3_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -18158,7 +18154,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-9.5710, 6.0937, -22.6565, 22.1509, 8.3211, 27.8186)
+custom_aabb = AABB(-9.5210, 4.0282, -22.6065, 22.0509, 10.3366, 27.7186)
 multimesh = ExtResource("mm_c_343")
 
 [node name="MM_crooked_c_m6_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -18491,7 +18487,7 @@ cast_shadow = 1
 visibility_range_end = 150.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-23.5466, 8.0722, -27.4985, 53.1945, 26.0564, 57.1334)
+custom_aabb = AABB(-23.4966, 7.9434, -27.4485, 53.0945, 26.1352, 57.0334)
 multimesh = ExtResource("mm_c_380")
 
 [node name="MM_ash_trees_c_4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -18779,7 +18775,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.4605, -2.7166, -27.9247, 60.6214, 22.6998, 56.9147)
+custom_aabb = AABB(-30.4105, -2.6666, -27.8747, 60.5214, 22.1152, 56.8147)
 multimesh = ExtResource("mm_c_412")
 
 [node name="MM_dark_bushes_c_m3_m4" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -18887,7 +18883,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.6979, 0.1588, -30.5015, 60.7052, 17.9095, 61.1100)
+custom_aabb = AABB(-30.6479, 0.4902, -30.4515, 60.6052, 17.5282, 61.0100)
 multimesh = ExtResource("mm_c_424")
 
 [node name="MM_dark_bushes_c_m2_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19040,7 +19036,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.1925, -0.0128, -29.4885, 59.6866, 14.1829, 59.2955)
+custom_aabb = AABB(-30.1425, 0.0372, -29.4385, 59.5866, 14.0829, 59.1955)
 multimesh = ExtResource("mm_c_441")
 
 [node name="MM_dark_bushes_c_m4_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19094,7 +19090,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-24.7690, 1.6769, -29.1299, 54.6740, 11.6085, 58.4578)
+custom_aabb = AABB(-24.7190, 1.6280, -29.0799, 54.5740, 11.6073, 58.3578)
 multimesh = ExtResource("mm_c_447")
 
 [node name="MM_dark_bushes_c_4_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19157,7 +19153,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.0613, 0.1625, -30.1286, 60.2165, 22.5796, 60.6209)
+custom_aabb = AABB(-30.0113, 0.2125, -30.0786, 60.1165, 22.4796, 60.5209)
 multimesh = ExtResource("mm_c_454")
 
 [node name="MM_dark_bushes_c_3_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19319,7 +19315,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.2155, 0.7265, -30.8137, 59.3919, 20.1771, 59.4313)
+custom_aabb = AABB(-30.1655, 0.7765, -30.7637, 59.2919, 20.0771, 59.3313)
 multimesh = ExtResource("mm_c_472")
 
 [node name="MM_dark_bushes_c_1_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19328,7 +19324,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.2584, 0.7395, -28.4013, 61.0091, 18.3669, 57.7184)
+custom_aabb = AABB(-30.2084, 0.7895, -28.3513, 60.9091, 17.9643, 57.6184)
 multimesh = ExtResource("mm_c_473")
 
 [node name="MM_dark_bushes_c_0_m4" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19499,7 +19495,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-29.0918, 0.6300, -30.6567, 57.3935, 15.8528, 60.0891)
+custom_aabb = AABB(-29.0418, 0.6800, -30.6067, 57.2935, 17.3029, 59.9891)
 multimesh = ExtResource("mm_c_492")
 
 [node name="MM_dark_bushes_c_1_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19625,7 +19621,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-16.4969, 2.2231, -24.2951, 43.5618, 15.1282, 48.0680)
+custom_aabb = AABB(-16.4469, 3.5669, -24.2451, 43.4618, 13.7344, 44.1784)
 multimesh = ExtResource("mm_c_506")
 
 [node name="MM_dark_bushes_c_m7_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19778,7 +19774,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.0924, 1.9158, -25.0308, 57.1949, 16.6179, 55.3321)
+custom_aabb = AABB(-30.0424, 2.2583, -24.9808, 57.0949, 16.2253, 55.2321)
 multimesh = ExtResource("mm_c_523")
 
 [node name="MM_ground_tufts_c_4_m4" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19832,7 +19828,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-28.6280, 2.2485, -28.8273, 57.0109, 28.0048, 59.5004)
+custom_aabb = AABB(-28.5780, 2.2985, -28.7773, 56.9109, 27.9048, 59.4004)
 multimesh = ExtResource("mm_c_529")
 
 [node name="MM_ground_tufts_c_5_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19877,7 +19873,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-28.9132, 0.6000, -29.7454, 57.6487, 18.7029, 59.9120)
+custom_aabb = AABB(-28.8632, 0.6500, -29.6954, 57.5487, 17.8612, 59.8120)
 multimesh = ExtResource("mm_c_534")
 
 [node name="MM_ground_tufts_c_m5_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19913,7 +19909,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-29.7158, -2.5830, -29.4348, 59.6082, 19.6351, 59.2111)
+custom_aabb = AABB(-29.6658, -2.5330, -29.3848, 59.5082, 19.5351, 59.1111)
 multimesh = ExtResource("mm_c_538")
 
 [node name="MM_ground_tufts_c_m6_m4" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -19958,7 +19954,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.1938, 0.5035, -27.7893, 54.2400, 13.6096, 56.8217)
+custom_aabb = AABB(-30.1438, 0.5535, -27.7393, 54.1400, 14.8210, 56.7217)
 multimesh = ExtResource("mm_c_543")
 
 [node name="MM_ground_tufts_c_m6_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20075,7 +20071,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.5621, -0.5150, -29.9545, 58.9263, 15.5750, 58.4385)
+custom_aabb = AABB(-30.5121, -0.4650, -29.9045, 58.8263, 13.8555, 58.3385)
 multimesh = ExtResource("mm_c_556")
 
 [node name="MM_ground_tufts_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20300,7 +20296,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.5786, 0.3585, -30.2058, 58.7754, 20.5645, 60.7607)
+custom_aabb = AABB(-30.5286, 0.4085, -30.1558, 58.6754, 20.4645, 60.6607)
 multimesh = ExtResource("mm_c_581")
 
 [node name="MM_ground_tufts_c_2_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20327,7 +20323,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-29.6070, 0.3494, -30.3926, 59.6140, 26.3661, 59.4266)
+custom_aabb = AABB(-29.5570, 0.3994, -30.3426, 59.5140, 26.2661, 59.3266)
 multimesh = ExtResource("mm_c_584")
 
 [node name="MM_ground_tufts_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20354,7 +20350,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.5750, 0.6000, -30.5698, 61.0782, 22.4228, 60.9294)
+custom_aabb = AABB(-30.5250, 0.6500, -30.5198, 60.9782, 22.3228, 60.8294)
 multimesh = ExtResource("mm_c_587")
 
 [node name="MM_ground_tufts_c_m2_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20381,7 +20377,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-24.2229, 1.5952, -27.7454, 52.8123, 9.9000, 57.3033)
+custom_aabb = AABB(-24.1729, 1.2849, -27.6954, 52.7123, 10.1603, 57.2033)
 multimesh = ExtResource("mm_c_590")
 
 [node name="MM_ground_tufts_c_2_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20417,7 +20413,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.4879, 0.6000, -30.5553, 60.6305, 7.5144, 60.6161)
+custom_aabb = AABB(-30.4379, 0.6500, -30.5053, 60.5305, 7.4144, 60.5161)
 multimesh = ExtResource("mm_c_594")
 
 [node name="MM_ground_tufts_c_1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20804,7 +20800,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-28.7731, 0.3893, -29.3156, 58.8192, 21.2707, 54.6612)
+custom_aabb = AABB(-28.7231, 0.4393, -29.2656, 58.7192, 21.1707, 54.5612)
 multimesh = ExtResource("mm_c_637")
 
 [node name="MM_dw_ferns_c_m6_m4" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20840,7 +20836,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-29.6652, 0.4440, -30.5947, 58.4725, 26.3752, 54.9941)
+custom_aabb = AABB(-29.6152, 0.4940, -30.5447, 58.3725, 26.2752, 54.8941)
 multimesh = ExtResource("mm_c_641")
 
 [node name="MM_dw_ferns_c_m4_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20867,7 +20863,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-28.3815, 0.7377, -24.5335, 39.4241, 15.8236, 53.1676)
+custom_aabb = AABB(-28.3315, 0.7877, -24.4835, 39.3241, 16.9592, 53.0676)
 multimesh = ExtResource("mm_c_644")
 
 [node name="MM_dw_ferns_c_m1_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20930,7 +20926,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.6157, -0.8919, -24.0029, 60.4475, 16.1872, 49.9102)
+custom_aabb = AABB(-30.5657, 0.6490, -23.9529, 60.3475, 12.7626, 49.8102)
 multimesh = ExtResource("mm_c_651")
 
 [node name="MM_dw_ferns_c_m5_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -20975,7 +20971,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-27.7431, 1.5625, -29.3344, 56.9057, 9.3139, 53.6135)
+custom_aabb = AABB(-27.6931, 1.2338, -29.2844, 56.8057, 9.5927, 53.5135)
 multimesh = ExtResource("mm_c_656")
 
 [node name="MM_dw_ferns_c_m5_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -21074,7 +21070,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-28.9568, 0.6331, -25.4050, 54.3257, 17.0260, 55.2458)
+custom_aabb = AABB(-28.9068, 0.6831, -25.3550, 54.2257, 16.9260, 55.1459)
 multimesh = ExtResource("mm_c_667")
 
 [node name="MM_dw_ferns_c_m7_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -21578,7 +21574,7 @@ cast_shadow = 0
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-29.2576, -2.6043, 9.6265, 16.9038, 3.5828, 17.7576)
+custom_aabb = AABB(-29.2076, 0.0174, 9.6765, 16.8038, 0.9110, 17.6576)
 multimesh = ExtResource("mm_c_723")
 
 [node name="MM_bank_reeds_c_3_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -21740,7 +21736,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-25.2084, 0.7979, -20.2676, 50.1838, 22.0161, 42.6463)
+custom_aabb = AABB(-25.1584, 0.8479, -20.2176, 50.0838, 21.9160, 42.5463)
 multimesh = ExtResource("mm_c_741")
 
 [node name="MM_boulders_c_m4_1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -21929,7 +21925,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-29.2092, 1.2256, -29.7052, 14.5754, 0.5689, 27.7696)
+custom_aabb = AABB(-29.1592, 1.2756, -29.6552, 14.4754, 0.6855, 27.6696)
 multimesh = ExtResource("mm_c_762")
 
 [node name="MM_boulders_c_3_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -22010,7 +22006,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-23.0225, 0.9664, -25.0695, 45.7921, 11.4381, 43.0546)
+custom_aabb = AABB(-22.9725, 1.3022, -25.0195, 45.6921, 11.0523, 42.9546)
 multimesh = ExtResource("mm_c_771")
 
 [node name="MM_boulders_c_m1_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -22028,7 +22024,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-14.4960, 0.6300, -21.7733, 6.8224, 5.5352, 23.8952)
+custom_aabb = AABB(-14.4460, 0.6800, -21.7233, 6.7224, 9.5275, 23.7952)
 multimesh = ExtResource("mm_c_773")
 
 [node name="MM_boulders_c_0_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -22037,7 +22033,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-29.0102, 0.7340, -20.9553, 53.5923, 12.9392, 26.8548)
+custom_aabb = AABB(-28.9602, 0.7840, -20.9053, 53.4923, 11.7851, 26.7548)
 multimesh = ExtResource("mm_c_774")
 
 [node name="MM_boulders_c_5_2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -22811,7 +22807,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-25.7888, 0.5675, 5.3887, 28.0637, 15.0708, 9.5033)
+custom_aabb = AABB(-25.7388, 0.6175, 5.4387, 27.9637, 17.5116, 9.4033)
 multimesh = ExtResource("mm_c_860")
 
 [node name="MM_cliff_boulders_c_m3_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -22856,7 +22852,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-20.7002, 5.9552, -21.6097, 14.5616, 5.0615, 51.6161)
+custom_aabb = AABB(-20.6502, 6.0052, -21.5597, 14.4616, 3.6642, 51.5161)
 multimesh = ExtResource("mm_c_865")
 
 [node name="MM_cliff_boulders_c_m1_3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -23288,7 +23284,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-30.7832, 5.1352, -29.2340, 59.6594, 33.9724, 59.4313)
+custom_aabb = AABB(-30.7332, 5.1852, -29.1840, 59.5594, 33.8724, 59.3313)
 multimesh = ExtResource("mm_c_913")
 
 [node name="MM_obs_spikes_c_5_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -23450,7 +23446,7 @@ cast_shadow = 1
 visibility_range_end = 140.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-27.4416, 2.3071, -20.6187, 43.1791, 18.0181, 51.4425)
+custom_aabb = AABB(-27.3916, 2.3333, -20.5687, 43.0791, 16.0213, 51.3425)
 multimesh = ExtResource("mm_c_931")
 
 [node name="MM_obs_spikes_c_6_0" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -23612,7 +23608,7 @@ cast_shadow = 1
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(-15.5474, 0.6978, -5.4970, 10.5840, 2.5394, 6.6014)
+custom_aabb = AABB(-15.4974, 1.5822, -5.4470, 10.4840, 1.6050, 6.5014)
 multimesh = ExtResource("mm_c_949")
 
 [node name="MM_roots_c_2_m3" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -24278,7 +24274,7 @@ cast_shadow = 1
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(22.4149, 9.3059, 2.6315, 0.6874, 0.4117, 0.6921)
+custom_aabb = AABB(22.4649, 7.6068, 2.6815, 0.5874, 0.3117, 0.5921)
 multimesh = ExtResource("mm_c_1023")
 
 [node name="MM_stumps_c_m3_m2" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -24530,7 +24526,7 @@ cast_shadow = 1
 visibility_range_end = 135.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-custom_aabb = AABB(1.6419, 2.0030, -27.0191, 17.9205, 6.1467, 25.3075)
+custom_aabb = AABB(1.6919, 1.2560, -26.9691, 17.8205, 6.8437, 25.2075)
 multimesh = ExtResource("mm_c_1051")
 
 [node name="MM_stumps_c_0_m1" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
@@ -25823,7 +25819,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="SkeletonArcher_1" type="CharacterBody3D" parent="." unique_id=1786748270 instance=ExtResource("63_5w68e")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -198.0000, 0.4000, 163.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -198.0000, 0.4000, 162.5000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -25919,7 +25915,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="Ghoul_2" type="CharacterBody3D" parent="." unique_id=280512061 instance=ExtResource("64_y5a1g")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -252.0000, 0.8000, 62.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -252.0000, 0.8000, 63.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -25939,7 +25935,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="Ghoul_3" type="CharacterBody3D" parent="." unique_id=481993276 instance=ExtResource("64_y5a1g")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -244.0000, 0.8000, 62.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -244.0000, 0.8000, 63.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -25959,7 +25955,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="SkeletonArcher_3" type="CharacterBody3D" parent="." unique_id=1420158680 instance=ExtResource("63_5w68e")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -254.0000, 0.8000, 58.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -254.5000, 0.8000, 58.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -26235,7 +26231,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="Ghoul_9" type="CharacterBody3D" parent="." unique_id=1811579115 instance=ExtResource("64_y5a1g")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -62.0000, 0.5000, -10.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, -62.2500, 0.5000, -10.2500)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -26443,7 +26439,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="SkeletonWarrior_Foo1_1" type="CharacterBody3D" parent="." unique_id=1930000369 instance=ExtResource("59_5ko6j")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 154.0000, 0.6500, 65.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 158.0000, 0.6759, 62.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -26463,7 +26459,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="SkeletonArcher_Foo1_1" type="CharacterBody3D" parent="." unique_id=1930000371 instance=ExtResource("63_5w68e")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 156.0000, 0.6592, 62.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 161.0000, 0.6800, 61.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -26635,7 +26631,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="SkeletonGuardian_3" type="CharacterBody3D" parent="." unique_id=189916609 instance=ExtResource("65_mfkc2")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 70.0000, 1.9896, 160.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 70.0000, 2.0499, 161.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -26996,7 +26992,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="MiniBoss_CragScout" type="CharacterBody3D" parent="." unique_id=1940000016 instance=ExtResource("63_5w68e")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 40.8000, 1.6000, 16.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 40.5000, 1.6000, 16.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -27446,7 +27442,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="M2B_POI10_Ghoul1" type="CharacterBody3D" parent="." unique_id=1940000038 instance=ExtResource("64_y5a1g")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 14.5000, 5.5708, 160.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 14.5000, 5.5734, 159.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -27487,7 +27483,7 @@ IsGuaranteedSpawn = true
 PersistSessionDeath = true
 
 [node name="M2B_POI11_Archer" type="CharacterBody3D" parent="." unique_id=1940000040 instance=ExtResource("63_5w68e")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 119.5000, 6.1162, 138.8000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 119.2500, 6.1202, 138.5000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -27749,7 +27745,7 @@ SpawnChance = 1.00
 PersistSessionDeath = true
 
 [node name="CreekBH_War1" type="CharacterBody3D" parent="." instance=ExtResource("59_5ko6j")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -83.0000, 0.4518, 101.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -80.0000, 0.4500, 111.5000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -27851,7 +27847,7 @@ SpawnChance = 0.55
 PersistSessionDeath = true
 
 [node name="DWRaider_Rand_Necro" type="CharacterBody3D" parent="." instance=ExtResource("67_e54rg")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -21.5000, 0.5000, 56.8000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, -21.0000, 0.5000, 56.7500)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28038,7 +28034,7 @@ SpawnChance = 0.60
 PersistSessionDeath = true
 
 [node name="DWSouthInn_Guard" type="CharacterBody3D" parent="." instance=ExtResource("65_mfkc2")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 65.5000, 0.6500, 77.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 65.0000, 0.6500, 77.5000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28058,7 +28054,7 @@ SpawnChance = 1.00
 PersistSessionDeath = true
 
 [node name="DWSouthInn_War0" type="CharacterBody3D" parent="." instance=ExtResource("59_5ko6j")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 62.5000, 0.6500, 74.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 62.2500, 0.6500, 74.7500)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28077,7 +28073,7 @@ SpawnChance = 1.00
 PersistSessionDeath = true
 
 [node name="DWSouthInn_War1" type="CharacterBody3D" parent="." instance=ExtResource("59_5ko6j")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 66.5000, 0.6500, 73.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 65.0000, 0.6500, 72.5000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28096,7 +28092,7 @@ SpawnChance = 1.00
 PersistSessionDeath = true
 
 [node name="DWSouthInn_Arch" type="CharacterBody3D" parent="." instance=ExtResource("63_5w68e")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 71.5000, 0.6500, 72.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 71.5000, 0.6500, 74.5000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28236,7 +28232,7 @@ SpawnChance = 1.00
 PersistSessionDeath = true
 
 [node name="OakWestBarb_Rand_Guard" type="CharacterBody3D" parent="." instance=ExtResource("65_mfkc2")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 126.5000, 0.7800, 15.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 127.5000, 0.7800, 15.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28275,7 +28271,7 @@ SpawnChance = 0.55
 PersistSessionDeath = true
 
 [node name="StStones_Rand_Necro" type="CharacterBody3D" parent="." instance=ExtResource("67_e54rg")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 89.0000, 1.2000, 104.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 89.0000, 1.2000, 103.5000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28416,7 +28412,7 @@ SpawnChance = 0.60
 PersistSessionDeath = true
 
 [node name="Vanguard_Rand_Arch" type="CharacterBody3D" parent="." instance=ExtResource("63_5w68e")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 248.5000, 2.3000, -71.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 249.5000, 2.3000, -71.5000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28435,7 +28431,7 @@ SpawnChance = 0.60
 PersistSessionDeath = true
 
 [node name="WarBastion_Rand_Necro" type="CharacterBody3D" parent="." instance=ExtResource("67_e54rg")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 280.5000, 4.6290, -97.5000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 279.7500, 4.7676, -98.2500)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28545,7 +28541,7 @@ SpawnChance = 0.60
 PersistSessionDeath = true
 
 [node name="POI11_Rand_War0" type="CharacterBody3D" parent="." instance=ExtResource("59_5ko6j")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 113.5000, 6.2169, 134.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 113.5000, 6.2477, 135.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -28564,7 +28560,7 @@ SpawnChance = 0.65
 PersistSessionDeath = true
 
 [node name="POI11_Rand_War1" type="CharacterBody3D" parent="." instance=ExtResource("59_5ko6j")]
-transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 118.5000, 6.0166, 134.0000)
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, -0.000000, 0.000000, 1.000000, 118.5000, 5.9857, 133.0000)
 collision_layer = 4
 script = ExtResource("60_g770x")
 ResetsOnDeath = false
@@ -29159,3 +29155,17 @@ material_override = ExtResource("155_banner_crim")
 [node name="roof-gable" parent="WorldArchitecture/WarBastion_Tent1/Canopy" index="0"]
 material_override = ExtResource("155_banner_crim")
 
+[editable path="WorldArchitecture/DWSouthInn_House"]
+[node name="PorchLight" parent="WorldArchitecture/DWSouthInn_House" index="5"]
+visible = false
+light_energy = 0.0
+
+[editable path="WorldArchitecture/DWSouthInn_Stall"]
+[node name="StallLight" parent="WorldArchitecture/DWSouthInn_Stall" index="5"]
+visible = false
+light_energy = 0.0
+
+[editable path="WorldArchitecture/CragGuard_Watchtower"]
+[node name="TowerLight" parent="WorldArchitecture/CragGuard_Watchtower" index="6"]
+visible = false
+light_energy = 0.0
