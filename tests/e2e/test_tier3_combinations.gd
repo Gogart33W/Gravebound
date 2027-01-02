@@ -195,6 +195,7 @@ func _t3_region_gap_01() -> void:
 	var expected_regions := [
 		["Awakening Cairn", Vector3(-340.0, 0.3, 170.0), "ashgraves"],
 		["Ashgraves Cemetery", Vector3(-190.0, 0.4, 160.0), "ashgraves"],
+		["Highland Barrow Entrance", Vector3(-145.8, 12.0, -234.0), "valgard_highlands"],
 		["Deadwood Ambush", Vector3(-26.0, 0.5, 70.0), "deadwood_forest"],
 		["Deadwood Obelisk Plaza", Vector3(82.0, 0.65, 34.0), "deadwood_forest"],
 		["Cragpass Approach Spur", Vector3(14.0, 1.2, -70.0), "deadwood_forest"],

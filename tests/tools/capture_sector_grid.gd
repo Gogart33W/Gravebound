@@ -31,6 +31,9 @@ const SECTORS := {
 		{"id": "ov_12_se_rotmire", "cx": 228.0, "cz": 62.0, "size": 55.0},
 		{"id": "ov_13a_obsidian_vanguard", "cx": 248.0, "cz": -60.0, "size": 75.0},
 		{"id": "ov_13b_obsidian_summit", "cx": 318.0, "cz": -130.0, "size": 85.0},
+		{"id": "ov_14_highland_tarn", "cx": -120.0, "cz": -210.0, "size": 80.0},
+		{"id": "ov_15_timber_ford", "cx": -138.0, "cz": -118.0, "size": 55.0},
+		{"id": "ov_16_highland_gorge_bridge", "cx": 54.0, "cz": -46.0, "size": 65.0},
 	],
 	"catacombs": [
 		{"id": "cat_00_overview", "cx": 0.0, "cz": -28.0, "size": 180.0},
@@ -229,6 +232,10 @@ func _run() -> void:
 				{"id": "eye_13_se_rotmire", "pos": Vector3(230.0, 0.0, 64.0)},
 				{"id": "eye_14_obsidian_ridge", "pos": Vector3(252.0, 0.0, -64.0)},
 				{"id": "eye_14b_necropolis_ent", "pos": Vector3(340.0, 0.0, -154.0)},
+				{"id": "eye_15_highland_tarn", "pos": Vector3(-118.0, 0.0, -182.0)},
+				{"id": "eye_16_highland_barrow", "pos": Vector3(-145.8, 0.0, -234.0)},
+				{"id": "eye_17_highland_bridge", "pos": Vector3(54.0, 0.0, -46.0)},
+				{"id": "eye_18_prologue_gate", "pos": Vector3(-340.0, 0.0, 170.0)},
 			]
 			for es in eye_shots:
 				var p: Vector3 = es["pos"]

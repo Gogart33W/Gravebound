@@ -19,8 +19,8 @@ const GROUND_MAX_DY := 0.15
 const MM_ROAD_CLEAR_MIN := 2.50
 
 const DENSITY_CELL_SIZE := 12.0
-const OVERWORLD_HALF_WIDTH := 390.0
-const OVERWORLD_HALF_DEPTH := 250.5
+const OVERWORLD_HALF_WIDTH := 540.0
+const OVERWORLD_HALF_DEPTH := 360.0
 const TERRAIN_GRID_STEP := 1.5
 const DENSITY_WATER_MAX_H := 0.05
 const DENSITY_CLIFF_MIN_NY := 0.80
@@ -342,9 +342,9 @@ static func _find_prop_root(n: Node, scene_root: Node) -> Node3D:
 
 static func _collect_shapes(root: Node, scene_root: Node, out_obbs: Array[OBB2D], seen_props: Dictionary) -> void:
 	for child in root.get_children():
-		if child.name == "TerrainBody" or child.name == "RiverWaterColliders" or child.name.begins_with("StoneBridge_") and child.name.ends_with("_Walkable"):
+		if child.name == "TerrainBody" or child.name.begins_with("TerrainBody_") or child.name == "TerrainBodies" or child.name == "TerrainTiles" or child.name == "NavigationRegions" or child.name.begins_with("NavChunk_") or child.name == "RiverWaterColliders" or (child.name.begins_with("StoneBridge_") and child.name.ends_with("_Walkable")):
 			continue
-		if child.name.begins_with("Floor") or child.name.begins_with("Wall") and child.get_parent() != null and child.get_parent().name == "NavigationRegion3D":
+		if child.name.begins_with("Floor") or (child.name.begins_with("Wall") and child.get_parent() != null and (child.get_parent().name == "NavigationRegion3D" or child.get_parent().name.begins_with("NavChunk_"))):
 			# Dungeon perimeter StaticBody3Ds: collect for V4A wall checks if needed, skip floor slabs
 			if child.name.begins_with("Floor"):
 				continue
@@ -400,7 +400,7 @@ static func _collect_all_tracked_props_and_clusters(scene: Node) -> Dictionary:
 	while not queue.is_empty():
 		var cur: Node = queue.pop_front()
 		for c in cur.get_children():
-			if c.name == "Hero" or c.name == "FoliageMultiMeshes" or c.name == "NavigationRegion3D" or c.name == "RiverWater":
+			if c.name == "Hero" or c.name == "FoliageMultiMeshes" or c.name == "NavigationRegion3D" or c.name == "NavigationRegions" or c.name.begins_with("NavChunk_") or c.name == "TerrainTiles" or c.name == "TerrainBodies" or c.name == "RiverWater":
 				continue
 			if c is Node3D and c.scene_file_path != "":
 				var sf: String = c.scene_file_path
@@ -1178,6 +1178,8 @@ static func _build_waterway_cache(tb: Object) -> Array:
 
 
 static func _is_in_water_polygon(p: Vector2, waterways: Array) -> bool:
+	if p.distance_to(Vector2(-120.0, -210.0)) <= 25.5:
+		return true
 	for ch in waterways:
 		var cmin: Vector2 = ch["min"]
 		var cmax: Vector2 = ch["max"]
@@ -1202,11 +1204,38 @@ static func _point_in_obb(p: Vector2, obb: OBB2D) -> bool:
 	return absf(d.dot(obb.ux)) <= obb.hx + 0.25 and absf(d.dot(obb.uz)) <= obb.hz + 0.25
 
 
+static func _water_surface_y_at(p: Vector2, waterways: Array) -> float:
+	if p.distance_to(Vector2(-120.0, -210.0)) <= 25.5:
+		return 11.20
+	for ch in waterways:
+		var cmin: Vector2 = ch["min"]
+		var cmax: Vector2 = ch["max"]
+		if p.x < cmin.x or p.x > cmax.x or p.y < cmin.y or p.y > cmax.y:
+			continue
+		var samples: Array = ch["samples"]
+		for i in range(samples.size() - 1):
+			var a: Vector2 = samples[i]["pos"]
+			var b: Vector2 = samples[i + 1]["pos"]
+			var ab := b - a
+			var len2 := ab.length_squared()
+			var t := 0.0
+			if len2 > 0.0001:
+				t = clampf((p - a).dot(ab) / len2, 0.0, 1.0)
+			var d := p.distance_to(a + ab * t)
+			var hw: float = lerpf(samples[i]["half_width"], samples[i + 1]["half_width"], t) * 1.06
+			if d <= hw:
+				return lerpf(samples[i].get("water_y", -0.35), samples[i + 1].get("water_y", -0.35), t)
+	return -0.35
+
+
 static func _collect_bridge_deck_obbs(scene: Node, tracked_props: Array[Node3D]) -> Array[OBB2D]:
 	var out: Array[OBB2D] = []
+	var containers: Array[Node] = [scene]
 	var nav := scene.get_node_or_null("NavigationRegion3D")
 	if nav != null:
-		for ch in nav.get_children():
+		containers.append(nav)
+	for container in containers:
+		for ch in container.get_children():
 			if ch.name.begins_with("StoneBridge_") and ch.name.ends_with("_Walkable"):
 				var q: Array[Node] = [ch]
 				while not q.is_empty():
@@ -1347,7 +1376,7 @@ static func _compute_density_v7(scene: Node, tb: Object, tracked_props: Array[No
 		var in_auth: bool = item["in_authored"]
 		for ch in cur.get_children():
 			var cname: String = ch.name
-			if cname == "FoliageMultiMeshes" or cname == "NavigationRegion3D" or cname == "RegionTriggers" or cname == "TerrainBody" or cname == "RiverWater" or cname == "RiverWaterColliders" or cname == "Hero" or cname == "HeroSpawn" or cname == "IsoCameraRig" or cname == "WorldEnvironment":
+			if cname == "FoliageMultiMeshes" or cname == "NavigationRegion3D" or cname == "NavigationRegions" or cname.begins_with("NavChunk_") or cname == "RegionTriggers" or cname == "TerrainBody" or cname.begins_with("TerrainBody_") or cname == "TerrainBodies" or cname == "TerrainTiles" or cname == "RiverWater" or cname == "RiverWaterColliders" or cname == "Hero" or cname == "HeroSpawn" or cname == "IsoCameraRig" or cname == "WorldEnvironment":
 				continue
 			if cname.begins_with("SpawnFrom") or cname.begins_with("CacheDrop_") or cname.begins_with("PlateauRimCliff_") or cname.begins_with("CragpassCliff_") or cname.begins_with("ObsidianPassCliff_") or cname.begins_with("RotmireBankCliff_") or cname.begins_with("StoneBridge_"):
 				continue
@@ -1465,7 +1494,7 @@ static func _compute_density_v7(scene: Node, tb: Object, tracked_props: Array[No
 			for pt in pts:
 				var h: float = tb.GetHeightAt(pt.x, pt.y)
 				hs.append(h)
-				if h < DENSITY_WATER_MAX_H or (_is_in_water_polygon(pt, waterways) and h < 0.15):
+				if h < DENSITY_WATER_MAX_H or (_is_in_water_polygon(pt, waterways) and h < _water_surface_y_at(pt, waterways) + 0.50):
 					is_water = true
 					break
 			if is_water:

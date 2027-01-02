@@ -158,6 +158,8 @@ func _t4_perf_fps_01() -> void:
 		["AwakeningCairn", Vector3(-340.0, 0.3, 170.0)],
 		["DeadwoodBridge", Vector3(82.0, 0.65, 34.0)],
 		["OakhavenPlaza", Vector3(185.0, 1.1, -4.0)],
+		["HighlandGorgeBridge", Vector3(54.0, 1.2, -46.0)],
+		["HighlandBarrow", Vector3(-145.8, 12.0, -234.0)],
 	]
 
 	for cp in checkpoints:

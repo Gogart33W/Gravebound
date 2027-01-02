@@ -70,9 +70,15 @@ func _t1_spawn_01() -> void:
 	h.assert_not_null(cam_rig, "IsoCameraRig must exist")
 	if cam_rig != null:
 		h.assert_eq(cam_rig.physics_interpolation_mode, Node.PHYSICS_INTERPOLATION_MODE_OFF, "IsoCameraRig PhysicsInterpolationMode must be Off")
-	h.assert_not_null(nav_reg, "NavigationRegion3D must exist")
-	if nav_reg != null and nav_reg.navigation_mesh != null:
-		h.assert_gt(nav_reg.navigation_mesh.get_polygon_count(), 500, "Overworld NavigationMesh must have >500 polygons")
+	h.assert_not_null(nav_reg, "NavigationRegion3D / NavChunk must exist")
+	var nav_regions: Array = ctx.get("nav_regions", [])
+	if nav_regions.is_empty() and nav_reg != null:
+		nav_regions = [nav_reg]
+	var total_polys := 0
+	for nr in nav_regions:
+		if nr != null and nr.navigation_mesh != null:
+			total_polys += nr.navigation_mesh.get_polygon_count()
+	h.assert_gt(total_polys, 500, "Overworld NavigationMesh must have >500 polygons across chunks")
 
 	h.assert_eq(str(h.gm().CurrentZoneId), "ashgraves", "Initial CurrentZoneId must be ashgraves")
 	h.assert_true(h.qm().IsQuestAccepted("quest_wake"), "quest_wake must be auto-accepted on awakening in ashgraves")

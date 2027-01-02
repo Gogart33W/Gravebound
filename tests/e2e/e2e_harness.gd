@@ -348,6 +348,15 @@ func get_scene_context() -> Dictionary:
 	var scene := tree.current_scene
 	if scene == null:
 		return {}
+	var nav_regions: Array[NavigationRegion3D] = []
+	var nav_container := scene.get_node_or_null("NavigationRegions")
+	if nav_container != null:
+		for ch in nav_container.get_children():
+			if ch is NavigationRegion3D:
+				nav_regions.append(ch)
+	var legacy_nav := scene.get_node_or_null("NavigationRegion3D") as NavigationRegion3D
+	if nav_regions.is_empty() and legacy_nav != null:
+		nav_regions.append(legacy_nav)
 	return {
 		"scene": scene,
 		"hero": tree.get_first_node_in_group("Hero"),
@@ -355,7 +364,8 @@ func get_scene_context() -> Dictionary:
 		"cam3d": tree.root.get_camera_3d(),
 		"hud": scene.get_node_or_null("DebugCombatUI"),
 		"inv_ui": scene.get_node_or_null("InventoryUI"),
-		"nav_region": scene.get_node_or_null("NavigationRegion3D"),
+		"nav_region": nav_regions[0] if not nav_regions.is_empty() else null,
+		"nav_regions": nav_regions,
 	}
 
 func cleanup_scene() -> void:

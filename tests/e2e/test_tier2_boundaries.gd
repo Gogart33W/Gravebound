@@ -108,6 +108,7 @@ func _t2_bridge_01() -> void:
 		["MainRiverBridge_West", Vector3(83.0, 0.70, 34.0), Vector3(121.0, 0.70, 34.0), Vector3(0.0, 0, 1.0)],
 		["SWFoothillsCrossing_South", Vector3(153.5, 0.70, 67.2), Vector3(122.5, 0.70, 88.8), Vector3(0.57, 0, 0.82)],
 		["OakhavenSEBridge_East", Vector3(220.2, 0.75, 52.8), Vector3(233.6, 0.75, 68.6), Vector3(0.76, 0, -0.65)],
+		["HighlandGorgeBridge", Vector3(36.5, 1.20, -46.0), Vector3(71.5, 1.20, -46.0), Vector3(0.0, 0, 1.0)],
 	]
 
 	for b in bridges:
