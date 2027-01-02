@@ -8,6 +8,7 @@ const SCENES := {
 	"catacombs": "res://scenes/world/LostCatacombs.tscn",
 	"necropolis": "res://scenes/world/ObsidianNecropolis.tscn",
 	"prologue": "res://scenes/world/PrologueTower.tscn",
+	"highland_barrow": "res://scenes/world/HighlandBarrow.tscn",
 }
 
 const CLUSTERS_DIR := "res://scenes/world/clusters"
@@ -70,9 +71,9 @@ func _parse_args() -> Dictionary:
 			cfg["invalid"] = true
 			cfg["err"] = "Unknown arg: " + a
 			return cfg
-	if not ["overworld", "catacombs", "necropolis", "prologue", "clusters", "all"].has(cfg["scene"]):
+	if not ["overworld", "catacombs", "necropolis", "prologue", "highland_barrow", "clusters", "all"].has(cfg["scene"]):
 		cfg["invalid"] = true
-		cfg["err"] = "Invalid --scene '%s'. Expected overworld|catacombs|necropolis|prologue|clusters|all" % cfg["scene"]
+		cfg["err"] = "Invalid --scene '%s'. Expected overworld|catacombs|necropolis|prologue|highland_barrow|clusters|all" % cfg["scene"]
 	return cfg
 
 func _list_cluster_paths() -> Array[String]:
@@ -102,7 +103,7 @@ func _run() -> void:
 	var targets: Array[String] = []
 	var run_clusters := false
 	if cfg["scene"] == "all":
-		targets = ["overworld", "catacombs", "necropolis", "prologue"]
+		targets = ["overworld", "catacombs", "necropolis", "prologue", "highland_barrow"]
 		run_clusters = not _list_cluster_paths().is_empty()
 	elif cfg["scene"] == "clusters":
 		run_clusters = true
