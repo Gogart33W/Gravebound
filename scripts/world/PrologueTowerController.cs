@@ -10,13 +10,17 @@ public partial class PrologueTowerController : TestArena
     public const string PrologueScenePath = "res://scenes/world/PrologueTower.tscn";
     public const string IntroFadeVideoPath = "res://assets/video/intro_fade.ogv";
     public const string OverworldScenePath = "res://scenes/world/ValgardOverworld.tscn";
-    public const string OverworldSpawnMarker = "obelisk_ashgraves";
+    public const string OverworldSpawnMarker = "HeroSpawn";
 
     [Export] public float ExitGraceSeconds { get; set; } = 0.6f;
+    [Export] public float InitialBannerDelaySeconds { get; set; } = 0.9f;
 
     private Area3D? _exitGate;
     private float _exitGraceTimer;
     private bool _exitTriggered;
+    private bool _shownL2Banner;
+    private bool _shownL3Banner;
+    private int _bannerSeq;
 
     public override void _Ready()
     {
@@ -36,10 +40,32 @@ public partial class PrologueTowerController : TestArena
         {
             gm.LastRespawnZonePath = PrologueScenePath;
             gm.LastRespawnObeliskId = "HeroSpawn";
-            DebugCombatUI.ShowGlobalBanner(
-                "THE PRICE OF AMBITION",
-                "The Black Shard burns in your arm. Fight upward to the shattered tower gate!",
-                5.0f);
+            if (DisplayServer.GetName() == "headless" || InitialBannerDelaySeconds <= 0.01f)
+            {
+                DebugCombatUI.ShowGlobalBanner(
+                    "THE PRICE OF AMBITION",
+                    "The Black Shard burns in your arm. Fight upward to the shattered tower gate!",
+                    5.0f);
+            }
+            else
+            {
+                int seq = ++_bannerSeq;
+                GetTree().CreateTimer(InitialBannerDelaySeconds).Timeout += () =>
+                {
+                    if (!IsInstanceValid(this) || !IsInsideTree() || seq != _bannerSeq || _exitTriggered)
+                    {
+                        return;
+                    }
+                    if (GameManager.Instance?.IsSpectatorMode == true)
+                    {
+                        return;
+                    }
+                    DebugCombatUI.ShowGlobalBanner(
+                        "THE PRICE OF AMBITION",
+                        "The Black Shard burns in your arm. Fight upward to the shattered tower gate!",
+                        5.0f);
+                };
+            }
         }
 
         _exitGraceTimer = Mathf.Max(0.0f, ExitGraceSeconds);
@@ -57,6 +83,32 @@ public partial class PrologueTowerController : TestArena
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
+
+        var gm = GameManager.Instance;
+        if (gm != null && !gm.IsSpectatorMode && !_exitTriggered && (!_shownL2Banner || !_shownL3Banner))
+        {
+            var hero = GetTree().GetFirstNodeInGroup("Hero") as HeroController;
+            if (hero != null && IsInstanceValid(hero) && !hero.IsDead)
+            {
+                Vector3 pos = hero.GlobalPosition;
+                if (!_shownL2Banner && pos.Y >= 2.8f && pos.Z <= -10.0f)
+                {
+                    _shownL2Banner = true;
+                    DebugCombatUI.ShowGlobalBanner(
+                        "COLLAPSED GARRISON",
+                        "Stone rains into the chasm. Cut through the rubble hall or flank via the barracks catwalk.",
+                        5.0f);
+                }
+                if (!_shownL3Banner && pos.Y >= 6.0f && pos.Z <= -38.0f)
+                {
+                    _shownL3Banner = true;
+                    DebugCombatUI.ShowGlobalBanner(
+                        "SMOKE-CHOKED BELFRY",
+                        "Cold night mist spills through the shattered gate ahead. Break the last wardens!",
+                        5.0f);
+                }
+            }
+        }
 
         if (_exitTriggered || _exitGate == null)
         {

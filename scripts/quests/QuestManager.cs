@@ -344,6 +344,14 @@ public partial class QuestManager : Node
 
         _lore.Add(new LoreEntry
         {
+            Id = "lore_0",
+            Title = "Expedition Ledger",
+            Location = "Black Tower Crypts",
+            Text = "Day Four beneath the Black Tower. The Order sealed these lower vaults for a reason, yet the merchant's coin bought my steel. Somewhere beyond the reliquary sits Mor-Gul's Black Shard — one reach, and I never take another contract."
+        });
+
+        _lore.Add(new LoreEntry
+        {
             Id = "lore_1",
             Title = "Final Chronicle Entry",
             Location = "The Ashgraves",
