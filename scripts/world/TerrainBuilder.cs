@@ -453,11 +453,12 @@ public partial class TerrainBuilder : Node3D
             new Vector2(32.0f, 32.0f),
             new Vector2(44.0f, 36.0f),
             new Vector2(54.0f, 64.0f),
-            new Vector2(64.0f, 78.0f),
-            new Vector2(78.0f, 72.0f),
-            new Vector2(80.0f, 50.0f),
-            new Vector2(81.5f, 39.8f),  // Curves cleanly south of obelisk_deadwood (82, 34) -> V1 >= 3.27m
-            new Vector2(87.5f, 34.0f),
+            new Vector2(64.0f, 86.0f),
+            new Vector2(78.0f, 80.0f),
+            new Vector2(82.0f, 56.0f),
+            new Vector2(81.0f, 43.0f),
+            new Vector2(84.0f, 38.2f),  // Curves clear of obelisk_deadwood (82, 34) & BridgeWestLantern_S (88.5, 39.5)
+            new Vector2(89.5f, 34.0f),
             new Vector2(102.0f, 34.0f),
             new Vector2(122.0f, 34.0f),
             new Vector2(130.0f, 26.0f),
@@ -532,14 +533,14 @@ public partial class TerrainBuilder : Node3D
         new("T2_WatchtowerSwitchback", RoadTier.SecondaryTrail, new[]
         {
             new Vector2(32.0f, 32.0f),
-            new Vector2(36.0f, 26.0f),
-            new Vector2(41.0f, 22.0f),
-            new Vector2(43.0f, 18.0f)
+            new Vector2(32.0f, 26.0f),
+            new Vector2(34.5f, 24.5f)
         }),
         new("T2_HighlandWestLoop", RoadTier.SecondaryTrail, new[]
         {
-            new Vector2(-248.0f, 54.0f),
-            new Vector2(-262.0f, 12.0f),
+            new Vector2(-265.0f, 78.0f),
+            new Vector2(-274.0f, 60.0f),
+            new Vector2(-272.0f, 20.0f),
             new Vector2(-265.0f, -35.0f),
             new Vector2(-238.0f, -72.0f),
             new Vector2(-205.0f, -105.0f),
@@ -560,8 +561,10 @@ public partial class TerrainBuilder : Node3D
         {
             new Vector2(-138.0f, -118.0f), // East bank of Timber Highland Ford (0 extra water crossings)
             new Vector2(-122.0f, -92.0f),
-            new Vector2(-105.0f, -58.0f),
-            new Vector2(-60.0f, -6.0f)
+            new Vector2(-96.0f, -56.0f),
+            new Vector2(-42.0f, -32.0f),
+            new Vector2(-36.0f, -6.0f),
+            new Vector2(-42.0f, 34.0f)
         }),
         new("T2_HighlandEastLoop", RoadTier.SecondaryTrail, new[]
         {
@@ -582,74 +585,76 @@ public partial class TerrainBuilder : Node3D
         {
             new Vector2(124.0f, 88.0f),
             new Vector2(126.0f, 114.0f),
-            new Vector2(108.0f, 112.0f)
+            new Vector2(115.0f, 112.0f)
         }),
         new("T2_FoothillsEastLoop", RoadTier.SecondaryTrail, new[]
         {
             new Vector2(126.0f, 114.0f),
             new Vector2(127.0f, 138.0f),
-            new Vector2(134.0f, 156.0f),
-            new Vector2(105.0f, 156.0f),
-            new Vector2(59.0f, 152.0f)
+            new Vector2(134.0f, 158.0f),
+            new Vector2(102.0f, 166.0f),
+            new Vector2(86.0f, 163.0f),
+            new Vector2(74.0f, 162.5f),
+            new Vector2(67.0f, 165.0f)
         }),
         new("T2_FoothillsWestLoop", RoadTier.SecondaryTrail, new[]
         {
             new Vector2(60.0f, 130.0f),
-            new Vector2(34.0f, 146.0f),
+            new Vector2(58.0f, 114.0f),
+            new Vector2(34.0f, 116.0f),
+            new Vector2(22.0f, 138.0f),
             new Vector2(20.0f, 156.0f),
             new Vector2(22.0f, 164.0f),
-            new Vector2(36.0f, 164.0f),
-            new Vector2(59.0f, 152.0f)
+            new Vector2(45.0f, 165.0f),
+            new Vector2(60.0f, 169.0f),
+            new Vector2(67.0f, 165.0f)
         }),
 
         // --- TIER 3: WORN FOOTPATHS (1.4 m cobble-free trampled earth, V1-safe clearances) ---
         new("R8_CryptGateSpur", RoadTier.Footpath, new[]
         {
             new Vector2(-248.0f, 68.0f),
-            new Vector2(-248.0f, 62.0f),
-            new Vector2(-248.0f, 53.5f)
+            new Vector2(-248.0f, 62.0f)
         }),
         new("T3_Lore1Spur", RoadTier.Footpath, new[]
         {
             new Vector2(-260.0f, 130.0f),
-            new Vector2(-266.0f, 136.0f),
-            new Vector2(-270.0f, 141.0f)
+            new Vector2(-270.0f, 132.0f),
+            new Vector2(-273.0f, 141.0f)
         }),
         new("T3_Ashbloom_1", RoadTier.Footpath, new[]
         {
             new Vector2(-260.0f, 130.0f),
-            new Vector2(-257.0f, 138.0f),
-            new Vector2(-254.0f, 145.5f)
+            new Vector2(-244.0f, 135.0f),
+            new Vector2(-244.0f, 146.0f),
+            new Vector2(-247.0f, 152.0f)
         }),
         new("T3_Ashbloom_2", RoadTier.Footpath, new[]
         {
             new Vector2(-184.0f, 156.0f),
-            new Vector2(-183.0f, 160.0f),
-            new Vector2(-182.0f, 163.5f)
+            new Vector2(-184.0f, 159.5f)
         }),
         new("T3_Ashbloom_3", RoadTier.Footpath, new[]
         {
-            new Vector2(-148.0f, 96.0f),
-            new Vector2(-145.0f, 92.0f),
-            new Vector2(-142.5f, 89.5f)
+            new Vector2(-138.0f, 96.0f),
+            new Vector2(-138.5f, 90.0f)
         }),
         new("T3_Ashbloom_4", RoadTier.Footpath, new[]
         {
-            new Vector2(-252.0f, 56.0f),
-            new Vector2(-256.0f, 57.5f),
-            new Vector2(-259.5f, 59.0f)
+            new Vector2(-265.0f, 78.0f),
+            new Vector2(-266.0f, 65.5f)
         }),
         new("T3_Ashbloom_5", RoadTier.Footpath, new[]
         {
-            new Vector2(-168.0f, 98.0f),
-            new Vector2(-169.0f, 101.0f),
-            new Vector2(-169.5f, 103.5f)
+            new Vector2(-172.0f, 96.0f),
+            new Vector2(-172.5f, 101.0f),
+            new Vector2(-171.5f, 104.5f)
         }),
         new("T3_POI01_CharredCart", RoadTier.Footpath, new[]
         {
             new Vector2(-296.0f, 150.0f),
-            new Vector2(-301.0f, 138.0f),
-            new Vector2(-304.0f, 128.0f)
+            new Vector2(-301.0f, 136.0f),
+            new Vector2(-301.5f, 131.0f)
         }),
         new("T3_POI02_ShatteredCairn", RoadTier.Footpath, new[]
         {
@@ -661,12 +666,12 @@ public partial class TerrainBuilder : Node3D
         {
             new Vector2(-222.0f, 68.0f),
             new Vector2(-219.0f, 88.0f),
-            new Vector2(-217.5f, 106.5f)
+            new Vector2(-218.5f, 103.5f)
         }),
         new("T3_POI05_DrownedMill", RoadTier.Footpath, new[]
         {
-            new Vector2(-110.0f, 108.0f),
-            new Vector2(-108.0f, 134.0f),
+            new Vector2(-100.0f, 106.0f),
+            new Vector2(-103.0f, 126.0f),
             new Vector2(-104.0f, 158.0f)
         }),
         new("T3_POI06_Gallows", RoadTier.Footpath, new[]
@@ -685,8 +690,8 @@ public partial class TerrainBuilder : Node3D
         }),
         new("T3_Foo3_FoothillCrypt", RoadTier.Footpath, new[]
         {
-            new Vector2(55.0f, 140.0f),
-            new Vector2(52.0f, 136.0f),
+            new Vector2(60.0f, 130.0f),
+            new Vector2(53.0f, 132.0f),
             new Vector2(49.5f, 132.5f)
         }),
         new("T3_POI13_Riverbank", RoadTier.Footpath, new[]
@@ -698,8 +703,7 @@ public partial class TerrainBuilder : Node3D
         new("T3_Rid3_AshShrine", RoadTier.Footpath, new[]
         {
             new Vector2(314.0f, -122.0f),
-            new Vector2(312.5f, -123.0f),
-            new Vector2(311.0f, -124.0f)
+            new Vector2(314.5f, -123.5f)
         }),
         new("T3_RotmireVistaBoardwalk", RoadTier.Footpath, new[]
         {
@@ -1235,7 +1239,7 @@ public partial class TerrainBuilder : Node3D
         float cemSuppress = 1.0f - SmoothStep(0.0f, 8.0f, Mathf.Max(Mathf.Abs(x + 190.0f) - 18.5f, Mathf.Abs(z - 160.0f) - 16.5f));
         float poiSuppress = Mathf.Max(Mathf.Max(shelfSuppress, bridgeSuppress), Mathf.Max(compoundSuppress, Mathf.Max(hubSuppress, cemSuppress)));
 
-        // 2b. Off-road rolling hills, C^infinity soft terracing (ZERO Mathf.Floor(scaled)!)
+        // 2b. Off-road rolling hills, C^infinity soft terracing (zero floor quantization!)
         float offRoadMask = SmoothStep(5.5f, 16.0f, nonSpurRoadDist);
         float offRiverMask = SmoothStep(mainHw * 0.95f, mainHw + 6.5f, riverDist)
                            * SmoothStep(creekHw * 0.95f, creekHw + 5.0f, creekDist)
