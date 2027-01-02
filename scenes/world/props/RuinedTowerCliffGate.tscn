@@ -1,0 +1,223 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/modular_fort_01/parts/modular_fort_01_wall_thin_gate_01.res" id="1_gate_arch"]
+[ext_resource type="Mesh" path="res://assets/models/environment/polyhaven/moss_01/parts/moss_01_a_LOD0.res" id="2_moss"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-base.glb" id="3_tower_base"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/tower-square-mid.glb" id="4_tower_mid"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/stone-wall-damaged.glb" id="5_wall_dmg"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/large_castle_door/large_castle_door_1k.gltf" id="6_door"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/castle/rocks-large.glb" id="7_rocks_lg"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/nature/rock_largeA.glb" id="8_rock_a"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/graveyard/debris.glb" id="9_debris"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_gothic_stone_dark.tres" id="10_mat_gothic"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_bricks_dark.tres" id="11_mat_bricks"]
+[ext_resource type="Material" path="res://assets/materials/mat_pbr_mossy_rock.tres" id="12_mat_mossy"]
+
+[sub_resource type="BoxShape3D" id="Shape_pier"]
+size = Vector3(1.3, 4.8, 1.35)
+
+[sub_resource type="BoxShape3D" id="Shape_barrier"]
+size = Vector3(3.8, 4.0, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tunnel_void"]
+albedo_color = Color(0.02, 0.02, 0.03, 1)
+roughness = 1.0
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="Mesh_tunnel_void"]
+material = SubResource("Mat_tunnel_void")
+size = Vector3(3.8, 4.0, 0.25)
+
+[sub_resource type="Gradient" id="Grad_gate_smoke"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.32, 0.22, 0.18, 0.26, 0.22, 0.22, 0.25, 0.15, 0.16, 0.17, 0.20, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_gate_smoke"]
+gradient = SubResource("Grad_gate_smoke")
+
+[sub_resource type="ParticleProcessMaterial" id="ProcMat_gate_smoke"]
+emission_shape = 3
+emission_box_extents = Vector3(1.2, 0.4, 0.5)
+direction = Vector3(0.1, 1, 0.25)
+spread = 22.0
+initial_velocity_min = 0.45
+initial_velocity_max = 1.05
+gravity = Vector3(0, 0.22, 0)
+scale_min = 1.1
+scale_max = 2.2
+color_ramp = SubResource("GradTex_gate_smoke")
+
+[sub_resource type="Gradient" id="Grad_smoke_soft"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradTex_smoke_soft"]
+gradient = SubResource("Grad_smoke_soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_smoke_quad"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradTex_smoke_soft")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Mesh_smoke_quad"]
+material = SubResource("Mat_smoke_quad")
+size = Vector2(0.85, 0.85)
+
+[node name="RuinedTowerCliffGate" type="Node3D"]
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="PierL" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.4, 0)
+shape = SubResource("Shape_pier")
+
+[node name="PierR" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.4, 0)
+shape = SubResource("Shape_pier")
+
+[node name="GateBarrier" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="SealedThreshold" type="CollisionShape3D" parent="GateBarrier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -1.8)
+shape = SubResource("Shape_barrier")
+
+[node name="GateNavObstacle" type="NavigationObstacle3D" parent="."]
+height = 4.0
+vertices = PackedVector3Array(-2.2, 0, -3.2, 2.2, 0, -3.2, 2.2, 0, -0.6, -2.2, 0, -0.6)
+affect_navigation_mesh = false
+avoidance_enabled = true
+
+[node name="GateArch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -0.94, 0, 0.72, 0, 0.94, 0, 0, 3.49, 0, -1.14)
+material_override = ExtResource("10_mat_gothic")
+mesh = ExtResource("1_gate_arch")
+
+[node name="MossArch" type="MeshInstance3D" parent="."]
+transform = Transform3D(24, 0, 0, 0, 18, 0, 0, 0, 24, -1.6, 4.9, 0.1)
+material_override = ExtResource("12_mat_mossy")
+mesh = ExtResource("2_moss")
+
+[node name="TunnelShadow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -1.55)
+cast_shadow = 0
+mesh = SubResource("Mesh_tunnel_void")
+
+[node name="TowerBastion" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -4.4)
+
+[node name="TowerBase" parent="TowerBastion" instance=ExtResource("3_tower_base")]
+transform = Transform3D(5.4, 0, 0, 0, 4.8, 0, 0, 0, 5.4, 0, 0, 0)
+
+[node name="tower-square-base" parent="TowerBastion/TowerBase" index="0"]
+material_override = ExtResource("10_mat_gothic")
+
+[node name="TowerMid" parent="TowerBastion" instance=ExtResource("4_tower_mid")]
+transform = Transform3D(5.0, 0, 0, 0, 3.0, 0, 0, 0, 5.0, 0, 4.5, 0)
+
+[node name="tower-square-mid" parent="TowerBastion/TowerMid" index="0"]
+material_override = ExtResource("10_mat_gothic")
+
+[node name="CrownFront" parent="TowerBastion" instance=ExtResource("5_wall_dmg")]
+transform = Transform3D(5.023753, -0.338968, -0.455665, 0.720946, 2.170300, -0.191743, 1.132315, 0.122069, 2.143736, -0.15, 6.75, 1.85)
+
+[node name="stone-wall-damaged" parent="TowerBastion/CrownFront" index="0"]
+material_override = ExtResource("10_mat_gothic")
+
+[node name="CrownSide" parent="TowerBastion" instance=ExtResource("5_wall_dmg")]
+transform = Transform3D(-0.582081, -0.235616, 1.969687, -0.746772, 1.866328, 0.209057, -4.705689, -0.267033, -0.276821, -2.05, 6.55, -0.15)
+
+[node name="stone-wall-damaged" parent="TowerBastion/CrownSide" index="0"]
+material_override = ExtResource("10_mat_gothic")
+
+[node name="BrokenDoors" parent="." instance=ExtResource("6_door")]
+transform = Transform3D(1.65, 0, 0, 0, 1.28, 0, 0, 0, 1.35, 0, 0, -0.35)
+
+[node name="large_castle_door_right" parent="BrokenDoors" index="1"]
+transform = Transform3D(0.899240, -0.318535, 0.299838, 0.394655, 0.886409, -0.241922, -0.188719, 0.335878, 0.922806, 0.86, 1.02, 0.22)
+
+[node name="large_castle_door_left" parent="BrokenDoors" index="2"]
+transform = Transform3D(0.615661, -0.000000, -0.788011, 0.000000, 1.000000, -0.000000, 0.788011, 0.000000, 0.615661, -0.987014, 1.16484, 0.022136)
+
+[node name="SeamBoulderL" parent="." instance=ExtResource("7_rocks_lg")]
+transform = Transform3D(1.75, 0, 0.48, 0, 2.3, 0, -0.48, 0, 1.75, -3.75, -0.15, -0.55)
+
+[node name="rocks-large" parent="SeamBoulderL" index="0"]
+material_override = ExtResource("12_mat_mossy")
+
+[node name="SeamBoulderR" parent="." instance=ExtResource("7_rocks_lg")]
+transform = Transform3D(1.65, 0, -0.58, 0, 2.1, 0, 0.58, 0, 1.65, 3.75, -0.15, -0.55)
+
+[node name="rocks-large" parent="SeamBoulderR" index="0"]
+material_override = ExtResource("12_mat_mossy")
+
+[node name="SeamRockUpperL" parent="." instance=ExtResource("8_rock_a")]
+transform = Transform3D(2.1, 0, 0.6, 0, 2.6, 0, -0.6, 0, 2.1, -2.8, 2.8, -3.2)
+
+[node name="rock_largeA" parent="SeamRockUpperL" index="0"]
+material_override = ExtResource("12_mat_mossy")
+
+[node name="SeamRockUpperR" parent="." instance=ExtResource("8_rock_a")]
+transform = Transform3D(1.9, 0, -0.7, 0, 2.4, 0, 0.7, 0, 1.9, 2.8, 2.5, -3.2)
+
+[node name="rock_largeA" parent="SeamRockUpperR" index="0"]
+material_override = ExtResource("12_mat_mossy")
+
+[node name="ThresholdDebrisL" parent="." instance=ExtResource("9_debris")]
+transform = Transform3D(2.0, 0, 0.55, 0, 1.9, 0, -0.55, 0, 2.0, -1.65, 0, 1.35)
+
+[node name="debris" parent="ThresholdDebrisL" index="0"]
+material_override = ExtResource("10_mat_gothic")
+
+[node name="ThresholdDebrisR" parent="." instance=ExtResource("9_debris")]
+transform = Transform3D(1.85, 0, -0.7, 0, 1.95, 0, 0.7, 0, 1.85, 1.65, 0, 1.35)
+
+[node name="debris" parent="ThresholdDebrisR" index="0"]
+material_override = ExtResource("10_mat_gothic")
+
+[node name="DoorwayDebris" parent="." instance=ExtResource("9_debris")]
+transform = Transform3D(1.6, 0, 0.35, 0, 1.5, 0, -0.35, 0, 1.6, 0.15, 0, -0.25)
+
+[node name="debris" parent="DoorwayDebris" index="0"]
+material_override = ExtResource("10_mat_gothic")
+
+[node name="DoorwayEmberLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -0.4)
+light_color = Color(0.95, 0.34, 0.14, 1)
+light_energy = 1.35
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 6.5
+
+[node name="GateSmoke" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -0.3)
+cast_shadow = 0
+visibility_range_end = 90.0
+amount = 16
+lifetime = 2.8
+process_material = SubResource("ProcMat_gate_smoke")
+draw_pass_1 = SubResource("Mesh_smoke_quad")
+
+[editable path="TowerBastion/TowerBase"]
+[editable path="TowerBastion/TowerMid"]
+[editable path="TowerBastion/CrownFront"]
+[editable path="TowerBastion/CrownSide"]
+[editable path="BrokenDoors"]
+[editable path="SeamBoulderL"]
+[editable path="SeamBoulderR"]
+[editable path="SeamRockUpperL"]
+[editable path="SeamRockUpperR"]
+[editable path="ThresholdDebrisL"]
+[editable path="ThresholdDebrisR"]
+[editable path="DoorwayDebris"]
