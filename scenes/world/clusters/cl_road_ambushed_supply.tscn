@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_ambushed_supply_anchors.res" id="1_6i5s6"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_ambushed_supply_clutter.res" id="2_bq1lj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_58k5r"]
+size = Vector3(2.1, 1.3, 2.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yqmo3"]
+size = Vector3(0.8, 0.8, 2.4)
+
+[node name="cl_road_ambushed_supply" type="Node3D" unique_id=1911131793]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=568813263 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=2014177026]
+transform = Transform3D(0.95105654, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.95105654, -0.5, 0.65, -0.3)
+shape = SubResource("BoxShape3D_58k5r")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1850024442]
+transform = Transform3D(0.66913056, 0, -0.74314487, 0, 1, 0, 0.74314487, 0, 0.66913056, 1.75, 0.4, 0.55)
+shape = SubResource("BoxShape3D_yqmo3")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=1933133624]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_6i5s6")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1416891788]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_bq1lj")

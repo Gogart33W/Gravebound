@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_low_wall_urns_anchors.res" id="1_76uds"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_low_wall_urns_clutter.res" id="2_c1qui"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u4xra"]
+size = Vector3(2.1, 1.3, 0.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7aqcs"]
+size = Vector3(3.1, 1.3, 0.8)
+
+[node name="cl_oak_low_wall_urns" type="Node3D" unique_id=469625494]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=1208372551 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1090879402]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, -1.1, 0.65, -0.55)
+shape = SubResource("BoxShape3D_u4xra")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1348111968]
+transform = Transform3D(0.95105654, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.95105654, 1.05, 0.65, -0.65)
+shape = SubResource("BoxShape3D_7aqcs")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=166625776]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_76uds")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1218726615]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_c1qui")

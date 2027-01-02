@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_tavern_porch_anchors.res" id="1_nqrde"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_tavern_porch_clutter.res" id="2_fcvdk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cwkgb"]
+size = Vector3(1.75, 0.9, 0.9)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pwkrf"]
+height = 2.6
+radius = 0.24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kmxmo"]
+height = 0.9
+radius = 0.42
+
+[node name="cl_oak_tavern_porch" type="Node3D" unique_id=1745713222]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=673611573 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1395942339]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -0.35, 0.45, 0.05)
+shape = SubResource("BoxShape3D_cwkgb")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=284079269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 1.3, -0.65)
+shape = SubResource("CylinderShape3D_pwkrf")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=1324188266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.45, -0.45)
+shape = SubResource("CylinderShape3D_kmxmo")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=323279400]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_nqrde")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=422855713]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_fcvdk")
+
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=424451175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4796674, 2, 0.021704733)
+light_color = Color(1, 0.5, 0.16, 1)
+light_energy = 3.2
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 11.5
+omni_attenuation = 1.3

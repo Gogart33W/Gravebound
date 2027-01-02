@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_edge_gnarled_swamp_tree_anchors.res" id="1_lqtum"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_edge_gnarled_swamp_tree_clutter.res" id="2_ek5mm"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_befhm"]
+height = 3.2
+radius = 0.65
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0vf25"]
+height = 1.1
+radius = 0.85
+
+[node name="cl_edge_gnarled_swamp_tree" type="Node3D" unique_id=1293614000]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=2141706312 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=819735624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.6, -0.25)
+shape = SubResource("CylinderShape3D_befhm")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1030341179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.55, 0.55)
+shape = SubResource("CylinderShape3D_0vf25")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=762575701]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_lqtum")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1855457936]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_ek5mm")

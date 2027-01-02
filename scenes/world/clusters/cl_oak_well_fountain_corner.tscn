@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_well_fountain_corner_anchors.res" id="1_lcnnb"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_well_fountain_corner_clutter.res" id="2_hagq4"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_olh5l"]
+height = 1.1
+radius = 1.35
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uot85"]
+size = Vector3(1.2, 3.2, 0.45)
+
+[node name="cl_oak_well_fountain_corner" type="Node3D" unique_id=597826698]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=574207797 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1308638151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.55, -0.15)
+shape = SubResource("CylinderShape3D_olh5l")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1285207094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.6, -0.95)
+shape = SubResource("BoxShape3D_uot85")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=1119081703]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_lcnnb")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=388271163]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_hagq4")

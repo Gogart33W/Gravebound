@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_edge_teal_runestone_anchors.res" id="1_awh4o"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_edge_teal_runestone_clutter.res" id="2_lg0t2"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_btojk"]
+height = 2.5
+radius = 0.58
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_x1588"]
+height = 1.1
+radius = 0.85
+
+[node name="cl_edge_teal_runestone" type="Node3D" unique_id=2090458754]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=1239691773 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1513725299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.25, -0.25)
+shape = SubResource("CylinderShape3D_btojk")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1802563118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.55, 0.45)
+shape = SubResource("CylinderShape3D_x1588")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=1573927370]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_awh4o")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=85051884]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_lg0t2")
+
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=493097987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.35, 0.15)
+light_color = Color(0.24, 0.62, 0.52, 1)
+light_energy = 0.95
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 9.5
+omni_attenuation = 1.3

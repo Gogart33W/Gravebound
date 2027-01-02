@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_cliff_cairn_anchors.res" id="1_imhbp"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_cliff_cairn_clutter.res" id="2_g63tq"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_i41vr"]
+height = 1.6
+radius = 1.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u4ws6"]
+height = 2.4
+radius = 0.35
+
+[node name="cl_road_cliff_cairn" type="Node3D" unique_id=1110350295]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=2016201477 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1436708835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.8, -0.3)
+shape = SubResource("CylinderShape3D_i41vr")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=98410887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.2, 0.45)
+shape = SubResource("CylinderShape3D_u4ws6")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=2061442665]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_imhbp")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1343142701]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_g63tq")

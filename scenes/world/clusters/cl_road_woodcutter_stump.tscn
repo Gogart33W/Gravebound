@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_woodcutter_stump_anchors.res" id="1_p2f13"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_woodcutter_stump_clutter.res" id="2_celhm"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lml57"]
+height = 1.0
+radius = 0.78
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6lp5f"]
+size = Vector3(1.6, 1, 1.8)
+
+[node name="cl_road_woodcutter_stump" type="Node3D" unique_id=1625394922]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=66678939 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=35839703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.5, 0.2)
+shape = SubResource("CylinderShape3D_lml57")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=233374394]
+transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, 1.15, 0.5, 0)
+shape = SubResource("BoxShape3D_6lp5f")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=1138801347]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_p2f13")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1021552102]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_celhm")

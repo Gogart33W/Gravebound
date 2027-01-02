@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ash_burned_alcove_anchors.res" id="1_0bfox"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ash_burned_alcove_clutter.res" id="2_4pvcv"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k2fv1"]
+height = 2.8
+radius = 0.45
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5g5vk"]
+height = 0.9
+radius = 0.62
+
+[node name="cl_ash_burned_alcove" type="Node3D" unique_id=546939471]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=1963826772 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=457319215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.4, -0.35)
+shape = SubResource("CylinderShape3D_k2fv1")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1536820185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.45, 0.65)
+shape = SubResource("CylinderShape3D_5g5vk")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=1488060000]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_0bfox")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1416785776]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_4pvcv")

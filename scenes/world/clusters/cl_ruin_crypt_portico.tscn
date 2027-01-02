@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ruin_crypt_portico_anchors.res" id="1_l7e5j"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ruin_crypt_portico_clutter.res" id="2_pxqkf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xpmrx"]
+size = Vector3(0.85, 2.4, 0.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iawht"]
+size = Vector3(0.85, 2.4, 0.85)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f3eyu"]
+height = 1.0
+radius = 0.45
+
+[node name="cl_ruin_crypt_portico" type="Node3D" unique_id=1740855166]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=1376676595 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1021533642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.2, -0.35)
+shape = SubResource("BoxShape3D_xpmrx")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=864386058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.2, -0.35)
+shape = SubResource("BoxShape3D_iawht")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=1062685168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.15)
+shape = SubResource("CylinderShape3D_f3eyu")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=324300654]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_l7e5j")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1653178840]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_pxqkf")

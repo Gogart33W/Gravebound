@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_terrace_planter_anchors.res" id="1_brdvj"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_terrace_planter_clutter.res" id="2_dciks"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vtf8o"]
+size = Vector3(0.85, 2.2, 0.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rhunj"]
+size = Vector3(2.6, 1.2, 0.85)
+
+[node name="cl_oak_terrace_planter" type="Node3D" unique_id=584836425]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=1218288947 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1245956055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.1, -0.55)
+shape = SubResource("BoxShape3D_vtf8o")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1139834694]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 0.45, 0.55, -0.55)
+shape = SubResource("BoxShape3D_rhunj")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=2111490682]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_brdvj")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=151970572]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_dciks")

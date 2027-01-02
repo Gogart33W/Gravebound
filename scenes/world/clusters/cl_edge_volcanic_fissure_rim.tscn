@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_edge_volcanic_fissure_rim_anchors.res" id="1_mejr1"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_edge_volcanic_fissure_rim_clutter.res" id="2_7ugjc"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_drwt3"]
+height = 1.9
+radius = 0.9
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rbavf"]
+height = 0.9
+radius = 0.65
+
+[node name="cl_edge_volcanic_fissure_rim" type="Node3D" unique_id=302173539]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=740542208 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1493237922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.95, -0.55)
+shape = SubResource("CylinderShape3D_drwt3")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=770023820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.45, 0.65)
+shape = SubResource("CylinderShape3D_rbavf")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=435121104]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_mejr1")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=774255292]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_7ugjc")

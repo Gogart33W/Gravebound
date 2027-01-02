@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_forge_yard_anchors.res" id="1_6puyp"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_forge_yard_clutter.res" id="2_38nsm"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b8fww"]
+height = 1.1
+radius = 0.65
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wqttg"]
+height = 0.88
+radius = 0.38
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4p3sv"]
+size = Vector3(0.88, 0.88, 0.88)
+
+[node name="cl_oak_forge_yard" type="Node3D" unique_id=681753872]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=313244987 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1709499685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.55, -0.2)
+shape = SubResource("CylinderShape3D_b8fww")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=626440153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.45, -0.55)
+shape = SubResource("CylinderShape3D_wqttg")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=1762497463]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -1.45, 0.43, 0.95)
+shape = SubResource("BoxShape3D_4p3sv")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=388060189]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_6puyp")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=371150406]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_38nsm")

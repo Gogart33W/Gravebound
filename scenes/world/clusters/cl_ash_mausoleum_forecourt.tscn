@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ash_mausoleum_forecourt_anchors.res" id="1_4yx4y"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ash_mausoleum_forecourt_clutter.res" id="2_ofgie"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c7tvf"]
+size = Vector3(2.5, 2.8, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p4xm7"]
+size = Vector3(1, 0.9, 1.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_heyhv"]
+size = Vector3(1, 0.9, 1.7)
+
+[node name="cl_ash_mausoleum_forecourt" type="Node3D" unique_id=1939798443]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=1135085836 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=724431663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1.1)
+shape = SubResource("BoxShape3D_c7tvf")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=41836845]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -1.65, 0.45, 0.85)
+shape = SubResource("BoxShape3D_p4xm7")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=1125733458]
+transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 1.65, 0.45, 0.85)
+shape = SubResource("BoxShape3D_heyhv")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=1723907568]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_4yx4y")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1846847393]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_ofgie")
+
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=790914319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.35)
+light_color = Color(1, 0.52, 0.19, 1)
+light_energy = 1.9
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 8.5
+omni_attenuation = 1.3

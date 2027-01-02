@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_stone_wall_milepost_anchors.res" id="1_fb8pa"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_stone_wall_milepost_clutter.res" id="2_ekbw5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_myn6p"]
+size = Vector3(2.5, 1.4, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c8gn2"]
+size = Vector3(1.8, 1.3, 0.75)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5bkm1"]
+height = 2.4
+radius = 0.24
+
+[node name="cl_road_stone_wall_milepost" type="Node3D" unique_id=482277702]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=12203962 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=564787148]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -0.4, 0.7, -0.3)
+shape = SubResource("BoxShape3D_myn6p")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=470402150]
+transform = Transform3D(0.88294756, 0, -0.46947157, 0, 1, 0, 0.46947157, 0, 0.88294756, 1.5, 0.65, 0.35)
+shape = SubResource("BoxShape3D_c8gn2")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=1268323848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.2, 0.65)
+shape = SubResource("CylinderShape3D_5bkm1")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=128391510]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_fb8pa")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=605197246]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_ekbw5")

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ruin_sunken_archway_anchors.res" id="1_wyfxx"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ruin_sunken_archway_clutter.res" id="2_jm0jk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d8i52"]
+size = Vector3(0.7, 2.6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_333xr"]
+size = Vector3(0.7, 2.6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l0o53"]
+size = Vector3(0.8, 0.8, 2.2)
+
+[node name="cl_ruin_sunken_archway" type="Node3D" unique_id=1460003747]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=1262258986 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1262527234]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -1, 1.3, -0.2)
+shape = SubResource("BoxShape3D_d8i52")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1289896339]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 1, 1.3, -0.2)
+shape = SubResource("BoxShape3D_333xr")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=304930551]
+transform = Transform3D(0.7431448, 0, -0.6691306, 0, 1, 0, 0.6691306, 0, 0.7431448, 1.3, 0.4, 1.05)
+shape = SubResource("BoxShape3D_l0o53")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=18257838]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_wyfxx")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=346960131]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_jm0jk")

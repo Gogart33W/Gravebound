@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_riverbank_mooring_anchors.res" id="1_dy32s"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_road_riverbank_mooring_clutter.res" id="2_p3833"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ttldm"]
+size = Vector3(1.4, 0.7, 3.3)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_e5fwa"]
+height = 1.4
+radius = 1.05
+
+[node name="cl_road_riverbank_mooring" type="Node3D" unique_id=632553728]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=996893094 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1049099729]
+transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, -0.7, 0.35, 0.1)
+shape = SubResource("BoxShape3D_ttldm")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=190824813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.7, -0.9)
+shape = SubResource("CylinderShape3D_e5fwa")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=921629326]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_dy32s")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=206169033]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_p3833")

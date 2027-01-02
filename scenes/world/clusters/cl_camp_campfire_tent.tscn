@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_camp_campfire_tent_anchors.res" id="1_qlyap"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_camp_campfire_tent_clutter.res" id="2_8pxvp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_edit1"]
+size = Vector3(3.1, 2.3, 3.7)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_djw2s"]
+height = 0.9
+radius = 0.44
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fkbb0"]
+size = Vector3(0.6, 0.6, 1.8)
+
+[node name="cl_camp_campfire_tent" type="Node3D" unique_id=489964267]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=108189512 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=818989672]
+transform = Transform3D(0.92718387, 0, 0.3746066, 0, 1, 0, -0.3746066, 0, 0.92718387, -1.1, 1.15, -0.7)
+shape = SubResource("BoxShape3D_edit1")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1560352561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.45, 0.65)
+shape = SubResource("CylinderShape3D_djw2s")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=527794982]
+transform = Transform3D(0.20791166, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791166, 1.5, 0.35, 1.85)
+shape = SubResource("BoxShape3D_fkbb0")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=1545969670]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_qlyap")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=64219286]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_8pxvp")
+
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=552130012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.95, 0.65)
+light_color = Color(1, 0.54, 0.2, 1)
+light_energy = 2.4
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 10.5
+omni_attenuation = 1.3

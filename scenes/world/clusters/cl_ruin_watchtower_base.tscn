@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ruin_watchtower_base_anchors.res" id="1_0gqdx"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ruin_watchtower_base_clutter.res" id="2_juhaj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mrbsq"]
+size = Vector3(2.9, 2, 2.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iow5k"]
+size = Vector3(1.8, 2.2, 1.2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b4dr3"]
+height = 0.9
+radius = 0.44
+
+[node name="cl_ruin_watchtower_base" type="Node3D" unique_id=658177379]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=975407804 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=2123213408]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -0.5, 1, -0.4)
+shape = SubResource("BoxShape3D_mrbsq")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=40307443]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, 1.65, 1.1, 0.85)
+shape = SubResource("BoxShape3D_iow5k")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=1453939991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.45, 1.65)
+shape = SubResource("CylinderShape3D_b4dr3")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=498818353]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_0gqdx")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=448317034]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_juhaj")
+
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=1575705232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.95, 1.65)
+light_color = Color(1, 0.54, 0.2, 1)
+light_energy = 2.4
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 10.5
+omni_attenuation = 1.3

@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_market_stall_anchors.res" id="1_r8j11"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_oak_market_stall_clutter.res" id="2_wdbtv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lvpn5"]
+size = Vector3(3.4, 2.5, 1.8)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4s7ld"]
+height = 0.9
+radius = 0.42
+
+[node name="cl_oak_market_stall" type="Node3D" unique_id=772232456]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=2059156192 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=9159453]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -0.35, 1.25, -0.55)
+shape = SubResource("BoxShape3D_lvpn5")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1877627173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.45, 0.45)
+shape = SubResource("CylinderShape3D_4s7ld")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=2120478750]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_r8j11")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=109493432]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_wdbtv")
+
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=1934752634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 2, 0.45)
+light_color = Color(1, 0.62, 0.24, 1)
+light_energy = 2.2
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 9.5
+omni_attenuation = 1.3

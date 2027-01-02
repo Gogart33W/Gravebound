@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_camp_deserters_gallows_anchors.res" id="1_m85ui"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_camp_deserters_gallows_clutter.res" id="2_3esb3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1igfk"]
+size = Vector3(3.3, 3.4, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iard7"]
+size = Vector3(1.25, 1.5, 1.25)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dqi6y"]
+radius = 0.2
+
+[node name="cl_camp_deserters_gallows" type="Node3D" unique_id=1022096896]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=1146592080 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=1424223054]
+transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, -0.35, 1.7, -0.35)
+shape = SubResource("BoxShape3D_1igfk")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1146767937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0.75, 0.65)
+shape = SubResource("BoxShape3D_iard7")
+
+[node name="Col_3" type="CollisionShape3D" parent="SolidBody" unique_id=1217209601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1, 0.75)
+shape = SubResource("CylinderShape3D_dqi6y")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=203269160]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_m85ui")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1772839388]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_3esb3")
+
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=1411336694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 2.05, 0.75)
+light_color = Color(1, 0.45, 0.13, 1)
+light_energy = 2.6
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 10.0
+omni_attenuation = 1.3

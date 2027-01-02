@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_camp_hunter_rack_anchors.res" id="1_ekg6q"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_camp_hunter_rack_clutter.res" id="2_vdwsc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3scbu"]
+size = Vector3(2.3, 1.9, 1.1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qqx6y"]
+height = 0.9
+radius = 0.62
+
+[node name="cl_camp_hunter_rack" type="Node3D" unique_id=1368579025]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=125113830 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=335354646]
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -0.3, 0.95, -0.3)
+shape = SubResource("BoxShape3D_3scbu")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1653636494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.45, 0.45)
+shape = SubResource("CylinderShape3D_qqx6y")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=22683191]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_ekg6q")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=1413604955]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_vdwsc")

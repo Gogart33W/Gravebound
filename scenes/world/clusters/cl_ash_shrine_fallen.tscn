@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ash_shrine_fallen_anchors.res" id="1_h11fi"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/clusters/meshes/cl_ash_shrine_fallen_clutter.res" id="2_odcfg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tyol8"]
+size = Vector3(1.2, 2.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8j8gf"]
+size = Vector3(1.4, 1, 0.9)
+
+[node name="cl_ash_shrine_fallen" type="Node3D" unique_id=1599783652]
+
+[node name="SolidBody" type="StaticBody3D" parent="." unique_id=351281162 groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Col_1" type="CollisionShape3D" parent="SolidBody" unique_id=64012918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.75)
+shape = SubResource("BoxShape3D_tyol8")
+
+[node name="Col_2" type="CollisionShape3D" parent="SolidBody" unique_id=1722865369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.65)
+shape = SubResource("BoxShape3D_8j8gf")
+
+[node name="AnchorVisuals" type="MeshInstance3D" parent="." unique_id=1883969221]
+visibility_range_end = 135.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_h11fi")
+
+[node name="MergedClutter" type="MeshInstance3D" parent="." unique_id=560129837]
+cast_shadow = 0
+visibility_range_end = 120.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_odcfg")
+
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=1397596576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.55)
+light_color = Color(1, 0.56, 0.22, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 8.5
+omni_attenuation = 1.3
