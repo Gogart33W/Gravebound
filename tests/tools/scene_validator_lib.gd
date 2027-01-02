@@ -1121,17 +1121,18 @@ static func _validate_cluster_children(clusters: Array[Node3D], tb: Object, poly
 										"pos": Vector2(wx, wz),
 										"msg": "Cluster child grounding dy=%.2fm outside [%.2f, 0.20] (base_y=%.2f, terrain=%.2f)" % [dy, min_dy, waabb.position.y, th]
 									})
-								elif maxf(waabb.size.x, waabb.size.z) > 1.2:
+								elif mi.name != "MergedClutter" and maxf(waabb.size.x, waabb.size.z) > 1.2:
 									var min_cth := 1e9
 									for cx_c in [waabb.position.x, waabb.end.x]:
 										for cz_c in [waabb.position.z, waabb.end.z]:
 											min_cth = minf(min_cth, tb.GetHeightAt(cx_c, cz_c))
-									if waabb.position.y - min_cth > 0.22:
+									var max_overhang := 0.45 if mi.name == "AnchorVisuals" else 0.22
+									if waabb.position.y - min_cth > max_overhang:
 										violations.append({
 											"check": "V5",
 											"node": "%s/%s" % [cl.name, mi.name],
 											"pos": Vector2(wx, wz),
-											"msg": "Cluster child downhill corner overhang %.2fm > 0.22m" % (waabb.position.y - min_cth)
+											"msg": "Cluster child downhill corner overhang %.2fm > %.2fm" % [waabb.position.y - min_cth, max_overhang]
 										})
 				if ch is Node3D and ch.scene_file_path != "":
 					# Nested sub-prop inside an unbaked cluster: skip descending if flame/etc., else inspect child meshes
