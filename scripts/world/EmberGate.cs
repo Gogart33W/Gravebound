@@ -30,6 +30,9 @@ public partial class EmberGate : Area3D, IInteractable
     [Export] public string LockedLabelFormat { get; set; } = DefaultLockedLabelFormat;
     [Export] public string UnlockedReadyLabel { get; set; } = "";
     [Export] public string OpenedLabelText { get; set; } = "Gate Open";
+    [Export] public bool IsOneWayShortcut { get; set; } = false;
+    [Export] public Vector3 OneWayUnlockLocalDir { get; set; } = new Vector3(0.0f, 0.0f, -1.0f);
+    [Export] public string OneWayWrongSideSubtitle { get; set; } = "The iron bar is latched from the other side.";
 
     public string InteractPrompt => IsOpened
         ? $"{OpenedLabelText}"
@@ -175,7 +178,31 @@ public partial class EmberGate : Area3D, IInteractable
         _questsSignalConnected = false;
     }
 
-    public bool IsUnlockRequirementMet()
+    public static bool EvaluateOneWaySide(Vector3 localPos, Vector3 unlockLocalDir, float threshold = 0.25f)
+    {
+        Vector3 dir = unlockLocalDir.LengthSquared() > 0.0001f
+            ? unlockLocalDir.Normalized()
+            : new Vector3(0.0f, 0.0f, -1.0f);
+        return localPos.Dot(dir) > threshold;
+    }
+
+    public bool IsHeroOnUnlockSide(HeroController? hero = null)
+    {
+        if (!IsOneWayShortcut)
+        {
+            return true;
+        }
+        hero ??= GetTree()?.GetFirstNodeInGroup("Hero") as HeroController;
+        if (hero == null || !IsInstanceValid(hero))
+        {
+            return false;
+        }
+        return EvaluateOneWaySide(ToLocal(hero.GlobalPosition), OneWayUnlockLocalDir);
+    }
+
+    public bool IsUnlockRequirementMet() => IsUnlockRequirementMetForHero(null);
+
+    private bool IsUnlockRequirementMetForHero(HeroController? hero)
     {
         var gm = GameManager.Instance;
         var qm = QuestManager.Instance;
@@ -185,7 +212,7 @@ public partial class EmberGate : Area3D, IInteractable
         bool questAccepted = !string.IsNullOrEmpty(RequiredAcceptedQuestId) &&
             ((qm?.IsQuestAccepted(RequiredAcceptedQuestId) == true) || (qm?.IsQuestCompleted(RequiredAcceptedQuestId) == true));
 
-        return EvaluateUnlockConditions(
+        bool baseMet = EvaluateUnlockConditions(
             RequireAllConditions,
             RequiredShards,
             owned,
@@ -195,6 +222,13 @@ public partial class EmberGate : Area3D, IInteractable
             questCompleted,
             RequiredAcceptedQuestId,
             questAccepted);
+
+        if (!IsOneWayShortcut)
+        {
+            return baseMet;
+        }
+
+        return baseMet && IsHeroOnUnlockSide(hero);
     }
 
     public void RefreshStateFromGameManager()
@@ -298,16 +332,16 @@ public partial class EmberGate : Area3D, IInteractable
             return;
         }
 
-        if (AutoOpenWhenUnlocked && IsUnlockRequirementMet())
+        if (AutoOpenWhenUnlocked && IsUnlockRequirementMetForHero(hero))
         {
             Interact(hero);
             return;
         }
 
-        UpdateLockedLabel();
-        if (!IsUnlockRequirementMet())
+        UpdateLockedLabel(hero);
+        if (!IsUnlockRequirementMetForHero(hero))
         {
-            ShowLockedBannerWithCooldown();
+            ShowLockedBannerWithCooldown(force: false, hero: hero);
         }
     }
 
@@ -345,11 +379,11 @@ public partial class EmberGate : Area3D, IInteractable
             return;
         }
 
-        if (!IsUnlockRequirementMet())
+        if (!IsUnlockRequirementMetForHero(hero))
         {
             AudioManager.Instance?.PlaySfx("sfx_ui_click");
-            ShowLockedBannerWithCooldown(force: true);
-            UpdateLockedLabel();
+            ShowLockedBannerWithCooldown(force: true, hero: hero);
+            UpdateLockedLabel(hero);
             return;
         }
 
@@ -359,7 +393,7 @@ public partial class EmberGate : Area3D, IInteractable
         DebugCombatUI.ShowGlobalBanner(UnlockedBannerTitle, UnlockedBannerSubtitle, 3.5f);
     }
 
-    private void ShowLockedBannerWithCooldown(bool force = false)
+    private void ShowLockedBannerWithCooldown(bool force = false, HeroController? hero = null)
     {
         double nowSec = Time.GetTicksMsec() / 1000.0;
         if (!force && nowSec - _lastLockedFeedbackSec < 2.5)
@@ -367,16 +401,26 @@ public partial class EmberGate : Area3D, IInteractable
             return;
         }
         _lastLockedFeedbackSec = nowSec;
-        int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
-        string msg = FormatLockedText(LockedBannerFormat, RequiredShards, owned, LockedBannerTitle);
+        string msg;
+        if (IsOneWayShortcut && !IsHeroOnUnlockSide(hero))
+        {
+            msg = string.IsNullOrWhiteSpace(OneWayWrongSideSubtitle)
+                ? LockedBannerTitle
+                : OneWayWrongSideSubtitle;
+        }
+        else
+        {
+            int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
+            msg = FormatLockedText(LockedBannerFormat, RequiredShards, owned, LockedBannerTitle);
+        }
         DebugCombatUI.ShowGlobalBanner(LockedBannerTitle, msg, 3.2f);
     }
 
-    private void UpdateLockedLabel()
+    private void UpdateLockedLabel(HeroController? hero = null)
     {
         if (_label == null || IsOpened) return;
         int owned = GameManager.Instance?.OwnedChaliceShards ?? 0;
-        bool ready = IsUnlockRequirementMet();
+        bool ready = IsUnlockRequirementMetForHero(hero);
         string promptFallback = string.IsNullOrEmpty(ClosedInteractPrompt) ? "Ember Gate" : ClosedInteractPrompt;
         _label.Text = ready && !string.IsNullOrEmpty(UnlockedReadyLabel)
             ? UnlockedReadyLabel

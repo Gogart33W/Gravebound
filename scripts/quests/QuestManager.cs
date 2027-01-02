@@ -405,6 +405,14 @@ public partial class QuestManager : Node
             Location = "Obsidian Necropolis",
             Text = "\"Whoever enters the Necropolis courtyard without a Chalice Shard shall burn to ash beneath the Death Knights' tread. All Ridge garrisons are to hold the pass until the ritual of Eternal Flame is complete.\""
         });
+
+        _lore.Add(new LoreEntry
+        {
+            Id = "lore_highland_barrow",
+            Title = "Stele of the Grey Thane",
+            Location = "Highland Barrow",
+            Text = "\"Here sleeps Torvald of the Grey Stone, last shield-thane of the upper tarn before the First-Age kings sealed the vault. He barred the eastern return from within so no grave-robber might climb out alive — yet when the ash fell, the barrow remembered its own.\""
+        });
     }
 
     public IEnumerable<QuestEntry> GetAllQuests() => _quests.Values;

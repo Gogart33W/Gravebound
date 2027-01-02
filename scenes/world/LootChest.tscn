@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/LootChest.cs" id="1_chest_cs"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/dungeon/chest_gold.glb" id="2_chest_glb"]
+
+[sub_resource type="BoxShape3D" id="Shape_interact"]
+size = Vector3(2.0, 1.8, 1.8)
+
+[sub_resource type="BoxShape3D" id="Shape_solid"]
+size = Vector3(1.35, 0.95, 0.95)
+
+[node name="LootChest" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_chest_cs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_interact")
+
+[node name="SolidBody" type="StaticBody3D" parent="." groups=["nav_bake_source"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="SolidCollision" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("Shape_solid")
+
+[node name="ChestVisual" parent="." instance=ExtResource("2_chest_glb")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
+
+[node name="GlowLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+light_color = Color(1, 0.78, 0.32, 1)
+light_energy = 1.6
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_length = 8.0
+omni_range = 5.5
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+fixed_size = true
+pixel_size = 0.00058
+no_depth_test = false
+text = "Thane's Burial Chest"
+font_size = 24
+outline_size = 6
