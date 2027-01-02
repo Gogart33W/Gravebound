@@ -58,8 +58,8 @@ func _t3_save_mid_01() -> void:
 	var cam_rig: Node3D = ctx["cam_rig"]
 	var ss := h.ss()
 
-	# Place Hero in Deadwood West-Bank Obelisk Plaza (82.0, 0.65, 34.0)
-	var saved_pos := Vector3(82.0, 0.65, 34.0)
+	# Place Hero in Deadwood West-Bank Obelisk Plaza clear of obelisk_deadwood (82.0, 0.65, 34.0)
+	var saved_pos := Vector3(82.0, 0.65, 36.5)
 	hero.global_position = saved_pos
 	hero.reset_physics_interpolation()
 	await h.wait_frames(3, 3)

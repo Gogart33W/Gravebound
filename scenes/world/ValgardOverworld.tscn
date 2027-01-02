@@ -48,6 +48,8 @@
 [ext_resource type="NavigationMesh" path="res://scenes/world/nav_valgard_chunk_2_1.res" id="nav_chunk_2_1"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/RuinedTowerCliffGate.tscn" id="ruined_cliff_gate"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/nature/cliff_half_rock.glb" id="cliff_half"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/boulder_01/boulder_01_1k.gltf" id="poly_boulder01"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/polyhaven/moon_rock_02/moon_rock_02_1k.gltf" id="poly_moonrock02"]
 [ext_resource type="Texture2D" path="res://assets/textures/environment/Ground024/Ground024_1K-JPG_NormalGL.jpg" id="9_smyag"]
 [ext_resource type="Texture2D" path="res://assets/textures/environment/Ground024/Ground024_1K-JPG_Roughness.jpg" id="10_unu3o"]
 [ext_resource type="Texture2D" path="res://assets/textures/environment/Moss002/Moss002_1K-JPG_Color.jpg" id="11_fnh06"]
@@ -34324,8 +34326,8 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/CragpassCliff_W0" unique_id=1950000059 instance=ExtResource("41_a07q8")]
-transform = Transform3D(10.000, 0.0, 0.0, 0.0, 26.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/CragpassCliff_W0" unique_id=1950000059 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(7.861, 0.0, 0.0, 0.0, 25.902, 0.0, 0.0, 0.0, 2.623, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/CragpassCliff_W0" unique_id=1950000060]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7.000, 0.0)
@@ -34336,8 +34338,8 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/CragpassCliff_E0" unique_id=1950000062 instance=ExtResource("41_a07q8")]
-transform = Transform3D(10.000, 0.0, 0.0, 0.0, 26.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/CragpassCliff_E0" unique_id=1950000062 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(7.861, 0.0, 0.0, 0.0, 25.902, 0.0, 0.0, 0.0, 2.623, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/CragpassCliff_E0" unique_id=1950000063]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7.000, 0.0)
@@ -34348,8 +34350,8 @@ transform = Transform3D(0.990268, 0.000000, 0.139173, 0.000000, 1.000000, 0.0000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/CragpassCliff_W1" unique_id=1950000065 instance=ExtResource("41_a07q8")]
-transform = Transform3D(16.000, 0.0, 0.0, 0.0, 18.000, 0.0, 0.0, 0.0, 12.000, 0.0, 0.0, -3.4800)
+[node name="CliffMesh" parent="WorldArchitecture/CragpassCliff_W1" unique_id=1950000065 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(12.578, 0.0, 0.0, 0.0, 17.932, 0.0, 0.0, 0.0, 3.147, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/CragpassCliff_W1" unique_id=1950000066]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 9.000, 0.0)
@@ -34360,8 +34362,8 @@ transform = Transform3D(0.984808, 0.000000, -0.173648, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/CragpassCliff_E1" unique_id=1950000068 instance=ExtResource("41_a07q8")]
-transform = Transform3D(15.000, 0.0, 0.0, 0.0, 16.000, 0.0, 0.0, 0.0, 12.000, 0.0, 0.0, -3.4800)
+[node name="CliffMesh" parent="WorldArchitecture/CragpassCliff_E1" unique_id=1950000068 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(11.792, 0.0, 0.0, 0.0, 15.939, 0.0, 0.0, 0.0, 3.147, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/CragpassCliff_E1" unique_id=1950000069]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 8.000, 0.0)
@@ -34372,8 +34374,8 @@ transform = Transform3D(-0.597625, 0.000000, 0.801776, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/ObsidianPassCliff_W0" unique_id=1950000071 instance=ExtResource("41_a07q8")]
-transform = Transform3D(11.000, 0.0, 0.0, 0.0, 26.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/ObsidianPassCliff_W0" unique_id=1950000071 instance=ExtResource("poly_moonrock02")]
+transform = Transform3D(44.625, 0.0, 0.0, 0.0, 128.777, 0.0, 0.0, 0.0, 17.907, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/ObsidianPassCliff_W0" unique_id=1950000072]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7.000, 0.0)
@@ -34384,8 +34386,8 @@ transform = Transform3D(-0.597625, 0.000000, 0.801776, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/ObsidianPassCliff_E0" unique_id=1950000074 instance=ExtResource("41_a07q8")]
-transform = Transform3D(11.000, 0.0, 0.0, 0.0, 26.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/ObsidianPassCliff_E0" unique_id=1950000074 instance=ExtResource("poly_moonrock02")]
+transform = Transform3D(44.625, 0.0, 0.0, 0.0, 128.777, 0.0, 0.0, 0.0, 17.907, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/ObsidianPassCliff_E0" unique_id=1950000075]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7.000, 0.0)
@@ -34396,8 +34398,8 @@ transform = Transform3D(-0.597625, 0.000000, 0.801776, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/ObsidianPassCliff_W1" unique_id=1950000077 instance=ExtResource("41_a07q8")]
-transform = Transform3D(14.000, 0.0, 0.0, 0.0, 18.000, 0.0, 0.0, 0.0, 12.000, 0.0, 0.0, -3.4800)
+[node name="CliffMesh" parent="WorldArchitecture/ObsidianPassCliff_W1" unique_id=1950000077 instance=ExtResource("poly_moonrock02")]
+transform = Transform3D(56.795, 0.0, 0.0, 0.0, 89.153, 0.0, 0.0, 0.0, 21.488, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/ObsidianPassCliff_W1" unique_id=1950000078]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 9.000, 0.0)
@@ -34408,8 +34410,8 @@ transform = Transform3D(-0.422618, 0.000000, 0.906308, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/ObsidianPassCliff_E1" unique_id=1950000080 instance=ExtResource("41_a07q8")]
-transform = Transform3D(14.000, 0.0, 0.0, 0.0, 18.000, 0.0, 0.0, 0.0, 12.000, 0.0, 0.0, -3.4800)
+[node name="CliffMesh" parent="WorldArchitecture/ObsidianPassCliff_E1" unique_id=1950000080 instance=ExtResource("poly_moonrock02")]
+transform = Transform3D(56.795, 0.0, 0.0, 0.0, 89.153, 0.0, 0.0, 0.0, 21.488, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/ObsidianPassCliff_E1" unique_id=1950000081]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 9.000, 0.0)
@@ -34420,8 +34422,8 @@ transform = Transform3D(0.139173, 0.000000, 0.990268, 0.000000, 1.000000, 0.0000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_AwakeN" unique_id=1950000083 instance=ExtResource("41_a07q8")]
-transform = Transform3D(14.000, 0.0, 0.0, 0.0, 14.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_AwakeN" unique_id=1950000083 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(11.005, 0.0, 0.0, 0.0, 13.947, 0.0, 0.0, 0.0, 2.623, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/PlateauRimCliff_AwakeN" unique_id=1950000084]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7.000, 0.0)
@@ -34432,8 +34434,8 @@ transform = Transform3D(-0.139173, 0.000000, 0.990268, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_AwakeS" unique_id=1950000086 instance=ExtResource("41_a07q8")]
-transform = Transform3D(14.000, 0.0, 0.0, 0.0, 14.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_AwakeS" unique_id=1950000086 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(11.005, 0.0, 0.0, 0.0, 13.947, 0.0, 0.0, 0.0, 2.623, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/PlateauRimCliff_AwakeS" unique_id=1950000087]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7.000, 0.0)
@@ -34444,8 +34446,8 @@ transform = Transform3D(0.978148, 0.000000, 0.207912, 0.000000, 1.000000, 0.0000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_HighlandS0" unique_id=1950000089 instance=ExtResource("cliff_half")]
-transform = Transform3D(14.000, 0.0, 0.0, 0.0, 8.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_HighlandS0" unique_id=1950000089 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(11.005, 0.0, 0.0, 0.0, 3.985, 0.0, 0.0, 0.0, 2.623, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/PlateauRimCliff_HighlandS0" unique_id=1950000090]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.000, 0.0)
@@ -34456,8 +34458,8 @@ transform = Transform3D(0.951057, 0.000000, -0.309017, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_HighlandM0" unique_id=1950000092 instance=ExtResource("41_a07q8")]
-transform = Transform3D(14.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_HighlandM0" unique_id=1950000092 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(11.005, 0.0, 0.0, 0.0, 9.962, 0.0, 0.0, 0.0, 2.623, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/PlateauRimCliff_HighlandM0" unique_id=1950000093]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 5.000, 0.0)
@@ -34468,8 +34470,8 @@ transform = Transform3D(0.951057, 0.000000, 0.309017, 0.000000, 1.000000, 0.0000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_HighlandTarnW" unique_id=1950000095 instance=ExtResource("41_a07q8")]
-transform = Transform3D(14.000, 0.0, 0.0, 0.0, 14.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_HighlandTarnW" unique_id=1950000095 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(11.005, 0.0, 0.0, 0.0, 13.947, 0.0, 0.0, 0.0, 2.623, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/PlateauRimCliff_HighlandTarnW" unique_id=1950000096]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7.000, 0.0)
@@ -34480,8 +34482,8 @@ transform = Transform3D(0.961262, 0.000000, -0.275637, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_HighlandTarnN" unique_id=1950000098 instance=ExtResource("41_a07q8")]
-transform = Transform3D(14.000, 0.0, 0.0, 0.0, 14.000, 0.0, 0.0, 0.0, 10.000, 0.0, 0.0, -2.9000)
+[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_HighlandTarnN" unique_id=1950000098 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(11.005, 0.0, 0.0, 0.0, 13.947, 0.0, 0.0, 0.0, 2.623, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/PlateauRimCliff_HighlandTarnN" unique_id=1950000099]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7.000, 0.0)
@@ -34492,8 +34494,8 @@ transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.0000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_CatacombS" unique_id=1950000101 instance=ExtResource("41_a07q8")]
-transform = Transform3D(18.000, 0.0, 0.0, 0.0, 16.000, 0.0, 0.0, 0.0, 12.000, 0.0, 0.0, -3.4800)
+[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_CatacombS" unique_id=1950000101 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(14.150, 0.0, 0.0, 0.0, 15.939, 0.0, 0.0, 0.0, 3.147, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/PlateauRimCliff_CatacombS" unique_id=1950000102]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 8.000, 0.0)
@@ -34504,8 +34506,8 @@ transform = Transform3D(0.819152, 0.000000, -0.573576, 0.000000, 1.000000, 0.000
 collision_layer = 16
 collision_mask = 0
 
-[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_NecroN" unique_id=1950000104 instance=ExtResource("41_a07q8")]
-transform = Transform3D(18.000, 0.0, 0.0, 0.0, 16.000, 0.0, 0.0, 0.0, 12.000, 0.0, 0.0, -3.4800)
+[node name="CliffMesh" parent="WorldArchitecture/PlateauRimCliff_NecroN" unique_id=1950000104 instance=ExtResource("poly_boulder01")]
+transform = Transform3D(14.150, 0.0, 0.0, 0.0, 15.939, 0.0, 0.0, 0.0, 3.147, 0.0, 0.0, 0.0)
 
 [node name="Col" type="CollisionShape3D" parent="WorldArchitecture/PlateauRimCliff_NecroN" unique_id=1950000105]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 8.000, 0.0)
@@ -44523,17 +44525,17 @@ shape = SubResource("CylinderShape3D_la32a")
 [node name="ThresholdSteps" type="Node3D" parent="HighlandBarrowEntrance" unique_id=1950000118]
 
 [node name="Step0" type="MeshInstance3D" parent="HighlandBarrowEntrance/ThresholdSteps" unique_id=1950000119]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.6)
 cast_shadow = 0
 mesh = SubResource("Mesh_cat_step")
 
 [node name="Step1" type="MeshInstance3D" parent="HighlandBarrowEntrance/ThresholdSteps" unique_id=1950000120]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 1.6)
 cast_shadow = 0
 mesh = SubResource("Mesh_cat_step")
 
 [node name="ShadowCurtain" type="MeshInstance3D" parent="HighlandBarrowEntrance/ThresholdSteps" unique_id=1950000121]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 2.2)
+transform = Transform3D(0.70, 0, 0, 0, 0.85, 0, 0, 0, 1, 0, 1.45, -0.25)
 cast_shadow = 0
 mesh = SubResource("Mesh_shadow_curtain")
 
