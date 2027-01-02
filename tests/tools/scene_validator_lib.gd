@@ -1625,7 +1625,7 @@ static func validate_cluster_scene(cluster_root: Node, cluster_path: String) -> 
 		elif cur is StaticBody3D:
 			var sb := cur as StaticBody3D
 			var sname := sb.name.to_lower()
-			var pname := sb.get_parent().name.to_lower() if sb.get_parent() != null else ""
+			var pname := sb.get_parent().name.to_lower() if (sb.get_parent() != null and sb.get_parent() != cl3) else ""
 			if (sb.collision_layer & 16) == 0:
 				violations.append({
 					"check": "V5",
