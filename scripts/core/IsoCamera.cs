@@ -631,7 +631,9 @@ public partial class IsoCamera : Node3D
                     }
 
                     string colName = colNode.Name.ToString();
-                    if (colName is "GateBarrier" or "SolidTreeAndBoulderColliders" or "InlineSolidPropColliders" or "TerrainBody" or "RiverWaterColliders")
+                    if (colName is "GateBarrier" or "SolidTreeAndBoulderColliders" or "InlineSolidPropColliders" ||
+                        colName.StartsWith("TerrainBody", StringComparison.Ordinal) ||
+                        colName.StartsWith("RiverWaterColliders", StringComparison.Ordinal))
                     {
                         continue;
                     }
@@ -725,7 +727,11 @@ public partial class IsoCamera : Node3D
             return true;
         }
         string name = node.Name.ToString();
-        if (name is "WorldArchitecture" or "DungeonArchitecture" or "NecropolisArchitecture" or "NavigationRegion3D")
+        if (name is "WorldArchitecture" or "DungeonArchitecture" or "NecropolisArchitecture" or "NavigationRegion3D" or "NavigationRegions" or "TerrainBodies" or "TerrainTiles")
+        {
+            return true;
+        }
+        if (name.StartsWith("NavChunk_", StringComparison.Ordinal))
         {
             return true;
         }

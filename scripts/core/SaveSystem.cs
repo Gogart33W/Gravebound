@@ -276,6 +276,7 @@ public static class SaveSerializationHelper
         return trimmed switch
         {
             "deadwood_road" => "deadwood_forest",
+            "highlands" => "valgard_highlands",
             "oakhaven" => "hub_oakhaven",
             "catacombs" => "lost_catacombs",
             "necropolis" => "obsidian_necropolis",
@@ -323,6 +324,7 @@ public static class SaveSerializationHelper
         {
             if (zonePath.EndsWith("PrologueTower.tscn", StringComparison.OrdinalIgnoreCase)) id = "prologue_tower";
             else if (zonePath.EndsWith("ValgardOverworld.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
+            else if (zonePath.EndsWith("HighlandBarrow.tscn", StringComparison.OrdinalIgnoreCase)) id = "highland_barrow";
             else if (zonePath.EndsWith("HubOakhaven.tscn", StringComparison.OrdinalIgnoreCase)) id = "hub_oakhaven";
             else if (zonePath.EndsWith("Ashgraves.tscn", StringComparison.OrdinalIgnoreCase)) id = "ashgraves";
             else if (zonePath.EndsWith("LostCatacombs.tscn", StringComparison.OrdinalIgnoreCase)) id = "lost_catacombs";
@@ -338,6 +340,8 @@ public static class SaveSerializationHelper
             "hub_oakhaven" => "Oakhaven Bastion",
             "ashgraves" => "The Ashgraves",
             "deadwood_forest" => "Deadwood Forest",
+            "valgard_highlands" => "Valgard Highlands",
+            "highland_barrow" => "Highland Barrow",
             "whispering_woods" => "The Whispering Woods & Cragpass",
             "catacombs_foothills" => "Catacombs Foothills",
             "rotmire" => "The Rotmire",
@@ -1036,7 +1040,16 @@ public partial class SaveSystem : Node
 
             if (data.HasHeroPosition)
             {
-                gm.PendingSpawnPosition = new Vector3(data.HeroPosX, data.HeroPosY, data.HeroPosZ);
+                float heroY = data.HeroPosY;
+                if ((data.CurrentZonePath ?? "").EndsWith("ValgardOverworld.tscn", StringComparison.OrdinalIgnoreCase))
+                {
+                    float groundY = World.TerrainBuilder.SampleHeight(data.HeroPosX, data.HeroPosZ);
+                    if (!float.IsFinite(heroY) || Mathf.Abs(heroY - groundY) > 1.5f)
+                    {
+                        heroY = groundY + 0.05f;
+                    }
+                }
+                gm.PendingSpawnPosition = new Vector3(data.HeroPosX, heroY, data.HeroPosZ);
                 gm.PendingSpawnMarker = "";
             }
             else

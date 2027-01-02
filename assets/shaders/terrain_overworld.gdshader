@@ -280,23 +280,36 @@ void fragment() {
 		n_xz = mix(n_xz, rn_xz, bank_w * 0.5);
 	}
 
-	// 6. Cobblestone Plazas & Worn Mud-Cobble Roads (R channel: feathered dirt shoulder -> worn cobble -> broken-up plaza)
+	// 6. 3-Tier Trails & Cobblestone Plazas (R channel: Plaza [0.78..1.0], MainRoad [0.62..0.76], SecondaryTrail [0.40..0.58], cobble-free Footpath [0.18..0.34])
 	if (v_splat.r > 0.005) {
-		float edge_perturb = (n_edge - 0.5) * 0.44 + (n_macro - 0.5) * 0.24 + (n_detail - 0.5) * 0.14;
-		float edge_fade = smoothstep(0.005, 0.14, v_splat.r);
+		float edge_perturb = (n_edge - 0.5) * 0.42 + (n_macro - 0.5) * 0.22 + (n_detail - 0.5) * 0.14;
+		float edge_fade = smoothstep(0.005, 0.12, v_splat.r);
 		float road_mask = clamp(v_splat.r + edge_perturb * edge_fade, 0.0, 1.0);
 
-		float is_plaza = smoothstep(0.74, 0.90, v_splat.r);
-		float plaza_wear = smoothstep(0.64, 0.88, n_macro * 0.58 + n_edge * 0.42);
-		float center_track = smoothstep(0.36, 0.74, road_mask);
-		float cobble_noise = smoothstep(0.30, 0.72, n_edge * 0.55 + n_detail * 0.45);
-		float rut_wear = smoothstep(0.56, 0.82, road_mask) * (1.0 - is_plaza) * smoothstep(0.45, 0.78, n_med);
-		float cobble_patch = clamp(max(is_plaza * mix(0.92, 0.66, plaza_wear), center_track * cobble_noise * mix(0.82, 0.40, rut_wear)), 0.0, 1.0);
+		float is_plaza = smoothstep(0.76, 0.90, v_splat.r);
+		float is_main_road = smoothstep(0.57, 0.66, v_splat.r) * (1.0 - is_plaza);
+		float is_secondary = smoothstep(0.36, 0.45, v_splat.r) * (1.0 - smoothstep(0.57, 0.66, v_splat.r));
+		float is_footpath = smoothstep(0.14, 0.22, v_splat.r) * (1.0 - smoothstep(0.35, 0.44, v_splat.r));
 
-		float shoulder_t = smoothstep(0.18, 0.58, road_mask) * (1.0 - is_plaza * 0.75);
-		vec3 shoulder_dirt = mix(ash_col * 0.88, mud_col * vec3(0.78, 0.73, 0.67), shoulder_t);
+		float plaza_wear = smoothstep(0.64, 0.88, n_macro * 0.58 + n_edge * 0.42);
+		float center_track = smoothstep(0.54, 0.72, road_mask) * is_main_road;
+		float cobble_noise = smoothstep(0.30, 0.72, n_edge * 0.55 + n_detail * 0.45);
+		float rut_wear = smoothstep(0.58, 0.80, road_mask) * is_main_road * smoothstep(0.45, 0.78, n_med);
+		float stray_gravel_cobble = is_secondary * smoothstep(0.76, 0.92, n_edge * 0.60 + n_detail * 0.40) * 0.08;
+		float cobble_patch = clamp(
+			max(
+				is_plaza * mix(0.92, 0.66, plaza_wear),
+				max(center_track * cobble_noise * mix(0.80, 0.38, rut_wear), stray_gravel_cobble)
+			),
+			0.0,
+			1.0
+		);
+
+		float shoulder_t = smoothstep(0.16, 0.58, road_mask) * (1.0 - is_plaza * 0.75);
+		vec3 shoulder_dirt = mix(ash_col * 0.88, mud_col * vec3(0.76, 0.71, 0.65), shoulder_t);
+		vec3 trail_dirt = mix(mud_col * vec3(0.82, 0.76, 0.68), ash_col * 0.84, 0.35);
+		vec3 road_col = mix(shoulder_dirt, trail_dirt, is_secondary * 0.75 + is_footpath * 0.85);
 		float rut_r = clamp(mix(mud_r, 0.54, center_track * 0.45), 0.42, 0.90);
-		vec3 road_col = shoulder_dirt;
 		vec2 road_n_xz = mix(ash_n, mud_n, shoulder_t);
 		float road_r_val = rut_r;
 		float road_h_proxy = mix(height_proxy(ash_raw), height_proxy(mud_raw), shoulder_t);
@@ -313,7 +326,8 @@ void fragment() {
 			road_h_proxy = mix(road_h_proxy, height_proxy(cobble_raw), cobble_h_blend);
 		}
 
-		float soft_edge = smoothstep(0.04, 0.62, road_mask);
+		float footpath_patch = smoothstep(0.14, 0.42, road_mask + (n_edge - 0.5) * 0.34 + (n_detail - 0.5) * 0.20) * 0.78;
+		float soft_edge = mix(smoothstep(0.04, 0.58, road_mask), footpath_patch, is_footpath);
 		float road_w = height_blend_mask(height_proxy(col), road_h_proxy, soft_edge, 0.28);
 		col = mix(col, road_col, road_w);
 		n_xz = mix(n_xz, road_n_xz, road_w);

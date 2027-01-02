@@ -6,6 +6,8 @@ public partial class TestArena : Node3D
 {
     [Export] public string ZoneId { get; set; } = "";
     [Export] public string ZoneDisplayName { get; set; } = "";
+    [Export] public float SceneFadeInSeconds { get; set; } = 1.0f;
+    [Export] public float AwakeningVoDelaySeconds { get; set; } = 1.2f;
 
     private const string CleaveVfxPath = "res://scenes/vfx/CleaveSlashVFX.tscn";
     private const string DashVfxPath = "res://scenes/vfx/DashTrailVFX.tscn";
@@ -28,6 +30,9 @@ public partial class TestArena : Node3D
     private int _prewarmFramesRemaining;
     private Core.SpectatorCamera? _spectatorCamera;
     private bool _shownSpectatorExitSaveNotice;
+    private CanvasLayer? _entryFadeLayer;
+    private Tween? _entryFadeTween;
+    private int _awakeningSequenceId;
 
     public static void ClearStaticCaches()
     {
@@ -41,6 +46,7 @@ public partial class TestArena : Node3D
         string path = SceneFilePath ?? "";
         if (path.EndsWith("PrologueTower.tscn")) return "prologue_tower";
         if (path.EndsWith("ValgardOverworld.tscn")) return "ashgraves";
+        if (path.EndsWith("HighlandBarrow.tscn")) return "highland_barrow";
         if (path.EndsWith("HubOakhaven.tscn")) return "hub_oakhaven";
         if (path.EndsWith("TestArena.tscn")) return "test_arena";
         if (path.EndsWith("Ashgraves.tscn")) return "ashgraves";
@@ -311,7 +317,7 @@ public partial class TestArena : Node3D
             return hitPos.Value;
         }
 
-        if (GetEffectiveZoneId() == "ashgraves" && (SceneFilePath ?? "").EndsWith("ValgardOverworld.tscn"))
+        if ((SceneFilePath ?? "").EndsWith("ValgardOverworld.tscn", System.StringComparison.OrdinalIgnoreCase))
         {
             return new Vector3(camPos.X, TerrainBuilder.SampleHeight(camPos.X, camPos.Z), camPos.Z);
         }
@@ -498,24 +504,7 @@ public partial class TestArena : Node3D
             Core.GameManager.GetOrLoadPinnedScene(SceneFilePath);
         }
 
-        var navRegion = GetNodeOrNull<NavigationRegion3D>("NavigationRegion3D");
-        if (navRegion != null)
-        {
-            if (navRegion.NavigationMesh == null)
-            {
-                navRegion.NavigationMesh = new NavigationMesh
-                {
-                    GeometryParsedGeometryType = NavigationMesh.ParsedGeometryType.StaticColliders,
-                    CellSize = 0.5f,
-                    CellHeight = 0.25f
-                };
-            }
-
-            if (navRegion.NavigationMesh.GetPolygonCount() == 0)
-            {
-                navRegion.BakeNavigationMesh(onThread: false);
-            }
-        }
+        EnsureAndBakeNavigationRegions();
 
         if (DisplayServer.GetName() != "headless")
         {
@@ -533,6 +522,10 @@ public partial class TestArena : Node3D
             EnsureSpectatorCamera();
             ApplySpectatorMode(Core.GameManager.Instance.IsSpectatorMode, snapHeroToCamera: false, fromInitialSpawn: true);
         }
+        else if (DisplayServer.GetName() != "headless" && SceneFadeInSeconds > 0.01f)
+        {
+            StartSceneEntryFadeIn();
+        }
 
         PrewarmResources();
         CallDeferred(nameof(CollectWorldLabels));
@@ -540,6 +533,111 @@ public partial class TestArena : Node3D
         CallDeferred(nameof(UpdateEnemyHibernation));
         SetProcess(true);
         SetProcessUnhandledInput(true);
+    }
+
+    private void EnsureAndBakeNavigationRegions()
+    {
+        var navRegions = new System.Collections.Generic.List<NavigationRegion3D>();
+        var singleNav = GetNodeOrNull<NavigationRegion3D>("NavigationRegion3D");
+        if (singleNav != null)
+        {
+            navRegions.Add(singleNav);
+        }
+
+        var navContainer = GetNodeOrNull<Node>("NavigationRegions");
+        if (navContainer != null)
+        {
+            foreach (Node child in navContainer.GetChildren())
+            {
+                if (child is NavigationRegion3D chunkNav)
+                {
+                    navRegions.Add(chunkNav);
+                }
+            }
+        }
+
+        foreach (NavigationRegion3D navRegion in navRegions)
+        {
+            if (navRegion.NavigationMesh == null)
+            {
+                bool isChunked = navRegion.Name.ToString().StartsWith("NavChunk_", System.StringComparison.Ordinal);
+                navRegion.NavigationMesh = new NavigationMesh
+                {
+                    GeometryParsedGeometryType = NavigationMesh.ParsedGeometryType.StaticColliders,
+                    GeometrySourceGeometryMode = NavigationMesh.SourceGeometryMode.GroupsWithChildren,
+                    GeometrySourceGroupName = "nav_bake_source",
+                    CellSize = 0.5f,
+                    CellHeight = 0.25f,
+                    AgentRadius = 0.5f,
+                    AgentHeight = 1.75f,
+                    AgentMaxClimb = 0.5f,
+                    AgentMaxSlope = 45.0f,
+                    BorderSize = isChunked ? TerrainBuilder.NavBorderSize : 0.0f
+                };
+                if (isChunked && TryParseNavChunkCoords(navRegion.Name.ToString(), out int cx, out int cz))
+                {
+                    navRegion.NavigationMesh.FilterBakingAabb = TerrainBuilder.GetNavChunkBakingAabb(cx, cz);
+                }
+            }
+
+            if (navRegion.NavigationMesh.GetPolygonCount() == 0)
+            {
+                navRegion.BakeNavigationMesh(onThread: false);
+            }
+        }
+    }
+
+    private static bool TryParseNavChunkCoords(string name, out int cx, out int cz)
+    {
+        cx = 0;
+        cz = 0;
+        string[] parts = name.Split('_');
+        return parts.Length == 3 &&
+               parts[0] == "NavChunk" &&
+               int.TryParse(parts[1], out cx) &&
+               int.TryParse(parts[2], out cz);
+    }
+
+    private void StartSceneEntryFadeIn()
+    {
+        if (_entryFadeTween != null && IsInstanceValid(_entryFadeTween))
+        {
+            _entryFadeTween.Kill();
+        }
+        if (_entryFadeLayer != null && IsInstanceValid(_entryFadeLayer))
+        {
+            _entryFadeLayer.QueueFree();
+        }
+
+        _entryFadeLayer = new CanvasLayer
+        {
+            Name = "SceneEntryFadeLayer",
+            Layer = 100,
+            ProcessMode = ProcessModeEnum.Always
+        };
+        var rect = new ColorRect
+        {
+            Color = new Color(0.0f, 0.0f, 0.0f, 1.0f),
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        rect.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _entryFadeLayer.AddChild(rect);
+        AddChild(_entryFadeLayer);
+
+        _entryFadeTween = CreateTween();
+        _entryFadeTween.TweenInterval(0.10f);
+        _entryFadeTween.TweenProperty(rect, "color:a", 0.0f, SceneFadeInSeconds)
+            .SetEase(Tween.EaseType.Out)
+            .SetTrans(Tween.TransitionType.Sine);
+        _entryFadeTween.TweenCallback(Callable.From(() =>
+        {
+            if (_entryFadeLayer != null && IsInstanceValid(_entryFadeLayer))
+            {
+                _entryFadeLayer.QueueFree();
+            }
+            _entryFadeLayer = null;
+            _entryFadeTween = null;
+        }));
     }
 
     private const float MaxWorldLabelDistance = 24.0f;
@@ -597,32 +695,37 @@ public partial class TestArena : Node3D
         {
             "deadwood_forest" or "deadwood_road" => new BiomeAtmosphere(
                 new Color(0.24f, 0.30f, 0.31f), 0.38f,
-                new Color(0.20f, 0.27f, 0.29f), 15.0f, 86.0f,
+                new Color(0.20f, 0.27f, 0.29f), 18.0f, 125.0f,
                 new Color(0.80f, 0.85f, 0.84f), 0.90f,
                 new Color(0.56f, 0.66f, 0.68f), 0.26f),
+            "highlands" or "valgard_highlands" => new BiomeAtmosphere(
+                new Color(0.28f, 0.32f, 0.37f), 0.42f,
+                new Color(0.23f, 0.28f, 0.35f), 22.0f, 135.0f,
+                new Color(0.85f, 0.88f, 0.92f), 0.96f,
+                new Color(0.62f, 0.68f, 0.76f), 0.30f),
             "hub_oakhaven" => new BiomeAtmosphere(
                 new Color(0.31f, 0.33f, 0.38f), 0.44f,
-                new Color(0.26f, 0.30f, 0.37f), 24.0f, 120.0f,
+                new Color(0.26f, 0.30f, 0.37f), 24.0f, 140.0f,
                 new Color(0.88f, 0.88f, 0.90f), 1.00f,
                 new Color(0.66f, 0.69f, 0.74f), 0.28f),
             "catacombs_foothills" => new BiomeAtmosphere(
                 new Color(0.27f, 0.29f, 0.34f), 0.40f,
-                new Color(0.24f, 0.26f, 0.32f), 18.0f, 96.0f,
+                new Color(0.24f, 0.26f, 0.32f), 18.0f, 128.0f,
                 new Color(0.85f, 0.84f, 0.86f), 0.94f,
                 new Color(0.62f, 0.64f, 0.70f), 0.26f),
             "rotmire" => new BiomeAtmosphere(
                 new Color(0.21f, 0.29f, 0.28f), 0.38f,
-                new Color(0.17f, 0.27f, 0.26f), 14.0f, 78.0f,
+                new Color(0.17f, 0.27f, 0.26f), 16.0f, 110.0f,
                 new Color(0.76f, 0.84f, 0.81f), 0.86f,
                 new Color(0.48f, 0.64f, 0.60f), 0.26f),
             "necropolis_ridge" => new BiomeAtmosphere(
                 new Color(0.30f, 0.24f, 0.24f), 0.40f,
-                new Color(0.29f, 0.22f, 0.22f), 15.0f, 84.0f,
+                new Color(0.29f, 0.22f, 0.22f), 18.0f, 125.0f,
                 new Color(0.90f, 0.80f, 0.76f), 0.96f,
                 new Color(0.76f, 0.56f, 0.48f), 0.30f),
             _ => new BiomeAtmosphere(
                 new Color(0.28f, 0.31f, 0.36f), 0.40f,
-                new Color(0.24f, 0.28f, 0.34f), 16.0f, 92.0f,
+                new Color(0.24f, 0.28f, 0.34f), 18.0f, 130.0f,
                 new Color(0.84f, 0.86f, 0.90f), 0.95f,
                 new Color(0.62f, 0.67f, 0.74f), 0.28f),
         };
@@ -913,6 +1016,18 @@ public partial class TestArena : Node3D
 
     public override void _ExitTree()
     {
+        _awakeningSequenceId++;
+        if (_entryFadeTween != null && IsInstanceValid(_entryFadeTween))
+        {
+            _entryFadeTween.Kill();
+        }
+        _entryFadeTween = null;
+        if (_entryFadeLayer != null && IsInstanceValid(_entryFadeLayer))
+        {
+            _entryFadeLayer.QueueFree();
+        }
+        _entryFadeLayer = null;
+
         if (_prewarmRoot != null && IsInstanceValid(_prewarmRoot))
         {
             _prewarmRoot.QueueFree();
@@ -940,13 +1055,15 @@ public partial class TestArena : Node3D
             {
                 "prologue_tower" => "mus_catacombs",
                 "hub_oakhaven" => "mus_hub",
-                "ashgraves" or "deadwood_forest" or "deadwood_road" or "whispering_woods" or "catacombs_foothills" or "rotmire" or "test_arena" => "mus_ashgraves",
+                "ashgraves" or "deadwood_forest" or "deadwood_road" or "valgard_highlands" or "highlands"
+                    or "whispering_woods" or "catacombs_foothills" or "rotmire" or "test_arena" => "mus_ashgraves",
                 "necropolis_ridge" => "mus_necropolis",
-                "lost_catacombs" => "mus_catacombs",
+                "lost_catacombs" or "highland_barrow" => "mus_catacombs",
                 "obsidian_necropolis" => "mus_necropolis",
                 _ => $"mus_{zoneId}"
             };
-        Core.AudioManager.Instance?.PlayMusic(trackName);
+        float musicFade = DisplayServer.GetName() == "headless" ? 0.1f : 1.6f;
+        Core.AudioManager.Instance?.PlayMusic(trackName, musicFade);
 
         CacheOverworldAtmosphereNodes();
         UpdateOverworldAtmosphere(0.0f, snap: true);
@@ -958,7 +1075,7 @@ public partial class TestArena : Node3D
         }
     }
 
-    private static void TryTriggerAwakeningQuest(string zoneId)
+    private void TryTriggerAwakeningQuest(string zoneId)
     {
         if (Core.GameManager.Instance?.IsSpectatorMode == true)
         {
@@ -971,11 +1088,30 @@ public partial class TestArena : Node3D
             if (!qm.IsQuestStarted("quest_wake") && !qm.IsQuestCompleted("quest_wake"))
             {
                 qm.AcceptQuest("quest_wake");
-                Core.AudioManager.Instance?.PlayVo("vo_olgerd_wake");
-                UI.DebugCombatUI.ShowGlobalBanner(
-                    "AWAKENING IN ASH",
-                    "Olgerd: \"If you can hear me, you still belong to the Order. Slay 5 skeletons and march east to Oakhaven.\"",
-                    5.0f);
+                if (DisplayServer.GetName() == "headless" || AwakeningVoDelaySeconds <= 0.01f)
+                {
+                    Core.AudioManager.Instance?.PlayVo("vo_olgerd_wake");
+                    UI.DebugCombatUI.ShowGlobalBanner(
+                        "AWAKENING IN ASH",
+                        "Olgerd: \"If you can hear me, you still belong to the Order. Slay 5 skeletons and march east to Oakhaven.\"",
+                        5.0f);
+                }
+                else
+                {
+                    int seq = ++_awakeningSequenceId;
+                    GetTree().CreateTimer(AwakeningVoDelaySeconds).Timeout += () =>
+                    {
+                        if (!IsInstanceValid(this) || !IsInsideTree() || seq != _awakeningSequenceId || Core.GameManager.Instance?.IsSpectatorMode == true)
+                        {
+                            return;
+                        }
+                        Core.AudioManager.Instance?.PlayVo("vo_olgerd_wake");
+                        UI.DebugCombatUI.ShowGlobalBanner(
+                            "AWAKENING IN ASH",
+                            "Olgerd: \"If you can hear me, you still belong to the Order. Slay 5 skeletons and march east to Oakhaven.\"",
+                            5.0f);
+                    };
+                }
             }
         }
     }
@@ -1022,7 +1158,8 @@ public partial class TestArena : Node3D
             return;
         }
 
-        var terrainMesh = GetNodeOrNull<MeshInstance3D>("NavigationRegion3D/TerrainBody/TerrainMesh");
+        var terrainMesh = GetNodeOrNull<MeshInstance3D>("NavigationRegion3D/TerrainBody/TerrainMesh")
+            ?? GetNodeOrNull<MeshInstance3D>("TerrainTiles/TerrainTile_0_0");
         var waterMesh = GetNodeOrNull<MeshInstance3D>("RiverWater");
         var foliageRoot = GetNodeOrNull<Node3D>("FoliageMultiMeshes");
         bool hasWorldVisuals = terrainMesh != null || waterMesh != null || foliageRoot != null;
